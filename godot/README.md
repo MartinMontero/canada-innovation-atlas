@@ -19,6 +19,9 @@ React app (`web/public/data/*.json`) and applies the **same rules**:
 | Province, CMA borders and coastline | neighbour tests from `HexMap.tsx`, drawn as constant-width GPU lines (`border.gdshader`) |
 | City markers and banners with gold / science / industry / growth yields | `map_features.json` `cities[].yields`; banner badge is CMA population from `regions.json` |
 | University Wonders | `map_features.json` `wonders.items` (rank, citations received 2021–2025) |
+| Global Innovation Cluster head offices (blue diamonds) | `map_features.json` `beacons.items`, only while `layers.cluster_beacons.display` |
+| AI compute & infrastructure sites, BC only (orange squares, CC BY credit) | `map_features.json` `ai_compute.items`, only while `layers.ai_compute.display` |
+| Science lens and science disclosures (government HQ, coverage) | `regions.json` metrics + `science_context.json`, only while `layers.science.display` |
 | 10 km corridor insets (Windsor–Québec, BC coast, Calgary–Edmonton) | `hex10_*.json`, loaded on demand |
 | Inspector (CMA / CA / economic region) | `regions.json`, `scores.json`, mirrors `Inspector.tsx` |
 | EN / FR | `i18n.gd`, ported from `web/src/i18n.ts`; shares the `atlas-lang` preference with the React app on the web |
@@ -78,8 +81,9 @@ official `Godot_v4.7.1-stable_export_templates.tpz` unpacked into
 Copy-Item -Recurse web\public\data godot\build\windows\data
 ```
 
-The Web export (about 40 MB, mostly `index.wasm`) lands in `web/public/godot/`, which is
-git-ignored: run the export before `npm run build` when the 4X view should ship. It so Vite copies it into `dist/godot/` and the
+The Web export (about 40 MB, mostly `index.wasm`) lands in `web/public/godot/` and is committed,
+so a fresh clone's `npm run build` ships a working 4X view. Re-run the Web export and commit it
+whenever `godot/` changes. It so Vite copies it into `dist/godot/` and the
 React header's **4X view** link (`godot/index.html?lang=…&lens=…`) opens it. The 4X page
 loads the bundle from `../data/`, the same files the React app serves.
 
@@ -87,11 +91,21 @@ loads the bundle from `../data/`, the same files the React app serves.
 cd web; npm run build; npm run preview   # then open http://localhost:4173/godot/index.html
 ```
 
-Verified on 2026-11-30 with Godot 4.7.1: Web export served by `vite preview`, 0 console
+Exports exclude `godot/build/` (`exclude_filter="build/*"`), so the Windows build's data copy never
+ends up inside the web pack.
+
+Verified on 2026-11-30 with Godot 4.7.1 (re-run after merging main's science, beacon and AI compute
+layers): 38 Playwright checks against `vite preview` pass with 0 console errors or warnings,
+covering the React link, all six presets, every lens including refusal of hidden ones by URL and
+script, all 5 cluster beacons and all visible AI compute sites (draw, hover tooltip, click
+selects the right city or region, inspector line), the beacon gating-off case (Windows build with a
+copy of the data where `cluster_beacons.display` is false), zoom buttons, wheel, drag, arrow/WASD
+keys, the legend toggle, the inspector close button, EN/FR and the back link. Earlier run: Web export served by `vite preview`, 0 console
 errors or warnings, about 60 fps at the national view; the React "4X view" link opens it with the
 current language and lens; `?lens=science` and `atlas4x.lens("patents_ip")` are refused while those
-layers are hidden. Screenshots: `qa/screenshots/godot_national.png`,
-`godot_corridor_qc_windsor.png`, `godot_city_inspector_toronto.png`.
+layers are hidden. Screenshots in `qa/screenshots/`: `godot_national.png`, `godot_corridor_qc_windsor.png`,
+`godot_city_inspector_toronto.png`, `godot_beacon_inspector_montreal.png`,
+`godot_lens_science_corridor.png`, `godot_ai_compute_bc_coast.png`.
 
 Headless Chromium screenshot tip: a capture taken while the page is idle can return a stale
 WebGL frame; await a few `requestAnimationFrame`s in the page first.
@@ -101,4 +115,6 @@ the browser already decompresses the JSON, and asking Godot to decompress again 
 
 On the web the page also accepts `?lang=fr|en`, `?lens=<id>`, `?preset=<id>` and
 `?select=<cma or er id>`, and exposes `window.atlas4x.{preset,select,lens,lang}` plus
-`window.atlas4xState` for browser tests.
+`window.atlas4xState` for browser tests. `window.atlas4x.debug()` writes the camera, the on-screen
+hit rectangles of beacons, compute sites, Wonders and banners, the tooltip, inspector, legend and
+lens-menu text to `window.atlas4xDebug` (CSS pixels), so tests can click exact markers.

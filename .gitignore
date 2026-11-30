@@ -16,5 +16,3 @@ data/processed/hex/
 .playwright-mcp/
 web/.playwright-mcp/
 
-# Godot 4X web export (~40 MB wasm), rebuilt from godot/ with --export-release "Web" (see godot/README.md)
-web/public/godot/
