@@ -18,6 +18,7 @@ const NO_DATA := Color("#9aa0a6")
 const NO_DEALS := Color("#e8e2d6")
 const WONDER := Color("#7b3fa0")
 const BEACON := Color("#1f78b4")
+const COMPUTE := Color("#e66101")
 const MUTE_TOWARD := Color("#f3f1ec")
 
 var id: String = "terrain"

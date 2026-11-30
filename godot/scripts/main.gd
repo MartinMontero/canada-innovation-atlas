@@ -347,6 +347,11 @@ func _on_hover(sp: Vector2) -> void:
 				I18n.num(float(w["citations_received_2021_2025"]), lang), I18n.t("citations", lang)]
 			break
 	if txt == "":
+		for h in overlay.compute_hits:
+			if (h[0] as Rect2).has_point(sp):
+				txt = _compute_text(h[1]) + "\n" + I18n.t("aiComputeCredit", lang)
+				break
+	if txt == "":
 		for h in overlay.beacon_hits:
 			if (h[0] as Rect2).has_point(sp):
 				var b: Dictionary = h[1]
@@ -402,6 +407,18 @@ func _hex_tooltip(g: HexGrid, i: int) -> String:
 	return "\n".join(lines)
 
 
+## One line per compute site: name · location (city-level location), checked <date>.
+func _compute_text(site: Dictionary) -> String:
+	var t := str(site.get("name", ""))
+	if site.get("location") != null and str(site["location"]) != "":
+		t += " · " + str(site["location"])
+	if site.get("geo_precision") == "centroid":
+		t += " (" + I18n.t("precisionCentroid", lang) + ")"
+	if site.get("source_date") != null:
+		t += ", " + I18n.t("checked", lang) + " " + str(site["source_date"])
+	return t
+
+
 func _city_tooltip(id: String) -> String:
 	var c: Dictionary = city_by_id.get(id, {})
 	var lines := [str(c.get("name", ""))]
@@ -415,9 +432,13 @@ func _city_tooltip(id: String) -> String:
 func _on_click(sp: Vector2) -> void:
 	if grid == null:
 		return
-	for h in overlay.banner_hits:
+	for h in overlay.compute_hits:
 		if (h[0] as Rect2).has_point(sp):
-			select({"level": "cma", "id": h[1]})
+			var site: Dictionary = h[1]
+			if site.get("cma") != null and cma_by_id.has(str(site["cma"])):
+				select({"level": "cma", "id": str(site["cma"])})
+			else:
+				select({"level": "er", "id": str(site.get("er", ""))})
 			return
 	for h in overlay.beacon_hits:
 		if (h[0] as Rect2).has_point(sp) and str(h[1].get("cma", "")) != "":
@@ -430,6 +451,10 @@ func _on_click(sp: Vector2) -> void:
 			if i >= 0 and grid.cma[i] != "":
 				select({"level": "cma", "id": grid.cma[i]})
 				return
+	for h in overlay.banner_hits:
+		if (h[0] as Rect2).has_point(sp):
+			select({"level": "cma", "id": h[1]})
+			return
 	var hit := _row_at(sp)
 	if hit[1] < 0:
 		select({})
@@ -855,6 +880,13 @@ func _refresh_legend() -> void:
 	legend_box.add_child(_legend_row(Swatch.make_wonder(), I18n.t("wonders", lang)))
 	if bool(bundle["layers"].get("cluster_beacons", {}).get("display", false)):
 		legend_box.add_child(_legend_row(Swatch.make_beacon(), I18n.t("beacons", lang)))
+	if bool(bundle["layers"].get("ai_compute", {}).get("display", false)):
+		legend_box.add_child(_legend_row(Swatch.make_compute(), I18n.t("aiCompute", lang)))
+		var credit := Label.new()
+		credit.text = "    " + I18n.t("aiComputeCredit", lang)
+		credit.add_theme_font_size_override("font_size", 11)
+		credit.add_theme_color_override("font_color", Color("#9fb0bf"))
+		legend_box.add_child(credit)
 	var yrow := HBoxContainer.new()
 	yrow.add_theme_constant_override("separation", 6)
 	for kind in I18n.YIELD_ORDER:
@@ -939,6 +971,9 @@ func _write_debug() -> void:
 	var hits := {"beacons": [], "wonders": [], "banners": []}
 	for h in overlay.beacon_hits:
 		hits["beacons"].append({"rect": rect.call(h[0]), "name": h[1]["name"], "cma": h[1].get("cma")})
+	hits["compute"] = []
+	for h in overlay.compute_hits:
+		hits["compute"].append({"rect": rect.call(h[0]), "id": h[1]["id"], "name": h[1]["name"], "cma": h[1].get("cma"), "er": h[1].get("er")})
 	for h in overlay.wonder_hits:
 		hits["wonders"].append({"rect": rect.call(h[0]), "rank": h[1]["rank"], "name": h[1]["name"]})
 	for h in overlay.banner_hits:
@@ -1021,6 +1056,11 @@ class Swatch extends Control:
 		s.kind = "beacon"
 		return s
 
+	static func make_compute() -> Swatch:
+		var s := Swatch.new()
+		s.kind = "compute"
+		return s
+
 	static func make_yield(k: String) -> Swatch:
 		var s := Swatch.new()
 		s.kind = "yield"
@@ -1048,6 +1088,8 @@ class Swatch extends Control:
 			draw_polyline(pts, Color("#e9c46a"), 1.2, true)
 		elif kind == "beacon":
 			AtlasOverlay.draw_beacon(self, c, 6.5)
+		elif kind == "compute":
+			AtlasOverlay.draw_compute(self, c, 10.0)
 		else:
 			AtlasOverlay.draw_yield_icon(self, yield_kind, c, 6.0, false)
 

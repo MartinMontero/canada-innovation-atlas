@@ -24,6 +24,7 @@ var sel_segments := PackedVector2Array()
 var banner_hits: Array = [] ## [Rect2, cma_id]
 var wonder_hits: Array = [] ## [Rect2, wonder dict]
 var beacon_hits: Array = [] ## [Rect2, beacon dict]
+var compute_hits: Array = [] ## [Rect2, compute site dict]
 var blocked: Array[Control] = [] ## UI panels banners must not hide under
 
 
@@ -53,6 +54,7 @@ func _draw() -> void:
 	banner_hits.clear()
 	wonder_hits.clear()
 	beacon_hits.clear()
+	compute_hits.clear()
 	if main == null or main.grid == null:
 		return
 	var cam: MapCamera = main.cam
@@ -93,28 +95,7 @@ func _draw() -> void:
 			continue
 		_city_marker(sp, is_cma, hex_px, c["id"] == hover_city)
 
-	# University Wonders
-	var wonders: Array = main.bundle["features"].get("wonders", {}).get("items", [])
 	var off := maxf(6.0, hex_px * 0.28)
-	for w in wonders:
-		var sp := _ws(HexGeo.center(int(w["q"]), int(w["r"]), grid.d)) + Vector2(off, -off)
-		if sp.x < -20 or sp.y < -20 or sp.x > vs.x + 20 or sp.y > vs.y + 20:
-			continue
-		var r := clampf(hex_px * 0.18, 6.0, 13.0)
-		_wonder_icon(sp, r, int(w["rank"]), hex_px >= 16.0)
-		wonder_hits.append([Rect2(sp - Vector2(r, r), Vector2(2 * r, 2 * r)), w])
-
-	# Global Innovation Cluster head offices: blue diamonds, lower-left of the city hex,
-	# only while layers.json cluster_beacons.display is true (as HexMap.tsx).
-	if bool(main.bundle["layers"].get("cluster_beacons", {}).get("display", false)):
-		for b in main.bundle["features"].get("beacons", {}).get("items", []):
-			var sp := _ws(HexGeo.center(int(b["q"]), int(b["r"]), grid.d)) + Vector2(-off, off)
-			if sp.x < -20 or sp.y < -20 or sp.x > vs.x + 20 or sp.y > vs.y + 20:
-				continue
-			var r := clampf(hex_px * 0.2, 7.0, 13.0)
-			AtlasOverlay.draw_beacon(self, sp, r)
-			beacon_hits.append([Rect2(sp - Vector2(r, r), Vector2(2 * r, 2 * r)), b])
-
 	# Banners: largest cities first, skipped when they would overlap one already placed
 	# (same label rule as HexMap.tsx).
 	var min_pop := 0.0 if hex_px > 30.0 else (300000.0 if hex_px > 12.0 else 900000.0)
@@ -142,6 +123,43 @@ func _draw() -> void:
 		if sp.x < 0 or sp.y < 0 or sp.x > vs.x or sp.y > vs.y:
 			continue
 		_banner(c, cma, sp, show_yields, placed)
+
+	# Map markers are drawn after the banners so a banner never hides them.
+	# University Wonders
+	var wonders: Array = main.bundle["features"].get("wonders", {}).get("items", [])
+	for w in wonders:
+		var sp := _ws(HexGeo.center(int(w["q"]), int(w["r"]), grid.d)) + Vector2(off, -off)
+		if sp.x < -20 or sp.y < -20 or sp.x > vs.x + 20 or sp.y > vs.y + 20:
+			continue
+		var r := clampf(hex_px * 0.18, 6.0, 13.0)
+		_wonder_icon(sp, r, int(w["rank"]), hex_px >= 16.0)
+		wonder_hits.append([Rect2(sp - Vector2(r, r), Vector2(2 * r, 2 * r)), w])
+
+	# Global Innovation Cluster head offices: blue diamonds, lower-left of the city hex,
+	# only while layers.json cluster_beacons.display is true (as HexMap.tsx).
+	if bool(main.bundle["layers"].get("cluster_beacons", {}).get("display", false)):
+		for b in main.bundle["features"].get("beacons", {}).get("items", []):
+			var sp := _ws(HexGeo.center(int(b["q"]), int(b["r"]), grid.d)) + Vector2(-off, off)
+			if sp.x < -20 or sp.y < -20 or sp.x > vs.x + 20 or sp.y > vs.y + 20:
+				continue
+			var r := clampf(hex_px * 0.2, 7.0, 13.0)
+			AtlasOverlay.draw_beacon(self, sp, r)
+			beacon_hits.append([Rect2(sp - Vector2(r, r), Vector2(2 * r, 2 * r)), b])
+
+	# AI compute & infrastructure (BC only): orange squares at the upper-left of the hex; several
+	# on one hex fan out in rows of three (as HexMap.tsx), only while layers.ai_compute.display.
+	if bool(main.bundle["layers"].get("ai_compute", {}).get("display", false)):
+		var per_hex := {}
+		for site in main.bundle["features"].get("ai_compute", {}).get("items", []):
+			var k := Vector2i(int(site["q"]), int(site["r"]))
+			var n: int = per_hex.get(k, 0)
+			per_hex[k] = n + 1
+			var sz := clampf(hex_px * 0.16, 8.0, 11.0)
+			var sp := _ws(HexGeo.center(k.x, k.y, grid.d)) + Vector2(-off + (n % 3) * (sz + 1.0), -off + int(n / 3) * (sz + 1.0))
+			if sp.x < -20 or sp.y < -20 or sp.x > vs.x + 20 or sp.y > vs.y + 20:
+				continue
+			AtlasOverlay.draw_compute(self, sp, sz)
+			compute_hits.append([Rect2(sp - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), site])
 
 
 func _city_marker(sp: Vector2, is_cma: bool, hex_px: float, hot: bool) -> void:
@@ -311,3 +329,12 @@ static func draw_beacon(ci: CanvasItem, p: Vector2, r: float) -> void:
 		ci.draw_polyline(PackedVector2Array([a, b, c, a]), Color(1, 1, 1, 0.9), 1.0, true)
 		for q in [a, b, c]:
 			ci.draw_circle(q, maxf(1.2, r * 0.12), Color.WHITE)
+
+
+## AI compute site: orange square with a white rim and a small inner chip outline.
+static func draw_compute(ci: CanvasItem, p: Vector2, sz: float) -> void:
+	var r := Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz))
+	ci.draw_rect(r, Lens.COMPUTE)
+	ci.draw_rect(r, Color.WHITE, false, 1.0)
+	if sz >= 9.0:
+		ci.draw_rect(r.grow(-sz * 0.28), Color(1, 1, 1, 0.85), false, 1.0)

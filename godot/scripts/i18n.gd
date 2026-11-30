@@ -49,6 +49,10 @@ const UI := {
 		"fr": "La recherche gouvernementale dont le siège est ici n'est pas attribuée à cette région : {n} organismes gouvernementaux ({w} de leurs propres publications, 2021-2025) sont présentés comme total gouvernemental."},
 	"coverage": {"en": "Counts cover the {q} most active of {i} institutions here ({c}% of their output).",
 		"fr": "Les données couvrent les {q} établissements les plus actifs sur {i} ({c} % de leur production)."},
+	"aiCompute": {"en": "AI compute & infrastructure (BC only)", "fr": "Calcul et infrastructures d'IA (C.-B. seulement)"},
+	"aiComputeCredit": {"en": "BC AI Ecosystem Compass, bc-aicompass.ca (CC BY 4.0)", "fr": "BC AI Ecosystem Compass, bc-aicompass.ca (CC BY 4.0)"},
+	"checked": {"en": "checked", "fr": "vérifié le"},
+	"precisionCentroid": {"en": "city-level location", "fr": "localisation à l'échelle de la ville"},
 	"wonderRank": {"en": "Wonder", "fr": "Merveille"},
 	"citations": {"en": "citations received 2021–2025", "fr": "citations reçues 2021-2025"},
 	"legend": {"en": "Legend", "fr": "Légende"},
@@ -81,6 +85,7 @@ const LAYER_REASON_FR := {
 	"innovation_chain": "Les étapes Brevets et Expansion sont bloquées; aucun diagnostic n'est calculable.",
 	"federal_reach": "Le tableau de correspondance des subventions et la répartition des codes postaux selon la population ne sont pas encore construits.",
 	"patents_ip": "Les données sur les brevets ne sont pas disponibles.",
+	"ai_talent": "cifar.ca refuse les clients automatisés; les pages de la liste des chaires en IA Canada-CIFAR doivent être enregistrées depuis un navigateur avant de construire cette couche.",
 	"cluster_beacons": "Aucune source primaire n'indique l'emplacement des grappes (les pages d'ISDE n'en nomment aucun).",
 }
 

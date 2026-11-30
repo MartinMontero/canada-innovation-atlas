@@ -74,6 +74,30 @@ static func _science_notes(box: VBoxContainer, ctx: Variant, lang: String, regio
 		box.add_child(_label(t2, 11, MUTED))
 
 
+## AI compute & infrastructure sites in this area (Inspector.tsx ComputeSites), with source and date.
+static func _compute_sites(box: VBoxContainer, main: Node, key: String, id: String, lang: String) -> void:
+	var bundle: Dictionary = main.bundle
+	if not bool(bundle["layers"].get("ai_compute", {}).get("display", false)):
+		return
+	var sites := []
+	for site in bundle["features"].get("ai_compute", {}).get("items", []):
+		if str(site.get(key, "")) == id:
+			sites.append(site)
+	if sites.is_empty():
+		return
+	_section(box, I18n.t("aiCompute", lang))
+	for site in sites:
+		var row := HBoxContainer.new()
+		row.add_child(ComputeIcon.new())
+		var l := _label(main._compute_text(site), 12, INK)
+		if site.get("source_url") != null:
+			l.tooltip_text = I18n.t("source", lang) + I18n.colon(lang) + " " + str(site["source_url"])
+			l.mouse_filter = Control.MOUSE_FILTER_PASS
+		row.add_child(l)
+		box.add_child(row)
+	box.add_child(_label(I18n.t("aiComputeCredit", lang), 11, MUTED))
+
+
 static func _pending(box: VBoxContainer, layer: String, layers: Dictionary, lang: String) -> void:
 	var l := _label(I18n.t("pending", lang) + ". " + I18n.layer_reason(layers, layer, lang), 12, Color("#f4d58d"))
 	box.add_child(l)
@@ -215,6 +239,7 @@ static func build(box: VBoxContainer, main: Node, sel: Dictionary) -> void:
 			row.add_child(_label("%s #%d: %s — %s %s" % [I18n.t("wonderRank", lang), int(w["rank"]), w["name"],
 				I18n.num(float(w["citations_received_2021_2025"]), lang), I18n.t("citations", lang)], 12, INK))
 			box.add_child(row)
+		_compute_sites(box, main, "cma", id, lang)
 		if c.get("cmatype") == "B":
 			_chain(box, main.score_cma.get(id), layers, lang)
 		_section(box, I18n.t("unavailableData", lang))
@@ -236,6 +261,7 @@ static func build(box: VBoxContainer, main: Node, sel: Dictionary) -> void:
 			_science_notes(box, bundle.get("science", {}).get("by_er", {}).get(id), lang, true)
 		else:
 			_pending(box, "science", layers, lang)
+		_compute_sites(box, main, "er", id, lang)
 		_chain(box, main.score_er.get(id), layers, lang)
 
 
@@ -272,3 +298,12 @@ class BeaconIcon extends Control:
 
 	func _draw() -> void:
 		AtlasOverlay.draw_beacon(self, size * 0.5, 6.5)
+
+
+class ComputeIcon extends Control:
+	func _init() -> void:
+		custom_minimum_size = Vector2(16, 16)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		AtlasOverlay.draw_compute(self, size * 0.5, 10.0)
