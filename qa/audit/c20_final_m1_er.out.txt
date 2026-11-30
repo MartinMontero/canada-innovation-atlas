@@ -1,0 +1,22 @@
+by_er entries: 74 independent mismatches: []
+gov works placed in some ER + outside ERs = total: 68336 + 0 = 68336
+  3510 Ottawa                       {'government_records': 88, 'government_own_works': 55985, 'coverage_pct': 98.59, 'institutions': 356, 'institutions_queried': 100}
+  2420 Capitale-Nationale           {'government_records': 34, 'government_own_works': 2753, 'coverage_pct': 99.85, 'institutions': 146, 'institutions_queried': 100}
+  6110 Northwest Territories / Terr {'government_records': 5, 'government_own_works': 507, 'coverage_pct': 100.0, 'institutions': 18, 'institutions_queried': 18}
+  6010 Yukon                        {'government_records': 9, 'government_own_works': 421, 'coverage_pct': 100.0, 'institutions': 10, 'institutions_queried': 10}
+  1250 Halifax                      {'government_records': 13, 'government_own_works': 1980, 'coverage_pct': 100.0, 'institutions': 93, 'institutions_queried': 93}
+  3530 Toronto                      {'government_records': 53, 'government_own_works': 2349, 'coverage_pct': 96.85, 'institutions': 784, 'institutions_queried': 100}
+  2440 Montréal                     {'government_records': 0, 'government_own_works': 0, 'coverage_pct': 97.48, 'institutions': 496, 'institutions_queried': 100}
+ERs with science data lacking a context row: []
+ERs with coverage note: [('Calgary', 99.8), ('Capitale-Nationale', 99.85), ('Edmonton', 99.88), ('Hamilton--Niagara Pe', 99.93), ('Kitchener--Waterloo-', 99.86), ('Lower Mainland--Sout', 98.41), ('Montréal', 97.48), ('Ottawa', 98.59), ('Toronto', 96.85), ('Winnipeg', 99.99)]
+
+== m5 ==
+MIN_WORKS_FOR_SHARE 500
+cma: threshold violations []; share ranked over 35; strong with <1500 works: []
+er: threshold violations []; share ranked over 42; strong with <1500 works: [('Cape Breton', 1150, 73.04)]
+bundle ER share differs from processed: []
+
+== layer gating == {'display': False, 'conditions': ['N1', 'N2', 'N3', 'N6'], 'reason': 'N1 (uniform government rule) and N2 (ER science) are implemented but not yet re-audited', 'caveats': ['federal/provincial government bodies in capitals are reported as national totals']}
+Explorer uses by_cma for hollow points: True | scienceAxis note: True
+govHq text: Government research headquartered here is not credited to this city: {n} government bodies ({w} of their own works, 2021–2025) are reported as government totals.
+scienceHqFlag text: Hollow points host federal or provincial government research that is reported as a government total, not credited to the city.

@@ -42,6 +42,32 @@ const caveats = (s: Stats, lang: Lang): string[] => lang === "en" ? [
 ];
 
 const TEXT = {
+  scienceTitle: { en: "How research output is counted", fr: "Comment la production de recherche est comptée" },
+  scienceRule: {
+    en: "Science counts distinct research works (2021–2025, OpenAlex) with at least one author at an institution located in the region. A paper co-written by two local institutions counts once.",
+    fr: "La science compte les publications distinctes (2021-2025, OpenAlex) ayant au moins un auteur dans un établissement situé dans la région. Un article co-écrit par deux établissements locaux compte une fois.",
+  },
+  govLine: {
+    en: "{n} federal and provincial government bodies ({w} of their own works) are headquartered in capitals and work across their jurisdiction, so they are reported as government totals rather than credited to one city.",
+    fr: "{n} organismes gouvernementaux fédéraux et provinciaux ({w} de leurs propres publications) ont leur siège dans les capitales et travaillent dans tout leur territoire; ils sont présentés comme total gouvernemental plutôt qu'attribués à une ville.",
+  },
+  umbLine: {
+    en: "{n} umbrella networks ({w} of their own works) whose members are mostly in other cities are not credited to their head office.",
+    fr: "{n} réseaux-cadres ({w} de leurs propres publications) dont les membres sont surtout dans d'autres villes ne sont pas attribués à leur siège.",
+  },
+  unlocLine: {
+    en: "{n} institutions ({w} of their own works) are located only to a province or country, so they cannot be placed in a city.",
+    fr: "{n} établissements ({w} de leurs propres publications) ne sont localisés qu'à l'échelle d'une province ou du pays; ils ne peuvent pas être placés dans une ville.",
+  },
+  capLine: {
+    en: "In the largest regions only the {n} most active institutions are counted; the inspector shows the share of output this covers.",
+    fr: "Dans les plus grandes régions, seuls les {n} établissements les plus actifs sont comptés; l'inspecteur indique la part de la production couverte.",
+  },
+  largestGov: { en: "Largest government bodies reported as totals", fr: "Principaux organismes gouvernementaux présentés comme total" },
+  ownWorksNote: {
+    en: "Excluded totals count each body's own works; they overlap with city counts through co-authorship.",
+    fr: "Les totaux exclus comptent les publications propres de chaque organisme; ils recoupent les données des villes par la co-écriture.",
+  },
   hiddenTitle: { en: "Not shown yet, and why", fr: "Pas encore affiché, et pourquoi" },
   methodTitle: { en: "Method", fr: "Méthode" },
   caveatTitle: { en: "Read with care", fr: "À lire avec prudence" },
@@ -91,6 +117,28 @@ export function HowToRead({ bundle, lang, open, onClose }: Props) {
         <ul>{caveats(stats, lang).map((c, i) => <li key={i}>{c}</li>)}</ul>
       </section>
       <section>
+        <h3>{TEXT.scienceTitle[lang]}</h3>
+        <p>{TEXT.scienceRule[lang]}</p>
+        <ul>
+          <li>{TEXT.govLine[lang].replace("{n}", num(bundle.science.government.records, lang))
+            .replace("{w}", num(bundle.science.government.own_works_2021_2025, lang))}</li>
+          <li>{TEXT.umbLine[lang].replace("{n}", num(bundle.science.umbrellas.records, lang))
+            .replace("{w}", num(bundle.science.umbrellas.own_works_2021_2025, lang))}</li>
+          <li>{TEXT.unlocLine[lang].replace("{n}", num(bundle.science.unlocated.records, lang))
+            .replace("{w}", num(bundle.science.unlocated.own_works_2021_2025, lang))}</li>
+          <li>{TEXT.capLine[lang].replace("{n}", num(bundle.science.top_n_cap, lang))}</li>
+        </ul>
+        <details>
+          <summary>{TEXT.largestGov[lang]}</summary>
+          <ul className="small">
+            {bundle.science.government.top.map((r) => (
+              <li key={r.name}>{r.name}: {num(r.own_works_2021_2025, lang)}</li>
+            ))}
+          </ul>
+        </details>
+        <p className="small">{TEXT.ownWorksNote[lang]}</p>
+      </section>
+      <section>
         <h3>{TEXT.hiddenTitle[lang]}</h3>
         <ul>
           {hidden.map(([id, l]) => (
@@ -117,7 +165,9 @@ export function HowToRead({ bundle, lang, open, onClose }: Props) {
       </section>
       <section>
         <h3>{TEXT.feedbackTitle[lang]}</h3>
-        {FEEDBACK_URL ? <p><a href={FEEDBACK_URL}>{TEXT.feedbackLink[lang]}</a></p> : <p>{TEXT.feedbackNone[lang]}</p>}
+        {FEEDBACK_URL
+          ? <p><a href={`${FEEDBACK_URL}?lang=${lang}`} target="_blank" rel="noreferrer">{TEXT.feedbackLink[lang]}</a></p>
+          : <p>{TEXT.feedbackNone[lang]}</p>}
       </section>
     </dialog>
   );

@@ -21,6 +21,32 @@ export function buildLens(bundle: Bundle, lens: LensId): LensStyle {
   const biomeColor = (b: number) => BIOME_COLORS[order[b] ?? ""] ?? NO_DATA;
   const muted = (b: number) => mute(biomeColor(b), MUTE_TOWARD, 0.72);
 
+  if (lens === "science") {
+    // Distinct research works per 100k (2021-25). Classes come from the 41 CMAs; CAs with a measured
+    // value use the same classes; areas with no research institutions are "no data" (N/A, never 0).
+    const metric = "science_works_per_100k";
+    const byId = new Map(bundle.regions.cma.map((c) => [c.id, c]));
+    const vals = bundle.regions.cma
+      .filter((c) => c.cmatype === "B" && c.metrics[metric]?.status === "ok")
+      .map((c) => c.metrics[metric]?.value as number);
+    const q = quantiles(vals);
+    return {
+      metric,
+      level: "cma",
+      colorOf: (cma, _pr, b) => {
+        if (!cma) return muted(b);
+        const m = byId.get(cma)?.metrics[metric];
+        if (!m || m.status !== "ok" || typeof m.value !== "number") return NO_DATA;
+        return RAMP[q.classOf(m.value)] ?? NO_DATA;
+      },
+      legend: (lang) => [
+        ...rampLegend(q.breaks, metric, lang),
+        { color: NO_DATA, label: t("noData", lang) },
+        { color: muted(0), label: t("outsideCma", lang) },
+      ],
+    };
+  }
+
   if (lens === "economy_gdp" || lens === "business_density") {
     const metric = lens === "economy_gdp" ? "gdp_per_capita" : "business_locations_per_1k";
     const byId = new Map(bundle.regions.cma.map((c) => [c.id, c]));

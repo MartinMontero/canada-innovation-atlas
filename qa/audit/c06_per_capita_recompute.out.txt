@@ -1,0 +1,39 @@
+== CMA (17100148) ==
+  505 Ottawa - Gatineau (CMA), Ontario/Quebec       pops=[1540340, 1568982, 1610010, 1661966, 1700014] mean=1616262.4 works=69356 top10=11601
+      hand per100k=4291.13 pipeline=4291.13 | hand top10%=16.73 pipeline=16.73 | pipeline mean=1616262.4 -> MATCH
+      (for reference, 2025 population would give 4079.73; difference -4.93%)
+  535 Toronto (CMA), Ontario                        pops=[6472951, 6591642, 6840723, 7109866, 7108874] mean=6824811.2 works=196654 top10=34152
+      hand per100k=2881.46 pipeline=2881.46 | hand top10%=17.37 pipeline=17.37 | pipeline mean=6824811.2 -> MATCH
+      (for reference, 2025 population would give 2766.32; difference -4.00%)
+  462 Montréal (CMA), Quebec                        pops=[4330143, 4372296, 4465221, 4572813, 4597837] mean=4467662.0 works=152384 top10=26498
+      hand per100k=3410.82 pipeline=3410.82 | hand top10%=17.39 pipeline=17.39 | pipeline mean=4467662.0 -> MATCH
+      (for reference, 2025 population would give 3314.25; difference -2.83%)
+  725 Saskatoon (CMA), Saskatchewan                 pops=[328256, 336168, 352851, 369766, 378475] mean=353103.2 works=20758 top10=3470
+      hand per100k=5878.73 pipeline=5878.73 | hand top10%=16.72 pipeline=16.72 | pipeline mean=353103.2 -> MATCH
+      (for reference, 2025 population would give 5484.64; difference -6.70%)
+  995 Yellowknife (CA), Northwest Territories       pops=[21904, 22165, 22421, 23150, 23826] mean=22693.2 works=52 top10=6
+      hand per100k=229.14 pipeline=229.14 | hand top10%=11.54 pipeline=11.54 | pipeline mean=22693.2 -> MATCH
+      (for reference, 2025 population would give 218.25; difference -4.75%)
+== ER (17100150) ==
+  2440 Montréal, Quebec                              pops=[2015879, 2034638, 2094820, 2166724, 2172259] mean=2096864.0 works=150142 top10=26164
+      hand per100k=7160.31 pipeline=7160.31 | hand top10%=17.43 pipeline=17.43 | pipeline mean=2096864.0 -> MATCH
+      (for reference, 2025 population would give 6911.79; difference -3.47%)
+  3510 Ottawa, Ontario                               pops=[1469211, 1498130, 1537079, 1585075, 1622007] mean=1542300.4 works=67032 top10=11302
+      hand per100k=4346.24 pipeline=4346.24 | hand top10%=16.86 pipeline=16.86 | pipeline mean=1542300.4 -> MATCH
+      (for reference, 2025 population would give 4132.66; difference -4.91%)
+  4830 Calgary, Alberta                              pops=[1652870, 1701027, 1795523, 1902006, 1954845] mean=1801254.2 works=50976 top10=9047
+      hand per100k=2830.03 pipeline=2830.03 | hand top10%=17.75 pipeline=17.75 | pipeline mean=1801254.2 -> MATCH
+      (for reference, 2025 population would give 2607.67; difference -7.86%)
+  6010 Yukon, Yukon                                  pops=[42961, 43869, 45419, 47595, 48278] mean=45624.4 works=157 top10=30
+      hand per100k=344.11 pipeline=344.11 | hand top10%=19.11 pipeline=19.11 | pipeline mean=45624.4 -> MATCH
+      (for reference, 2025 population would give 325.2; difference -5.50%)
+  4840 Banff-Jasper-Rocky Mountain House, Alberta    pops=[94034, 94377, 96771, 98952, 98744] mean=96575.6 works=792 top10=172
+      hand per100k=820.08 pipeline=820.08 | hand top10%=21.72 pipeline=21.72 | pipeline mean=96575.6 -> MATCH
+      (for reference, 2025 population would give 802.07; difference -2.20%)
+
+N3: CMA/CA units without a science row: 33; with non-na science metrics: []
+   types: {'B': 0, 'CA': 33} examples: ['Gander', 'Corner Brook', 'Bathurst', 'Edmundston', 'Dolbeau-Mistassini', 'Sainte-Marie', 'Cowansville', 'Salaberry-de-Valleyfield']
+   any CMA/CA with a row but D == 0: []
+   any ER with a row but D == 0: [('North Central / Centre nord', 0, 1)]
+   ERs without a row and their status: [('South Coast-Burin Peninsula', 'na'), ('Nechako', 'na')]
+   web regions.json type: dict

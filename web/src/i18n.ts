@@ -61,6 +61,27 @@ export const UI: Dict = {
   name: { en: "Name", fr: "Nom" },
   province: { en: "Province", fr: "Province" },
   wonders: { en: "University Wonders", fr: "Merveilles universitaires" },
+  beacons: { en: "Global Innovation Cluster head office", fr: "Siège d'une grappe d'innovation mondiale" },
+  govHq: {
+    en: "Government research headquartered here is not credited to this city: {n} government bodies ({w} of their own works, 2021–2025) are reported as government totals.",
+    fr: "La recherche gouvernementale dont le siège est ici n'est pas attribuée à cette ville : {n} organismes gouvernementaux ({w} de leurs propres publications, 2021-2025) sont présentés comme total gouvernemental.",
+  },
+  govHqRegion: {
+    en: "Government research headquartered here is not credited to this region: {n} government bodies ({w} of their own works, 2021–2025) are reported as government totals.",
+    fr: "La recherche gouvernementale dont le siège est ici n'est pas attribuée à cette région : {n} organismes gouvernementaux ({w} de leurs propres publications, 2021-2025) sont présentés comme total gouvernemental.",
+  },
+  scienceHqFlag: {
+    en: "Hollow points host federal or provincial government research that is reported as a government total, not credited to the city.",
+    fr: "Les points creux accueillent de la recherche gouvernementale fédérale ou provinciale présentée comme total gouvernemental, et non attribuée à la ville.",
+  },
+  coverage: {
+    en: "Counts cover the {q} most active of {i} institutions here ({c}% of their output).",
+    fr: "Les données couvrent les {q} établissements les plus actifs sur {i} ({c} % de leur production).",
+  },
+  beaconNote: {
+    en: "Head office only; cluster members and projects are across Canada.",
+    fr: "Siège seulement; les membres et les projets de la grappe sont répartis partout au Canada.",
+  },
   wonderRank: { en: "Wonder", fr: "Merveille" },
   citations: { en: "citations received 2021–2025", fr: "citations reçues 2021-2025" },
   legend: { en: "Legend", fr: "Légende" },

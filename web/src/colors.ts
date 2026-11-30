@@ -16,6 +16,7 @@ export const RAMP = ["#ffffcc", "#a1dab4", "#41b6c4", "#2c7fb8", "#253494"];
 export const NO_DATA = "#9aa0a6";
 export const NO_DEALS = "#e8e2d6";
 export const WONDER = "#7b3fa0";
+export const BEACON = "#1f78b4";
 
 // Blend a hex colour toward a background colour (for muted context hexes).
 export function mute(hex: string, toward: string, amount: number): string {

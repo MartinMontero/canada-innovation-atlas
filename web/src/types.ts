@@ -130,10 +130,21 @@ export interface Wonder {
   r: number;
 }
 
+export interface Beacon {
+  name: string;
+  postal_code: string;
+  fsa: string;
+  q: number;
+  r: number;
+  cma: string | null;
+  pr: string;
+  source_url: string;
+}
+
 export interface MapFeatures {
   cities: City[];
   wonders: { source: string; rule: string; items: Wonder[] };
-  beacons: { status: string; reason: string; items: unknown[] };
+  beacons: { status: string; reason?: string; source?: string; method?: string; items: Beacon[] };
 }
 
 export interface Layer {
@@ -176,7 +187,39 @@ export interface Provenance {
   insets: string[];
 }
 
+export interface ExcludedRecord {
+  name: string;
+  own_works_2021_2025: number;
+  cmauid: string | null;
+}
+
+export interface ExcludedGroup {
+  records: number;
+  own_works_2021_2025: number;
+  top: ExcludedRecord[];
+}
+
+export interface ScienceRegionContext {
+  government_records: number;
+  government_own_works: number;
+  coverage_pct?: number;
+  institutions?: number;
+  institutions_queried?: number;
+}
+
+export interface ScienceContext {
+  rule_government: string;
+  government: ExcludedGroup;
+  umbrellas: ExcludedGroup;
+  unlocated: ExcludedGroup;
+  top_n_cap: number;
+  by_cma: Record<string, ScienceRegionContext>;
+  by_er: Record<string, ScienceRegionContext>;
+  note_own_works: string;
+}
+
 export interface Bundle {
+  science: ScienceContext;
   grid: Grid;
   regions: Regions;
   scores: Scores;

@@ -1,0 +1,12 @@
+Ottawa                         D= 67032 gov_excl= 55985 rank 10 -> est  2 (0.5x) -> bound  1
+Capitale-Nationale             D= 38318 gov_excl=  2753 rank  7 -> est  7 (0.5x) -> bound  5
+Toronto                        D=200857 gov_excl=  2349 rank 17 -> est 17 (0.5x) -> bound 16
+Halifax                        D= 29057 gov_excl=  1980 rank  2 -> est  3 (0.5x) -> bound  3
+Vancouver Island and Coast     D= 19221 gov_excl=  1318 rank 18 -> est 18 (0.5x) -> bound 18
+Edmonton                       D= 62164 gov_excl=  1031 rank 11 -> est 11 (0.5x) -> bound 11
+Winnipeg                       D= 26582 gov_excl=   880 rank 13 -> est 13 (0.5x) -> bound 13
+Northwest Territories          D=   178 gov_excl=   507 rank 40 -> est 35 (0.5x) -> bound 22
+Yukon                          D=   157 gov_excl=   421 rank 41 -> est 38 (0.5x) -> bound 29
+Avalon Peninsula               D= 13313 gov_excl=   243 rank  9 -> est 10 (0.5x) -> bound 10
+Regina-Moose Mountain          D=  6562 gov_excl=   193 rank 21 -> est 21 (0.5x) -> bound 20
+Fredericton-Oromocto           D=  7794 gov_excl=   192 rank  6 -> est  6 (0.5x) -> bound  6

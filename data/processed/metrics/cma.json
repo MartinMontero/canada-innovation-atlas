@@ -200,12 +200,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (2); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -652,12 +652,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (1); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -894,12 +894,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 17.65,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (102); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -1011,12 +1011,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 6.25,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (16); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -1128,12 +1128,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (3); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -1846,12 +1846,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (13); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -1964,12 +1964,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 35.71,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (14); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -2190,12 +2190,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (1); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -2424,12 +2424,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 17.65,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (17); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -2541,12 +2541,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (15); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -2783,12 +2783,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (4); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -3009,12 +3009,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 13.33,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (75); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -3360,12 +3360,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (2); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -3477,12 +3477,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 5.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (20); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -3828,12 +3828,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 7.69,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (13); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -4070,12 +4070,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 11.43,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (35); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -4195,12 +4195,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 25.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (36); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -4312,12 +4312,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (16); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -4429,12 +4429,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 18.7,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (246); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -4546,12 +4546,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 5.08,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (59); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -4663,12 +4663,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 19.23,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (78); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -5232,12 +5232,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 13.33,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (15); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -5349,12 +5349,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 66.67,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (6); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -5583,12 +5583,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 13.16,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (38); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -5936,12 +5936,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 20.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (10); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -6404,12 +6404,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 10.34,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (58); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -6521,12 +6521,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (5); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -6872,12 +6872,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 100.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (1); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -6989,12 +6989,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 50.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (4); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -7848,12 +7848,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 19.28,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (83); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -7965,12 +7965,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 26.19,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (42); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -8082,12 +8082,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 33.33,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (3); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -8199,12 +8199,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 24.76,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (105); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -8675,12 +8675,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 18.18,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (11); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -8917,12 +8917,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 12.93,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (116); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -9034,12 +9034,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (3); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -9260,12 +9260,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (3); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -9377,12 +9377,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (3); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -9502,12 +9502,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 15.42,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (227); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -9619,12 +9619,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 21.57,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (51); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -9736,12 +9736,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 17.54,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (268); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -10204,12 +10204,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 1.82,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (55); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -10563,12 +10563,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 5.56,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (18); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -10805,12 +10805,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 13.14,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (236); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -10922,12 +10922,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (5); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -11265,12 +11265,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 12.5,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (8); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -11616,12 +11616,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 11.76,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (34); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -11733,12 +11733,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 20.51,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (234); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -11975,12 +11975,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (2); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -12092,12 +12092,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 14.29,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (21); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -12318,12 +12318,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 62.5,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (8); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -12435,12 +12435,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 17.05,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (129); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -13238,12 +13238,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 33.96,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (53); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -13363,12 +13363,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 16.89,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (148); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -13589,12 +13589,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 13.22,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (348); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -13706,12 +13706,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 20.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (5); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -13949,12 +13949,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (2); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -14066,12 +14066,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 20.59,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (68); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -14183,12 +14183,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 10.53,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (76); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -14409,12 +14409,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 23.08,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (13); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -14526,12 +14526,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 12.5,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (8); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -14643,12 +14643,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 15.38,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (26); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -14760,12 +14760,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (7); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -15002,12 +15002,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 10.98,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (328); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -15119,12 +15119,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 25.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (8); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -15369,12 +15369,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 18.31,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (213); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -15736,12 +15736,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 28.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (50); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -16087,12 +16087,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 12.37,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (97); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -16438,12 +16438,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 28.57,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (14); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -16555,12 +16555,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 4.76,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (21); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -16672,12 +16672,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 23.66,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (448); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -16898,12 +16898,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (1); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -17233,12 +17233,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 20.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (20); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -17467,12 +17467,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 25.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (4); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -17693,12 +17693,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 19.61,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (153); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,
@@ -17810,12 +17810,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 11.54,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (52); a share on so few works is not reliable"
    },
    "patents_per_100k": {
     "value": null,

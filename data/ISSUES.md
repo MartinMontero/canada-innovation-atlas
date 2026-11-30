@@ -11,14 +11,17 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 | SSHRC CKAN links are `http://` | **Resolved** | Upgraded to HTTPS; earlier http files deleted and re-fetched |
 | OpenAlex returns 401 without a key | **Resolved** | Key created 2026-11-29 via `POST /api-keys` (help.openalex.org/api/authentication), activated by the owner, stored in untracked `.env`, sent as `Authorization: Bearer` (never in URLs). |
 | OpenAlex group_by truncated at 10,000 groups | **Resolved** | Cursor-paged group_by is key-ordered and includes foreign co-author institutions, so the cap dropped Canadian institutions (one with 72,637 works). Replaced by per-institution lineage counts for the ~2,185 institutions with ≥ 10 works 2021–25; truncated files deleted. |
-| PatentsView bulk moved; old S3 returns 403 | **Open: needs owner** | USPTO Open Data Portal API key |
-| OECD REGPAT on request only | **Open: needs owner** | Submit OECD access request |
+| PatentsView bulk moved; old S3 returns 403 | **Open: needs owner** (optional now) | USPTO Open Data Portal key needs a USPTO.gov account with MFA (data.uspto.gov/apis/getting-started). Optional, since CIPO data below covers Canadian filings. |
+| OECD REGPAT on request only | **Open: needs owner** (optional) | Submit OECD access request |
+| Patents & IP retention (B1–B3) via CIPO | **Unblocked, not built** | CIPO open data (open.canada.ca `fe1dfbb9…`, snapshot 2024-10-11) has `PT_Interested_Party` with party type (inventor/owner), city, province, **postal code** and **country**, so Canadian-inventor patents by CMA and the domestic-retention share can be computed. Covers patents filed in Canada only. |
+| CIPO host TLS chain | **Resolved** | `opic-cipo.ca` omits an intermediate certificate; `fetch.py` now verifies against the OS trust store via `truststore` (verification stays on). |
+| City-level venture capital (B4) | **Open: needs owner** | No open source. CVCA publishes provinces plus a municipal top-10. CMA-level needs licensed deal data (CVCA Intelligence member access, PitchBook, Crunchbase or Dealroom). |
 | Canada Research Chairs open dataset | **Open** | No open.canada.ca dataset found; source still to identify |
-| AI compute / talent sources (Atlas of AI) | **Open** | Business AI-use tables found (33-10-1167-01, 33-10-1207-01); compute and talent still to identify |
+| AI compute / talent sources (Atlas of AI) | **Open: needs a decision** | Business AI-use tables found (33-10-1167-01, 33-10-1207-01). No open list of AI compute sites exists; federal Sovereign AI Compute awards are only in news releases. Talent could come from CIFAR AI Chairs (cifar.ca roster, web page, not open data) or StatCan occupation tables. |
 | Transient WDS 502s | Retry | Re-run Worker B; downloads are idempotent |
 | ArcGIS emits some multi-shell areas as one Polygon (e.g. FSA B2G) | **Resolved by repair** | Raw geometry reads the extra shells as holes; `data/processed/boundaries/` rebuilds them. Never use raw boundaries for point-in-polygon. |
-| Phase 2 open MAJORs N1, N2, F10, F5 | **N1, N2 implemented (pending re-audit); F10, F5 open** | See docs/SPEC.md §5.8 and qa/VERIFICATION_REPORT.md §10 |
-| B6: Cluster Beacon hub locations | **Blocked** | The five ISED cluster pages name no location; no primary source yet. Beacons are emitted as blocked, and no city is hand-entered. |
+| Phase 2 open MAJORs N1, N2, F10, F5 | **N1, N2 closed; science layer displays** (2026-11-30). F10, F5 open | Independent re-audit, qa/VERIFICATION_REPORT.md §13–§15: "VERDICT: science layer may display". Fixes that got there: province-centroid institutions excluded (M3, Amii), top-10% share needs ≥ 500 works (M2, m5), government totals, HQ and coverage disclosures for CMAs and ERs (M1, m2, m6, m7). Remaining MINOR: m1, m3, m4 |
+| B6: Cluster Beacon hub locations | **Resolved** (2026-11-30) | Head-office postal codes extracted from each cluster's own website (saved in `data/raw/clusters/`): DIGITAL V6E 3P3 (Vancouver), Protein Industries S4P 1Y1 (Regina), NGen L8P 0A1 (Hamilton), Scale AI H2S 3J9 (Montréal), Ocean A1C 5J9 (St. John's). Geocoded postal code → FSA → hex; no hand-entered coordinates. |
 | GDP by CMA on older boundary vintages | **Flagged** | 36-10-0468-01 uses 2011/2016-vintage DGUIDs for 35 CMAs; 13 CMAs flagged (`gdp_boundary_flag`) where 2016→2021 boundary revision moved 2022 population by > 2%. |
 | Land/region polygon disagreement at borders | **Resolved in builder** | 13 hexes at 60°N had an NT census division inside an AB/BC province polygon; ER/CD are now re-picked within the hex's province. |
 
@@ -65,3 +68,6 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-11-30T04:21:24+00:00 · B · 33-10-1176-01**: metadata request failed: HTTPError: HTTP Error 502: Bad Gateway  
   URL: `https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata`
+
+- **2026-11-30T09:38:03+00:00 · D · CIPO patent data (open.canada.ca fe1dfbb9)**: download failed after retries (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>)  
+  URL: `https://opic-cipo.ca/cipo/client_downloads/IP_Horizon_Resources/PT_Data_Dictionary.zip`

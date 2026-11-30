@@ -23,6 +23,7 @@ export function Explorer({ bundle, lang, selection, onSelect }: Props) {
   const [xk, setXk] = useState("ki_business_locations_per_1k");
   const [yk, setYk] = useState("gdp_per_capita");
   const [sizeByPop, setSizeByPop] = useState(true);
+  const scienceAxis = xk.startsWith("science_") || yk.startsWith("science_");
 
 
   const pts = bundle.regions.cma
@@ -36,7 +37,9 @@ export function Explorer({ bundle, lang, selection, onSelect }: Props) {
         x: x?.status === "ok" && typeof x.value === "number" ? x.value : null,
         y: y?.status === "ok" && typeof y.value === "number" ? y.value : null,
         pop: typeof pop === "number" ? pop : 0,
-        flag: (xk === "gdp_per_capita" || yk === "gdp_per_capita") && c.metrics.gdp_boundary_flag?.value === true,
+        flag: ((xk === "gdp_per_capita" || yk === "gdp_per_capita") && c.metrics.gdp_boundary_flag?.value === true)
+          // Re-check m6: science values in a CMA hosting government HQs exclude that government research.
+          || (scienceAxis && (bundle.science.by_cma[c.id]?.government_records ?? 0) > 0),
       };
     })
     .filter((p): p is typeof p & { x: number; y: number } => p.x !== null && p.y !== null);
@@ -156,6 +159,7 @@ export function Explorer({ bundle, lang, selection, onSelect }: Props) {
         })}
       </svg>
       {(xk === "gdp_per_capita" || yk === "gdp_per_capita") && <p className="small">○ {t("boundaryFlag", lang)}</p>}
+      {scienceAxis && <p className="small">○ {t("scienceHqFlag", lang)}</p>}
     </div>
   );
 }

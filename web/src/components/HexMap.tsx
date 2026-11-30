@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { WONDER } from "../colors";
+import { BEACON, WONDER } from "../colors";
 import { NEIGHBOURS, center, edgeOffsets, key, pointToHex, vertices } from "../hex";
 import { formatMetric, regionName, t } from "../i18n";
 import type { LensStyle } from "../lens";
@@ -266,6 +266,26 @@ export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitReq
       ctx.strokeStyle = "#fff";
       ctx.lineWidth = 1;
       ctx.stroke();
+    }
+    // Global Innovation Cluster head offices: larger blue diamonds, lower-left of the city hex.
+    if (bundle.layers.cluster_beacons?.display) {
+      for (const b of bundle.features.beacons.items) {
+        const [sx, sy] = toScreen(...center(b.q, b.r, d));
+        const off = Math.max(6, hexPx * 0.28);
+        const cx = sx - off;
+        const cy = sy + off;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 8);
+        ctx.lineTo(cx + 8, cy);
+        ctx.lineTo(cx, cy + 8);
+        ctx.lineTo(cx - 8, cy);
+        ctx.closePath();
+        ctx.fillStyle = BEACON;
+        ctx.fill();
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
     }
     ctx.font = "600 12px system-ui, -apple-system, 'Segoe UI', sans-serif";
     ctx.textBaseline = "middle";

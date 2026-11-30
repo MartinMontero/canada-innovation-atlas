@@ -11,16 +11,16 @@
   "small_base": 40
  },
  "indicators_ranked": {
-  "tricouncil_grants_per_capita": 0,
-  "high_growth_density": 0,
-  "patents_per_100k": 0,
-  "science_works_per_100k": 74,
-  "science_top10_share_pct": 73,
-  "bigs_beneficiaries_per_1k": 0,
   "federal_reach": 0,
+  "patents_per_100k": 0,
+  "bigs_beneficiaries_per_1k": 0,
+  "science_works_per_100k": 74,
+  "high_growth_density": 0,
+  "tricouncil_grants_per_capita": 0,
   "ip_retention_pct": 0,
   "ki_business_locations_per_1k": 0,
-  "vc_per_capita": 0
+  "vc_per_capita": 0,
+  "science_top10_share_pct": 42
  },
  "regions": [
   {
@@ -29,10 +29,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 82.27,
+     "score": 86.52,
      "indicators": {
       "science_works_per_100k": 88.51,
-      "science_top10_share_pct": 76.03
+      "science_top10_share_pct": 84.52
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -79,7 +79,7 @@
     }
    },
    "track2": {
-    "base": 82.27,
+    "base": 86.52,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -164,15 +164,15 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 64.16,
+     "score": 33.11,
      "indicators": {
-      "science_works_per_100k": 33.11,
-      "science_top10_share_pct": 95.21
+      "science_works_per_100k": 33.11
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
-     "strong": true
+     "strong": false
     },
     "patents": {
      "score": null,
@@ -214,7 +214,7 @@
     }
    },
    "track2": {
-    "base": 64.16,
+    "base": 33.11,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -231,12 +231,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 52.02,
+     "score": 6.08,
      "indicators": {
-      "science_works_per_100k": 6.08,
-      "science_top10_share_pct": 97.95
+      "science_works_per_100k": 6.08
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -281,7 +281,7 @@
     }
    },
    "track2": {
-    "base": 52.02,
+    "base": 6.08,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -298,10 +298,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 46.09,
+     "score": 41.34,
      "indicators": {
       "science_works_per_100k": 69.59,
-      "science_top10_share_pct": 22.6
+      "science_top10_share_pct": 13.1
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -348,7 +348,7 @@
     }
    },
    "track2": {
-    "base": 46.09,
+    "base": 41.34,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -365,10 +365,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 68.15,
+     "score": 73.04,
      "indicators": {
-      "science_works_per_100k": 50.68,
-      "science_top10_share_pct": 85.62
+      "science_works_per_100k": 52.03,
+      "science_top10_share_pct": 94.05
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -415,7 +415,7 @@
     }
    },
    "track2": {
-    "base": 68.15,
+    "base": 73.04,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -432,10 +432,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 34.52,
+     "score": 29.98,
      "indicators": {
       "science_works_per_100k": 58.78,
-      "science_top10_share_pct": 10.27
+      "science_top10_share_pct": 1.19
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -482,7 +482,7 @@
     }
    },
    "track2": {
-    "base": 34.52,
+    "base": 29.98,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -499,10 +499,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 41.75,
+     "score": 38.08,
      "indicators": {
       "science_works_per_100k": 54.73,
-      "science_top10_share_pct": 28.77
+      "science_top10_share_pct": 21.43
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -549,7 +549,7 @@
     }
    },
    "track2": {
-    "base": 41.75,
+    "base": 38.08,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -566,12 +566,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 19.64,
+     "score": 31.76,
      "indicators": {
-      "science_works_per_100k": 31.76,
-      "science_top10_share_pct": 7.53
+      "science_works_per_100k": 31.76
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -616,7 +616,7 @@
     }
    },
    "track2": {
-    "base": 19.64,
+    "base": 31.76,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -633,10 +633,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 83.23,
+     "score": 84.7,
      "indicators": {
       "science_works_per_100k": 97.97,
-      "science_top10_share_pct": 68.49
+      "science_top10_share_pct": 71.43
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -683,7 +683,7 @@
     }
    },
    "track2": {
-    "base": 83.23,
+    "base": 84.7,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -700,12 +700,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 7.47,
+     "score": 8.78,
      "indicators": {
-      "science_works_per_100k": 8.78,
-      "science_top10_share_pct": 6.16
+      "science_works_per_100k": 8.78
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -750,7 +750,7 @@
     }
    },
    "track2": {
-    "base": 7.47,
+    "base": 8.78,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -767,10 +767,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 42.02,
+     "score": 35.75,
      "indicators": {
       "science_works_per_100k": 65.54,
-      "science_top10_share_pct": 18.49
+      "science_top10_share_pct": 5.95
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -817,7 +817,7 @@
     }
    },
    "track2": {
-    "base": 42.02,
+    "base": 35.75,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -834,10 +834,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 33.92,
+     "score": 29.34,
      "indicators": {
-      "science_works_per_100k": 46.62,
-      "science_top10_share_pct": 21.23
+      "science_works_per_100k": 47.97,
+      "science_top10_share_pct": 10.71
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -884,7 +884,7 @@
     }
    },
    "track2": {
-    "base": 33.92,
+    "base": 29.34,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -901,10 +901,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 73.34,
+     "score": 73.07,
      "indicators": {
       "science_works_per_100k": 92.57,
-      "science_top10_share_pct": 54.11
+      "science_top10_share_pct": 53.57
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -951,7 +951,7 @@
     }
    },
    "track2": {
-    "base": 73.34,
+    "base": 73.07,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -968,12 +968,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 4.74,
+     "score": 7.43,
      "indicators": {
-      "science_works_per_100k": 7.43,
-      "science_top10_share_pct": 2.05
+      "science_works_per_100k": 7.43
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -1018,7 +1018,7 @@
     }
    },
    "track2": {
-    "base": 4.74,
+    "base": 7.43,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1035,12 +1035,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 38.21,
+     "score": 20.95,
      "indicators": {
-      "science_works_per_100k": 20.95,
-      "science_top10_share_pct": 55.48
+      "science_works_per_100k": 20.95
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -1085,7 +1085,7 @@
     }
    },
    "track2": {
-    "base": 38.21,
+    "base": 20.95,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1102,10 +1102,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 43.38,
+     "score": 37.61,
      "indicators": {
       "science_works_per_100k": 66.89,
-      "science_top10_share_pct": 19.86
+      "science_top10_share_pct": 8.33
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -1152,7 +1152,7 @@
     }
    },
    "track2": {
-    "base": 43.38,
+    "base": 37.61,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1169,10 +1169,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 64.11,
+     "score": 61.68,
      "indicators": {
       "science_works_per_100k": 91.22,
-      "science_top10_share_pct": 36.99
+      "science_top10_share_pct": 32.14
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -1219,7 +1219,7 @@
     }
    },
    "track2": {
-    "base": 64.11,
+    "base": 61.68,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1236,10 +1236,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 39.52,
+     "score": 39.61,
      "indicators": {
       "science_works_per_100k": 30.41,
-      "science_top10_share_pct": 48.63
+      "science_top10_share_pct": 48.81
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -1286,7 +1286,7 @@
     }
    },
    "track2": {
-    "base": 39.52,
+    "base": 39.61,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1303,10 +1303,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 59.31,
+     "score": 55.64,
      "indicators": {
       "science_works_per_100k": 89.86,
-      "science_top10_share_pct": 28.77
+      "science_top10_share_pct": 21.43
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -1353,7 +1353,7 @@
     }
    },
    "track2": {
-    "base": 59.31,
+    "base": 55.64,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1370,12 +1370,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 32.1,
+     "score": 12.84,
      "indicators": {
-      "science_works_per_100k": 12.84,
-      "science_top10_share_pct": 51.37
+      "science_works_per_100k": 12.84
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -1420,7 +1420,7 @@
     }
    },
    "track2": {
-    "base": 32.1,
+    "base": 12.84,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1437,10 +1437,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 31.93,
+     "score": 28.18,
      "indicators": {
-      "science_works_per_100k": 37.16,
-      "science_top10_share_pct": 26.71
+      "science_works_per_100k": 38.51,
+      "science_top10_share_pct": 17.86
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -1487,7 +1487,7 @@
     }
    },
    "track2": {
-    "base": 31.93,
+    "base": 28.18,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1504,10 +1504,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 82.88,
+     "score": 83.59,
      "indicators": {
       "science_works_per_100k": 99.32,
-      "science_top10_share_pct": 66.44
+      "science_top10_share_pct": 67.86
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -1554,7 +1554,7 @@
     }
    },
    "track2": {
-    "base": 82.88,
+    "base": 83.59,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1571,10 +1571,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 37.39,
+     "score": 36.16,
      "indicators": {
-      "science_works_per_100k": 41.22,
-      "science_top10_share_pct": 33.56
+      "science_works_per_100k": 42.57,
+      "science_top10_share_pct": 29.76
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -1621,7 +1621,7 @@
     }
    },
    "track2": {
-    "base": 37.39,
+    "base": 36.16,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1638,12 +1638,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 49.92,
+     "score": 11.49,
      "indicators": {
-      "science_works_per_100k": 11.49,
-      "science_top10_share_pct": 88.36
+      "science_works_per_100k": 11.49
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -1688,7 +1688,7 @@
     }
    },
    "track2": {
-    "base": 49.92,
+    "base": 11.49,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1705,12 +1705,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 14.27,
+     "score": 15.54,
      "indicators": {
-      "science_works_per_100k": 15.54,
-      "science_top10_share_pct": 13.01
+      "science_works_per_100k": 15.54
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -1755,7 +1755,7 @@
     }
    },
    "track2": {
-    "base": 14.27,
+    "base": 15.54,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1772,10 +1772,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 31.85,
+     "score": 27.12,
      "indicators": {
-      "science_works_per_100k": 49.32,
-      "science_top10_share_pct": 14.38
+      "science_works_per_100k": 50.68,
+      "science_top10_share_pct": 3.57
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -1822,7 +1822,7 @@
     }
    },
    "track2": {
-    "base": 31.85,
+    "base": 27.12,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1839,10 +1839,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 42.74,
+     "score": 37.81,
      "indicators": {
       "science_works_per_100k": 60.14,
-      "science_top10_share_pct": 25.34
+      "science_top10_share_pct": 15.48
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -1889,7 +1889,7 @@
     }
    },
    "track2": {
-    "base": 42.74,
+    "base": 37.81,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1906,10 +1906,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 58.39,
+     "score": 57.14,
      "indicators": {
       "science_works_per_100k": 75.0,
-      "science_top10_share_pct": 41.78
+      "science_top10_share_pct": 39.29
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -1956,7 +1956,7 @@
     }
    },
    "track2": {
-    "base": 58.39,
+    "base": 57.14,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1973,10 +1973,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 48.19,
+     "score": 45.78,
      "indicators": {
       "science_works_per_100k": 64.19,
-      "science_top10_share_pct": 32.19
+      "science_top10_share_pct": 27.38
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -2023,7 +2023,7 @@
     }
    },
    "track2": {
-    "base": 48.19,
+    "base": 45.78,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2040,12 +2040,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 18.98,
+     "score": 29.05,
      "indicators": {
-      "science_works_per_100k": 29.05,
-      "science_top10_share_pct": 8.9
+      "science_works_per_100k": 29.05
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -2090,7 +2090,7 @@
     }
    },
    "track2": {
-    "base": 18.98,
+    "base": 29.05,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2107,12 +2107,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 19.62,
+     "score": 35.81,
      "indicators": {
-      "science_works_per_100k": 34.46,
-      "science_top10_share_pct": 4.79
+      "science_works_per_100k": 35.81
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -2157,7 +2157,7 @@
     }
    },
    "track2": {
-    "base": 19.62,
+    "base": 35.81,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2174,10 +2174,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 72.69,
+     "score": 72.75,
      "indicators": {
       "science_works_per_100k": 87.16,
-      "science_top10_share_pct": 58.22
+      "science_top10_share_pct": 58.33
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -2224,7 +2224,7 @@
     }
    },
    "track2": {
-    "base": 72.69,
+    "base": 72.75,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2241,10 +2241,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 71.94,
+     "score": 71.53,
      "indicators": {
       "science_works_per_100k": 96.62,
-      "science_top10_share_pct": 47.26
+      "science_top10_share_pct": 46.43
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -2291,7 +2291,7 @@
     }
    },
    "track2": {
-    "base": 71.94,
+    "base": 71.53,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2308,10 +2308,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 53.06,
+     "score": 52.28,
      "indicators": {
       "science_works_per_100k": 53.38,
-      "science_top10_share_pct": 52.74
+      "science_top10_share_pct": 51.19
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -2358,7 +2358,7 @@
     }
    },
    "track2": {
-    "base": 53.06,
+    "base": 52.28,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2375,10 +2375,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 71.38,
+     "score": 71.59,
      "indicators": {
       "science_works_per_100k": 77.7,
-      "science_top10_share_pct": 65.07
+      "science_top10_share_pct": 65.48
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -2425,7 +2425,7 @@
     }
    },
    "track2": {
-    "base": 71.38,
+    "base": 71.59,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2442,10 +2442,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 84.35,
+     "score": 88.06,
      "indicators": {
       "science_works_per_100k": 84.46,
-      "science_top10_share_pct": 84.25
+      "science_top10_share_pct": 91.67
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -2492,7 +2492,7 @@
     }
    },
    "track2": {
-    "base": 84.35,
+    "base": 88.06,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2509,10 +2509,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 76.16,
+     "score": 78.89,
      "indicators": {
       "science_works_per_100k": 80.41,
-      "science_top10_share_pct": 71.92
+      "science_top10_share_pct": 77.38
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -2559,7 +2559,7 @@
     }
    },
    "track2": {
-    "base": 76.16,
+    "base": 78.89,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2576,10 +2576,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 83.61,
+     "score": 86.84,
      "indicators": {
       "science_works_per_100k": 93.92,
-      "science_top10_share_pct": 73.29
+      "science_top10_share_pct": 79.76
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -2626,7 +2626,7 @@
     }
    },
    "track2": {
-    "base": 83.61,
+    "base": 86.84,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2643,10 +2643,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 48.23,
+     "score": 45.98,
      "indicators": {
       "science_works_per_100k": 57.43,
-      "science_top10_share_pct": 39.04
+      "science_top10_share_pct": 34.52
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -2693,7 +2693,7 @@
     }
    },
    "track2": {
-    "base": 48.23,
+    "base": 45.98,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2710,12 +2710,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 32.09,
+     "score": 14.19,
      "indicators": {
-      "science_works_per_100k": 14.19,
-      "science_top10_share_pct": 50.0
+      "science_works_per_100k": 14.19
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -2760,7 +2760,7 @@
     }
    },
    "track2": {
-    "base": 32.09,
+    "base": 14.19,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2777,10 +2777,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 43.45,
+     "score": 40.54,
      "indicators": {
       "science_works_per_100k": 56.08,
-      "science_top10_share_pct": 30.82
+      "science_top10_share_pct": 25.0
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -2827,7 +2827,7 @@
     }
    },
    "track2": {
-    "base": 43.45,
+    "base": 40.54,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2844,10 +2844,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 57.03,
+     "score": 55.28,
      "indicators": {
       "science_works_per_100k": 73.65,
-      "science_top10_share_pct": 40.41
+      "science_top10_share_pct": 36.9
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -2894,7 +2894,7 @@
     }
    },
    "track2": {
-    "base": 57.03,
+    "base": 55.28,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2911,12 +2911,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 14.27,
+     "score": 16.89,
      "indicators": {
-      "science_works_per_100k": 16.89,
-      "science_top10_share_pct": 11.64
+      "science_works_per_100k": 16.89
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -2961,7 +2961,7 @@
     }
    },
    "track2": {
-    "base": 14.27,
+    "base": 16.89,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2978,12 +2978,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 29.16,
+     "score": 43.92,
      "indicators": {
-      "science_works_per_100k": 42.57,
-      "science_top10_share_pct": 15.75
+      "science_works_per_100k": 43.92
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -3028,7 +3028,7 @@
     }
    },
    "track2": {
-    "base": 29.16,
+    "base": 43.92,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3045,10 +3045,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 74.91,
+     "score": 79.64,
      "indicators": {
       "science_works_per_100k": 62.84,
-      "science_top10_share_pct": 86.99
+      "science_top10_share_pct": 96.43
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -3095,7 +3095,7 @@
     }
    },
    "track2": {
-    "base": 74.91,
+    "base": 79.64,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3179,10 +3179,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 72.72,
+     "score": 71.91,
      "indicators": {
       "science_works_per_100k": 83.11,
-      "science_top10_share_pct": 62.33
+      "science_top10_share_pct": 60.71
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -3229,7 +3229,7 @@
     }
    },
    "track2": {
-    "base": 72.72,
+    "base": 71.91,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3246,12 +3246,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 58.72,
+     "score": 26.35,
      "indicators": {
-      "science_works_per_100k": 26.35,
-      "science_top10_share_pct": 91.1
+      "science_works_per_100k": 26.35
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -3296,7 +3296,7 @@
     }
    },
    "track2": {
-    "base": 58.72,
+    "base": 26.35,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3313,12 +3313,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 2.71,
+     "score": 3.38,
      "indicators": {
-      "science_works_per_100k": 3.38,
-      "science_top10_share_pct": 2.05
+      "science_works_per_100k": 3.38
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -3363,7 +3363,7 @@
     }
    },
    "track2": {
-    "base": 2.71,
+    "base": 3.38,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3380,12 +3380,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 41.62,
+     "score": 23.65,
      "indicators": {
-      "science_works_per_100k": 23.65,
-      "science_top10_share_pct": 59.59
+      "science_works_per_100k": 23.65
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -3430,7 +3430,7 @@
     }
    },
    "track2": {
-    "base": 41.62,
+    "base": 23.65,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3447,10 +3447,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 70.39,
+     "score": 71.87,
      "indicators": {
       "science_works_per_100k": 72.3,
-      "science_top10_share_pct": 68.49
+      "science_top10_share_pct": 71.43
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -3497,7 +3497,7 @@
     }
    },
    "track2": {
-    "base": 70.39,
+    "base": 71.87,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3514,12 +3514,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 59.31,
+     "score": 41.22,
      "indicators": {
-      "science_works_per_100k": 39.86,
-      "science_top10_share_pct": 78.77
+      "science_works_per_100k": 41.22
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -3564,7 +3564,7 @@
     }
    },
    "track2": {
-    "base": 59.31,
+    "base": 41.22,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3581,10 +3581,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 76.06,
+     "score": 75.61,
      "indicators": {
       "science_works_per_100k": 95.27,
-      "science_top10_share_pct": 56.85
+      "science_top10_share_pct": 55.95
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -3631,7 +3631,7 @@
     }
    },
    "track2": {
-    "base": 76.06,
+    "base": 75.61,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3648,12 +3648,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 2.04,
+     "score": 2.03,
      "indicators": {
-      "science_works_per_100k": 2.03,
-      "science_top10_share_pct": 2.05
+      "science_works_per_100k": 2.03
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -3698,7 +3698,7 @@
     }
    },
    "track2": {
-    "base": 2.04,
+    "base": 2.03,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3715,12 +3715,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 31.38,
+     "score": 18.24,
      "indicators": {
-      "science_works_per_100k": 18.24,
-      "science_top10_share_pct": 44.52
+      "science_works_per_100k": 18.24
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -3765,7 +3765,7 @@
     }
    },
    "track2": {
-    "base": 31.38,
+    "base": 18.24,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3782,12 +3782,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 53.36,
+     "score": 10.14,
      "indicators": {
-      "science_works_per_100k": 10.14,
-      "science_top10_share_pct": 96.58
+      "science_works_per_100k": 10.14
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -3832,7 +3832,7 @@
     }
    },
    "track2": {
-    "base": 53.36,
+    "base": 10.14,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3849,10 +3849,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 53.69,
+     "score": 52.77,
      "indicators": {
       "science_works_per_100k": 61.49,
-      "science_top10_share_pct": 45.89
+      "science_top10_share_pct": 44.05
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -3899,7 +3899,7 @@
     }
    },
    "track2": {
-    "base": 53.69,
+    "base": 52.77,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3916,12 +3916,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 42.98,
+     "score": 25.0,
      "indicators": {
-      "science_works_per_100k": 25.0,
-      "science_top10_share_pct": 60.96
+      "science_works_per_100k": 25.0
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -3966,7 +3966,7 @@
     }
    },
    "track2": {
-    "base": 42.98,
+    "base": 25.0,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -3983,10 +3983,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 76.85,
+     "score": 80.59,
      "indicators": {
       "science_works_per_100k": 79.05,
-      "science_top10_share_pct": 74.66
+      "science_top10_share_pct": 82.14
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -4033,7 +4033,7 @@
     }
    },
    "track2": {
-    "base": 76.85,
+    "base": 80.59,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4050,15 +4050,15 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 72.25,
+     "score": 34.46,
      "indicators": {
-      "science_works_per_100k": 52.03,
-      "science_top10_share_pct": 92.47
+      "science_works_per_100k": 34.46
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
-     "strong": true
+     "strong": false
     },
     "patents": {
      "score": null,
@@ -4100,7 +4100,7 @@
     }
    },
    "track2": {
-    "base": 72.25,
+    "base": 34.46,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4117,12 +4117,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 29.89,
+     "score": 37.16,
      "indicators": {
-      "science_works_per_100k": 35.81,
-      "science_top10_share_pct": 23.97
+      "science_works_per_100k": 37.16
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -4167,7 +4167,7 @@
     }
    },
    "track2": {
-    "base": 29.89,
+    "base": 37.16,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4184,10 +4184,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 78.18,
+     "score": 80.41,
      "indicators": {
       "science_works_per_100k": 85.81,
-      "science_top10_share_pct": 70.55
+      "science_top10_share_pct": 75.0
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -4234,7 +4234,7 @@
     }
    },
    "track2": {
-    "base": 78.18,
+    "base": 80.41,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4251,10 +4251,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 55.84,
+     "score": 56.21,
      "indicators": {
-      "science_works_per_100k": 47.97,
-      "science_top10_share_pct": 63.7
+      "science_works_per_100k": 49.32,
+      "science_top10_share_pct": 63.1
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -4301,7 +4301,7 @@
     }
    },
    "track2": {
-    "base": 55.84,
+    "base": 56.21,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4318,12 +4318,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 19.71,
+     "score": 22.3,
      "indicators": {
-      "science_works_per_100k": 22.3,
-      "science_top10_share_pct": 17.12
+      "science_works_per_100k": 22.3
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -4368,7 +4368,7 @@
     }
    },
    "track2": {
-    "base": 19.71,
+    "base": 22.3,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4385,10 +4385,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 83.04,
+     "score": 87.58,
      "indicators": {
       "science_works_per_100k": 76.35,
-      "science_top10_share_pct": 89.73
+      "science_top10_share_pct": 98.81
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -4435,7 +4435,7 @@
     }
    },
    "track2": {
-    "base": 83.04,
+    "base": 87.58,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4452,10 +4452,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 80.95,
+     "score": 84.33,
      "indicators": {
       "science_works_per_100k": 81.76,
-      "science_top10_share_pct": 80.14
+      "science_top10_share_pct": 86.9
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -4502,7 +4502,7 @@
     }
    },
    "track2": {
-    "base": 80.95,
+    "base": 84.33,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4519,10 +4519,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 75.22,
+     "score": 78.77,
      "indicators": {
       "science_works_per_100k": 68.24,
-      "science_top10_share_pct": 82.19
+      "science_top10_share_pct": 89.29
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -4569,7 +4569,7 @@
     }
    },
    "track2": {
-    "base": 75.22,
+    "base": 78.77,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4586,12 +4586,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 28.29,
+     "score": 19.59,
      "indicators": {
-      "science_works_per_100k": 19.59,
-      "science_top10_share_pct": 36.99
+      "science_works_per_100k": 19.59
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -4636,7 +4636,7 @@
     }
    },
    "track2": {
-    "base": 28.29,
+    "base": 19.59,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4653,10 +4653,10 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 57.05,
+     "score": 56.31,
      "indicators": {
       "science_works_per_100k": 70.95,
-      "science_top10_share_pct": 43.15
+      "science_top10_share_pct": 41.67
      },
      "missing": {
       "tricouncil_grants_per_capita": "not built"
@@ -4703,7 +4703,7 @@
     }
    },
    "track2": {
-    "base": 57.05,
+    "base": 56.31,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4720,15 +4720,15 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 63.51,
+     "score": 27.7,
      "indicators": {
-      "science_works_per_100k": 27.7,
-      "science_top10_share_pct": 99.32
+      "science_works_per_100k": 27.7
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
-     "strong": true
+     "strong": false
     },
     "patents": {
      "score": null,
@@ -4770,7 +4770,7 @@
     }
    },
    "track2": {
-    "base": 63.51,
+    "base": 27.7,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4855,12 +4855,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 49.29,
+     "score": 4.73,
      "indicators": {
-      "science_works_per_100k": 4.73,
-      "science_top10_share_pct": 93.84
+      "science_works_per_100k": 4.73
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -4905,7 +4905,7 @@
     }
    },
    "track2": {
-    "base": 49.29,
+    "base": 4.73,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4922,15 +4922,15 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 63.05,
+     "score": 45.27,
      "indicators": {
-      "science_works_per_100k": 43.92,
-      "science_top10_share_pct": 82.19
+      "science_works_per_100k": 45.27
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
-     "strong": true
+     "strong": false
     },
     "patents": {
      "score": null,
@@ -4972,7 +4972,7 @@
     }
    },
    "track2": {
-    "base": 63.05,
+    "base": 45.27,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -4989,15 +4989,15 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 61.34,
+     "score": 46.62,
      "indicators": {
-      "science_works_per_100k": 45.27,
-      "science_top10_share_pct": 77.4
+      "science_works_per_100k": 46.62
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
-     "strong": true
+     "strong": false
     },
     "patents": {
      "score": null,
@@ -5039,7 +5039,7 @@
     }
    },
    "track2": {
-    "base": 61.34,
+    "base": 46.62,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -5056,12 +5056,12 @@
    "level": "er",
    "stages": {
     "science": {
-     "score": 36.72,
+     "score": 39.86,
      "indicators": {
-      "science_works_per_100k": 38.51,
-      "science_top10_share_pct": 34.93
+      "science_works_per_100k": 39.86
      },
      "missing": {
+      "science_top10_share_pct": "na",
       "tricouncil_grants_per_capita": "not built"
      },
      "strong": false
@@ -5106,7 +5106,7 @@
     }
    },
    "track2": {
-    "base": 36.72,
+    "base": 39.86,
     "base_partial": true,
     "reach": null,
     "category": {
