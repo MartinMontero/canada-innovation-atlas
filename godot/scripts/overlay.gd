@@ -5,22 +5,25 @@ extends Control
 ## stay crisp at every zoom. Hit rectangles are kept for clicks and tooltips.
 
 const PROVINCE_BANNER := {
-	"10": Color("#2f6f8f"), "11": Color("#3d8a5a"), "12": Color("#2b5c8a"), "13": Color("#8a3d3d"),
-	"24": Color("#2a4f9a"), "35": Color("#7a2e4f"), "46": Color("#a0662a"), "47": Color("#5d7a2a"),
-	"48": Color("#2a7a7a"), "59": Color("#355f9a"), "60": Color("#6a5a9a"), "61": Color("#5a6a7a"),
-	"62": Color("#4a7a9a"),
+	# Darkened so parchment city names reach WCAG AA (4.5:1) on every banner (checked in tests).
+	"10": Color("#2a6380"), "11": Color("#2e6844"), "12": Color("#2b5c8a"), "13": Color("#8a3d3d"),
+	"24": Color("#2a4f9a"), "35": Color("#7a2e4f"), "46": Color("#835322"), "47": Color("#4e6623"),
+	"48": Color("#246868"), "59": Color("#355f9a"), "60": Color("#635490"), "61": Color("#505f6d"),
+	"62": Color("#3b617b"),
 }
 const YIELD_COLORS := {
 	"gold": Color("#f2c230"), "science": Color("#4aa3df"),
 	"industry": Color("#e07b39"), "growth": Color("#5cb85c"),
 }
-const INK := Color("#f6efd9")
+const INK := Style.TEXT
 
 var main: Node ## main.gd
 var hover_row: int = -1
 var hover_grid: HexGrid = null
 var hover_city: String = ""
 var sel_segments := PackedVector2Array()
+var cmp_a_segments := PackedVector2Array()
+var cmp_b_segments := PackedVector2Array()
 var banner_hits: Array = [] ## [Rect2, cma_id]
 var wonder_hits: Array = [] ## [Rect2, wonder dict]
 var beacon_hits: Array = [] ## [Rect2, beacon dict]
@@ -32,17 +35,19 @@ func block(c: Control) -> void:
 	blocked.append(c)
 	c.resized.connect(queue_redraw)
 	c.visibility_changed.connect(queue_redraw)
-var font: Font
+var font: Font ## city names (Cinzel)
+var figures: Font ## numbers (Crimson Text, lining figures)
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	font = ThemeDB.fallback_font
+	font = Style.display()
+	figures = Style.reading(600)
 
 
 func _process(_dt: float) -> void:
-	if sel_segments.size() > 0:
+	if sel_segments.size() > 0 and not Style.reduced_motion:
 		queue_redraw() # animated selection glow
 
 
@@ -79,10 +84,22 @@ func _draw() -> void:
 		pts.resize(sel_segments.size())
 		for k in sel_segments.size():
 			pts[k] = _ws(sel_segments[k])
-		var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004)
+		var pulse := 1.0 if Style.reduced_motion else 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004)
 		draw_multiline(pts, Color(1.0, 0.82, 0.3, 0.25 + 0.2 * pulse), 9.0)
 		draw_multiline(pts, Color(0.05, 0.05, 0.05, 0.9), 4.5)
 		draw_multiline(pts, Color(1.0, 0.86, 0.4).lerp(Color.WHITE, pulse), 2.2)
+
+	# Comparison outlines: first place in SPLIT_A, second in SPLIT_B (no animation).
+	for pair in [[cmp_a_segments, Style.SPLIT_A], [cmp_b_segments, Style.SPLIT_B]]:
+		var segs: PackedVector2Array = pair[0]
+		if segs.is_empty():
+			continue
+		var pts := PackedVector2Array()
+		pts.resize(segs.size())
+		for k in segs.size():
+			pts[k] = _ws(segs[k])
+		draw_multiline(pts, Color(0, 0, 0, 0.85), 5.0)
+		draw_multiline(pts, pair[1], 2.6)
 
 	var cities: Array = main.bundle["features"].get("cities", [])
 	# City markers
@@ -180,7 +197,7 @@ func _wonder_icon(sp: Vector2, r: float, rank: int, show_rank: bool) -> void:
 	var diamond := PackedVector2Array([sp + Vector2(0, -r), sp + Vector2(r, 0), sp + Vector2(0, r), sp + Vector2(-r, 0)])
 	draw_colored_polygon(diamond, Lens.WONDER)
 	diamond.append(diamond[0])
-	draw_polyline(diamond, Color("#e9c46a"), 1.6, true)
+	draw_polyline(diamond, Style.GOLD, 1.6, true)
 	if r >= 7.0:
 		# a tiny temple: pediment + three columns
 		var s := r * 0.42
@@ -201,7 +218,7 @@ func _banner(c: Dictionary, cma: Dictionary, sp: Vector2, show_yields: bool, pla
 	var fs := 13
 	var pop_txt := I18n.compact_population(cma["metrics"].get("population"), lang)
 	var name_w := font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	var pop_w := font.get_string_size(pop_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x if pop_txt != "" else 0.0
+	var pop_w := figures.get_string_size(pop_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x if pop_txt != "" else 0.0
 	var h := 20.0
 	var badge_w := pop_w + 10.0 if pop_txt != "" else 0.0
 	var w := name_w + 14.0 + badge_w
@@ -211,7 +228,7 @@ func _banner(c: Dictionary, cma: Dictionary, sp: Vector2, show_yields: bool, pla
 	if show_yields:
 		for kind in I18n.YIELD_ORDER:
 			var yv := I18n.yield_view(kind, c["yields"].get(kind), main.bundle["layers"], lang)
-			var tw := font.get_string_size(yv["short"], HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+			var tw := figures.get_string_size(yv["short"], HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
 			yields.append([kind, yv, tw])
 			yw += 14.0 + tw + 6.0
 		yw += 6.0
@@ -248,7 +265,7 @@ func _banner(c: Dictionary, cma: Dictionary, sp: Vector2, show_yields: bool, pla
 	sb.bg_color = col.lightened(0.12) if hot else col
 	sb.set_corner_radius_all(4)
 	sb.set_border_width_all(2 if selected else 1)
-	sb.border_color = Color("#ffd166") if selected else Color("#e9d8a6")
+	sb.border_color = Style.GOLD if selected else Style.LINE
 	sb.shadow_color = Color(0, 0, 0, 0.45)
 	sb.shadow_size = 3
 	draw_style_box(sb, bx)
@@ -258,7 +275,7 @@ func _banner(c: Dictionary, cma: Dictionary, sp: Vector2, show_yields: bool, pla
 		sb2.bg_color = col.darkened(0.45)
 		sb2.set_corner_radius_all(3)
 		draw_style_box(sb2, badge)
-		draw_string(font, badge.position + Vector2(5, 12), pop_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#ffe8a3"))
+		draw_string(figures, badge.position + Vector2(5, 13), pop_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Style.TEXT)
 	draw_string(font, bx.position + Vector2(badge_w + 7, 14.5), name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, INK)
 	# stem from banner to city
 	var stem_from := Vector2(sp.x, bx.end.y if box.position.y < sp.y else bx.position.y)
@@ -267,7 +284,7 @@ func _banner(c: Dictionary, cma: Dictionary, sp: Vector2, show_yields: bool, pla
 	if show_yields:
 		var yr := Rect2(Vector2(sp.x - yw * 0.5, bx.end.y + 1.0), Vector2(yw, 15.0))
 		var sb3 := StyleBoxFlat.new()
-		sb3.bg_color = Color(0.06, 0.08, 0.1, 0.82)
+		sb3.bg_color = Color(Style.BG, 0.88)
 		sb3.set_corner_radius_all(7)
 		draw_style_box(sb3, yr)
 		var x := yr.position.x + 6.0
@@ -277,8 +294,8 @@ func _banner(c: Dictionary, cma: Dictionary, sp: Vector2, show_yields: bool, pla
 			var yv: Dictionary = y[1]
 			var dim: bool = yv["state"] in ["na", "blocked", "pending"]
 			AtlasOverlay.draw_yield_icon(self, kind, Vector2(x + 6.0, cy), 5.5, dim)
-			var tc := Color(0.62, 0.64, 0.66) if dim else Color.WHITE
-			draw_string(font, Vector2(x + 14.0, cy + 4.0), yv["short"], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, tc)
+			var tc := Style.MUTED if dim else Style.TEXT
+			draw_string(figures, Vector2(x + 14.0, cy + 4.0), yv["short"], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, tc)
 			x += 14.0 + float(y[2]) + 6.0
 
 

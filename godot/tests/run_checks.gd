@@ -50,6 +50,8 @@ func _init() -> void:
 	_gating(bundle)
 	_provenance(bundle)
 	_derived(bundle)
+	_comparisons(bundle)
+	_contrast()
 	print("%d passed, %d failed" % [_pass, _fail])
 	quit(1 if _fail > 0 else 0)
 
@@ -218,3 +220,58 @@ func _derived(b: Dictionary) -> void:
 		if int(r["n"]) < Peers.MIN_PEERS:
 			bad.append(c["id"])
 	_check("peers: every CMA with GDP gets a band of at least 3", compared > 0 and bad.is_empty(), [compared, bad])
+
+
+
+func _comparisons(b: Dictionary) -> void:
+	var mk := func(name: String, ms: Dictionary) -> Dictionary: return {"name": name, "cmatype": "B", "metrics": ms}
+	var ok := func(v: float, y: String = "2022", src: String = "36-10-0468-01") -> Dictionary: return {"status": "ok", "value": v, "year": y, "source": src}
+	var a: Dictionary = mk.call("A", {"gdp_per_capita": ok.call(1.0)})
+	var c: Dictionary = mk.call("C", {"gdp_per_capita": ok.call(2.0)})
+	_check("compare: same year and source -> ok", Compare.row(a, c, "gdp_per_capita")["state"] == "ok")
+	var d: Dictionary = mk.call("D", {"gdp_per_capita": {"status": "estimated", "value": 2.0, "year": "2022", "source": "36-10-0468-01"}})
+	_check("compare: an estimate -> care", Compare.row(a, d, "gdp_per_capita")["state"] == "care")
+	var e: Dictionary = mk.call("E", {"gdp_per_capita": ok.call(2.0, "2021")})
+	var re := Compare.row(a, e, "gdp_per_capita")
+	_check("compare: different years -> care, with both years", re["state"] == "care" and re["reasons"][0] == ["reasonYears", "2022", "2021"], re["reasons"])
+	var f: Dictionary = mk.call("F", {"gdp_per_capita": {"status": "na", "value": null}})
+	_check("compare: N/A -> cannot (never compared with zero)", Compare.row(a, f, "gdp_per_capita")["state"] == "cannot")
+	var g: Dictionary = mk.call("G", {"gdp_per_capita": {"status": "blocked", "value": 5.0}})
+	_check("compare: blocked -> cannot", Compare.row(a, g, "gdp_per_capita")["state"] == "cannot")
+	var h: Dictionary = mk.call("H", {"gdp_per_capita": ok.call(2.0), "gdp_boundary_flag": {"status": "ok", "value": true}})
+	_check("compare: GDP boundary flag -> care", Compare.row(a, h, "gdp_per_capita")["state"] == "care")
+	_check("verdict: all ok", Compare.verdict([{"state": "ok"}, {"state": "ok"}]) == "ok")
+	_check("verdict: none comparable", Compare.verdict([{"state": "cannot"}]) == "cannot")
+	_check("verdict: mixed", Compare.verdict([{"state": "ok"}, {"state": "cannot"}]) == "care")
+	var by := {}
+	for r in b["regions"]["cma"]:
+		by[r["name"]] = r
+	if by.has("Toronto") and by.has("Montréal"):
+		var rs := Compare.rows(b, by["Toronto"], by["Montréal"])
+		var shown := []
+		for r in rs:
+			shown.append(r["metric"])
+		_check("compare rows follow layer gating", ("science_works_per_100k" in shown) == bool(b["layers"].get("science", {}).get("display", false)), shown)
+		var bad := []
+		for r in rs:
+			for side in ["a", "b"]:
+				var m: Variant = r[side]
+				if r["state"] != "cannot" and (typeof(m) != TYPE_DICTIONARY or not I18n.is_number(m.get("value"))):
+					bad.append(r["metric"])
+		_check("compare rows: every compared value is a real number", bad.is_empty(), bad)
+
+
+func _contrast() -> void:
+	# WCAG 2.x: 7:1 for body text (AAA), 4.5:1 for other text (AA), on the panel surface and the ground.
+	for bg in [["surface", Style.SURFACE], ["ground", Style.BG]]:
+		_check("contrast text on %s >= 7" % bg[0], Style.contrast(Style.TEXT, bg[1]) >= 7.0, Style.contrast(Style.TEXT, bg[1]))
+		_check("contrast muted on %s >= 7" % bg[0], Style.contrast(Style.MUTED, bg[1]) >= 7.0, Style.contrast(Style.MUTED, bg[1]))
+		for c in [["gold", Style.GOLD], ["note", Style.NOTE], ["split-a", Style.SPLIT_A], ["split-b", Style.SPLIT_B]]:
+			_check("contrast %s on %s >= 4.5" % [c[0], bg[0]], Style.contrast(c[1], bg[1]) >= 4.5, Style.contrast(c[1], bg[1]))
+	_check("contrast ink on gold (pressed buttons) >= 4.5", Style.contrast(Style.INK, Style.GOLD) >= 4.5)
+	var low := []
+	for pr in AtlasOverlay.PROVINCE_BANNER:
+		var cr := Style.contrast(AtlasOverlay.INK, AtlasOverlay.PROVINCE_BANNER[pr])
+		if cr < 4.5:
+			low.append("%s %.2f" % [pr, cr])
+	_check("city banner text on every province colour >= 4.5", low.is_empty(), low)

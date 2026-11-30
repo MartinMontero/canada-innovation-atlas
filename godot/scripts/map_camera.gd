@@ -78,7 +78,9 @@ func _process(delta: float) -> void:
 	if not _dragging and _velocity.length_squared() > 1.0:
 		target_pos += _velocity * delta / zoom.x
 		_velocity *= pow(0.004, delta)
-	var t := 1.0 - exp(-delta * 12.0)
+	var t := 1.0 if Style.reduced_motion else 1.0 - exp(-delta * 12.0)
+	if Style.reduced_motion:
+		_velocity = Vector2.ZERO
 	var z := exp(lerpf(log(zoom.x), log(target_zoom), t))
 	if absf(z - target_zoom) / target_zoom < 0.002:
 		z = target_zoom

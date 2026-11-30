@@ -28,6 +28,10 @@ React app (`web/public/data/*.json`) and applies the **same rules**:
 | Sources & known gaps panel (top bar) | `provenance.json` inputs grouped by publisher; hidden layers, reasons and conditions, and caveats from `layers.json` |
 | Compared with CMAs of similar size (median, n) | `regions.json`; population bands < 250k, 250k–500k, 500k–1M, > 1M; only `ok` values, estimates and N/A excluded (`scripts/peers.gd`) |
 | Data vintage and source under each data lens's legend | most common `year` and `source` of the published values the lens colours |
+| Compare two cities: "Compare with another city", then click a second one (or `?compare=535,537`) | `regions.json` values side by side, outlined in two colours; per figure: comparable, with care (estimate, different years or sources, older GDP boundaries) or cannot compare (N/A, Not available); `scripts/compare.gd` |
+| Coverage grid in the Sources panel | counts of published, ≈, N/A and not-available values per figure and kind of place |
+| Less motion (top bar; follows the system setting; `?motion=reduced`, `--less-motion`) | stops water, swells, the selection pulse and camera easing |
+| Kiosk mode (`?kiosk=1`, `--kiosk`) | hides the 2D link, stores nothing, returns to the opening view after a quiet minute |
 | EN / FR | `i18n.gd`, ported from `web/src/i18n.ts`; shares the `atlas-lang` preference with the React app on the web |
 
 Hex geometry (`hex_geo.gd`) is the pointy-top axial layout of `web/src/hex.ts`:
@@ -77,14 +81,32 @@ to pan, `+` / `-` to zoom, click a hex, city banner or Wonder to inspect.
 & "C:\Users\User\dev\tools\godot\Godot_v4.7.1-stable_win64_console.exe" --headless --path godot --script res://tests/run_checks.gd
 ```
 
-`tests/run_checks.gd` runs 66 checks against the real bundle with no network, browser or GPU and
+`tests/run_checks.gd` runs 91 checks against the real bundle with no network, browser or GPU and
 exits 1 on any failure: bundle shape and hex geometry round trip; referential integrity (every
 hex, city, Wonder, beacon, AI compute site, inset and score points at a region that exists);
 display rules (blocked shows Not available, N/A never shows a number, estimates carry ≈, EN/FR
 number formats, hidden layers keep yields pending); layer gating (every hidden layer has an English
 and a French reason); provenance coverage (every published figure's source resolves to an input
-with a SHA-256, URL and fetch time); and the derived figures (lens classes, peer medians). Pass
+with a SHA-256, URL and fetch time); the derived figures (lens classes, peer medians); comparison verdicts; and WCAG contrast of the palette and city banners. Pass
 `-- --data-dir=<folder>` to check another bundle. Exports exclude `tests/`.
+
+## Ideas adopted from Archive Argues With Itself
+
+[archive-argues-with-itself](https://github.com/agentjakey/archive-argues-with-itself) (MIT) lets
+people ask Canada's scanned public record a question and ties every sentence to its page; it puts two
+records years apart side by side and says whether they can be compared. From it:
+
+- comparison with an explicit verdict, never an implied one ("Compare with another city": comparable,
+  with care, or cannot compare, per figure, with the reason; missing values are never compared with
+  zero);
+- its accessible design tokens: parchment text, dark gold, near-black ground, two comparison colours,
+  Cinzel for headings and labels, Crimson Text with lining tabular figures for reading and numbers.
+  The two font families ship in `fonts/` under the SIL Open Font License 1.1 (`fonts/OFL-*.txt`);
+  colour values are from its MIT-licensed `design/tokens.css`. `tests/run_checks.gd` checks the WCAG
+  contrast ratios (body text 7:1, other text 4.5:1), which caught 8 city-banner colours below 4.5:1;
+  they were darkened;
+- "less motion" and a kiosk mode that stores nothing and resets after a quiet minute;
+- a coverage statement ("answers can draw on N of M documents"): here the coverage grid.
 
 ## Ideas adopted from qipu-pipeline
 

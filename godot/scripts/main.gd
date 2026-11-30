@@ -26,6 +26,15 @@ var lang: String = "en"
 var lens_id: String = "terrain"
 var lens: Lens = null
 var selection: Dictionary = {}
+var compare_a: String = "" ## first place of a comparison (or of a pending pick)
+var compare_b: String = ""
+var compare_pick: bool = false ## waiting for the second city
+var kiosk: bool = false ## exhibit screen: resets after a quiet minute, stores nothing
+var _kiosk_lang: String = "en"
+var _kiosk_motion: bool = false
+var _idle: float = 0.0
+const KIOSK_IDLE_S := 60.0
+var motion_btn: Button
 var preset_id: String = "national"
 
 var cma_by_id: Dictionary = {}
@@ -78,9 +87,14 @@ var _last_mouse: Vector2 = Vector2(-1, -1)
 
 
 func _ready() -> void:
+	kiosk = _flag("kiosk")
 	lang = _initial_lang()
+	_kiosk_lang = lang
+	Style.reduced_motion = _initial_reduced_motion()
+	_kiosk_motion = Style.reduced_motion
 	_build_scene()
 	_build_ui()
+	_apply_motion()
 	_apply_texts()
 	_sync_page_lang()
 	data = AtlasData.new()
@@ -300,6 +314,9 @@ func go_preset(id: String) -> void:
 			_fit(grid.bounds())
 	detail_badge.visible = inset != null
 	_update_selection_outline()
+	if compare_b != "":
+		overlay.cmp_a_segments = _outline_cma(compare_a)
+		overlay.cmp_b_segments = _outline_cma(compare_b)
 	_set_js_state()
 
 
@@ -435,39 +452,44 @@ func _city_tooltip(id: String) -> String:
 func _on_click(sp: Vector2) -> void:
 	if grid == null:
 		return
+	if compare_pick:
+		var t := _click_target(sp)
+		if t.get("level") == "cma" and t.get("id") != compare_a:
+			show_compare(compare_a, t["id"])
+		return
+	select(_click_target(sp))
+
+
+## What a click at screen point sp points at: a marker's city, a banner's city, or the hex's CMA/ER.
+func _click_target(sp: Vector2) -> Dictionary:
 	for h in overlay.compute_hits:
 		if (h[0] as Rect2).has_point(sp):
 			var site: Dictionary = h[1]
 			if site.get("cma") != null and cma_by_id.has(str(site["cma"])):
-				select({"level": "cma", "id": str(site["cma"])})
-			else:
-				select({"level": "er", "id": str(site.get("er", ""))})
-			return
+				return {"level": "cma", "id": str(site["cma"])}
+			return {"level": "er", "id": str(site.get("er", ""))}
 	for h in overlay.beacon_hits:
 		if (h[0] as Rect2).has_point(sp) and str(h[1].get("cma", "")) != "":
-			select({"level": "cma", "id": str(h[1]["cma"])})
-			return
+			return {"level": "cma", "id": str(h[1]["cma"])}
 	for h in overlay.wonder_hits:
 		if (h[0] as Rect2).has_point(sp):
 			var w: Dictionary = h[1]
 			var i: int = grid.index.get(Vector2i(int(w["q"]), int(w["r"])), -1)
 			if i >= 0 and grid.cma[i] != "":
-				select({"level": "cma", "id": grid.cma[i]})
-				return
+				return {"level": "cma", "id": grid.cma[i]}
 	for h in overlay.banner_hits:
 		if (h[0] as Rect2).has_point(sp):
-			select({"level": "cma", "id": h[1]})
-			return
+			return {"level": "cma", "id": h[1]}
 	var hit := _row_at(sp)
 	if hit[1] < 0:
-		select({})
-		return
+		return {}
 	var g: HexGrid = hit[0]
 	var i: int = hit[1]
 	if g.cma[i] != "":
-		select({"level": "cma", "id": g.cma[i]})
-	elif g.er[i] != "":
-		select({"level": "er", "id": g.er[i]})
+		return {"level": "cma", "id": g.cma[i]}
+	if g.er[i] != "":
+		return {"level": "er", "id": g.er[i]}
+	return {}
 
 
 func select(sel: Dictionary, fit: bool = false) -> void:
@@ -476,6 +498,7 @@ func select(sel: Dictionary, fit: bool = false) -> void:
 	var sid: String = str(sel.get("id", ""))
 	if not ((lvl == "cma" and cma_by_id.has(sid)) or (lvl == "er" and er_by_id.has(sid))):
 		sel = {}
+	_end_compare()
 	selection = sel
 	if sel.is_empty():
 		inspector_panel.visible = false
@@ -492,6 +515,66 @@ func select(sel: Dictionary, fit: bool = false) -> void:
 			_fit_selection()
 	_update_selection_outline()
 	_set_js_state()
+
+
+func _end_compare() -> void:
+	compare_a = ""
+	compare_b = ""
+	compare_pick = false
+	overlay.cmp_a_segments = PackedVector2Array()
+	overlay.cmp_b_segments = PackedVector2Array()
+	hint_l.text = I18n.t("selectHint", lang)
+
+
+## Waits for a second city; the inspector keeps showing the first.
+func begin_compare_pick(a_id: String) -> void:
+	if not cma_by_id.has(a_id):
+		return
+	compare_a = a_id
+	compare_pick = true
+	hint_l.text = I18n.t("pickSecond", lang)
+	hint_l.visible = true
+	_set_js_state()
+
+
+func show_compare(a_id: String, b_id: String, fit: bool = true) -> void:
+	if not cma_by_id.has(a_id) or not cma_by_id.has(b_id) or a_id == b_id:
+		return
+	selection = {}
+	overlay.sel_segments = PackedVector2Array()
+	compare_a = a_id
+	compare_b = b_id
+	compare_pick = false
+	AtlasInspector.build_compare(inspector_box, self, a_id, b_id)
+	inspector_panel.visible = true
+	hint_l.visible = false
+	hint_l.text = I18n.t("selectHint", lang)
+	zoom_box.offset_left = -52 - INSPECTOR_W
+	zoom_box.offset_right = -12 - INSPECTOR_W
+	overlay.cmp_a_segments = _outline_cma(a_id)
+	overlay.cmp_b_segments = _outline_cma(b_id)
+	overlay.queue_redraw()
+	if fit:
+		var ra := grid.bounds(func(i): return grid.cma[i] == a_id)
+		var rb := grid.bounds(func(i): return grid.cma[i] == b_id)
+		var d := grid.d * HexGeo.KM * 3.0
+		var u := ra if rb.size == Vector2.ZERO else (rb if ra.size == Vector2.ZERO else ra.merge(rb))
+		if u.size != Vector2.ZERO:
+			_fit(u.grow(d))
+	_set_js_state()
+
+
+func _outline_cma(id: String) -> PackedVector2Array:
+	if inset != null and id in inset.cma:
+		return inset.outline(func(i): return inset.cma[i] == id)
+	var segs := grid.outline(func(i): return grid.cma[i] == id)
+	if segs.is_empty() and city_by_id.has(id):
+		# CMAs smaller than a hex: outline the hex of the city marker
+		var c: Dictionary = city_by_id[id]
+		var row: int = grid.index.get(Vector2i(int(c["q"]), int(c["r"])), -1)
+		if row >= 0:
+			segs = grid.outline(func(i): return i == row)
+	return segs
 
 
 func _fit_selection() -> void:
@@ -535,6 +618,9 @@ func set_lang(l: String) -> void:
 		_refresh_lens_options()
 		if not selection.is_empty():
 			AtlasInspector.build(inspector_box, self, selection)
+		elif compare_b != "":
+			AtlasInspector.build_compare(inspector_box, self, compare_a, compare_b)
+		hint_l.text = I18n.t("pickSecond" if compare_pick else "selectHint", lang)
 		if sources_panel.visible:
 			_build_sources()
 	overlay.queue_redraw()
@@ -545,7 +631,9 @@ func set_lang(l: String) -> void:
 func _sync_page_lang() -> void:
 	DisplayServer.window_set_title(I18n.t("title", lang) + " — 4X")
 	if OS.has_feature("web"):
-		JavaScriptBridge.eval("try{localStorage.setItem('atlas-lang','%s')}catch(e){}; document.documentElement.lang='%s';" % [lang, lang])
+		if not kiosk:
+			JavaScriptBridge.eval("try{localStorage.setItem('atlas-lang','%s')}catch(e){}" % lang)
+		JavaScriptBridge.eval("document.documentElement.lang='%s';" % lang)
 
 
 func _initial_lang() -> String:
@@ -563,36 +651,37 @@ func _initial_lang() -> String:
 # ------------------------------------------------------------------ UI
 
 func _theme() -> Theme:
+	# Palette and type from Style (archival parchment and gold; contrast checked in tests/run_checks.gd).
 	var th := Theme.new()
-	th.default_font_size = 14
+	th.default_font = Style.reading()
+	th.default_font_size = 16
 	var panel := StyleBoxFlat.new()
-	panel.bg_color = Color(0.055, 0.09, 0.125, 0.93)
-	panel.border_color = Color(0.79, 0.64, 0.36, 0.85)
+	panel.bg_color = Color(Style.SURFACE, 0.96)
+	panel.border_color = Style.LINE
 	panel.set_border_width_all(1)
-	panel.set_corner_radius_all(6)
-	panel.set_content_margin_all(10)
-	panel.shadow_color = Color(0, 0, 0, 0.35)
-	panel.shadow_size = 6
+	panel.set_corner_radius_all(1)
+	panel.set_content_margin_all(12)
 	th.set_stylebox("panel", "PanelContainer", panel)
 	var btn := StyleBoxFlat.new()
-	btn.bg_color = Color(0.11, 0.17, 0.22)
-	btn.border_color = Color(0.79, 0.64, 0.36, 0.6)
+	btn.bg_color = Style.SURFACE_2
+	btn.border_color = Style.LINE
 	btn.set_border_width_all(1)
-	btn.set_corner_radius_all(4)
-	btn.content_margin_left = 10
-	btn.content_margin_right = 10
+	btn.set_corner_radius_all(1)
+	btn.content_margin_left = 12
+	btn.content_margin_right = 12
 	btn.content_margin_top = 5
 	btn.content_margin_bottom = 5
 	var hov := btn.duplicate() as StyleBoxFlat
-	hov.bg_color = Color(0.16, 0.24, 0.31)
+	hov.border_color = Style.GOLD
 	var prs := btn.duplicate() as StyleBoxFlat
-	prs.bg_color = Color(0.55, 0.42, 0.18)
-	prs.border_color = Color(0.95, 0.8, 0.45)
+	prs.bg_color = Style.GOLD
+	prs.border_color = Style.GOLD
 	var dis := btn.duplicate() as StyleBoxFlat
-	dis.bg_color = Color(0.09, 0.11, 0.13)
+	dis.bg_color = Style.SURFACE
+	dis.border_color = Style.HAIR
 	var focus := btn.duplicate() as StyleBoxFlat
 	focus.draw_center = false
-	focus.border_color = Color(1.0, 0.85, 0.45)
+	focus.border_color = Style.GOLD
 	focus.set_border_width_all(2)
 	for t in ["Button", "OptionButton"]:
 		th.set_stylebox("normal", t, btn)
@@ -601,31 +690,38 @@ func _theme() -> Theme:
 		th.set_stylebox("hover_pressed", t, prs)
 		th.set_stylebox("disabled", t, dis)
 		th.set_stylebox("focus", t, focus)
-		th.set_color("font_color", t, Color("#f6efd9"))
-		th.set_color("font_hover_color", t, Color.WHITE)
-		th.set_color("font_pressed_color", t, Color.WHITE)
-		th.set_color("font_hover_pressed_color", t, Color.WHITE)
-		th.set_color("font_disabled_color", t, Color(0.5, 0.52, 0.55))
-	th.set_color("font_color", "Label", Color("#f6efd9"))
+		th.set_font("font", t, Style.display())
+		th.set_font_size("font_size", t, 14)
+		th.set_color("font_color", t, Style.TEXT)
+		th.set_color("font_hover_color", t, Style.GOLD)
+		th.set_color("font_pressed_color", t, Style.INK)
+		th.set_color("font_hover_pressed_color", t, Style.INK)
+		th.set_color("font_focus_color", t, Style.TEXT)
+		th.set_color("font_disabled_color", t, Style.LINE)
+	th.set_color("font_color", "Label", Style.TEXT)
+	th.set_color("font_color", "LinkButton", Style.GOLD)
+	th.set_color("font_hover_color", "LinkButton", Style.TEXT)
 	var pm := panel.duplicate() as StyleBoxFlat
 	pm.set_content_margin_all(6)
 	th.set_stylebox("panel", "PopupMenu", pm)
-	th.set_color("font_color", "PopupMenu", Color("#f6efd9"))
-	th.set_color("font_disabled_color", "PopupMenu", Color(0.55, 0.57, 0.6))
-	th.set_color("font_hover_color", "PopupMenu", Color.WHITE)
+	th.set_color("font_color", "PopupMenu", Style.TEXT)
+	th.set_color("font_disabled_color", "PopupMenu", Style.LINE)
+	th.set_color("font_hover_color", "PopupMenu", Style.INK)
+	th.set_font("font", "PopupMenu", Style.reading())
+	th.set_font_size("font_size", "PopupMenu", 16)
 	var pmh := btn.duplicate() as StyleBoxFlat
-	pmh.bg_color = Color(0.55, 0.42, 0.18)
+	pmh.bg_color = Style.GOLD
 	th.set_stylebox("hover", "PopupMenu", pmh)
 	var tip := panel.duplicate() as StyleBoxFlat
 	tip.set_content_margin_all(8)
 	th.set_stylebox("panel", "TooltipPanel", tip)
-	th.set_color("font_color", "TooltipLabel", Color("#f6efd9"))
+	th.set_color("font_color", "TooltipLabel", Style.TEXT)
 	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0.2, 0.25, 0.3)
-	bg.set_corner_radius_all(3)
+	bg.bg_color = Style.HAIR
+	bg.set_corner_radius_all(1)
 	th.set_stylebox("background", "ProgressBar", bg)
 	var sep := StyleBoxLine.new()
-	sep.color = Color(0.79, 0.64, 0.36, 0.45)
+	sep.color = Style.HAIR
 	th.set_stylebox("separator", "HSeparator", sep)
 	return th
 
@@ -659,11 +755,12 @@ func _build_ui() -> void:
 	hb.add_child(titles)
 	title_l = Label.new()
 	title_l.add_theme_font_size_override("font_size", 20)
-	title_l.add_theme_color_override("font_color", Color("#e9c46a"))
+	title_l.add_theme_color_override("font_color", Style.GOLD)
+	title_l.add_theme_font_override("font", Style.display(700))
 	titles.add_child(title_l)
 	subtitle_l = Label.new()
-	subtitle_l.add_theme_font_size_override("font_size", 12)
-	subtitle_l.add_theme_color_override("font_color", Color("#9fb0bf"))
+	subtitle_l.add_theme_font_size_override("font_size", 14)
+	subtitle_l.add_theme_color_override("font_color", Style.MUTED)
 	subtitle_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	subtitle_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_child(subtitle_l)
@@ -677,11 +774,15 @@ func _build_ui() -> void:
 	sources_btn = Button.new()
 	sources_btn.pressed.connect(func(): _toggle_sources())
 	hb.add_child(sources_btn)
+	motion_btn = Button.new()
+	motion_btn.toggle_mode = true
+	motion_btn.toggled.connect(func(on: bool): set_reduced_motion(on))
+	hb.add_child(motion_btn)
 	lang_btn = Button.new()
 	lang_btn.pressed.connect(func(): set_lang("fr" if lang == "en" else "en"))
 	hb.add_child(lang_btn)
 	back_btn = Button.new()
-	back_btn.visible = OS.has_feature("web")
+	back_btn.visible = OS.has_feature("web") and not kiosk
 	back_btn.pressed.connect(func(): JavaScriptBridge.eval("window.location.href = new URL('../', window.location.href).href"))
 	hb.add_child(back_btn)
 
@@ -704,9 +805,10 @@ func _build_ui() -> void:
 		presets.add_child(b)
 		preset_btns.append(b)
 	detail_badge = Label.new()
-	detail_badge.add_theme_color_override("font_color", Color("#1b1406"))
+	detail_badge.add_theme_color_override("font_color", Style.INK)
+	detail_badge.add_theme_font_override("font", Style.display())
 	var badge_sb := StyleBoxFlat.new()
-	badge_sb.bg_color = Color("#e9c46a")
+	badge_sb.bg_color = Style.GOLD
 	badge_sb.set_corner_radius_all(10)
 	badge_sb.content_margin_left = 8
 	badge_sb.content_margin_right = 8
@@ -757,10 +859,10 @@ func _build_ui() -> void:
 	hint_l.offset_top = TOP_H
 	hint_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	hint_l.add_theme_color_override("font_color", Color("#dfe7ee"))
+	hint_l.add_theme_color_override("font_color", Style.TEXT)
 	hint_l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 	hint_l.add_theme_constant_override("outline_size", 4)
-	hint_l.add_theme_font_size_override("font_size", 13)
+	hint_l.add_theme_font_size_override("font_size", 15)
 	ui_root.add_child(hint_l)
 	overlay.block(hint_l)
 
@@ -778,7 +880,7 @@ func _build_ui() -> void:
 	_legend_toggle = Button.new()
 	_legend_toggle.flat = true
 	_legend_toggle.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_legend_toggle.add_theme_color_override("font_color", Color("#e9c46a"))
+	_legend_toggle.add_theme_color_override("font_color", Style.GOLD)
 	_legend_toggle.add_theme_font_size_override("font_size", 12)
 	_legend_toggle.pressed.connect(func():
 		legend_box.visible = not legend_box.visible
@@ -819,8 +921,8 @@ func _build_ui() -> void:
 	footer_l.offset_top = -26
 	footer_l.offset_bottom = -6
 	footer_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	footer_l.add_theme_font_size_override("font_size", 11)
-	footer_l.add_theme_color_override("font_color", Color("#c9d3dc"))
+	footer_l.add_theme_font_size_override("font_size", 13)
+	footer_l.add_theme_color_override("font_color", Style.TEXT)
 	footer_l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 	footer_l.add_theme_constant_override("outline_size", 3)
 	footer_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -832,7 +934,7 @@ func _build_ui() -> void:
 	tooltip.visible = false
 	tooltip.top_level = true
 	tooltip_l = Label.new()
-	tooltip_l.add_theme_font_size_override("font_size", 13)
+	tooltip_l.add_theme_font_size_override("font_size", 15)
 	tooltip.add_child(tooltip_l)
 	ui_root.add_child(tooltip)
 
@@ -879,6 +981,8 @@ func _apply_texts() -> void:
 	lens_l.text = I18n.t("lens", lang)
 	lang_btn.text = I18n.t("language", lang)
 	sources_btn.text = I18n.t("sources", lang)
+	motion_btn.text = I18n.t("lessMotion", lang)
+	motion_btn.set_pressed_no_signal(Style.reduced_motion)
 	back_btn.text = I18n.t("view2d", lang)
 	for i in preset_btns.size():
 		var p: Dictionary = PRESETS[i]
@@ -973,6 +1077,9 @@ func _build_sources() -> void:
 		head.call(pub)
 		for inp in groups[pub]:
 			sources_box.add_child(AtlasInspector._provenance_block(inp, lang))
+	head.call(I18n.t("coverageTitle", lang))
+	sources_box.add_child(AtlasInspector._label(I18n.t("coverageIntro", lang), 12, AtlasInspector.MUTED))
+	sources_box.add_child(_coverage_grid())
 	head.call(I18n.t("knownGaps", lang))
 	sources_box.add_child(AtlasInspector._label(I18n.t("knownGapsIntro", lang), 12, AtlasInspector.MUTED))
 	var layers: Dictionary = bundle["layers"]
@@ -993,6 +1100,50 @@ func _build_sources() -> void:
 		sources_box.add_child(AtlasInspector._label(_layer_name(id) + I18n.t("sourceLanguage", lang), 13, AtlasInspector.INK))
 		for c in l["caveats"]:
 			sources_box.add_child(AtlasInspector._label("· " + str(c), 12, AtlasInspector.MUTED))
+
+
+## Counts of ok / estimated / N/A / blocked per figure and kind of place, read from regions.json.
+func _coverage_grid() -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = 6
+	g.add_theme_constant_override("h_separation", 14)
+	var cell := func(t: String, col: Color, bold: bool = false) -> void:
+		var l := Label.new()
+		l.text = t
+		l.add_theme_font_size_override("font_size", 13)
+		l.add_theme_color_override("font_color", col)
+		if bold:
+			l.add_theme_font_override("font", Style.display())
+		g.add_child(l)
+	for k in ["col_figure", "col_where", "col_ok", "col_est", "col_na", "col_blocked"]:
+		cell.call(I18n.t(k, lang), Style.GOLD, true)
+	var groups := [
+		["lvl_cma", bundle["regions"]["cma"].filter(func(c): return c.get("cmatype") == "B")],
+		["lvl_ca", bundle["regions"]["cma"].filter(func(c): return c.get("cmatype") != "B")],
+		["lvl_er", bundle["regions"]["er"]],
+		["lvl_pr", bundle["regions"]["pr"]],
+	]
+	for metric in I18n.METRIC_LABELS:
+		for grp in groups:
+			var recs: Array = grp[1]
+			var n := {"ok": 0, "estimated": 0, "na": 0, "blocked": 0}
+			var any := false
+			for r in recs:
+				var m: Variant = r["metrics"].get(metric)
+				if typeof(m) != TYPE_DICTIONARY:
+					continue
+				any = true
+				var st := str(m.get("status", "na"))
+				if st == "ok" and m.get("value") == null:
+					st = "na"
+				n[st] = int(n.get(st, 0)) + 1
+			if not any:
+				continue
+			cell.call(I18n.pick(I18n.METRIC_LABELS, metric, lang), Style.TEXT)
+			cell.call(I18n.t(grp[0], lang) + " (" + str(recs.size()) + ")", Style.MUTED)
+			for k in ["ok", "estimated", "na", "blocked"]:
+				cell.call(I18n.num(float(n[k]), lang), Style.TEXT if int(n[k]) > 0 else Style.LINE)
+	return g
 
 
 func _layer_name(id: String) -> String:
@@ -1019,8 +1170,8 @@ func _refresh_legend() -> void:
 	if vint != "":
 		var vl := Label.new()
 		vl.text = I18n.t("dataVintage", lang) + I18n.colon(lang) + " " + vint
-		vl.add_theme_font_size_override("font_size", 11)
-		vl.add_theme_color_override("font_color", Color("#9fb0bf"))
+		vl.add_theme_font_size_override("font_size", 13)
+		vl.add_theme_color_override("font_color", Style.MUTED)
 		legend_box.add_child(vl)
 	legend_box.add_child(HSeparator.new())
 	legend_box.add_child(_legend_row(Swatch.make_wonder(), I18n.t("wonders", lang)))
@@ -1030,8 +1181,8 @@ func _refresh_legend() -> void:
 		legend_box.add_child(_legend_row(Swatch.make_compute(), I18n.t("aiCompute", lang)))
 		var credit := Label.new()
 		credit.text = "    " + I18n.t("aiComputeCredit", lang)
-		credit.add_theme_font_size_override("font_size", 11)
-		credit.add_theme_color_override("font_color", Color("#9fb0bf"))
+		credit.add_theme_font_size_override("font_size", 13)
+		credit.add_theme_color_override("font_color", Style.MUTED)
 		legend_box.add_child(credit)
 	var yrow := HBoxContainer.new()
 	yrow.add_theme_constant_override("separation", 6)
@@ -1039,13 +1190,13 @@ func _refresh_legend() -> void:
 		yrow.add_child(Swatch.make_yield(kind))
 		var l := Label.new()
 		l.text = I18n.YIELDS[kind][lang]
-		l.add_theme_font_size_override("font_size", 12)
+		l.add_theme_font_size_override("font_size", 14)
 		yrow.add_child(l)
 	legend_box.add_child(yrow)
 	var key := Label.new()
 	key.text = I18n.t("yieldKey", lang)
-	key.add_theme_font_size_override("font_size", 11)
-	key.add_theme_color_override("font_color", Color("#9fb0bf"))
+	key.add_theme_font_size_override("font_size", 13)
+	key.add_theme_color_override("font_color", Style.MUTED)
 	legend_box.add_child(key)
 
 
@@ -1055,7 +1206,7 @@ func _legend_row(sw: Control, text: String) -> HBoxContainer:
 	row.add_child(sw)
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", 12)
+	l.add_theme_font_size_override("font_size", 14)
 	row.add_child(l)
 	return row
 
@@ -1078,6 +1229,10 @@ func _apply_url_params() -> void:
 		_set_lens(str(q["lens"]))
 	if q.has("preset"):
 		await go_preset(str(q["preset"]))
+	if q.has("compare"):
+		var ids := str(q["compare"]).split(",")
+		if ids.size() == 2:
+			show_compare(ids[0].strip_edges(), ids[1].strip_edges())
 	if q.has("select"):
 		var id := str(q["select"])
 		if cma_by_id.has(id):
@@ -1098,7 +1253,11 @@ func _expose_js_api() -> void:
 	var cb_lang := JavaScriptBridge.create_callback(func(args): set_lang(str(args[0])))
 	var cb_debug := JavaScriptBridge.create_callback(func(_args): _write_debug())
 	var cb_sources := JavaScriptBridge.create_callback(func(_args): _toggle_sources())
-	_js_callbacks = [cb_preset, cb_select, cb_lens, cb_lang, cb_debug, cb_sources]
+	var cb_compare := JavaScriptBridge.create_callback(func(args): show_compare(str(args[0]), str(args[1])) if args.size() > 1 else select({}))
+	var cb_motion := JavaScriptBridge.create_callback(func(args): set_reduced_motion(bool(args[0])) if args.size() > 0 else null)
+	_js_callbacks = [cb_preset, cb_select, cb_lens, cb_lang, cb_debug, cb_sources, cb_compare, cb_motion]
+	api.compare = cb_compare
+	api.motion = cb_motion
 	api.debug = cb_debug
 	api.sources = cb_sources
 	api.preset = cb_preset
@@ -1147,6 +1306,7 @@ func _write_debug() -> void:
 		"legend": texts.call(legend_box.get_parent()), "lensItems": items,
 		"legendOpen": legend_box.visible,
 		"sources": texts.call(sources_box) if sources_panel.visible else [],
+		"cmpSegments": [overlay.cmp_a_segments.size(), overlay.cmp_b_segments.size()],
 	}
 	JavaScriptBridge.eval("window.atlas4xDebug = %s;" % JSON.stringify(dbg))
 
@@ -1154,7 +1314,8 @@ func _write_debug() -> void:
 func _set_js_state() -> void:
 	if not OS.has_feature("web") or bundle.is_empty():
 		return
-	var st := {"ready": true, "lang": lang, "lens": lens_id, "preset": preset_id, "inset": inset != null, "selection": selection}
+	var st := {"ready": true, "lang": lang, "lens": lens_id, "preset": preset_id, "inset": inset != null, "selection": selection,
+		"compare": [compare_a, compare_b] if compare_b != "" else [], "picking": compare_pick, "reducedMotion": Style.reduced_motion, "kiosk": kiosk}
 	JavaScriptBridge.eval("window.atlas4xState = %s;" % JSON.stringify(st))
 
 
@@ -1234,7 +1395,7 @@ class Swatch extends Control:
 			var pts := PackedVector2Array([c + Vector2(0, -6), c + Vector2(6, 0), c + Vector2(0, 6), c + Vector2(-6, 0)])
 			draw_colored_polygon(pts, Lens.WONDER)
 			pts.append(pts[0])
-			draw_polyline(pts, Color("#e9c46a"), 1.2, true)
+			draw_polyline(pts, Style.GOLD, 1.2, true)
 		elif kind == "beacon":
 			AtlasOverlay.draw_beacon(self, c, 6.5)
 		elif kind == "compute":
@@ -1256,9 +1417,103 @@ class Crest extends Control:
 			pts.append(c + Vector2(cos(a), sin(a)) * 18.0)
 		draw_colored_polygon(pts, Color("#8a2f2a"))
 		pts.append(pts[0])
-		draw_polyline(pts, Color("#e9c46a"), 2.0, true)
+		draw_polyline(pts, Style.GOLD, 2.0, true)
 		var inner := PackedVector2Array()
 		for k in 6:
 			var a := deg_to_rad(30.0 + 60.0 * k)
 			inner.append(c + Vector2(cos(a), sin(a)) * 9.0)
 		draw_colored_polygon(inner, Color("#f3e6c4"))
+
+
+
+# ------------------------------------------------------------------ motion, kiosk, keys
+
+func _flag(name: String) -> bool:
+	if OS.has_feature("web"):
+		var v: Variant = JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('%s')" % name, true)
+		return v != null and str(v) in ["1", "true", "yes"]
+	return ("--" + name) in OS.get_cmdline_user_args()
+
+
+## Reduced motion: ?motion=reduced or --less-motion, else the saved choice (not in kiosk), else the
+## system's prefers-reduced-motion.
+func _initial_reduced_motion() -> bool:
+	if OS.has_feature("web"):
+		var v: Variant = JavaScriptBridge.eval("(function(){var q=new URLSearchParams(window.location.search).get('motion');if(q)return q;try{var s=localStorage.getItem('atlas-motion');if(s)return s;}catch(e){}return (window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'reduced':'full';})()", true)
+		if kiosk:
+			v = JavaScriptBridge.eval("(new URLSearchParams(window.location.search).get('motion'))||((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'reduced':'full')", true)
+		return str(v) == "reduced"
+	return "--less-motion" in OS.get_cmdline_user_args()
+
+
+func set_reduced_motion(on: bool) -> void:
+	Style.reduced_motion = on
+	_apply_motion()
+	if motion_btn != null:
+		motion_btn.set_pressed_no_signal(on)
+	if OS.has_feature("web") and not kiosk:
+		JavaScriptBridge.eval("try{localStorage.setItem('atlas-motion','%s')}catch(e){}" % ("reduced" if on else "full"))
+	_set_js_state()
+
+
+func _apply_motion() -> void:
+	var m := 0.0 if Style.reduced_motion else 1.0
+	for mat in zoom_materials:
+		if mat.shader == TERRAIN_SHADER:
+			mat.set_shader_parameter("motion", m)
+	if sea_mat != null:
+		sea_mat.set_shader_parameter("motion", m)
+	if overlay != null:
+		overlay.queue_redraw()
+
+
+func _process(delta: float) -> void:
+	if not kiosk or bundle.is_empty():
+		return
+	_idle += delta
+	if _idle >= KIOSK_IDLE_S:
+		_idle = 0.0
+		_kiosk_reset()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton or event is InputEventKey or event is InputEventScreenTouch or event is InputEventMouseMotion:
+		_idle = 0.0
+
+
+## Kiosk: back to the opening view after a quiet minute; nothing is stored.
+func _kiosk_reset() -> void:
+	var dirty := not selection.is_empty() or compare_b != "" or compare_pick or sources_panel.visible \
+			or preset_id != "national" or lens_id != "terrain" or lang != _kiosk_lang or Style.reduced_motion != _kiosk_motion
+	if not dirty:
+		return
+	sources_panel.visible = false
+	select({})
+	if lang != _kiosk_lang:
+		set_lang(_kiosk_lang)
+	if Style.reduced_motion != _kiosk_motion:
+		set_reduced_motion(_kiosk_motion)
+	_set_lens("terrain")
+	await go_preset("national")
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k == null or not k.pressed or k.keycode != KEY_ESCAPE:
+		return
+	if compare_pick:
+		compare_pick = false
+		hint_l.text = I18n.t("selectHint", lang)
+		hint_l.visible = selection.is_empty()
+		_set_js_state()
+	elif sources_panel.visible:
+		sources_panel.visible = false
+	elif compare_b != "" or not selection.is_empty():
+		select({})
+	get_viewport().set_input_as_handled()
+
+
+
+func _exit_tree() -> void:
+	# Release cached font variations before the engine shuts down (avoids leak reports at exit).
+	Style._cache.clear()

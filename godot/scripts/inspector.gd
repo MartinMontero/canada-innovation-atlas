@@ -4,9 +4,9 @@ extends RefCounted
 ## same sections, same gating (science hidden while layers.science.display is false),
 ## same N/A / Not available / ≈ rules. Adds the city's 4X yields at the top.
 
-const GOLD := Color("#e9c46a")
-const MUTED := Color("#9fb0bf")
-const INK := Color("#f6efd9")
+const GOLD := Style.GOLD
+const MUTED := Style.MUTED
+const INK := Style.TEXT
 
 static var _bundle: Dictionary = {}
 
@@ -14,7 +14,8 @@ static var _bundle: Dictionary = {}
 static func _label(text: String, size: int = 14, col: Color = INK, wrap: bool = true) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", size)
+	# Crimson Text has a small x-height: read one or two points larger than the nominal size.
+	l.add_theme_font_size_override("font_size", size + (2 if size < 18 else 0))
 	l.add_theme_color_override("font_color", col)
 	if wrap:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -26,7 +27,9 @@ static func _section(box: VBoxContainer, title: String) -> void:
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 6)
 	box.add_child(gap)
-	box.add_child(_label(title.to_upper(), 12, GOLD))
+	var t := _label(title.to_upper(), 12, GOLD)
+	t.add_theme_font_override("font", Style.display())
+	box.add_child(t)
 	var sep := HSeparator.new()
 	box.add_child(sep)
 
@@ -83,7 +86,7 @@ static func _science_notes(box: VBoxContainer, ctx: Variant, lang: String, regio
 	if float(ctx.get("government_records", 0)) > 0:
 		var txt := I18n.t("govHqRegion" if region else "govHq", lang)
 		txt = txt.replace("{n}", I18n.num(float(ctx["government_records"]), lang)).replace("{w}", I18n.num(float(ctx.get("government_own_works", 0)), lang))
-		box.add_child(_label(txt, 11, Color("#f4d58d")))
+		box.add_child(_label(txt, 11, Style.NOTE))
 	var cov: Variant = ctx.get("coverage_pct")
 	if I18n.is_number(cov) and float(cov) < 100.0:
 		var t2 := I18n.t("coverage", lang)
@@ -148,7 +151,7 @@ static func _provenance_block(inp: Dictionary, lang: String) -> VBoxContainer:
 		link.uri = str(inp["source_url"])
 		link.tooltip_text = str(inp["source_url"])
 		link.add_theme_font_size_override("font_size", 11)
-		link.add_theme_color_override("font_color", Color("#8ecae6"))
+		link.add_theme_color_override("font_color", Style.GOLD)
 		v.add_child(link)
 	return v
 
@@ -197,7 +200,7 @@ static func _peers(box: VBoxContainer, cma: Dictionary, layers: Dictionary, lang
 
 
 static func _pending(box: VBoxContainer, layer: String, layers: Dictionary, lang: String) -> void:
-	var l := _label(I18n.t("pending", lang) + ". " + I18n.layer_reason(layers, layer, lang), 12, Color("#f4d58d"))
+	var l := _label(I18n.t("pending", lang) + ". " + I18n.layer_reason(layers, layer, lang), 12, Style.NOTE)
 	box.add_child(l)
 
 
@@ -225,7 +228,7 @@ static func _yields(box: VBoxContainer, city: Dictionary, layers: Dictionary, la
 		row.add_child(val)
 		box.add_child(row)
 		if yv["state"] == "pending":
-			box.add_child(_label(yv["long"], 11, Color("#f4d58d")))
+			box.add_child(_label(yv["long"], 11, Style.NOTE))
 
 
 static func _chain(box: VBoxContainer, s: Variant, layers: Dictionary, lang: String) -> void:
@@ -252,7 +255,7 @@ static func _chain(box: VBoxContainer, s: Variant, layers: Dictionary, lang: Str
 		var shown_val: bool = not hidden and I18n.is_number(sc)
 		bar.value = float(sc) if shown_val else 0.0
 		var fill := StyleBoxFlat.new()
-		fill.bg_color = Color("#4aa3df") if not (shown_val and float(sc) > 60.0) else Color("#e9c46a")
+		fill.bg_color = Style.MUTED if not (shown_val and float(sc) > 60.0) else Style.GOLD
 		fill.set_corner_radius_all(3)
 		bar.add_theme_stylebox_override("fill", fill)
 		row.add_child(bar)
@@ -301,6 +304,10 @@ static func build(box: VBoxContainer, main: Node, sel: Dictionary) -> void:
 			provs.append(I18n.province_name(main.pr_by_id.get(p), lang))
 		box.add_child(_label(str(c["name"]), 22, GOLD))
 		box.add_child(_label(I18n.t("cma" if c.get("cmatype") == "B" else "ca", lang) + " · " + " / ".join(provs), 12, MUTED))
+		var cmp := Button.new()
+		cmp.text = I18n.t("compareWith", lang)
+		cmp.pressed.connect(func(): main.begin_compare_pick(id))
+		box.add_child(cmp)
 		var city: Variant = main.city_by_id.get(id)
 		if city != null:
 			_yields(box, city, layers, lang)
@@ -308,7 +315,7 @@ static func build(box: VBoxContainer, main: Node, sel: Dictionary) -> void:
 		for k in ["population", "gdp_musd", "gdp_per_capita"]:
 			_metric_row(box, k, m.get(k), lang)
 		if m.get("gdp_boundary_flag", {}).get("value") == true:
-			box.add_child(_label(I18n.t("boundaryFlag", lang), 11, Color("#f4d58d")))
+			box.add_child(_label(I18n.t("boundaryFlag", lang), 11, Style.NOTE))
 		_section(box, I18n.t("business", lang))
 		for k in ["business_locations_per_1k", "ki_business_locations_per_1k"]:
 			_metric_row(box, k, m.get(k), lang)
@@ -388,7 +395,7 @@ class WonderIcon extends Control:
 		var pts := PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)])
 		draw_colored_polygon(pts, Lens.WONDER)
 		pts.append(pts[0])
-		draw_polyline(pts, Color("#e9c46a"), 1.2, true)
+		draw_polyline(pts, Style.GOLD, 1.2, true)
 
 
 class BeaconIcon extends Control:
@@ -425,8 +432,73 @@ class PeerBar extends Control:
 		var hi := maxf(value, median) * 1.25
 		if hi <= 0.0:
 			return
-		draw_line(Vector2(0, y), Vector2(w, y), Color(0.3, 0.36, 0.42), 4.0)
+		draw_line(Vector2(0, y), Vector2(w, y), Style.HAIR, 4.0)
 		var mx := w * median / hi
-		draw_line(Vector2(mx, y - 6), Vector2(mx, y + 6), Color("#9fb0bf"), 2.0)
+		draw_line(Vector2(mx, y - 6), Vector2(mx, y + 6), Style.MUTED, 2.0)
 		var vx := w * value / hi
-		draw_circle(Vector2(vx, y), 5.0, Color("#e9c46a") if value >= median else Color("#4aa3df"))
+		draw_circle(Vector2(vx, y), 5.0, Style.GOLD if value >= median else Style.SPLIT_A)
+
+
+## Two places side by side with a verdict per figure (scripts/compare.gd).
+static func build_compare(box: VBoxContainer, main: Node, a_id: String, b_id: String) -> void:
+	for ch in box.get_children():
+		ch.queue_free()
+	var lang: String = main.lang
+	_bundle = main.bundle
+	var a: Dictionary = main.cma_by_id[a_id]
+	var b: Dictionary = main.cma_by_id[b_id]
+	var title := _label(I18n.t("compareTitle", lang).to_upper(), 20, GOLD)
+	title.add_theme_font_override("font", Style.display(700))
+	box.add_child(title)
+	for pair in [[a, Style.SPLIT_A], [b, Style.SPLIT_B]]:
+		var r: Dictionary = pair[0]
+		var provs := []
+		for p in r.get("pruids", []):
+			provs.append(I18n.province_name(main.pr_by_id.get(p), lang))
+		var nm := _label(str(r["name"]), 18, pair[1])
+		nm.add_theme_font_override("font", Style.display())
+		box.add_child(nm)
+		box.add_child(_label(I18n.t("cma" if r.get("cmatype") == "B" else "ca", lang) + " · " + " / ".join(provs), 12, MUTED))
+	var rs := Compare.rows(_bundle, a, b)
+	var v := Compare.verdict(rs)
+	var vl := _label(I18n.t("verdict_" + v, lang), 14, {"ok": Style.SPLIT_A, "care": Style.NOTE, "cannot": MUTED}[v])
+	vl.add_theme_font_override("font", Style.reading(600))
+	box.add_child(vl)
+	box.add_child(_label(I18n.t("compareIntro", lang), 12, MUTED))
+	for r in rs:
+		var metric: String = r["metric"]
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(0, 4)
+		box.add_child(gap)
+		box.add_child(HSeparator.new())
+		var head := HBoxContainer.new()
+		var ml := _label(I18n.pick(I18n.METRIC_LABELS, metric, lang), 13, MUTED)
+		head.add_child(ml)
+		var chip := _label(I18n.t("state_" + r["state"], lang), 12, {"ok": Style.SPLIT_A, "care": Style.NOTE, "cannot": MUTED}[r["state"]], false)
+		chip.size_flags_horizontal = Control.SIZE_SHRINK_END
+		head.add_child(chip)
+		box.add_child(head)
+		var vals := HBoxContainer.new()
+		for side in [["a", Style.SPLIT_A], ["b", Style.SPLIT_B]]:
+			var m: Variant = r[side[0]]
+			var txt := I18n.format_metric(metric, m, lang)
+			if typeof(m) == TYPE_DICTIONARY and m.get("year") != null and m.get("status") != "blocked":
+				txt += "  (" + I18n.period(m["year"], lang) + ")"
+			var l := _label(txt, 15, side[1])
+			l.add_theme_font_override("font", Style.reading(600))
+			vals.add_child(l)
+		box.add_child(vals)
+		for reason in r["reasons"]:
+			var t := I18n.t(reason[0], lang)
+			if reason[0] == "reasonMissing":
+				t = t.replace("{x}", reason[1])
+			elif reason[0] == "reasonYears":
+				t = t.replace("{a}", I18n.period(reason[1], lang)).replace("{b}", I18n.period(reason[2], lang))
+			box.add_child(_label("· " + t, 11, Style.NOTE))
+	var end := Button.new()
+	end.text = I18n.t("endCompare", lang)
+	end.pressed.connect(func(): main.select({}))
+	var gap2 := Control.new()
+	gap2.custom_minimum_size = Vector2(0, 8)
+	box.add_child(gap2)
+	box.add_child(end)

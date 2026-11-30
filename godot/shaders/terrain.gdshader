@@ -8,6 +8,7 @@ uniform float zoom = 1.0;          // screen pixels per world unit
 uniform float hex_radius = 11.547; // corner radius, world units
 uniform float detail = 1.0;        // 1 = terrain glyphs, 0 = flat tiles
 uniform float grid_lines = 1.0;
+uniform float motion = 1.0;       // 0 under "less motion": water stops rippling
 
 varying vec2 hex_center;
 
@@ -106,7 +107,8 @@ vec4 glyph(int biome, vec2 p, vec2 s, vec3 base, float aa) {
 		col = mix(base * 0.62, vec3(0.98, 0.86, 0.55), step(0.78, h));
 		a = block * step(0.25, h) * 0.9;
 	} else if (biome == 7) { // water: ripples
-		float wv = sin((p.x + s.x) * 9.0 + sin(p.y * 6.0 + TIME * 0.8) * 1.4 + TIME * 0.6);
+		float tm = TIME * motion;
+		float wv = sin((p.x + s.x) * 9.0 + sin(p.y * 6.0 + tm * 0.8) * 1.4 + tm * 0.6);
 		float ripple = smoothstep(0.82, 0.97, wv) * smoothstep(0.75, 0.2, length(p));
 		col = vec3(0.88, 0.94, 0.98);
 		a = ripple * 0.55;
