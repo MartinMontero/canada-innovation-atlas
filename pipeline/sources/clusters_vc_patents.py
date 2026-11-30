@@ -108,6 +108,40 @@ def fetch_ised():
     return snippets
 
 
+CLUSTER_PAGES = {
+    "DIGITAL": "https://ised-isde.canada.ca/site/global-innovation-clusters/en/canadas-digital-technology-cluster",
+    "Protein Industries Canada": "https://ised-isde.canada.ca/site/global-innovation-clusters/en/canadas-protein-industries-cluster",
+    "NGen": "https://ised-isde.canada.ca/site/global-innovation-clusters/en/canadas-advanced-manufacturing-cluster",
+    "Scale AI": "https://ised-isde.canada.ca/site/global-innovation-clusters/en/canadas-ai-powered-supply-chains-cluster-scale-ai",
+    "Ocean Supercluster": "https://ised-isde.canada.ca/site/global-innovation-clusters/en/canadas-ocean-cluster",
+}
+LOCATION_CUES = re.compile(r"[^.]{0,200}\b(headquarter\w*|based in|located in|head office|offices? in)\b[^.]{0,200}\.", re.I)
+
+
+def fetch_cluster_pages():
+    """ISED page per cluster; keep every sentence that states where the cluster is based."""
+    out = {}
+    for name, url in CLUSTER_PAGES.items():
+        slug = url.rsplit("/", 1)[-1]
+        path = download(url, f"ised/{slug}.html", worker=WORKER, source="ISED", table_id=f"GIC {name}",
+                        data_year=None, notes="cluster detail page (hub location)")
+        if not path:
+            continue
+        text = page_text(path)
+        out[name] = {"source_url": url, "local_path": f"data/raw/ised/{slug}.html",
+                     "location_sentences": [m.group(0).strip() for m in LOCATION_CUES.finditer(text)][:6]}
+    rel = "ised/cluster_locations.extract.json"
+    with open(os.path.join(RAW, rel), "w", encoding="utf-8") as fh:
+        json.dump({"extracted_at": now_iso(), "clusters": out}, fh, indent=2, ensure_ascii=False)
+    record({"local_path": "data/raw/" + rel, "source": "ISED (extracted)", "source_url": ISED_GIC_URL,
+            "table_id": "GIC hub locations", "data_year": None, "fetched_at": now_iso(), "http_status": 200,
+            "sha256": None, "bytes": None, "is_estimated": False, "worker": WORKER,
+            "notes": "location sentences extracted from each cluster page; re-extract from the saved HTML to audit"})
+    for name, v in out.items():
+        print(f"  {name}: {v['location_sentences'][:2]}")
+    return out
+
+
 def probe_patents():
     for label, url in PATENT_PROBES:
         try:

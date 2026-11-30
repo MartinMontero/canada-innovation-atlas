@@ -298,8 +298,10 @@ def test_openalex_counts_cover_every_threshold_institution():
 def test_cma_distinct_works_layer():
     """Finding F1/F2: CMA science counts are distinct works, umbrella records excluded."""
     d = json.load(open(raw("openalex/cma_distinct_works_2021_2025.json"), encoding="utf-8"))
-    umb = set(d["umbrellas_excluded"])
-    names = {v["display_name"] for v in d["umbrellas_excluded"].values()}
+    # Excluded = non-government umbrellas + government bodies (uniform rule, finding N1).
+    excluded = {**d["umbrellas_excluded"], **d.get("government_excluded", {})}
+    umb = set(excluded)
+    names = {v["display_name"] for v in excluded.values()}
     for must in ("Université du Québec", "Gouvernement du Québec"):
         assert must in names, f"umbrella not excluded: {must}"
     # Every CMA/CA with a geocoded, non-umbrella institution must have a row (a deleted row fails).

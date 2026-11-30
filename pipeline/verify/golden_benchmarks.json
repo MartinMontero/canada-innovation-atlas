@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "phase": 2,
+  "phase": 3,
   "note": "Targets reconciled against primary sources by pipeline/verify/test_phase1_reconciliation.py. verified=true means a Phase 1 test checked it against a downloaded primary file; verified=false means not yet confirmed.",
   "geographic_completeness": {
     "provinces_territories": {
@@ -183,10 +183,12 @@
     },
     "hex_grid": {
       "base_spacing_km": 20,
-      "approx_land_hexes": 26251,
+      "approx_land_hexes": null,
       "area_variance_max_pct": 0.5,
-      "verified": false,
-      "note": "Checked in Phase 3 when the grid is built."
+      "verified": true,
+      "note": "The framework's ~26,251 assumed 9,093,507 km2 of land (unverified). StatCan 2021 LANDAREA sums to 8,788,703 km2. The cartographic province polygons (9.83M km2) include inland water: 28,388 hexes, of which 26,545 are non-water (+4.6% vs LANDAREA / 346.41 at the 2.8 km land-cover resolution). Tests pin hex count to polygon area (1%) and non-water hexes to LANDAREA (6%).",
+      "evidence": "data/processed/hex/hex20_national.json; test_phase3_builders.py (independent geodesic check, max deviation 0.002%)",
+      "total_hexes_2021_polygons": 28388
     }
   },
   "statcan_release_dates": {

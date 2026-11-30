@@ -17,7 +17,10 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 | AI compute / talent sources (Atlas of AI) | **Open** | Business AI-use tables found (33-10-1167-01, 33-10-1207-01); compute and talent still to identify |
 | Transient WDS 502s | Retry | Re-run Worker B; downloads are idempotent |
 | ArcGIS emits some multi-shell areas as one Polygon (e.g. FSA B2G) | **Resolved by repair** | Raw geometry reads the extra shells as holes; `data/processed/boundaries/` rebuilds them. Never use raw boundaries for point-in-polygon. |
-| Phase 2 open MAJORs N1, N2, F10, F5 | **Open: Phase 3 entry conditions** | See docs/SPEC.md §5.8 and qa/VERIFICATION_REPORT.md §10 |
+| Phase 2 open MAJORs N1, N2, F10, F5 | **N1, N2 implemented (pending re-audit); F10, F5 open** | See docs/SPEC.md §5.8 and qa/VERIFICATION_REPORT.md §10 |
+| B6: Cluster Beacon hub locations | **Blocked** | The five ISED cluster pages name no location; no primary source yet. Beacons are emitted as blocked, and no city is hand-entered. |
+| GDP by CMA on older boundary vintages | **Flagged** | 36-10-0468-01 uses 2011/2016-vintage DGUIDs for 34 CMAs; 13 CMAs flagged (`gdp_boundary_flag`) where 2016→2021 boundary revision moved 2022 population by > 2%. |
+| Land/region polygon disagreement at borders | **Resolved in builder** | 13 hexes at 60°N had an NT census division inside an AB/BC province polygon; ER/CD are now re-picked within the hex's province. |
 
 ## Log
 

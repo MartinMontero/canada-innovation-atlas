@@ -1,0 +1,2774 @@
+{
+ "rules": {
+  "strong": 60,
+  "break_drop": 20,
+  "break_from": 50,
+  "disconnect": 25,
+  "ip_leakage": [
+   60,
+   40
+  ],
+  "small_base": 40
+ },
+ "indicators_ranked": {
+  "science_top10_share_pct": 41,
+  "high_growth_density": 0,
+  "science_works_per_100k": 41,
+  "vc_per_capita": 0,
+  "ip_retention_pct": 0,
+  "tricouncil_grants_per_capita": 0,
+  "patents_per_100k": 0,
+  "ki_business_locations_per_1k": 41,
+  "bigs_beneficiaries_per_1k": 0,
+  "federal_reach": 0
+ },
+ "regions": [
+  {
+   "id": "001",
+   "name": "St. John's",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 79.27,
+     "indicators": {
+      "science_works_per_100k": 81.71,
+      "science_top10_share_pct": 76.83
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 62.2,
+     "indicators": {
+      "ki_business_locations_per_1k": 62.2
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 70.73,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "205",
+   "name": "Halifax",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 69.52,
+     "indicators": {
+      "science_works_per_100k": 79.27,
+      "science_top10_share_pct": 59.76
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 59.76,
+     "indicators": {
+      "ki_business_locations_per_1k": 59.76
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 64.64,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "305",
+   "name": "Moncton",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 21.95,
+     "indicators": {
+      "science_works_per_100k": 30.49,
+      "science_top10_share_pct": 13.41
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 35.37,
+     "indicators": {
+      "ki_business_locations_per_1k": 35.37
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 28.66,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "310",
+   "name": "Saint John",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 10.97,
+     "indicators": {
+      "science_works_per_100k": 18.29,
+      "science_top10_share_pct": 3.66
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 40.24,
+     "indicators": {
+      "ki_business_locations_per_1k": 40.24
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 25.61,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "320",
+   "name": "Fredericton",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 63.41,
+     "indicators": {
+      "science_works_per_100k": 89.02,
+      "science_top10_share_pct": 37.8
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 64.63,
+     "indicators": {
+      "ki_business_locations_per_1k": 64.63
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 64.02,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "408",
+   "name": "Saguenay",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 23.17,
+     "indicators": {
+      "science_works_per_100k": 35.37,
+      "science_top10_share_pct": 10.98
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 6.1,
+     "indicators": {
+      "ki_business_locations_per_1k": 6.1
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 14.64,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "421",
+   "name": "Québec",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 45.12,
+     "indicators": {
+      "science_works_per_100k": 74.39,
+      "science_top10_share_pct": 15.85
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 69.51,
+     "indicators": {
+      "ki_business_locations_per_1k": 69.51
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 57.31,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "433",
+   "name": "Sherbrooke",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 51.22,
+     "indicators": {
+      "science_works_per_100k": 93.9,
+      "science_top10_share_pct": 8.54
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 45.12,
+     "indicators": {
+      "ki_business_locations_per_1k": 45.12
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 48.17,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "442",
+   "name": "Trois-Rivières",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 41.47,
+     "indicators": {
+      "science_works_per_100k": 57.32,
+      "science_top10_share_pct": 25.61
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 15.85,
+     "indicators": {
+      "ki_business_locations_per_1k": 15.85
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 28.66,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "447",
+   "name": "Drummondville",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 50.0,
+     "indicators": {
+      "science_works_per_100k": 1.22,
+      "science_top10_share_pct": 98.78
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 8.54,
+     "indicators": {
+      "ki_business_locations_per_1k": 8.54
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 29.27,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "462",
+   "name": "Montréal",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 57.32,
+     "indicators": {
+      "science_works_per_100k": 59.76,
+      "science_top10_share_pct": 54.88
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 86.59,
+     "indicators": {
+      "ki_business_locations_per_1k": 86.59
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 71.95,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "505",
+   "name": "Ottawa - Gatineau",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 58.53,
+     "indicators": {
+      "science_works_per_100k": 71.95,
+      "science_top10_share_pct": 45.12
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 84.15,
+     "indicators": {
+      "ki_business_locations_per_1k": 84.15
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 71.34,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "521",
+   "name": "Kingston",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 65.86,
+     "indicators": {
+      "science_works_per_100k": 98.78,
+      "science_top10_share_pct": 32.93
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 28.05,
+     "indicators": {
+      "ki_business_locations_per_1k": 28.05
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 46.95,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "522",
+   "name": "Belleville - Quinte West",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 2.44,
+     "indicators": {
+      "science_works_per_100k": 3.66,
+      "science_top10_share_pct": 1.22
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 1.22,
+     "indicators": {
+      "ki_business_locations_per_1k": 1.22
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 1.83,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "529",
+   "name": "Peterborough",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 39.02,
+     "indicators": {
+      "science_works_per_100k": 42.68,
+      "science_top10_share_pct": 35.37
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 20.73,
+     "indicators": {
+      "ki_business_locations_per_1k": 20.73
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 29.88,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "532",
+   "name": "Oshawa",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 32.92,
+     "indicators": {
+      "science_works_per_100k": 25.61,
+      "science_top10_share_pct": 40.24
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 74.39,
+     "indicators": {
+      "ki_business_locations_per_1k": 74.39
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 53.66,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "535",
+   "name": "Toronto",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 48.78,
+     "indicators": {
+      "science_works_per_100k": 45.12,
+      "science_top10_share_pct": 52.44
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 98.78,
+     "indicators": {
+      "ki_business_locations_per_1k": 98.78
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 73.78,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "537",
+   "name": "Hamilton",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 69.52,
+     "indicators": {
+      "science_works_per_100k": 76.83,
+      "science_top10_share_pct": 62.2
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 79.27,
+     "indicators": {
+      "ki_business_locations_per_1k": 79.27
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 74.39,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "539",
+   "name": "St. Catharines - Niagara",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 51.22,
+     "indicators": {
+      "science_works_per_100k": 28.05,
+      "science_top10_share_pct": 74.39
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 18.29,
+     "indicators": {
+      "ki_business_locations_per_1k": 18.29
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 34.75,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "541",
+   "name": "Kitchener - Cambridge - Waterloo",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 86.59,
+     "indicators": {
+      "science_works_per_100k": 86.59,
+      "science_top10_share_pct": 86.59
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 71.95,
+     "indicators": {
+      "ki_business_locations_per_1k": 71.95
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 79.27,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "543",
+   "name": "Brantford",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 45.12,
+     "indicators": {
+      "science_works_per_100k": 6.1,
+      "science_top10_share_pct": 84.15
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 10.98,
+     "indicators": {
+      "ki_business_locations_per_1k": 10.98
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 28.05,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "550",
+   "name": "Guelph",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 82.93,
+     "indicators": {
+      "science_works_per_100k": 96.34,
+      "science_top10_share_pct": 69.51
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 76.83,
+     "indicators": {
+      "ki_business_locations_per_1k": 76.83
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 79.88,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "555",
+   "name": "London",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 79.26,
+     "indicators": {
+      "science_works_per_100k": 91.46,
+      "science_top10_share_pct": 67.07
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 30.49,
+     "indicators": {
+      "ki_business_locations_per_1k": 30.49
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 54.88,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "559",
+   "name": "Windsor",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 26.83,
+     "indicators": {
+      "science_works_per_100k": 32.93,
+      "science_top10_share_pct": 20.73
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 13.41,
+     "indicators": {
+      "ki_business_locations_per_1k": 13.41
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 20.12,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "568",
+   "name": "Barrie",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 13.41,
+     "indicators": {
+      "science_works_per_100k": 8.54,
+      "science_top10_share_pct": 18.29
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 50.0,
+     "indicators": {
+      "ki_business_locations_per_1k": 50.0
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 31.7,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "580",
+   "name": "Greater Sudbury",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 23.17,
+     "indicators": {
+      "science_works_per_100k": 40.24,
+      "science_top10_share_pct": 6.1
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 3.66,
+     "indicators": {
+      "ki_business_locations_per_1k": 3.66
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 13.42,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "595",
+   "name": "Thunder Bay",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 43.9,
+     "indicators": {
+      "science_works_per_100k": 64.63,
+      "science_top10_share_pct": 23.17
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 32.93,
+     "indicators": {
+      "ki_business_locations_per_1k": 32.93
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 38.41,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "602",
+   "name": "Winnipeg",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 50.0,
+     "indicators": {
+      "science_works_per_100k": 50.0,
+      "science_top10_share_pct": 50.0
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 25.61,
+     "indicators": {
+      "ki_business_locations_per_1k": 25.61
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 37.8,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "705",
+   "name": "Regina",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 47.56,
+     "indicators": {
+      "science_works_per_100k": 37.8,
+      "science_top10_share_pct": 57.32
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 47.56,
+     "indicators": {
+      "ki_business_locations_per_1k": 47.56
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 47.56,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "725",
+   "name": "Saskatoon",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 63.42,
+     "indicators": {
+      "science_works_per_100k": 84.15,
+      "science_top10_share_pct": 42.68
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 42.68,
+     "indicators": {
+      "ki_business_locations_per_1k": 42.68
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 53.05,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "810",
+   "name": "Lethbridge",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 39.02,
+     "indicators": {
+      "science_works_per_100k": 47.56,
+      "science_top10_share_pct": 30.49
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 52.44,
+     "indicators": {
+      "ki_business_locations_per_1k": 52.44
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 45.73,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "825",
+   "name": "Calgary",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 63.42,
+     "indicators": {
+      "science_works_per_100k": 54.88,
+      "science_top10_share_pct": 71.95
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 96.34,
+     "indicators": {
+      "ki_business_locations_per_1k": 96.34
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 79.88,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "830",
+   "name": "Red Deer",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 29.27,
+     "indicators": {
+      "science_works_per_100k": 10.98,
+      "science_top10_share_pct": 47.56
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 57.32,
+     "indicators": {
+      "ki_business_locations_per_1k": 57.32
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 43.3,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "835",
+   "name": "Edmonton",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 65.85,
+     "indicators": {
+      "science_works_per_100k": 67.07,
+      "science_top10_share_pct": 64.63
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 81.71,
+     "indicators": {
+      "ki_business_locations_per_1k": 81.71
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 73.78,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "915",
+   "name": "Kelowna",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 70.73,
+     "indicators": {
+      "science_works_per_100k": 52.44,
+      "science_top10_share_pct": 89.02
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 89.02,
+     "indicators": {
+      "ki_business_locations_per_1k": 89.02
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 79.88,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "925",
+   "name": "Kamloops",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 25.61,
+     "indicators": {
+      "science_works_per_100k": 23.17,
+      "science_top10_share_pct": 28.05
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 54.88,
+     "indicators": {
+      "ki_business_locations_per_1k": 54.88
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 40.25,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "930",
+   "name": "Chilliwack",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 46.34,
+     "indicators": {
+      "science_works_per_100k": 13.41,
+      "science_top10_share_pct": 79.27
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 23.17,
+     "indicators": {
+      "ki_business_locations_per_1k": 23.17
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 34.76,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "932",
+   "name": "Abbotsford - Mission",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 54.88,
+     "indicators": {
+      "science_works_per_100k": 15.85,
+      "science_top10_share_pct": 93.9
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 37.8,
+     "indicators": {
+      "ki_business_locations_per_1k": 37.8
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": false
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 46.34,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "933",
+   "name": "Vancouver",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 71.95,
+     "indicators": {
+      "science_works_per_100k": 62.2,
+      "science_top10_share_pct": 81.71
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 93.9,
+     "indicators": {
+      "ki_business_locations_per_1k": 93.9
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 82.93,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "935",
+   "name": "Victoria",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 82.93,
+     "indicators": {
+      "science_works_per_100k": 69.51,
+      "science_top10_share_pct": 96.34
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": true
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 91.46,
+     "indicators": {
+      "ki_business_locations_per_1k": 91.46
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 87.19,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  },
+  {
+   "id": "938",
+   "name": "Nanaimo",
+   "level": "cma",
+   "stages": {
+    "science": {
+     "score": 56.09,
+     "indicators": {
+      "science_works_per_100k": 20.73,
+      "science_top10_share_pct": 91.46
+     },
+     "missing": {
+      "tricouncil_grants_per_capita": "not built"
+     },
+     "strong": false
+    },
+    "patents": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "patents_per_100k": "blocked"
+     },
+     "strong": false
+    },
+    "startups": {
+     "score": 67.07,
+     "indicators": {
+      "ki_business_locations_per_1k": 67.07
+     },
+     "missing": {
+      "bigs_beneficiaries_per_1k": "not built"
+     },
+     "strong": true
+    },
+    "scaleup": {
+     "score": null,
+     "indicators": {},
+     "missing": {
+      "vc_per_capita": "blocked",
+      "high_growth_density": "not built"
+     },
+     "strong": false
+    }
+   },
+   "track1": {
+    "breaks": [],
+    "ip_leakage_warning": false,
+    "outcome": {
+     "label": "not computable",
+     "missing_stages": [
+      "patents",
+      "scaleup"
+     ]
+    }
+   },
+   "track2": {
+    "base": 61.58,
+    "base_partial": true,
+    "reach": null,
+    "category": {
+     "label": "not computable",
+     "missing": [
+      "reach"
+     ]
+    }
+   }
+  }
+ ]
+}

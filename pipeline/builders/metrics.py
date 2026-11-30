@@ -1,0 +1,347 @@
+"""Phase 3: region metrics for CMAs/CAs, economic regions and provinces/territories.
+
+Reads only data/raw/ and data/processed/ (no network). Every metric is a record:
+    {"value", "status", "year", "source", "is_estimated", "note"}
+status is one of:
+    ok         measured from a primary table/file
+    estimated  imputed (is_estimated=true; the UI prefixes the value with ≈)
+    na         not published for this geography (e.g. CA GDP before imputation)
+    blocked    source not available yet (data/ISSUES.md), never shown as 0
+
+Rulings applied (docs/SPEC.md §5.7/§5.8): distinct works only (F1/F2), names by
+DGUID (N4), mean 2021-25 population for 5-year flows (N6), same-year
+population for GDP per capita (F12), business counts are locations at CMA
+level only (F11), patents/IP retention and CMA-level VC are BLOCKED.
+
+Usage:  .venv\\Scripts\\python -m pipeline.builders.metrics
+"""
+import csv
+import io
+import json
+import os
+import re
+import sys
+import zipfile
+from collections import defaultdict
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+RAW = os.path.join(ROOT, "data", "raw")
+OUT = os.path.join(ROOT, "data", "processed", "metrics")
+
+PROVINCE_CODES = {"10": "Newfoundland and Labrador", "11": "Prince Edward Island", "12": "Nova Scotia",
+                  "13": "New Brunswick", "24": "Quebec", "35": "Ontario", "46": "Manitoba", "47": "Saskatchewan",
+                  "48": "Alberta", "59": "British Columbia", "60": "Yukon", "61": "Northwest Territories",
+                  "62": "Nunavut"}
+BOUNDARY_CHANGE_FLAG_PCT = 2.0
+
+
+def m(value, status="ok", year=None, source=None, is_estimated=False, note=None):
+    if value is not None and isinstance(value, float) and value != value:  # NaN guard
+        raise ValueError(f"NaN metric from {source}")
+    if status in ("ok", "estimated") and value is None:
+        raise ValueError(f"status {status!r} with no value ({source}, {note})")
+    return {"value": value, "status": status, "year": year, "source": source,
+            "is_estimated": is_estimated, "note": note}
+
+
+def na(source=None, note=None, year=None):
+    return m(None, "na", year, source, False, note)
+
+
+def blocked(note):
+    return m(None, "blocked", None, None, False, note)
+
+
+def rows(pid8, keep):
+    z = zipfile.ZipFile(os.path.join(RAW, "statcan", f"{pid8}-eng.zip"))
+    name = [n for n in z.namelist() if not n.endswith("MetaData.csv")][0]
+    for r in csv.DictReader(io.TextIOWrapper(z.open(name), encoding="utf-8-sig")):
+        if keep(r):
+            yield r
+
+
+def num(r):
+    return float(r["VALUE"]) if r["VALUE"] not in ("", None) else None
+
+
+def strip_geo(geo):
+    """'Toronto (CMA), Ontario' -> 'Toronto'; 'Ottawa - Gatineau (CMA), Ontario part, Ontario' -> 'Ottawa - Gatineau'."""
+    return re.sub(r"\s*\((CMA|CA)\).*$", "", geo).strip()
+
+
+# ---------------------------------------------------------------- population
+
+def population():
+    """CMA/CA population (2021 boundaries), whole units and provincial parts, by year."""
+    whole, parts, names = defaultdict(dict), defaultdict(dict), {}
+    for r in rows("17100148", lambda r: r["Gender"] == "Total - gender" and r["Age group"] == "All ages"):
+        t, uid, v = r["DGUID"][4:9], r["DGUID"][-3:], num(r)
+        if t in ("S0503", "S0504"):
+            whole[uid][r["REF_DATE"]] = v
+            names[uid] = {"name": strip_geo(r["GEO"]), "type": "B" if t == "S0503" else "CA", "dguid": r["DGUID"]}
+        elif t in ("S0505", "S0506"):  # provincial parts of cross-border CMA/CAs; GEO ends with the province
+            parts[(uid, r["GEO"])][r["REF_DATE"]] = v
+    return whole, parts, names
+
+
+def population_2016_boundaries():
+    out = {}
+    for r in rows("17100135", lambda r: r["REF_DATE"] == "2022" and r["Sex"] == "Both sexes" and r["Age group"] == "All ages"):
+        if r["DGUID"][4:9] == "S0503":
+            out[r["DGUID"][-3:]] = num(r)
+    return out
+
+
+def er_population():
+    out, names = defaultdict(dict), {}
+    for r in rows("17100150", lambda r: r["Gender"] == "Total - gender" and r["Age group"] == "All ages"):
+        if r["DGUID"][4:9] == "S0500":
+            uid = r["DGUID"][-4:]
+            out[uid][r["REF_DATE"]] = num(r)
+            names[uid] = r["GEO"].rsplit(",", 1)[0].strip()
+    return out, names
+
+
+def province_population():
+    out = defaultdict(dict)
+    for r in rows("17100005", lambda r: r["Gender"] == "Total - gender" and r["Age group"] == "All ages"):
+        if r["DGUID"][4:9] == "A0002":
+            out[r["DGUID"][-2:]][r["REF_DATE"]] = num(r)
+    return out
+
+
+def mean_pop(series, y0=2021, y1=2025):
+    vals = [series.get(str(y)) for y in range(y0, y1 + 1)]
+    return sum(vals) / len(vals) if all(v is not None for v in vals) else None
+
+
+# ---------------------------------------------------------------- GDP
+
+def gdp_2022():
+    """36-10-0468-01 (millions of dollars, basic prices). CMA rows, non-CMA rows, provincial rows."""
+    cma, cma_vintage, noncma, prov = {}, {}, {}, {}
+    for r in rows("36100468", lambda r: r["REF_DATE"] == "2022"):
+        t = r["DGUID"][4:9]
+        if t == "S0503":
+            cma[r["DGUID"][-3:]] = num(r)
+            cma_vintage[r["DGUID"][-3:]] = r["DGUID"][:4]
+        elif t == "S0505":
+            # Cross-border CMA (Ottawa - Gatineau) is published only as provincial parts: sum them.
+            uid = r["DGUID"][-3:]
+            cma[uid] = (cma.get(uid) or 0) + num(r)
+            cma_vintage[uid] = r["DGUID"][:4]
+        elif r["GEO"].startswith("Non-census metropolitan areas, "):
+            noncma[r["GEO"].split(", ", 1)[1]] = num(r)
+        elif r["GEO"] in PROVINCE_CODES.values():
+            prov[r["GEO"]] = num(r)
+    # Provinces/territories with no CMA (PEI, YT, NT, NU) carry only a total: that total IS the non-CMA residual.
+    for pname, v in prov.items():
+        noncma.setdefault(pname, v)
+    return cma, cma_vintage, noncma, prov
+
+
+# ---------------------------------------------------------------- business
+
+def business_locations():
+    """33-10-1176-01, June 2026: employer business LOCATIONS (finding F11), CMA level only."""
+    tot, ki = {}, defaultdict(float)
+    ki_codes = ("Information and cultural industries [51]", "Professional, scientific and technical services [54]")
+    for r in rows("33101176", lambda r: r["DGUID"][4:9] == "S0503" and r["Employment size"] == "Total, with employees"):
+        n, uid = r["North American Industry Classification System (NAICS)"], r["DGUID"][-3:]
+        if n == "Total, all industries [1]":
+            tot[uid] = num(r)
+        elif n in ki_codes and num(r) is not None:
+            ki[uid] += num(r)
+    return tot, dict(ki)
+
+
+# ---------------------------------------------------------------- science
+
+def science(level):
+    fn = "cma_distinct_works_2021_2025.json" if level == "cma" else "er_distinct_works_2021_2025.json"
+    d = json.load(open(os.path.join(RAW, "openalex", fn), encoding="utf-8"))
+    key, coll = ("cmauid", "cmas") if level == "cma" else ("eruid", "ers")
+    return {r[key]: r for r in d[coll]}, d
+
+
+def science_metrics(sci_row, pop_mean, source):
+    if sci_row is None:
+        # N3: no geocoded research institution here: not 0, not a percentile.
+        note = "no research institutions located here (OpenAlex geocodes)"
+        return {"science_works_per_100k": na(source, note, "2021-2025"),
+                "science_top10_share_pct": na(source, note, "2021-2025")}
+    w, t = sci_row["distinct_works_2021_2025"], sci_row["distinct_top10pct_works_2021_2025"]
+    cov = sci_row.get("coverage_pct")
+    note = f"distinct works; top {sci_row['institutions_queried']} of {sci_row['institutions']} institutions ({cov}% of output)"
+    return {
+        "science_works_2021_2025": m(w, year="2021-2025", source=source, note=note),
+        "science_works_per_100k": m(round(1e5 * w / pop_mean, 2) if pop_mean else None,
+                                    "ok" if pop_mean else "na", "2021-2025", source,
+                                    note="per 100k mean 2021-2025 population (N6)"),
+        "science_top10_share_pct": m(round(100 * t / w, 2) if w else None, "ok" if w else "na",
+                                     "2021-2025", source, note="share of distinct works in the global top 10% cited"),
+    }
+
+
+# ---------------------------------------------------------------- builders
+
+def build_cmas():
+    whole, parts, names = population()
+    pop16 = population_2016_boundaries()
+    prov_pop = province_population()
+    gdp, vintage, noncma_gdp, _ = gdp_2022()
+    biz, ki = business_locations()
+    sci, _ = science("cma")
+
+    # Non-CMA population 2022 per province (2021 boundaries) for CA GDP imputation (SPEC §5.6).
+    # Province of each CMA/CA comes from the boundary layer; cross-border CMAs use their published parts.
+    b = json.load(open(os.path.join(ROOT, "data", "processed", "boundaries", "cma_ca_2021.geojson"), encoding="utf-8"))["features"]
+    pruids = defaultdict(set)
+    for f in b:
+        pruids[f["properties"]["CMAUID"]].add(f["properties"]["PRUID"])
+    cma_pop_by_prov = defaultdict(float)
+    for uid, info in names.items():
+        if info["type"] != "B":
+            continue
+        split = [(g, s) for (u, g), s in parts.items() if u == uid]
+        if split:
+            for g, s in split:
+                cma_pop_by_prov[g.rsplit(", ", 1)[1]] += s.get("2022") or 0
+        else:
+            cma_pop_by_prov[PROVINCE_CODES[next(iter(pruids[uid]))]] += whole[uid].get("2022") or 0
+    noncma_pop = {PROVINCE_CODES[p]: prov_pop[p].get("2022") - cma_pop_by_prov.get(PROVINCE_CODES[p], 0)
+                  for p in PROVINCE_CODES if prov_pop[p].get("2022")}
+
+    out = []
+    for uid, info in sorted(names.items()):
+        p = whole[uid]
+        pop25, pop22, pmean = p.get("2025"), p.get("2022"), mean_pop(p)
+        src_pop = "17-10-0148-01"
+        rec = {"id": uid, "level": "cma", "cmatype": info["type"], "name": info["name"], "dguid": info["dguid"],
+               "pruids": sorted(pruids.get(uid, [])), "peer_set": info["type"] == "B"}
+        mt = {"population": m(pop25, year="2025", source=src_pop),
+              "population_mean_2021_2025": m(round(pmean, 1) if pmean else None, "ok" if pmean else "na", "2021-2025", src_pop)}
+
+        # GDP (Gold)
+        if info["type"] == "B":
+            g = gdp.get(uid)
+            change = None
+            if pop16.get(uid) and pop22:
+                change = round(100 * (pop22 / pop16[uid] - 1), 2)
+            vnote = f"GDP published on {vintage.get(uid)}-vintage CMA definition; population on 2021 boundaries"
+            if change is not None:
+                vnote += f" (2022 population differs by {change}% between 2016 and 2021 boundaries)"
+            flagged = vintage.get(uid) != "2021" and (change is None or abs(change) > BOUNDARY_CHANGE_FLAG_PCT)
+            mt["gdp_musd"] = m(g, year="2022", source="36-10-0468-01", note=vnote)
+            mt["gdp_per_capita"] = m(round(1e6 * g / pop22) if g and pop22 else None, "ok" if g and pop22 else "na",
+                                     "2022", "36-10-0468-01 / 17-10-0148-01", note=vnote)
+            mt["gdp_boundary_flag"] = m(bool(flagged), year="2022", source="DGUID vintage vs 17-10-0135-01/0148-01",
+                                        note=f"population change from boundary revision: {change}%")
+        else:
+            prs = sorted(pruids.get(uid, []))
+            est, notes = 0.0, []
+            ok = True
+            for pr in prs:
+                pname = PROVINCE_CODES[pr]
+                part_pop = pop22 if len(prs) == 1 else next(
+                    (s.get("2022") for (u, g), s in parts.items() if u == uid and g.endswith(", " + pname)), None)
+                if part_pop is None or noncma_gdp.get(pname) is None or not noncma_pop.get(pname):
+                    ok = False
+                    break
+                est += noncma_gdp[pname] * part_pop / noncma_pop[pname]
+            if ok and pop22:
+                mt["gdp_musd"] = m(round(est, 1), "estimated", "2022", "36-10-0468-01 non-CMA residual x population share",
+                                   True, "imputed (SPEC §5.6); equals the provincial non-CMA per-capita GDP")
+                mt["gdp_per_capita"] = m(round(1e6 * est / pop22), "estimated", "2022", "imputed", True,
+                                         "imputed: carries no CA-specific information")
+            else:
+                mt["gdp_musd"] = na("36-10-0468-01", "no CA GDP; imputation inputs missing", "2022")
+                mt["gdp_per_capita"] = na("36-10-0468-01", "no CA GDP", "2022")
+
+        # Business locations (CMA only; F11). Population 2025 is the latest available for June 2026 counts.
+        if info["type"] == "B" and biz.get(uid) and pop25:
+            mt["business_locations_per_1k"] = m(round(1000 * biz[uid] / pop25, 2), year="2026-06 / pop 2025",
+                                                source="33-10-1176-01 / 17-10-0148-01",
+                                                note="employer business LOCATIONS, not firms; population year 2025 (latest)")
+            mt["ki_business_locations_per_1k"] = m(round(1000 * ki.get(uid, 0) / pop25, 3), year="2026-06 / pop 2025",
+                                                   source="33-10-1176-01 NAICS 51+54",
+                                                   note="information/cultural + professional/scientific/technical locations")
+        else:
+            reason = "CAs are not published in 33-10-1176-01 (F11)" if info["type"] != "B" else "missing"
+            mt["business_locations_per_1k"] = na("33-10-1176-01", reason)
+            mt["ki_business_locations_per_1k"] = na("33-10-1176-01", reason)
+
+        mt.update(science_metrics(sci.get(uid), pmean, "OpenAlex distinct works (openalex_cma.py)"))
+        mt["patents_per_100k"] = blocked("PatentsView / REGPAT not available (B1, B2)")
+        mt["ip_retention_pct"] = blocked("depends on patent data (B3)")
+        mt["vc_per_capita"] = blocked("CVCA publishes provinces only (B4)")
+        mt["federal_reach"] = blocked("grant crosswalk not built (F5, F10)")
+        rec["metrics"] = mt
+        out.append(rec)
+    return out
+
+
+def build_ers():
+    pop, names = er_population()
+    sci, _ = science("er")
+    out = []
+    for uid, nm in sorted(names.items()):
+        p = pop[uid]
+        pmean = mean_pop(p)
+        mt = {"population": m(p.get("2025"), year="2025", source="17-10-0150-01"),
+              "population_mean_2021_2025": m(round(pmean, 1) if pmean else None, "ok" if pmean else "na",
+                                             "2021-2025", "17-10-0150-01")}
+        mt.update(science_metrics(sci.get(uid), pmean, "OpenAlex distinct works (openalex_cma.py)"))
+        for k, why in (("business_locations_per_1k", "not published by economic region"),
+                       ("ki_business_locations_per_1k", "not published by economic region")):
+            mt[k] = na("33-10-1176-01", why)
+        mt["patents_per_100k"] = blocked("PatentsView / REGPAT not available (B1, B2)")
+        mt["ip_retention_pct"] = blocked("depends on patent data (B3)")
+        mt["vc_per_capita"] = blocked("CVCA publishes provinces only (B4)")
+        mt["federal_reach"] = blocked("grant crosswalk not built (F5, F10)")
+        out.append({"id": uid, "level": "er", "name": nm, "pruids": [uid[:2]], "peer_set": True, "metrics": mt})
+    return out
+
+
+def build_provinces():
+    pop = province_population()
+    gdp = {}
+    for r in rows("36100222", lambda r: r["Prices"] == "Current prices" and r["Estimates"] == "Gross domestic product at market prices"):
+        if r["DGUID"][4:9] == "A0002":
+            gdp.setdefault(r["DGUID"][-2:], {})[r["REF_DATE"]] = num(r)
+    gerd = {}
+    for r in rows("27100359", lambda r: r["DGUID"][4:9] == "A0002"):
+        gerd.setdefault(r["DGUID"][-2:], {})[r["REF_DATE"]] = num(r)
+    cvca = json.load(open(os.path.join(RAW, "cvca", "venture-capital-2026-q3.parsed.json"), encoding="utf-8"))
+    out = []
+    for pr, name in PROVINCE_CODES.items():
+        cv = cvca["provinces"].get(name)
+        p26 = pop[pr].get("2026")
+        g = gdp.get(pr, {})
+        gyear = max((y for y, v in g.items() if v is not None), default=None)
+        gy = max((y for y, v in gerd.get(pr, {}).items() if v is not None), default=None)
+        mt = {
+            "population": m(p26, year="2026", source="17-10-0005-01"),
+            "gdp_musd": m(g.get(gyear), year=gyear, source="36-10-0222-01", note="expenditure-based, market prices"),
+            "gerd_pct_gdp": m(gerd[pr][gy], year=gy, source="27-10-0359-01") if gy else na("27-10-0359-01", "suppressed or not published"),
+            "vc_musd": m(cv["total_cad_m"], year="YTD Q3 2026", source="CVCA heat map") if cv else na("CVCA"),
+            "vc_deals": m(cv["deals"], year="YTD Q3 2026", source="CVCA heat map") if cv else na("CVCA"),
+            "vc_per_capita": m(round(1e6 * cv["total_cad_m"] / p26, 2) if cv and p26 else None,
+                               "ok" if cv and p26 else "na", "YTD Q3 2026 / pop 2026", "CVCA / 17-10-0005-01",
+                               note="nine months of 2026, not annualized"),
+        }
+        out.append({"id": pr, "level": "pr", "name": name, "metrics": mt})
+    return out
+
+
+def main() -> int:
+    os.makedirs(OUT, exist_ok=True)
+    for name, data in (("cma.json", build_cmas()), ("er.json", build_ers()), ("pr.json", build_provinces())):
+        with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False, indent=1)
+        print(f"  wrote data/processed/metrics/{name}: {len(data)} regions")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

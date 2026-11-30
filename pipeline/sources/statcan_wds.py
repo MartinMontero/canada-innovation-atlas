@@ -41,6 +41,8 @@ TABLES = [
     # Atlas of AI (CUSTOM_SPEC C6): business AI adoption, Canadian Survey on Business Conditions.
     ("33-10-1167-01", "Atlas of AI: business use of AI over the last 12 months, Q2 2026"),
     ("33-10-1207-01", "Atlas of AI: business plans to use AI over the next 12 months, Q3 2026"),
+    # Phase 3: per-capita denominators for the 76 economic regions.
+    ("17-10-0150-01", "Population estimates, economic regions, 2021 boundaries"),
 ]
 SUPERSEDED = {"17-10-0135-01", "27-10-0024-01", "33-10-0304-01"}
 

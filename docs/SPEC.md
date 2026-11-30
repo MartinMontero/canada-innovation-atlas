@@ -48,6 +48,47 @@ Scoring runs on the **41 CMAs** and **76 ERs**.
 - **Corridor insets:** 10 km flat-to-flat, on demand, for Quebec City–Windsor, Lower Mainland–Vancouver Island, and Calgary–Edmonton.
 - **Terrain:** NRCan 2020 Land Cover via Cloud-Optimized GeoTIFF range requests, reading only the low-resolution overview (target < 5 MB, not the 2.1 GB raster). Biomes: Tundra, Boreal Forest, Temperate Forest, Prairies/Cropland, Alpine/Barren, Wetland, Water.
 
+### 4.1 Phase 3 build (2026-11-30)
+
+- **CRS:** ESRI:102001. EPSG:11899 is not in this PROJ database.
+- **Hexes:** pointy-top, flat-to-flat 20 km (346.41 km²). Measured geodesic deviation is at most 0.002%; the spec allows 0.5%.
+- **National grid:** 28,388 hexes.
+  - Hex centres are placed inside the 2021 cartographic province polygons, which include inland water.
+  - 1,843 hexes are majority-water (lakes).
+  - The 26,545 non-water hexes come to 4.6% more than StatCan's 8,788,703 km² land area at this resolution.
+  - The framework's ~26,251 relied on an unverified 9,093,507 km² land figure.
+- **Region labels:** taken at the hex centre from the repaired layers, with two fixes:
+  - 29 ER and 37 CD labels fell in gaps between polygons and were filled from the nearest polygon (≤ 10 km).
+  - 6 ER and 13 CD labels at provincial borders (60°N) were re-assigned so they nest in the hex's province.
+- **Small CMA/CAs:** every one of the 152 gets a city hex, so those smaller than a hex still appear.
+- **Corridor insets (10 km):**
+
+  | Inset | Hexes | Members |
+  |---|---|---|
+  | Windsor–Québec | 1,941 | 19 CMAs |
+  | BC coast | 251 | 7 CMA/CAs |
+  | Calgary–Edmonton | 641 | 3 CMA/CAs |
+
+  Each inset is the convex hull of its members, buffered by 15 km and clipped to land.
+- **Terrain:** the majority of 19 sample points per hex on the NRCan 2020 overview. Biome mapping follows the official Class Index (`data/raw/nrcan/ClassIndex_v2.pdf`):
+
+  | Classes | Biome |
+  |---|---|
+  | 1, 2, 8 | Boreal forest |
+  | 5, 6 | Temperate forest |
+  | 10, 15 | Prairie / cropland |
+  | 11–13 | Tundra |
+  | 14 | Wetland |
+  | 16, 19 | Alpine / barren |
+  | 17 | Urban |
+  | 18 | Water |
+
+- **GDP boundary vintage:** 34 of 41 CMA GDP rows in 36-10-0468-01 carry 2011- or 2016-vintage DGUIDs, while population uses 2021 boundaries.
+  - Each CMA carries `gdp_boundary_flag`, set where its 2022 population differs by more than 2% between 2016 and 2021 boundaries. 13 CMAs are flagged, including Ottawa–Gatineau, Halifax, Kingston and Saskatoon.
+  - Ottawa–Gatineau GDP is published only as two provincial parts; the builder sums them.
+- **CA GDP:** 111 values, all imputed per §5.6 and shown with ≈. In PEI and the territories, which have no CMA, the provincial total is the non-CMA residual.
+- **Business density:** uses June 2026 counts with 2025 population, the latest available. This is a stated exception to F12.
+
 ## 5. Metrics and scoring
 
 ### 5.1 Indicators
@@ -121,8 +162,8 @@ The Phase 2 gate passed with 0 CRITICAL. These must be closed before the named l
 
 | # | Blocks | Condition |
 |---|---|---|
-| N1 | CMA Science score | Federal and provincial government science bodies are treated **uniformly**. The children-based umbrella rule drops AAFC/NRC/ECCC/DFO (32,411 works) but keeps NRCan, DND, PHAC, StatCan and Health Canada in Ottawa, and drops the Canadian Space Agency whose HQ is in Longueuil. Required: one explicit list of government records with a stated attribution (lab location where OpenAlex has the lab as its own institution; otherwise a separate national "federal science" row), applied to every department, with a test. |
-| N2 | ER Science score | A distinct-works source for the 76 Economic Regions, built the same way as the CMA file (institutions → ER polygon → OR-query), since summing institutions is forbidden (F1/F2). |
+| N1 | CMA Science score | **Implemented in Phase 3, pending re-audit.** Rule (`openalex_cma.government_excluded`): a government-typed institution is jurisdiction-wide when it is a jurisdiction root or is geocoded inside a capital's CMA/CA. 320 records (68,336 works) are reported as government science totals. The Canadian Space Agency (Longueuil) keeps its location; the Nova Scotia Health Authority, typed government and based in Halifax, is treated as province-wide. Original finding: federal and provincial government science bodies are treated **uniformly**. The children-based umbrella rule drops AAFC/NRC/ECCC/DFO (32,411 works) but keeps NRCan, DND, PHAC, StatCan and Health Canada in Ottawa, and drops the Canadian Space Agency whose HQ is in Longueuil. Required: one explicit list of government records with a stated attribution (lab location where OpenAlex has the lab as its own institution; otherwise a separate national "federal science" row), applied to every department, with a test. |
+| N2 | ER Science score | **Implemented in Phase 3, pending re-audit:** `data/raw/openalex/er_distinct_works_2021_2025.json` covers 74 of 76 ERs, plus population from 17-10-0150-01. Original condition: a distinct-works source for the 76 Economic Regions, built the same way as the CMA file (institutions → ER polygon → OR-query), since summing institutions is forbidden (F1/F2). |
 | F10 | Grant layer (FSA route) | FSA → CMA weighting by **population**, not area. Area weighting sends Yellowknife's X1A (273,151 km², 0.05% inside the CA) to the territory residual. Requires 2021 dissemination-area populations and boundaries as a new Phase 1 source. |
 | F5 | Grant layer | The institution → CMA crosswalk must reach ≥ 98% of dollars per council before display; unmatched dollars are reported. |
 | N3 | CMA/CA Science display | A CA with no geocoded OpenAlex institution shows "no research institutions located here", not 0 and not a percentile. |
