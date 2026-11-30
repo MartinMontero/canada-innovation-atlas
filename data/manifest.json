@@ -506,6 +506,34 @@
       "notes": "NSERC awards data: package metadata and resource list"
     },
     {
+      "local_path": "data/raw/openalex/institution_counts_2021_2025.json",
+      "source": "OpenAlex",
+      "source_url": "https://api.openalex.org/works",
+      "table_id": null,
+      "data_year": "2021-2025",
+      "fetched_at": "2026-11-30T05:13:26+00:00",
+      "http_status": 200,
+      "sha256": null,
+      "bytes": 668834,
+      "is_estimated": false,
+      "worker": "C",
+      "notes": "2185 Canadian institutions with >= 10 works 2021-25; per-institution filter authorships.institutions.lineage + publication_year:2021-2025, with and without citation_normalized_percentile.is_in_top_10_percent:true"
+    },
+    {
+      "local_path": "data/raw/openalex/institutions_ca.json",
+      "source": "OpenAlex",
+      "source_url": "https://api.openalex.org/institutions?filter=country_code:ca",
+      "table_id": null,
+      "data_year": null,
+      "fetched_at": "2026-11-30T04:55:58+00:00",
+      "http_status": 200,
+      "sha256": null,
+      "bytes": 124502605,
+      "is_estimated": false,
+      "worker": "C",
+      "notes": "6200 Canadian institutions with geo and counts_by_year"
+    },
+    {
       "local_path": "data/raw/statcan/17100005-eng.zip",
       "source": "Statistics Canada WDS",
       "source_url": "https://www150.statcan.gc.ca/n1/tbl/csv/17100005-eng.zip",

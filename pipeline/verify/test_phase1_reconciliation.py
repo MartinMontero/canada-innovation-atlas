@@ -180,6 +180,35 @@ def test_ised_cluster_headline_figures():
         assert label in text, label
 
 
+# ---------- OpenAlex ----------
+
+def test_openalex_institutions_are_canadian_with_coordinates():
+    inst = json.load(open(raw("openalex/institutions_ca.json"), encoding="utf-8"))
+    assert len(inst) > 1000
+    assert all(i.get("country_code") == "CA" for i in inst)
+    assert all((i.get("geo") or {}).get("latitude") is not None for i in inst)
+
+
+def test_openalex_counts_cover_every_threshold_institution():
+    from pipeline.sources.science_grants import MIN_WORKS, works_2021_2025
+
+    inst = json.load(open(raw("openalex/institutions_ca.json"), encoding="utf-8"))
+    rows = json.load(open(raw("openalex/institution_counts_2021_2025.json"), encoding="utf-8"))
+    expected = {i["id"].rsplit("/", 1)[-1] for i in inst if works_2021_2025(i) >= MIN_WORKS}
+    got = {r["id"] for r in rows}
+    assert got == expected, f"missing {len(expected - got)}, extra {len(got - expected)}"
+    for r in rows:
+        assert isinstance(r["works_2021_2025"], int) and isinstance(r["top10pct_works_2021_2025"], int), r["id"]
+        assert 0 <= r["top10pct_works_2021_2025"] <= r["works_2021_2025"], r["id"]
+        assert r["lat"] is not None and r["lon"] is not None, r["id"]
+
+
+def test_no_truncated_openalex_group_by_files():
+    # Cursor-paged group_by output is key-ordered and was truncated at 10,000 groups.
+    for f in ("works_2021_2025_by_institution.json", "top10pct_2021_2025_by_institution.json"):
+        assert not os.path.exists(os.path.join(RAW, "openalex", f)), f
+
+
 # ---------- provenance ----------
 
 def test_manifest_entries_have_provenance_and_exist():

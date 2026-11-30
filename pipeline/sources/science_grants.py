@@ -64,21 +64,59 @@ def save_json(rel, obj, *, source, url, notes=None, data_year=None):
     return path
 
 
+def openalex_key():
+    """OPENALEX_API_KEY from the environment, else from the project's untracked .env file.
+
+    OpenAlex (help.openalex.org/api/authentication) requires a free key for cursor
+    paging. Keys are created by POST /api-keys with the owner's email and only work
+    after the owner clicks the activation link.
+    """
+    key = os.environ.get("OPENALEX_API_KEY")
+    if key:
+        return key.strip()
+    env = os.path.join(RAW, "..", "..", ".env")
+    try:
+        with open(env, encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith("OPENALEX_API_KEY="):
+                    return line.split("=", 1)[1].strip()
+    except FileNotFoundError:
+        pass
+    return None
+
+
 def oa_paged(path, params, max_pages=50):
     """Cursor-page an OpenAlex list endpoint."""
     results, cursor, pages = [], "*", 0
-    key = os.environ.get("OPENALEX_API_KEY")  # OpenAlex returns 401 without a key; never commit it
+    key = openalex_key()
+    # Sent as a header, never as ?api_key=, so the key cannot leak into URLs
+    # recorded in data/manifest.json or data/ISSUES.md.
+    headers = {"Authorization": f"Bearer {key}"} if key else {}
     while cursor and pages < max_pages:
         q = dict(params, cursor=cursor)
-        if key:
-            q["api_key"] = key
         url = f"{OA}/{path}?{urllib.parse.urlencode(q)}"
-        _, data = get_json(url)
+        _, data = get_json(url, headers=headers)
         results.extend(data.get("results") or data.get("group_by") or [])
         cursor = (data.get("meta") or {}).get("next_cursor")
         pages += 1
         time.sleep(0.2)
     return results
+
+
+def describe_http_error(exc):
+    import urllib.error
+    if isinstance(exc, urllib.error.HTTPError):
+        body = ""
+        try:
+            body = exc.read().decode("utf-8", "ignore")[:300]
+        except Exception:
+            pass
+        if exc.code == 403 and "key_not_activated" in body:
+            return "HTTP 403 key_not_activated: the owner must click the OpenAlex activation email"
+        if exc.code in (401, 403) and not openalex_key():
+            return f"HTTP {exc.code}: no OPENALEX_API_KEY (needed for cursor paging)"
+        return f"HTTP {exc.code}: {body}"
+    return f"{type(exc).__name__}: {exc}"
 
 
 def fetch_openalex():
@@ -91,20 +129,95 @@ def fetch_openalex():
         print(f"  OpenAlex institutions: {len(inst)}")
     except Exception as exc:
         ok = False
-        log_issue(WORKER, "OpenAlex institutions", f"{OA}/institutions", f"{type(exc).__name__}: {exc}")
+        log_issue(WORKER, "OpenAlex institutions", f"{OA}/institutions", describe_http_error(exc))
 
-    for label, extra in (("works", ""), ("top10pct", ",citation_normalized_percentile.is_in_top_10_percent:true")):
-        flt = f"institutions.country_code:ca,publication_year:2021-2025{extra}"
-        try:
-            groups = oa_paged("works", {"filter": flt, "group_by": "authorships.institutions.lineage", "per_page": 200})
-            save_json(f"openalex/{label}_2021_2025_by_institution.json", groups, source="OpenAlex",
-                      url=f"{OA}/works?filter={flt}&group_by=authorships.institutions.lineage",
-                      data_year="2021-2025", notes=f"{len(groups)} institution groups (lineage, all countries' co-authors included)")
-            print(f"  OpenAlex {label} groups: {len(groups)}")
-        except Exception as exc:
-            ok = False
-            log_issue(WORKER, f"OpenAlex {label}", f"{OA}/works?filter={flt}", f"{type(exc).__name__}: {exc}")
+        return False
+
+    # Per-institution counts. A cursor-paged group_by over all Canadian works returns
+    # groups in key order and includes every foreign co-author institution, so any
+    # page cap drops Canadian institutions arbitrarily (one with 72,637 works was
+    # missing). Instead, count each Canadian institution directly, using the same
+    # lineage filter for total and top-10% works so the share is consistent.
+    ok = fetch_institution_counts(inst) and ok
     return ok
+
+
+MIN_WORKS = 10  # institutions with >= 10 works 2021-25 (counts_by_year): about 98%+ of output
+
+
+def works_2021_2025(i):
+    return sum(c.get("works_count", 0) for c in i.get("counts_by_year", []) if 2021 <= c["year"] <= 2025)
+
+
+def oa_count(flt, headers, retries=6):
+    """meta.count for a filtered /works query (per_page=1, no cursor). Handles 429 throttling."""
+    import urllib.error
+
+    url = f"{OA}/works?{urllib.parse.urlencode({'filter': flt, 'per_page': 1, 'select': 'id'})}"
+    for attempt in range(retries):
+        try:
+            _, data = get_json(url, headers=headers)
+            return data["meta"]["count"]
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 or exc.code >= 500:
+                wait = 5.0
+                try:
+                    body = json.loads(exc.read().decode("utf-8", "ignore"))
+                    wait = max(float(body.get("retryAfter") or 0), 1.0) if body.get("reason") != "first_dollar" else 30.0
+                except Exception:
+                    pass
+                time.sleep(min(wait * (attempt + 1), 120))
+                continue
+            raise
+    raise RuntimeError(f"gave up after {retries} retries: {url}")
+
+
+def fetch_institution_counts(inst):
+    key = openalex_key()
+    headers = {"Authorization": f"Bearer {key}"} if key else {}
+    targets = [i for i in inst if works_2021_2025(i) >= MIN_WORKS]
+    partial = os.path.join(RAW, "openalex", "institution_counts_2021_2025.partial.json")
+    done = {}
+    if os.path.exists(partial):
+        done = json.load(open(partial, encoding="utf-8"))
+    base = "publication_year:2021-2025"
+    top = ",citation_normalized_percentile.is_in_top_10_percent:true"
+    try:
+        for n, i in enumerate(targets, 1):
+            iid = i["id"].rsplit("/", 1)[-1]
+            if iid in done:
+                continue
+            lin = f"authorships.institutions.lineage:{iid},{base}"
+            done[iid] = {"works": oa_count(lin, headers), "top10pct_works": oa_count(lin + top, headers)}
+            if n % 100 == 0:
+                with open(partial, "w", encoding="utf-8") as fh:
+                    json.dump(done, fh)
+                print(f"    {n}/{len(targets)} institutions counted")
+            time.sleep(0.05)
+    except Exception as exc:
+        with open(partial, "w", encoding="utf-8") as fh:
+            json.dump(done, fh)
+        log_issue(WORKER, "OpenAlex institution counts", f"{OA}/works", f"stopped at {len(done)}/{len(targets)}: "
+                  + describe_http_error(exc) + " (re-run resumes from the partial file)")
+        return False
+
+    rows = []
+    for i in targets:
+        iid = i["id"].rsplit("/", 1)[-1]
+        geo = i.get("geo") or {}
+        rows.append({
+            "id": iid, "display_name": i.get("display_name"), "type": i.get("type"), "ror": i.get("ror"),
+            "city": geo.get("city"), "region": geo.get("region"), "lat": geo.get("latitude"), "lon": geo.get("longitude"),
+            "works_2021_2025": done[iid]["works"], "top10pct_works_2021_2025": done[iid]["top10pct_works"],
+        })
+    save_json("openalex/institution_counts_2021_2025.json", rows, source="OpenAlex", url=f"{OA}/works",
+              data_year="2021-2025",
+              notes=f"{len(rows)} Canadian institutions with >= {MIN_WORKS} works 2021-25; per-institution "
+                    "filter authorships.institutions.lineage + publication_year:2021-2025, with and without "
+                    "citation_normalized_percentile.is_in_top_10_percent:true")
+    os.remove(partial)
+    print(f"  OpenAlex per-institution counts: {len(rows)} institutions")
+    return True
 
 
 def ckan_package(pkg_id):
@@ -119,7 +232,7 @@ def fetch_package(pkg_id, label, *, only_formats=("CSV",), name_filter=None, ski
     try:
         url, pkg = ckan_package(pkg_id)
     except Exception as exc:
-        log_issue(WORKER, label, f"{CKAN}/package_show?id={pkg_id}", f"{type(exc).__name__}: {exc}")
+        log_issue(WORKER, label, f"{CKAN}/package_show?id={pkg_id}", describe_http_error(exc))
         return 0
     save_json(f"open_canada/{pkg_id}_package.json", pkg, source="open.canada.ca CKAN", url=url,
               notes=f"{label}: package metadata and resource list")
@@ -166,7 +279,7 @@ def discovery():
                 for r in data.get("result", {}).get("results", [])
             ]
         except Exception as exc:
-            log_issue(WORKER, f"discovery '{q}'", url, f"{type(exc).__name__}: {exc}")
+            log_issue(WORKER, f"discovery '{q}'", url, describe_http_error(exc))
     save_json("open_canada/_discovery_research_chairs.json", found, source="open.canada.ca CKAN",
               url=f"{CKAN}/package_search", notes="candidate datasets for CUSTOM_SPEC C2 (research chairs)")
     for q, rows in found.items():

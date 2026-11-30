@@ -145,7 +145,8 @@ Statistics Canada WDS REST: `https://www150.statcan.gc.ca/t1/wds/rest/getFullTab
 | CMA + non-CMA GDP vs 36-10-0222-01 within ±2% | 36-10-0222-01 is expenditure-based (market prices); 36-10-0468-01 is basic prices. Not comparable. | Reconcile **within 36-10-0468-01**: CMA rows + non-CMA row = provincial row (2022: all within 0.002%) |
 | CIHR grants as CSV | Published as XLSX per fiscal year | Download XLSX for 2021-22 to 2025-26 |
 | — | NSERC Awards Data (`c1b0f627…`) and SSHRC Expenditures File (`b4e2b302…`) on open.canada.ca | Added (award files for fiscal 2021–2025) |
-| OpenAlex API, no key | HTTP 401 without an API key | Needs a free OpenAlex key in `OPENALEX_API_KEY` (never committed) |
+| OpenAlex API, no key | HTTP 401 without an API key (cursor paging needs a key) | Free key in untracked `.env` / `OPENALEX_API_KEY`, sent as a Bearer header |
+| OpenAlex works grouped by institution | Cursor-paged `group_by` is key-ordered and truncates arbitrarily | Per-institution counts (`authorships.institutions.lineage`, 2021–2025, total and top-10% cited) for institutions with ≥ 10 works; smaller ones hold under 2% of output |
 | USPTO PatentsView bulk | Old S3 bucket returns 403; moved to USPTO Open Data Portal, which needs an API key | Blocked pending a key |
 | OECD REGPAT | Released on request | Blocked pending an access request |
 | Atlas of AI sources (C6) | StatCan business AI-use tables | **33-10-1167-01** (use, Q2 2026), **33-10-1207-01** (plans, Q3 2026). Compute and talent sources still to identify. |
@@ -172,6 +173,6 @@ Phase 1 (2026-11-29). "Primary" means a test in `pipeline/verify/test_phase1_rec
 
 1. Confirm the Canadian equivalents proposed in `CUSTOM_SPEC.md` (C2–C6) and choose the feedback target (C10).
 2. Phase 2 adversarial audit re-checks every `"verified": true` entry in `pipeline/verify/golden_benchmarks.json` from raw files.
-3. Provide an OpenAlex API key (`OPENALEX_API_KEY`) and a USPTO Open Data Portal key; request OECD REGPAT access.
+3. Provide a USPTO Open Data Portal key; request OECD REGPAT access.
 4. Identify sources for Canada Research Chairs (C2) and AI compute/talent (C6).
 5. Fix citation formatting in the source framework document; `[unknown_url]` entries are not sources.

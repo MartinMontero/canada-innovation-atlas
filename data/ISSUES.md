@@ -9,7 +9,8 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 | www12 boundary ZIPs return 403 (bot verification) | **Resolved** | Switched to StatCan ArcGIS REST service (official). Not worked around. |
 | ArcGIS returns 500 on full-resolution polygons | **Resolved** | Server-side generalization 0.001° (~100 m), small pages |
 | SSHRC CKAN links are `http://` | **Resolved** | Upgraded to HTTPS; earlier http files deleted and re-fetched |
-| OpenAlex returns 401 without a key | **Open: needs owner** | Free OpenAlex API key, set as `OPENALEX_API_KEY` (never committed) |
+| OpenAlex returns 401 without a key | **Resolved** | Key created 2026-11-29 via `POST /api-keys` (help.openalex.org/api/authentication), activated by the owner, stored in untracked `.env`, sent as `Authorization: Bearer` (never in URLs). |
+| OpenAlex group_by truncated at 10,000 groups | **Resolved** | Cursor-paged group_by is key-ordered and includes foreign co-author institutions, so the cap dropped Canadian institutions (one with 72,637 works). Replaced by per-institution lineage counts for the ~2,185 institutions with ≥ 10 works 2021–25; truncated files deleted. |
 | PatentsView bulk moved; old S3 returns 403 | **Open: needs owner** | USPTO Open Data Portal API key |
 | OECD REGPAT on request only | **Open: needs owner** | Submit OECD access request |
 | Canada Research Chairs open dataset | **Open** | No open.canada.ca dataset found; source still to identify |
