@@ -54,6 +54,9 @@ var lens_l: Label
 var lens_opt: OptionButton
 var lang_btn: Button
 var back_btn: Button
+var sources_btn: Button
+var sources_panel: PanelContainer
+var sources_box: VBoxContainer
 var preset_btns: Array[Button] = []
 var detail_badge: Label
 var inspector_panel: PanelContainer
@@ -532,6 +535,8 @@ func set_lang(l: String) -> void:
 		_refresh_lens_options()
 		if not selection.is_empty():
 			AtlasInspector.build(inspector_box, self, selection)
+		if sources_panel.visible:
+			_build_sources()
 	overlay.queue_redraw()
 	_sync_page_lang()
 	_set_js_state()
@@ -669,6 +674,9 @@ func _build_ui() -> void:
 	lens_opt.fit_to_longest_item = false
 	lens_opt.item_selected.connect(func(idx): _set_lens(I18n.LENSES[idx]["id"]))
 	hb.add_child(lens_opt)
+	sources_btn = Button.new()
+	sources_btn.pressed.connect(func(): _toggle_sources())
+	hb.add_child(sources_btn)
 	lang_btn = Button.new()
 	lang_btn.pressed.connect(func(): set_lang("fr" if lang == "en" else "en"))
 	hb.add_child(lang_btn)
@@ -828,6 +836,33 @@ func _build_ui() -> void:
 	tooltip.add_child(tooltip_l)
 	ui_root.add_child(tooltip)
 
+	# Sources & known gaps (built from provenance.json and layers.json when opened)
+	sources_panel = PanelContainer.new()
+	sources_panel.set_anchors_preset(Control.PRESET_CENTER)
+	sources_panel.custom_minimum_size = Vector2(760, 600)
+	sources_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	sources_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	sources_panel.visible = false
+	ui_root.add_child(sources_panel)
+	overlay.block(sources_panel)
+	var sv := VBoxContainer.new()
+	sources_panel.add_child(sv)
+	var srow := HBoxContainer.new()
+	srow.alignment = BoxContainer.ALIGNMENT_END
+	sv.add_child(srow)
+	var sclose := Button.new()
+	sclose.text = "×"
+	sclose.pressed.connect(func(): sources_panel.visible = false)
+	srow.add_child(sclose)
+	var sscroll := ScrollContainer.new()
+	sscroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sv.add_child(sscroll)
+	sources_box = VBoxContainer.new()
+	sources_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sources_box.add_theme_constant_override("separation", 4)
+	sscroll.add_child(sources_box)
+
 	# Status (loading / errors)
 	status_l = Label.new()
 	status_l.set_anchors_preset(Control.PRESET_CENTER)
@@ -843,6 +878,7 @@ func _apply_texts() -> void:
 	subtitle_l.text = I18n.t("subtitle4x", lang)
 	lens_l.text = I18n.t("lens", lang)
 	lang_btn.text = I18n.t("language", lang)
+	sources_btn.text = I18n.t("sources", lang)
 	back_btn.text = I18n.t("view2d", lang)
 	for i in preset_btns.size():
 		var p: Dictionary = PRESETS[i]
@@ -870,12 +906,122 @@ func _refresh_lens_options() -> void:
 			lens_opt.select(i)
 
 
+## Vintage and source of the current lens, read from the records it colours (most common
+## year and source among published values), e.g. "2022 · 36-10-0468-01 / 17-10-0148-01".
+func _lens_vintage() -> String:
+	if lens == null or lens.metric == "":
+		return ""
+	var years := {}
+	var sources := {}
+	var recs: Array = bundle["regions"].get(lens.level, [])
+	for r in recs:
+		if lens.level == "cma" and r.get("cmatype") != "B":
+			continue
+		var m: Variant = r["metrics"].get(lens.metric)
+		if typeof(m) != TYPE_DICTIONARY or m.get("status") != "ok":
+			continue
+		var y := str(m.get("year", ""))
+		var s := str(m.get("source", ""))
+		years[y] = int(years.get(y, 0)) + 1
+		sources[s] = int(sources.get(s, 0)) + 1
+	var top := func(d: Dictionary) -> String:
+		var best := ""
+		var n := -1
+		for k in d:
+			if int(d[k]) > n:
+				best = k
+				n = int(d[k])
+		return best
+	var y: String = top.call(years)
+	var s: String = top.call(sources)
+	if y == "" and s == "":
+		return ""
+	return I18n.period(y, lang) + (" · " + s if s != "" else "")
+
+
+func _toggle_sources() -> void:
+	if sources_panel.visible:
+		sources_panel.visible = false
+		return
+	_build_sources()
+	sources_panel.visible = true
+
+
+## Sources and known gaps, from provenance.json and layers.json; nothing here is typed in.
+func _build_sources() -> void:
+	for ch in sources_box.get_children():
+		ch.queue_free()
+	if bundle.is_empty():
+		return
+	var head := func(t: String) -> void:
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(0, 6)
+		sources_box.add_child(gap)
+		sources_box.add_child(AtlasInspector._label(t.to_upper(), 12, AtlasInspector.GOLD))
+		sources_box.add_child(HSeparator.new())
+	sources_box.add_child(AtlasInspector._label(I18n.t("sources", lang), 22, AtlasInspector.GOLD))
+	sources_box.add_child(AtlasInspector._label(I18n.t("sourcesIntro", lang), 12, AtlasInspector.MUTED))
+	var prov: Dictionary = bundle.get("provenance", {})
+	sources_box.add_child(AtlasInspector._label(I18n.t("builtAt", lang) + " " + str(prov.get("built_at", "")).substr(0, 16).replace("T", " ") + " UTC", 11, AtlasInspector.MUTED))
+	var groups := {}
+	for inp in Provenance.inputs(bundle):
+		var pub := str(inp.get("source", ""))
+		if not groups.has(pub):
+			groups[pub] = []
+		groups[pub].append(inp)
+	for pub in groups:
+		head.call(pub)
+		for inp in groups[pub]:
+			sources_box.add_child(AtlasInspector._provenance_block(inp, lang))
+	head.call(I18n.t("knownGaps", lang))
+	sources_box.add_child(AtlasInspector._label(I18n.t("knownGapsIntro", lang), 12, AtlasInspector.MUTED))
+	var layers: Dictionary = bundle["layers"]
+	for id in layers:
+		var l: Dictionary = layers[id]
+		if bool(l.get("display", false)):
+			continue
+		sources_box.add_child(AtlasInspector._label(_layer_name(id), 13, AtlasInspector.INK))
+		sources_box.add_child(AtlasInspector._label(I18n.layer_reason(layers, id, lang), 12, AtlasInspector.MUTED))
+		var conds: Array = l.get("conditions", [])
+		if conds.size() > 0:
+			sources_box.add_child(AtlasInspector._label(I18n.t("conditions", lang) + I18n.colon(lang) + " " + ", ".join(conds), 11, AtlasInspector.MUTED))
+	head.call(I18n.t("caveats", lang))
+	for id in layers:
+		var l: Dictionary = layers[id]
+		if not bool(l.get("display", false)) or l.get("caveats", []).is_empty():
+			continue
+		sources_box.add_child(AtlasInspector._label(_layer_name(id) + I18n.t("sourceLanguage", lang), 13, AtlasInspector.INK))
+		for c in l["caveats"]:
+			sources_box.add_child(AtlasInspector._label("· " + str(c), 12, AtlasInspector.MUTED))
+
+
+func _layer_name(id: String) -> String:
+	for l in I18n.LENSES:
+		if l["id"] == id:
+			return l[lang]
+	match id:
+		"cluster_beacons":
+			return I18n.t("beacons", lang)
+		"ai_compute":
+			return I18n.t("aiCompute", lang)
+		"ai_talent":
+			return I18n.t("aiTalent", lang)
+	return id
+
+
 func _refresh_legend() -> void:
 	for ch in legend_box.get_children():
 		ch.queue_free()
 	_legend_toggle.text = ("− " if legend_box.visible else "+ ") + I18n.t("legend", lang)
 	for it in lens.legend(lang):
 		legend_box.add_child(_legend_row(Swatch.make_color(it[0]), it[1]))
+	var vint := _lens_vintage()
+	if vint != "":
+		var vl := Label.new()
+		vl.text = I18n.t("dataVintage", lang) + I18n.colon(lang) + " " + vint
+		vl.add_theme_font_size_override("font_size", 11)
+		vl.add_theme_color_override("font_color", Color("#9fb0bf"))
+		legend_box.add_child(vl)
 	legend_box.add_child(HSeparator.new())
 	legend_box.add_child(_legend_row(Swatch.make_wonder(), I18n.t("wonders", lang)))
 	if bool(bundle["layers"].get("cluster_beacons", {}).get("display", false)):
@@ -951,8 +1097,10 @@ func _expose_js_api() -> void:
 	var cb_lens := JavaScriptBridge.create_callback(func(args): _set_lens(str(args[0])))
 	var cb_lang := JavaScriptBridge.create_callback(func(args): set_lang(str(args[0])))
 	var cb_debug := JavaScriptBridge.create_callback(func(_args): _write_debug())
-	_js_callbacks = [cb_preset, cb_select, cb_lens, cb_lang, cb_debug]
+	var cb_sources := JavaScriptBridge.create_callback(func(_args): _toggle_sources())
+	_js_callbacks = [cb_preset, cb_select, cb_lens, cb_lang, cb_debug, cb_sources]
 	api.debug = cb_debug
+	api.sources = cb_sources
 	api.preset = cb_preset
 	api.select = cb_select
 	api.lens = cb_lens
@@ -998,6 +1146,7 @@ func _write_debug() -> void:
 		"inspector": texts.call(inspector_box) if inspector_panel.visible else [],
 		"legend": texts.call(legend_box.get_parent()), "lensItems": items,
 		"legendOpen": legend_box.visible,
+		"sources": texts.call(sources_box) if sources_panel.visible else [],
 	}
 	JavaScriptBridge.eval("window.atlas4xDebug = %s;" % JSON.stringify(dbg))
 

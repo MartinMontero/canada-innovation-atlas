@@ -105,6 +105,10 @@ func _emit_if_changed() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# A wheel or pinch over a panel (for example a scrolled-to-the-end inspector) must not zoom the map.
+	if (event is InputEventMouseButton and (event as InputEventMouseButton).button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]) 			or event is InputEventMagnifyGesture or event is InputEventPanGesture:
+		if get_viewport().gui_get_hovered_control() != null:
+			return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:

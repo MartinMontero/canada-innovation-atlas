@@ -8,6 +8,8 @@ const GOLD := Color("#e9c46a")
 const MUTED := Color("#9fb0bf")
 const INK := Color("#f6efd9")
 
+static var _bundle: Dictionary = {}
+
 
 static func _label(text: String, size: int = 14, col: Color = INK, wrap: bool = true) -> Label:
 	var l := Label.new()
@@ -47,13 +49,28 @@ static func _metric_row(box: VBoxContainer, k: String, m: Variant, lang: String)
 			badges.append(I18n.period(m.get("year"), lang))
 		if status == "estimated":
 			badges.append(I18n.t("estimated", lang))
-		if badges.size() > 0:
-			var b := _label(" · ".join(badges), 11, MUTED)
-			b.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			box.add_child(b)
-		if m.get("source") != null:
+		var foot := HBoxContainer.new()
+		var b := _label(" · ".join(badges), 11, MUTED)
+		b.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		foot.add_child(b)
+		if m.get("source") != null and status != "blocked":
 			row.tooltip_text = I18n.t("source", lang) + I18n.colon(lang) + " " + str(m["source"])
 			row.mouse_filter = Control.MOUSE_FILTER_PASS
+			var details := _trace(str(m["source"]), lang)
+			var btn := Button.new()
+			btn.flat = true
+			btn.text = "+ " + I18n.t("sourceShow", lang)
+			btn.add_theme_font_size_override("font_size", 11)
+			btn.add_theme_color_override("font_color", GOLD)
+			btn.tooltip_text = I18n.t("sourceTitle", lang)
+			btn.pressed.connect(func():
+				details.visible = not details.visible
+				btn.text = ("− " if details.visible else "+ ") + I18n.t("sourceShow", lang))
+			foot.add_child(btn)
+			box.add_child(foot)
+			box.add_child(details)
+		elif badges.size() > 0:
+			box.add_child(foot)
 		if status in ["blocked", "na"] and m.get("note") != null:
 			box.add_child(_label(str(m["note"]), 11, MUTED))
 
@@ -96,6 +113,87 @@ static func _compute_sites(box: VBoxContainer, main: Node, key: String, id: Stri
 		row.add_child(l)
 		box.add_child(row)
 	box.add_child(_label(I18n.t("aiComputeCredit", lang), 11, MUTED))
+
+
+## The provenance chain of one metric: publisher, table, vintage, fetch date, SHA-256, link.
+static func _trace(source: String, lang: String) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.visible = false
+	v.add_theme_constant_override("separation", 1)
+	var inputs := Provenance.resolve(_bundle, source)
+	v.add_child(_label(I18n.t("source", lang) + I18n.colon(lang) + " " + source, 11, MUTED))
+	if inputs.is_empty():
+		v.add_child(_label(I18n.t("noProvenance", lang), 11, MUTED))
+	for inp in inputs:
+		v.add_child(_provenance_block(inp, lang))
+	return v
+
+
+static func _provenance_block(inp: Dictionary, lang: String) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
+	var head := str(inp.get("source", ""))
+	if inp.get("table_id") != null:
+		head += " · " + str(inp["table_id"])
+	v.add_child(_label(head, 12, INK))
+	var parts := []
+	if inp.get("data_year") != null:
+		parts.append(I18n.t("vintage", lang) + " " + I18n.period(str(inp["data_year"]), lang))
+	parts.append(I18n.t("fetched", lang) + " " + Provenance.fetched_date(inp))
+	parts.append("SHA-256 " + Provenance.short_sha(inp))
+	v.add_child(_label(" · ".join(parts), 11, MUTED))
+	if inp.get("source_url") != null and str(inp["source_url"]).begins_with("http"):
+		var link := LinkButton.new()
+		link.text = I18n.t("openSource", lang)
+		link.uri = str(inp["source_url"])
+		link.tooltip_text = str(inp["source_url"])
+		link.add_theme_font_size_override("font_size", 11)
+		link.add_theme_color_override("font_color", Color("#8ecae6"))
+		v.add_child(link)
+	return v
+
+
+## Peer comparison: this CMA against the median of CMAs in its population band.
+static func _peers(box: VBoxContainer, cma: Dictionary, layers: Dictionary, lang: String) -> void:
+	var rows := []
+	var band_label := ""
+	for metric in Peers.METRICS:
+		if not bool(layers.get(Peers.METRICS[metric], {}).get("display", false)):
+			continue
+		var r := Peers.compare(_bundle, cma, metric, lang)
+		if r.is_empty():
+			continue
+		band_label = r["label"]
+		rows.append([metric, r])
+	if rows.is_empty():
+		return
+	_section(box, I18n.t("peers", lang))
+	box.add_child(_label(I18n.t("peersIntro", lang).replace("{band}", band_label), 11, MUTED))
+	for item in rows:
+		var metric: String = item[0]
+		var r: Dictionary = item[1]
+		var d := I18n.decimals_for(metric)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		var nm := _label(I18n.pick(I18n.METRIC_LABELS, metric, lang), 12, MUTED)
+		nm.custom_minimum_size = Vector2(150, 0)
+		row.add_child(nm)
+		var bar := PeerBar.new()
+		bar.value = r["value"]
+		bar.median = r["median"]
+		row.add_child(bar)
+		box.add_child(row)
+		var rel: String
+		if is_equal_approx(r["value"], r["median"]):
+			rel = I18n.t("atMedian", lang)
+		elif r["value"] > r["median"]:
+			rel = I18n.t("aboveMedian", lang)
+		else:
+			rel = I18n.t("belowMedian", lang)
+		var txt := "%s · %s %s (n = %d) · %s" % [I18n.num(r["value"], lang, d), I18n.t("median", lang), I18n.num(r["median"], lang, d), int(r["n"]), rel]
+		var l := _label(txt, 11, INK)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		box.add_child(l)
 
 
 static func _pending(box: VBoxContainer, layer: String, layers: Dictionary, lang: String) -> void:
@@ -188,6 +286,7 @@ static func build(box: VBoxContainer, main: Node, sel: Dictionary) -> void:
 		ch.queue_free()
 	var lang: String = main.lang
 	var bundle: Dictionary = main.bundle
+	_bundle = bundle
 	var layers: Dictionary = bundle["layers"]
 	var science_shown: bool = bool(layers.get("science", {}).get("display", false))
 	var level: String = sel.get("level", "")
@@ -240,6 +339,7 @@ static func build(box: VBoxContainer, main: Node, sel: Dictionary) -> void:
 				I18n.num(float(w["citations_received_2021_2025"]), lang), I18n.t("citations", lang)], 12, INK))
 			box.add_child(row)
 		_compute_sites(box, main, "cma", id, lang)
+		_peers(box, c, layers, lang)
 		if c.get("cmatype") == "B":
 			_chain(box, main.score_cma.get(id), layers, lang)
 		_section(box, I18n.t("unavailableData", lang))
@@ -307,3 +407,26 @@ class ComputeIcon extends Control:
 
 	func _draw() -> void:
 		AtlasOverlay.draw_compute(self, size * 0.5, 10.0)
+
+
+## Where this CMA sits against its peers' median: a track, a median tick and a dot.
+class PeerBar extends Control:
+	var value := 0.0
+	var median := 0.0
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(90, 14)
+		size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var w := size.x
+		var y := size.y * 0.5
+		var hi := maxf(value, median) * 1.25
+		if hi <= 0.0:
+			return
+		draw_line(Vector2(0, y), Vector2(w, y), Color(0.3, 0.36, 0.42), 4.0)
+		var mx := w * median / hi
+		draw_line(Vector2(mx, y - 6), Vector2(mx, y + 6), Color("#9fb0bf"), 2.0)
+		var vx := w * value / hi
+		draw_circle(Vector2(vx, y), 5.0, Color("#e9c46a") if value >= median else Color("#4aa3df"))

@@ -24,6 +24,10 @@ React app (`web/public/data/*.json`) and applies the **same rules**:
 | Science lens and science disclosures (government HQ, coverage) | `regions.json` metrics + `science_context.json`, only while `layers.science.display` |
 | 10 km corridor insets (Windsor–Québec, BC coast, Calgary–Edmonton) | `hex10_*.json`, loaded on demand |
 | Inspector (CMA / CA / economic region) | `regions.json`, `scores.json`, mirrors `Inspector.tsx` |
+| "+ source" on every figure: publisher, table, vintage, fetch date, SHA-256, link | the metric's `source`, resolved against `provenance.json` (`scripts/provenance.gd`) |
+| Sources & known gaps panel (top bar) | `provenance.json` inputs grouped by publisher; hidden layers, reasons and conditions, and caveats from `layers.json` |
+| Compared with CMAs of similar size (median, n) | `regions.json`; population bands < 250k, 250k–500k, 500k–1M, > 1M; only `ok` values, estimates and N/A excluded (`scripts/peers.gd`) |
+| Data vintage and source under each data lens's legend | most common `year` and `source` of the published values the lens colours |
 | EN / FR | `i18n.gd`, ported from `web/src/i18n.ts`; shares the `atlas-lang` preference with the React app on the web |
 
 Hex geometry (`hex_geo.gd`) is the pointy-top axial layout of `web/src/hex.ts`:
@@ -66,6 +70,36 @@ city screenshots, then quits).
 
 Controls: drag to pan (with inertia), wheel / pinch to zoom toward the cursor, arrows or WASD
 to pan, `+` / `-` to zoom, click a hex, city banner or Wonder to inspect.
+
+## Offline checks
+
+```powershell
+& "C:\Users\User\dev\tools\godot\Godot_v4.7.1-stable_win64_console.exe" --headless --path godot --script res://tests/run_checks.gd
+```
+
+`tests/run_checks.gd` runs 66 checks against the real bundle with no network, browser or GPU and
+exits 1 on any failure: bundle shape and hex geometry round trip; referential integrity (every
+hex, city, Wonder, beacon, AI compute site, inset and score points at a region that exists);
+display rules (blocked shows Not available, N/A never shows a number, estimates carry ≈, EN/FR
+number formats, hidden layers keep yields pending); layer gating (every hidden layer has an English
+and a French reason); provenance coverage (every published figure's source resolves to an input
+with a SHA-256, URL and fetch time); and the derived figures (lens classes, peer medians). Pass
+`-- --data-dir=<folder>` to check another bundle. Exports exclude `tests/`.
+
+## Ideas adopted from qipu-pipeline
+
+[qipu-pipeline](https://github.com/AbstractsMachine/qipu-pipeline) (AGPL-3.0, the pipeline behind
+qipu.org) publishes municipal finance figures so anyone can rebuild and check them. No code was
+copied; these ideas were reimplemented here:
+
+- every published figure is traceable to its public source (their marts plus REPRODUCE.md; here the
+  per-figure "+ source" chain and the Sources panel, built from `provenance.json`, nothing typed in);
+- a sources page generated from the catalog, and an explicit list of known gaps (their
+  `mart_*_sources` and `seed_*_known_gaps`; here the Sources & known gaps panel from `layers.json`);
+- comparison with places of the same size by population band (their `mart_br_municipio_pares`;
+  here "Compared with CMAs of similar size");
+- layered, offline checks with pinned tools (their dbt test categories and offline CI; here
+  `tests/run_checks.gd` with Godot 4.7.1).
 
 ## Export
 
