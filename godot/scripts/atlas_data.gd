@@ -12,6 +12,7 @@ const FILES := {
 	"layers": "layers.json",
 	"findings": "findings.json",
 	"provenance": "provenance.json",
+	"science": "science_context.json",
 }
 
 var base_url: String = ""

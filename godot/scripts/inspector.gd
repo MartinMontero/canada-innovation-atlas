@@ -58,6 +58,22 @@ static func _metric_row(box: VBoxContainer, k: String, m: Variant, lang: String)
 			box.add_child(_label(str(m["note"]), 11, MUTED))
 
 
+## Disclosures from the science re-audits (Inspector.tsx ScienceNotes): government research
+## headquartered here and not credited, and the top-N coverage note.
+static func _science_notes(box: VBoxContainer, ctx: Variant, lang: String, region: bool) -> void:
+	if typeof(ctx) != TYPE_DICTIONARY:
+		return
+	if float(ctx.get("government_records", 0)) > 0:
+		var txt := I18n.t("govHqRegion" if region else "govHq", lang)
+		txt = txt.replace("{n}", I18n.num(float(ctx["government_records"]), lang)).replace("{w}", I18n.num(float(ctx.get("government_own_works", 0)), lang))
+		box.add_child(_label(txt, 11, Color("#f4d58d")))
+	var cov: Variant = ctx.get("coverage_pct")
+	if I18n.is_number(cov) and float(cov) < 100.0:
+		var t2 := I18n.t("coverage", lang)
+		t2 = t2.replace("{q}", I18n.num(float(ctx.get("institutions_queried", 0)), lang)).replace("{i}", I18n.num(float(ctx.get("institutions", 0)), lang)).replace("{c}", I18n.num(float(cov), lang, 1))
+		box.add_child(_label(t2, 11, MUTED))
+
+
 static func _pending(box: VBoxContainer, layer: String, layers: Dictionary, lang: String) -> void:
 	var l := _label(I18n.t("pending", lang) + ". " + I18n.layer_reason(layers, layer, lang), 12, Color("#f4d58d"))
 	box.add_child(l)
@@ -173,19 +189,6 @@ static func build(box: VBoxContainer, main: Node, sel: Dictionary) -> void:
 		_section(box, I18n.t("business", lang))
 		for k in ["business_locations_per_1k", "ki_business_locations_per_1k"]:
 			_metric_row(box, k, m.get(k), lang)
-		_section(box, I18n.t("science", lang))
-		if science_shown:
-			for k in ["science_works_per_100k", "science_top10_share_pct"]:
-				_metric_row(box, k, m.get(k), lang)
-		else:
-			_pending(box, "science", layers, lang)
-		for w in main.wonders_by_cma.get(id, []):
-			var row := HBoxContainer.new()
-			var ic := WonderIcon.new()
-			row.add_child(ic)
-			row.add_child(_label("%s #%d: %s — %s %s" % [I18n.t("wonderRank", lang), int(w["rank"]), w["name"],
-				I18n.num(float(w["citations_received_2021_2025"]), lang), I18n.t("citations", lang)], 12, INK))
-			box.add_child(row)
 		if bool(layers.get("cluster_beacons", {}).get("display", false)):
 			for b in bundle["features"].get("beacons", {}).get("items", []):
 				if str(b.get("cma", "")) != id:
@@ -198,6 +201,20 @@ static func build(box: VBoxContainer, main: Node, sel: Dictionary) -> void:
 					bl.mouse_filter = Control.MOUSE_FILTER_PASS
 				row.add_child(bl)
 				box.add_child(row)
+		_section(box, I18n.t("science", lang))
+		if science_shown:
+			for k in ["science_works_per_100k", "science_top10_share_pct"]:
+				_metric_row(box, k, m.get(k), lang)
+			_science_notes(box, bundle.get("science", {}).get("by_cma", {}).get(id), lang, false)
+		else:
+			_pending(box, "science", layers, lang)
+		for w in main.wonders_by_cma.get(id, []):
+			var row := HBoxContainer.new()
+			var ic := WonderIcon.new()
+			row.add_child(ic)
+			row.add_child(_label("%s #%d: %s — %s %s" % [I18n.t("wonderRank", lang), int(w["rank"]), w["name"],
+				I18n.num(float(w["citations_received_2021_2025"]), lang), I18n.t("citations", lang)], 12, INK))
+			box.add_child(row)
 		if c.get("cmatype") == "B":
 			_chain(box, main.score_cma.get(id), layers, lang)
 		_section(box, I18n.t("unavailableData", lang))
@@ -216,6 +233,7 @@ static func build(box: VBoxContainer, main: Node, sel: Dictionary) -> void:
 		if science_shown:
 			for k in ["science_works_per_100k", "science_top10_share_pct"]:
 				_metric_row(box, k, e["metrics"].get(k), lang)
+			_science_notes(box, bundle.get("science", {}).get("by_er", {}).get(id), lang, true)
 		else:
 			_pending(box, "science", layers, lang)
 		_chain(box, main.score_er.get(id), layers, lang)

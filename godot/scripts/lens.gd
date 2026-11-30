@@ -29,6 +29,7 @@ var _order: Array = []
 var _cma: Dictionary = {}
 var _pr: Dictionary = {}
 var _breaks: Array = []
+var _cma_any_type: bool = false ## science lens colours CAs too (lens.ts)
 var _ramp: Array = []
 
 
@@ -72,7 +73,22 @@ static func build(bundle: Dictionary, lens_id: String) -> Lens:
 	L.id = lens_id
 	L._order = bundle["grid"].meta.get("biome_order", [])
 	var regions: Dictionary = bundle["regions"]
-	if lens_id == "economy_gdp" or lens_id == "business_density":
+	if lens_id == "science":
+		# Distinct research works per 100k (2021-25), as lens.ts: classes from the CMAs; CAs with a
+		# measured value use the same classes; areas without research institutions are "no data".
+		L.is_data_lens = true
+		L.metric = "science_works_per_100k"
+		L.level = "cma"
+		L._cma_any_type = true
+		var vals := []
+		for c in regions.get("cma", []):
+			L._cma[c["id"]] = c
+			var m: Variant = c["metrics"].get(L.metric)
+			if c.get("cmatype") == "B" and typeof(m) == TYPE_DICTIONARY and m.get("status") == "ok":
+				vals.append(float(m["value"]))
+		L._breaks = quantile_breaks(vals, RAMP.size())
+		L._ramp = RAMP.duplicate()
+	elif lens_id == "economy_gdp" or lens_id == "business_density":
 		L.is_data_lens = true
 		L.metric = "gdp_per_capita" if lens_id == "economy_gdp" else "business_locations_per_1k"
 		L.level = "cma"
@@ -109,7 +125,7 @@ func color_of(cma: String, pr: String, b: int) -> Color:
 		var c: Variant = _cma.get(cma)
 		if c == null:
 			return muted(b)
-		if c.get("cmatype") != "B":
+		if c.get("cmatype") != "B" and not _cma_any_type:
 			return NO_DATA
 		var m: Variant = c["metrics"].get(metric)
 		if typeof(m) != TYPE_DICTIONARY or m.get("status") != "ok" or not I18n.is_number(m.get("value")):

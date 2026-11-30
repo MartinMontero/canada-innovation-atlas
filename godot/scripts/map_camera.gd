@@ -115,6 +115,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		elif mb.button_index == MOUSE_BUTTON_LEFT:
 			if mb.pressed:
+				# Clicking the map takes keyboard focus away from UI buttons so arrows/WASD pan.
+				get_viewport().gui_release_focus()
 				_dragging = true
 				_moved = false
 				_press_pos = mb.position

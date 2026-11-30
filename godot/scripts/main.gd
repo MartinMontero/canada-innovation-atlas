@@ -71,6 +71,7 @@ var zoom_box: VBoxContainer
 
 var _js_callbacks: Array = []
 var _qa_dir: String = ""
+var _last_mouse: Vector2 = Vector2(-1, -1)
 
 
 func _ready() -> void:
@@ -239,6 +240,20 @@ func _on_view_changed() -> void:
 	sea_mat.set_shader_parameter("cam_pos", cam.position)
 	sea_mat.set_shader_parameter("view_size", cam.view_size())
 	overlay.queue_redraw()
+	# The map moved under a still mouse: refresh the hover so the tooltip never describes the old spot.
+	if _last_mouse.x >= 0.0 and tooltip != null:
+		_refresh_hover.call_deferred()
+
+
+func _refresh_hover() -> void:
+	if _last_mouse.x < 0.0:
+		return
+	# Pointer is over a panel or button: no map tooltip.
+	if get_viewport().gui_get_hovered_control() != null:
+		tooltip.visible = false
+		overlay.hover_row = -1
+		return
+	_on_hover(_last_mouse)
 
 
 ## Screen area not covered by the top bar, the inspector and (half of) the legend.
@@ -320,6 +335,7 @@ func _row_at(sp: Vector2) -> Array:
 
 
 func _on_hover(sp: Vector2) -> void:
+	_last_mouse = sp
 	if grid == null:
 		return
 	var txt := ""
@@ -427,6 +443,11 @@ func _on_click(sp: Vector2) -> void:
 
 
 func select(sel: Dictionary, fit: bool = false) -> void:
+	# An empty or unknown id clears the selection (never an empty inspector).
+	var lvl: String = str(sel.get("level", ""))
+	var sid: String = str(sel.get("id", ""))
+	if not ((lvl == "cma" and cma_by_id.has(sid)) or (lvl == "er" and er_by_id.has(sid))):
+		sel = {}
 	selection = sel
 	if sel.is_empty():
 		inspector_panel.visible = false
@@ -730,6 +751,8 @@ func _build_ui() -> void:
 		legend_box.visible = not legend_box.visible
 		_legend_toggle.text = ("− " if legend_box.visible else "+ ") + I18n.t("legend", lang)
 		legend.reset_size()
+		# Keep the panel pinned to the bottom-left corner at its new height.
+		legend.offset_bottom = -34
 		legend.offset_top = -34 - legend.get_combined_minimum_size().y)
 	lv.add_child(_legend_toggle)
 	legend_box = VBoxContainer.new()
@@ -895,7 +918,9 @@ func _expose_js_api() -> void:
 	var cb_select := JavaScriptBridge.create_callback(func(args): select({"level": str(args[0]), "id": str(args[1])} if args.size() > 1 else {}, true))
 	var cb_lens := JavaScriptBridge.create_callback(func(args): _set_lens(str(args[0])))
 	var cb_lang := JavaScriptBridge.create_callback(func(args): set_lang(str(args[0])))
-	_js_callbacks = [cb_preset, cb_select, cb_lens, cb_lang]
+	var cb_debug := JavaScriptBridge.create_callback(func(_args): _write_debug())
+	_js_callbacks = [cb_preset, cb_select, cb_lens, cb_lang, cb_debug]
+	api.debug = cb_debug
 	api.preset = cb_preset
 	api.select = cb_select
 	api.lens = cb_lens
@@ -903,6 +928,43 @@ func _expose_js_api() -> void:
 	var win := JavaScriptBridge.get_interface("window")
 	win.atlas4x = api
 	_set_js_state()
+
+
+## Test hook: writes what is on screen to window.atlas4xDebug (CSS pixels), so browser tests
+## can find beacons, Wonders and banners and read the inspector, legend and lens menu.
+func _write_debug() -> void:
+	var px: float = float(JavaScriptBridge.eval("window.devicePixelRatio || 1", true))
+	var scale := 1.0 / px
+	var rect := func(r: Rect2) -> Array: return [r.position.x * scale, r.position.y * scale, r.size.x * scale, r.size.y * scale]
+	var hits := {"beacons": [], "wonders": [], "banners": []}
+	for h in overlay.beacon_hits:
+		hits["beacons"].append({"rect": rect.call(h[0]), "name": h[1]["name"], "cma": h[1].get("cma")})
+	for h in overlay.wonder_hits:
+		hits["wonders"].append({"rect": rect.call(h[0]), "rank": h[1]["rank"], "name": h[1]["name"]})
+	for h in overlay.banner_hits:
+		hits["banners"].append({"rect": rect.call(h[0]), "id": h[1]})
+	var texts := func(root: Node) -> Array:
+		var out := []
+		var stack: Array = [root]
+		while stack.size() > 0:
+			var n: Node = stack.pop_front()
+			if n is Label and (n as Label).is_visible_in_tree():
+				out.append((n as Label).text)
+			elif n is Button and (n as Button).is_visible_in_tree():
+				out.append((n as Button).text)
+			stack.append_array(n.get_children())
+		return out
+	var items := []
+	for i in lens_opt.item_count:
+		items.append({"text": lens_opt.get_item_text(i), "disabled": lens_opt.is_item_disabled(i), "tooltip": lens_opt.get_item_tooltip(i)})
+	var dbg := {
+		"zoom": cam.zoom.x, "cam": [cam.position.x, cam.position.y], "devicePixelRatio": px,
+		"hits": hits, "tooltip": tooltip_l.text if tooltip.visible else "",
+		"inspector": texts.call(inspector_box) if inspector_panel.visible else [],
+		"legend": texts.call(legend_box.get_parent()), "lensItems": items,
+		"legendOpen": legend_box.visible,
+	}
+	JavaScriptBridge.eval("window.atlas4xDebug = %s;" % JSON.stringify(dbg))
 
 
 func _set_js_state() -> void:
