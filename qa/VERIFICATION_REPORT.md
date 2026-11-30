@@ -474,3 +474,77 @@ Written by the main session, **not** independently re-audited. A third adjudicat
 **Gate: PASS (0 CRITICAL).** Phase 3 may start.
 - CMA and ER science scores and the grant layer stay hidden until their §5.8 conditions are met.
 - Patents, IP retention and CMA-level VC render as "not available", never 0.
+
+## 12. Phase 5: Playwright MCP live audit (2026-11-30)
+
+**Setup.** Run by the main session using Playwright MCP (`@playwright/mcp@0.0.85`, pinned in `.mcp.json`).
+- The target is the production build (`npm run build`, then `vite preview` on http://localhost:4173), at a 1440×900 viewport.
+- Not independently re-audited.
+
+### 12.1 Results
+
+| Check | Result |
+|---|---|
+| Console errors / warnings | **0 / 0** after fix P5-1 (the first load had 1 error: `favicon.ico` 404) |
+| Uncaught exceptions | **0** |
+| HTTP status of JSON assets | All **200**. The 7 initial files load at start; the 3 corridor insets load on demand. **0 × 404** |
+| Lenses | 4 displayable lenses switched (terrain, GDP per person, business density, VC). Each gives a distinct canvas render (4 unique fingerprints) and its own legend. The 4 gated lenses are disabled; forcing one by script is now refused (P5-2) |
+| Presets | All 6 work. The 3 corridor presets load their 10 km inset and show the "10 km detail" badge; Atlantic, North and Canada refit the national grid |
+| Inspectors | Toronto, Kitchener-Cambridge-Waterloo, Montréal, Calgary and Vancouver were opened from the rankings table; Whitehorse (a CA) by a map click. Details below |
+| Rankings | Sorted by GDP per person both ways; `aria-sort` updates; unavailable values sort last |
+| Region Explorer | 41 dots. Axes offer only the 4 cleared measures. Log ticks are rounded. Size-by-population toggles. A dot click selects the city on the map and in the inspector |
+| EN ↔ FR | `<html lang>`, title, legend, numbers and disclaimer all switch. **No English** remains in buttons, headings or the legend in French |
+| Phone (375 px), from Phase 4 | No horizontal scroll |
+| Stop gate (pytest + `npm run build`) | **Pass** |
+
+**Inspector details.**
+- Toronto shows population 7,108,874 and GDP $522,379M; Calgary shows GDP per person $81,851. All match the Phase 2 independent recomputation (§4).
+- Blocked metrics read "Not available", science reads "Pending verification", and the diagnosis names its missing stages.
+- Whitehorse shows ≈ estimates with an "estimated" badge, and its business figures are N/A because CAs are not published.
+
+### 12.2 Defects found and fixed
+
+| # | Found in | Defect | Fix |
+|---|---|---|---|
+| P5-1 | Console | `favicon.ico` 404, the only console error | Added `web/public/favicon.svg` and linked it |
+| P5-2 | Lens test | A gated lens forced by script was accepted; the app fell back to terrain, and no data leaked | `App.tsx` refuses any lens whose layer is not displayable |
+| P5-3 | Whitehorse inspector | N/A rows did not say why | The inspector shows the data's note for `na` as well as `blocked` |
+| P5-4 | Screenshot (b) | City labels overlapped in the corridor view | Labels are placed largest city first, right then left of the dot, and skipped when they would collide |
+| P5-5 | Screenshot (c) | Montréal's marker sat on a hex outside its own CMA | `hexgrid.city_hexes` prefers the nearest hex owned by the CMA/CA; 123 of 152 now sit on their own hex, and the other 29 CAs own none. A new test enforces this |
+| P5-6 | Screenshot (c) | With the 10 km inset active, the selection outline was drawn on the 20 km grid over 10 km fills | CMA selection and highlight outlines use the inset grid when the inset covers them |
+| P5-7 | Screenshot (d) | Explorer labels collided (Edmonton / Ottawa–Gatineau) | The same collision rule; the selected city's label always shows |
+
+After the fixes, all four screenshots were re-captured and visually re-checked.
+
+### 12.3 Departures from the Phase 5 script (not defects)
+
+- **"At least 5 lenses":** only 4 lenses may display. Science, innovation chain, federal reach and patents are gated by SPEC §5.8, so all 4 displayable lenses were tested, plus the refusal of the gated ones.
+- **"Science vs VC" scatter:** not possible. Science is gated, and VC exists only by province. The Explorer was tested on the cleared measures.
+- **"National Chain-Break view":** the chain lens is not computable (patents and scale-up are blocked). Screenshot (a) shows the national default (GDP per person) view instead.
+- **Remaining cosmetic nit:** in the Montréal close-up, the Drummondville label touches the zoom buttons.
+
+### 12.4 Screenshots (`qa/screenshots/`)
+
+- `a_national_view.png`: national view, GDP-per-person lens
+- `b_qc_windsor_10km.png`: Windsor–Québec corridor with the 10 km inset
+- `c_inspector_montreal.png`: Montréal inspector with its CMA selected on the 10 km grid
+- `d_region_explorer.png`: Region Explorer (knowledge-intensive business density vs GDP per person)
+
+### 12.5 Deploy as a static site
+
+```powershell
+.venv\Scripts\python -m pipeline.builders.run_phase3   # regenerate web/public/data from data/raw (no network)
+cd web; npm ci; npm run build                           # writes web/dist (site + data)
+```
+
+`web/dist/` is a self-contained static site with relative paths (`base: "./"`); upload it to any static host. No server code or runtime keys are needed. Before publishing:
+1. Set `FEEDBACK_URL` in `web/src/config.ts` (CUSTOM_SPEC C10).
+2. Re-audit N1 and N2 if the science layer is to be switched on.
+
+### 12.6 Phase 5 verdict
+
+The exit criteria are met: 0 console errors, 0 uncaught exceptions and 0 JSON 404s, with every scripted interaction exercised, and seven defects found and fixed. Open items carried forward:
+- `FEEDBACK_URL` is unset.
+- N1 and N2 are not re-audited, so science stays hidden.
+- Patents, CMA-level VC, cluster beacons, and AI compute and talent sources are still blocked.
+- F5 and F10 (grant crosswalk; population-weighted FSA mapping) are still open.

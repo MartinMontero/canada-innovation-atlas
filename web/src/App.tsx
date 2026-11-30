@@ -141,7 +141,12 @@ export function App() {
         <div className="controls">
           <label className="lens-ctl">
             <span>{t("lens", lang)}</span>
-            <select value={lens} onChange={(e) => setLens(e.target.value as LensId)}>
+            <select value={lens} onChange={(e) => {
+              // Defence in depth: never switch to a gated lens, even if the disabled option is bypassed.
+              const next = e.target.value as LensId;
+              if (next === "terrain" || bundle.layers[next]?.display) setLens(next);
+              else e.target.value = lens;
+            }}>
               {LENSES.map((l) => {
                 const shown = l.id === "terrain" || bundle.layers[l.id]?.display;
                 return (

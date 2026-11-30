@@ -259,12 +259,17 @@ def city_hexes(hexes, d):
         by_uid.setdefault(f["properties"]["CMAUID"], []).append((g, f["properties"]))
     xs = np.array([h["x"] for h in hexes])
     ys = np.array([h["y"] for h in hexes])
+    cmas = np.array([h["cma"] or "" for h in hexes])
     out = {}
     for uid, parts in by_uid.items():
         g = shapely.union_all([p[0] for p in parts])
         largest = max(getattr(g, "geoms", [g]), key=lambda p: p.area)
         pt = largest.representative_point()
-        i = int(np.argmin((xs - pt.x) ** 2 + (ys - pt.y) ** 2))
+        d2 = (xs - pt.x) ** 2 + (ys - pt.y) ** 2
+        # Prefer the nearest hex that belongs to this CMA/CA (Phase 5: Montréal's marker sat on a
+        # non-CMA hex); CAs smaller than a hex have no own hex, so fall back to the nearest land hex.
+        own = np.nonzero(cmas == uid)[0]
+        i = int(own[np.argmin(d2[own])]) if own.size else int(np.argmin(d2))
         dist_km = math.hypot(xs[i] - pt.x, ys[i] - pt.y) / 1000
         out[uid] = {"q": hexes[i]["q"], "r": hexes[i]["r"], "cmatype": parts[0][1]["CMATYPE"],
                     "pruids": sorted({p[1]["PRUID"] for p in parts}), "dist_km": round(dist_km, 2)}

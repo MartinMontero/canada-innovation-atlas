@@ -13,3 +13,5 @@ qa/audit/__pycache__/
 data/processed/boundaries/
 # 3.8 MB of full-precision grids; the compact copies the site uses are in web/public/data/
 data/processed/hex/
+.playwright-mcp/
+web/.playwright-mcp/

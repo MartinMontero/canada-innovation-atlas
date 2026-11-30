@@ -19,7 +19,7 @@ function MetricRow({ k, m, lang }: { k: string; m: MetricRecord | undefined; lan
         {m?.year && m.status !== "blocked" && <span className="badge" title={m.source ?? ""}>{period(m.year, lang)}</span>}
         {m?.status === "estimated" && <span className="badge badge-est">{t("estimated", lang)}</span>}
       </span>
-      {m?.status === "blocked" && m.note && <span className="metric-note">{m.note}</span>}
+      {(m?.status === "blocked" || m?.status === "na") && m.note && <span className="metric-note">{m.note}</span>}
     </div>
   );
 }

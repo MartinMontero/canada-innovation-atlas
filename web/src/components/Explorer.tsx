@@ -24,6 +24,7 @@ export function Explorer({ bundle, lang, selection, onSelect }: Props) {
   const [yk, setYk] = useState("gdp_per_capita");
   const [sizeByPop, setSizeByPop] = useState(true);
 
+
   const pts = bundle.regions.cma
     .filter((c) => c.cmatype === "B")
     .map((c) => {
@@ -78,6 +79,28 @@ export function Explorer({ bundle, lang, selection, onSelect }: Props) {
     return step >= 1 ? 0 : step >= 0.1 ? 1 : 2;
   };
 
+  // Labels: the selected city always; otherwise cities over 1M, largest first, dropping any label
+  // whose box would overlap one already placed (Phase 5: Edmonton / Ottawa-Gatineau collided).
+  const isSel = (id: string) => selection?.level === "cma" && selection.id === id;
+  const labelIds = new Set<string>();
+  {
+    const boxes: [number, number, number, number][] = [];
+    const hit = (b: [number, number, number, number]) => boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+    const order = [...pts].sort((a, b) => Number(isSel(b.c.id)) - Number(isSel(a.c.id)) || b.pop - a.pop);
+    for (const p of order) {
+      if (!isSel(p.c.id) && p.pop <= 1_000_000) continue;
+      const r = sizeByPop ? 3 + 14 * Math.sqrt(p.pop / maxPop) : 5;
+      const x = sx.s(p.x);
+      const y = sy.s(p.y);
+      const tw = p.c.name.length * 6.2;
+      const box: [number, number, number, number] = x > W - 140 ? [x - r - 3 - tw, y - 7, x - r - 3, y + 7] : [x + r + 3, y - 7, x + r + 3 + tw, y + 7];
+      if (isSel(p.c.id) || !hit(box)) {
+        boxes.push(box);
+        labelIds.add(p.c.id);
+      }
+    }
+  }
+
   const label = (k: string) => METRIC_LABELS[k]?.[lang] ?? k;
   const select = (id: string, setter: (v: string) => void, value: string, labelText: string) => (
     <label className="explorer-ctl">
@@ -112,7 +135,7 @@ export function Explorer({ bundle, lang, selection, onSelect }: Props) {
         ))}
         <text x={(M.l + W - M.r) / 2} y={H - 10} textAnchor="middle" className="axis-label">{label(xk)}</text>
         <text transform={`translate(14 ${(M.t + H - M.b) / 2}) rotate(-90)`} textAnchor="middle" className="axis-label">{label(yk)}</text>
-        {pts.sort((a, b) => b.pop - a.pop).map((p) => {
+        {[...pts].sort((a, b) => b.pop - a.pop).map((p) => {
           const r = sizeByPop ? 3 + 14 * Math.sqrt(p.pop / maxPop) : 5;
           const sel = selection?.level === "cma" && selection.id === p.c.id;
           return (
@@ -121,7 +144,7 @@ export function Explorer({ bundle, lang, selection, onSelect }: Props) {
                onKeyDown={(e) => { if (e.key === "Enter") onSelect({ level: "cma", id: p.c.id }); }}>
               <circle cx={sx.s(p.x)} cy={sy.s(p.y)} r={r} />
               <title>{`${p.c.name}: ${label(xk)} ${formatMetric(xk, p.c.metrics[xk], lang)}; ${label(yk)} ${formatMetric(yk, p.c.metrics[yk], lang)}`}</title>
-              {(sel || p.pop > 1_000_000) && (() => {
+              {labelIds.has(p.c.id) && (() => {
                 const left = sx.s(p.x) > W - 140; // flip labels near the right edge so they are not clipped
                 return (
                   <text x={left ? sx.s(p.x) - r - 3 : sx.s(p.x) + r + 3} y={sy.s(p.y)} textAnchor={left ? "end" : "start"}

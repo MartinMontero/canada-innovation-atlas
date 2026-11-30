@@ -127,17 +127,23 @@ export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitReq
 
   const built = useMemo(() => buildPaths(grid, lens), [grid, lens]);
   const builtInset = useMemo(() => (inset ? buildPaths(inset, lens) : null), [inset, lens]);
-  const highlightPath = useMemo(() => {
-    if (!highlight) return null;
-    const ids = new Set(highlight.highlight.ids);
-    const lv = highlight.highlight.level;
-    return outline(grid, (i) => (lv === "pr" ? ids.has(cols.pr[i]!) : lv === "er" ? ids.has(cols.er[i]!) : ids.has(cols.cma[i] ?? "")));
-  }, [highlight, grid, cols]);
-  const selectionPath = useMemo(() => {
-    if (!selection) return null;
-    const s = selection;
-    return outline(grid, (i) => (s.level === "pr" ? cols.pr[i] === s.id : s.level === "er" ? cols.er[i] === s.id : cols.cma[i] === s.id));
-  }, [selection, grid, cols]);
+  // Outline a set of regions. When a 10 km inset is active and the regions are CMAs that it covers,
+  // outline them on the inset grid so the outline matches the 10 km fills (Phase 5 finding).
+  const regionOutline = useCallback((level: "cma" | "er" | "pr", ids: Set<string>): Path2D => {
+    const pick = (g: Grid) => (level === "pr" ? g.columns.pr : level === "er" ? g.columns.er : g.columns.cma);
+    if (inset && level === "cma") {
+      const col = pick(inset);
+      if (col.some((v) => v !== null && ids.has(v))) return outline(inset, (i) => ids.has(col[i] ?? ""));
+    }
+    const col = pick(grid);
+    return outline(grid, (i) => ids.has(col[i] ?? ""));
+  }, [grid, inset]);
+  const highlightPath = useMemo(
+    () => (highlight ? regionOutline(highlight.highlight.level, new Set(highlight.highlight.ids)) : null),
+    [highlight, regionOutline]);
+  const selectionPath = useMemo(
+    () => (selection ? regionOutline(selection.level, new Set([selection.id])) : null),
+    [selection, regionOutline]);
 
   const fit = useCallback((b: Bounds) => {
     const [w, h] = size;
@@ -263,18 +269,31 @@ export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitReq
     }
     ctx.font = "600 12px system-ui, -apple-system, 'Segoe UI', sans-serif";
     ctx.textBaseline = "middle";
+    // Labels: largest cities first; a label is placed right of its dot, else left, and skipped
+    // if it would overlap a label already placed (Phase 5: overlapping labels in the corridor view).
     const minPop = hexPx > 30 ? 0 : hexPx > 12 ? 300000 : 900000;
-    for (const c of bundle.features.cities) {
-      if (c.cmatype !== "B") continue;
-      const pop = cmaById.get(c.id)?.metrics.population?.value;
-      if (typeof pop !== "number" || pop < minPop) continue;
+    const placed: [number, number, number, number][] = [];
+    const overlaps = (r: [number, number, number, number]) =>
+      placed.some((p) => r[0] < p[2] && r[2] > p[0] && r[1] < p[3] && r[3] > p[1]);
+    const labelled = bundle.features.cities
+      .filter((c) => c.cmatype === "B")
+      .map((c) => ({ c, pop: cmaById.get(c.id)?.metrics.population?.value }))
+      .filter((x): x is { c: (typeof x)["c"]; pop: number } => typeof x.pop === "number" && x.pop >= minPop)
+      .sort((a, b) => b.pop - a.pop);
+    for (const { c } of labelled) {
       const [sx, sy] = toScreen(...center(c.q, c.r, d));
       if (sx < 0 || sy < 0 || sx > w || sy > h) continue;
+      const tw = ctx.measureText(c.name).width;
+      const right: [number, number, number, number] = [sx + 5, sy - 8, sx + 9 + tw, sy + 8];
+      const left: [number, number, number, number] = [sx - 9 - tw, sy - 8, sx - 5, sy + 8];
+      const box = !overlaps(right) && right[2] <= w ? right : !overlaps(left) && left[0] >= 0 ? left : null;
+      if (!box) continue;
+      placed.push(box);
       ctx.lineWidth = 3;
       ctx.strokeStyle = "rgba(255,255,255,0.9)";
-      ctx.strokeText(c.name, sx + 6, sy);
+      ctx.strokeText(c.name, box[0] + 2, sy);
       ctx.fillStyle = "#111";
-      ctx.fillText(c.name, sx + 6, sy);
+      ctx.fillText(c.name, box[0] + 2, sy);
     }
   }, [view, size, built, builtInset, highlightPath, selectionPath, hover, bundle, cols, d, cmaById]);
 

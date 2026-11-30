@@ -105,9 +105,13 @@ def test_every_cma_ca_has_a_city_hex(national):
     assert len(cities) == 152
     assert sum(1 for c in cities.values() if c["cmatype"] == "B") == 41
     land = {(h["q"], h["r"]) for h in national["hexes"]}
+    by_q = {(h["q"], h["r"]): h for h in national["hexes"]}
+    owners = {h["cma"] for h in national["hexes"] if h["cma"]}
     for uid, c in cities.items():
         assert (c["q"], c["r"]) in land, uid
         assert c["dist_km"] <= national["meta"]["spacing_m"] / 1000, uid
+        if uid in owners:  # a CMA/CA that owns hexes must put its marker on one of them (Phase 5)
+            assert by_q[(c["q"], c["r"])]["cma"] == uid, f"{uid}: city marker outside its own area"
 
 
 @pytest.mark.parametrize("name", ["qc_windsor", "bc_coast", "ab_corridor"])
