@@ -13,11 +13,19 @@ so a reader can move from national bottleneck diagnostics down to metropolitan t
 
 ## 2. Custom specification
 
-`CUSTOM_SPEC.md` (the author's private Google Doc, exported as Markdown) was **not present** at Phase 0. The source Google Doc could not be retrieved. Until it is supplied, this file is the baseline, and any custom taxonomy, weights, or branding must be merged here in a dated override section (§2.1).
+`CUSTOM_SPEC.md` was created on 2026-11-29 from the owner's Google Doc (read through the Google Drive connector). Its requirements C1–C10 are merged below. Where they conflict with the rest of this file, §2.1 wins.
 
-### 2.1 Overrides
+### 2.1 Overrides (2026-11-29, from CUSTOM_SPEC.md)
 
-_None recorded._
+1. **Three maps, not one (C1).** The app has an **Innovation** map (Tracks 1 and 2), an **Economy** map (4X yields), and a beta **Atlas of AI** map. Each is a top-level view; lenses belong to a map.
+2. **New Innovation layers (C2, C4).**
+   - *Top researchers:* Canada Research Chairs, Canada Excellence Research Chairs, and CIFAR AI Chairs per capita, by host institution → CMA/ER. This becomes a fifth Science indicator.
+   - *Technology-area funding:* federal grants and contributions tagged AI, quantum, semiconductors, and other strategy areas, per capita. Shown as its own lens; not part of the Track 1 score.
+3. **Atlas of AI (C6), beta.** Layers: AI compute and data-centre sites, AI talent, and business AI adoption. Sources are identified during Phase 1 and logged in `data/ISSUES.md` if not available. The map ships only with layers whose sources pass Phase 2.
+4. **Findings (C7).** Every "Key Findings" card is generated from verified data by a builder. No hand-written numbers.
+5. **Estimated startup counts (C8).** If regional startup counts are estimated, the method is explained on "How to read" and values carry `is_estimated: true`.
+6. **Disclaimer (C9).** "Personal project, not an official Government of Canada, Statistics Canada, or ISED product."
+7. **Feedback (C10).** A "Send a suggestion" link on "How to read". The owner picks the target (mailto or form URL) before Phase 4.
 
 ## 3. Geography
 
@@ -126,22 +134,44 @@ Statistics Canada WDS REST: `https://www150.statcan.gc.ca/t1/wds/rest/getFullTab
 
 `docs/PHASE.txt` records the current phase. The Stop gate requires `npm run build` only when it is ≥ 4.
 
+### 6.1 Phase 1 source changes (2026-11-29)
+
+| Framework said | Phase 1 found | Change |
+|---|---|---|
+| Boundary ZIPs from www12.statcan.gc.ca | HTTP 403 (bot verification) for scripted clients | Use StatCan's ArcGIS REST service `geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files`, generalized server-side to 0.001° (~100 m) because full-resolution queries return HTTP 500. Adds the FSA layer for postal-code geocoding. |
+| 17-10-0135-01 (CMA population) | Archived; 2016 boundaries; ends 2022 | Use **17-10-0148-01** (2021 boundaries, through 2025) |
+| 27-10-0024-01 (BERD) | Archived; ends 2013 | Use **27-10-0341-01** (active) |
+| 33-10-0304-01 (business counts) | December 2020 release | Use **33-10-1174-01** / **33-10-1176-01** (June 2026, national and CMA) |
+| CMA + non-CMA GDP vs 36-10-0222-01 within ±2% | 36-10-0222-01 is expenditure-based (market prices); 36-10-0468-01 is basic prices. Not comparable. | Reconcile **within 36-10-0468-01**: CMA rows + non-CMA row = provincial row (2022: all within 0.002%) |
+| CIHR grants as CSV | Published as XLSX per fiscal year | Download XLSX for 2021-22 to 2025-26 |
+| — | NSERC Awards Data (`c1b0f627…`) and SSHRC Expenditures File (`b4e2b302…`) on open.canada.ca | Added (award files for fiscal 2021–2025) |
+| OpenAlex API, no key | HTTP 401 without an API key | Needs a free OpenAlex key in `OPENALEX_API_KEY` (never committed) |
+| USPTO PatentsView bulk | Old S3 bucket returns 403; moved to USPTO Open Data Portal, which needs an API key | Blocked pending a key |
+| OECD REGPAT | Released on request | Blocked pending an access request |
+| Atlas of AI sources (C6) | StatCan business AI-use tables | **33-10-1167-01** (use, Q2 2026), **33-10-1207-01** (plans, Q3 2026). Compute and talent sources still to identify. |
+| Canada Research Chairs (C2) | No open.canada.ca dataset found | Still to identify |
+
 ## 9. Verification status of source claims
 
-Checked on 2026-11-29 against secondary sources. Primary confirmation still required.
+Phase 1 (2026-11-29). "Primary" means a test in `pipeline/verify/test_phase1_reconciliation.py` checks it against a downloaded file.
 
 | Claim | Status |
 |---|---|
-| Bill C-15 royal assent 26 Mar 2026; SR&ED limit $3M → $6M; phase-out $15M–$75M | Confirmed by EY, BDO, Parliament of Canada |
+| 13 PR/T, 76 ERs, 293 CDs, 41 CMAs, 111 CAs | **Confirmed, primary** (StatCan 2021 boundaries; the CMA/CA layer has 156 features because 4 cross provincial borders) |
+| 16 canary cities land in the right province and CMA/CA | **Confirmed, primary** (Iqaluit is not a CMA/CA in 2021) |
+| CMA + non-CMA GDP = provincial GDP | **Confirmed within 36-10-0468-01**; the framework's cross-table version is invalid (see §6.1) |
+| 27-10-0359-01 released 21 Oct 2026; 27-10-0273-01 27 Nov 2025; 36-10-0468-01 4 Dec 2025 | **Confirmed, primary** (WDS cube metadata) |
+| CVCA YTD Q3 2026: $4,301.6M, 397 deals, Ontario $2,205.0M, top four 97.49% | **Confirmed, primary** (CVCA public heat map; it is year-to-date, not Q3 alone) |
+| 5 Global Innovation Clusters; 718 projects; 3,681 partners; $3.68B+ co-invested; $1.37B program funds | **Confirmed, primary** (ISED page) |
+| GIC figures "as of 30 Sep 2026" | Not confirmed; the page text extracted does not state the date |
+| Bill C-15 royal assent 26 Mar 2026; SR&ED limit $3M → $6M; phase-out $15M–$75M | Confirmed by secondary sources (EY, BDO) and Parliament of Canada |
 | Bill C-15: LCGE $1.25M; Class 44/46/50 expensing | Not checked |
-| CVCA: $4,301.6M across 397 deals | Figures match, but they are **first nine months of 2026, not Q3 alone** |
-| CVCA: Ontario $2,205.0M; top four provinces 97.49% | Not checked |
-| Opus 5.5 pricing | Not relevant to the spec itself |
-| 27-10-0359-01 release date (21 Oct 2026); 27-10-0273-01 (27 Nov 2025); GIC 718 projects as of 30 Sep 2026 | Not checked |
 | Karpathy usaciv build details; canadahex.ca bug list | Narrative only; not used as data |
 
 ## 10. Open items
 
-1. Supply `CUSTOM_SPEC.md` (or confirm none) and merge into §2.1.
-2. Verify all `"verified": false` entries in `pipeline/verify/golden_benchmarks.json` against live StatCan / CVCA / ISED data in Phase 2.
-3. Fix citation formatting in the source framework document; `[unknown_url]` entries are not sources.
+1. Confirm the Canadian equivalents proposed in `CUSTOM_SPEC.md` (C2–C6) and choose the feedback target (C10).
+2. Phase 2 adversarial audit re-checks every `"verified": true` entry in `pipeline/verify/golden_benchmarks.json` from raw files.
+3. Provide an OpenAlex API key (`OPENALEX_API_KEY`) and a USPTO Open Data Portal key; request OECD REGPAT access.
+4. Identify sources for Canada Research Chairs (C2) and AI compute/talent (C6).
+5. Fix citation formatting in the source framework document; `[unknown_url]` entries are not sources.

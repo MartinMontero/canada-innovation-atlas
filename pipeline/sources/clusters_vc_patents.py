@@ -1,0 +1,133 @@
+"""Worker D: venture capital (CVCA), Global Innovation Clusters (ISED), patents.
+
+* CVCA: the public "Venture Capital Q3 2026" page carries the YTD Q3 2026
+  provincial heat map (deals, average deal, total $M). Saved raw, then parsed.
+* ISED: Global Innovation Clusters landing page, saved raw; headline program
+  figures are extracted with their surrounding text for Phase 2 checking.
+* Patents: PatentsView bulk files moved to the USPTO Open Data Portal (the old
+  S3 bucket returns 403), and OECD REGPAT is released on request. Both need a
+  key or a request, so this worker only probes and logs them.
+
+Usage:  .venv\\Scripts\\python -m pipeline.sources.clusters_vc_patents
+"""
+import html
+import json
+import os
+import re
+import sys
+
+from pipeline.sources.fetch import RAW, download, log_issue, now_iso, record, request
+
+WORKER = "D"
+CVCA_URL = "https://intelligence.cvca.ca/reports/venture-capital/2026/q3"
+ISED_GIC_URL = "https://ised-isde.canada.ca/site/global-innovation-clusters/en"
+PATENT_PROBES = [
+    ("USPTO PatentsView (legacy S3)", "https://s3.amazonaws.com/data.patentsview.org/download/g_assignee_disambiguated.tsv.zip"),
+]
+
+PROVINCES = [
+    "Alberta", "British Columbia", "Manitoba", "New Brunswick", "Newfoundland and Labrador",
+    "Nova Scotia", "Northwest Territories", "Nunavut", "Ontario", "Prince Edward Island",
+    "Quebec", "Saskatchewan", "Yukon",
+]
+
+
+def page_text(path):
+    raw = open(path, encoding="utf-8", errors="ignore").read()
+    raw = re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.S | re.I)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw))).strip()
+
+
+def num(s):
+    return float(s.replace(",", ""))
+
+
+def parse_cvca(text):
+    out = {"period": None, "canada_total_label": None, "canada_deals": None, "provinces": {}}
+    m = re.search(r"(YTD Q\d \d{4}) Venture Capital Heat Map Canada Total \$([\d.,]+)B (\d+) deals", text)
+    if m:
+        out["period"], out["canada_total_label"], out["canada_deals"] = m.group(1), f"${m.group(2)}B", int(m.group(3))
+    for prov in PROVINCES:
+        pm = re.search(re.escape(prov) + r" (\d+) \$ ([\d.,]+) million \$ ([\d.,]+)", text)
+        if pm:
+            out["provinces"][prov] = {"deals": int(pm.group(1)), "avg_deal_cad_m": num(pm.group(2)),
+                                      "total_cad_m": num(pm.group(3))}
+    prov = out["provinces"]
+    out["sum_provinces_cad_m"] = round(sum(p["total_cad_m"] for p in prov.values()), 1)
+    out["sum_provinces_deals"] = sum(p["deals"] for p in prov.values())
+    top4 = ["Ontario", "Quebec", "British Columbia", "Alberta"]
+    if all(p in prov for p in top4) and out["sum_provinces_cad_m"]:
+        t4 = sum(prov[p]["total_cad_m"] for p in top4)
+        out["top4_cad_m"] = round(t4, 1)
+        out["top4_share_pct"] = round(100 * t4 / out["sum_provinces_cad_m"], 2)
+    out["provinces_parsed"] = len(prov)
+    return out
+
+
+def fetch_cvca():
+    path = download(CVCA_URL, "cvca/venture-capital-2026-q3.html", worker=WORKER, source="CVCA Intelligence",
+                    table_id="VC Q3 2026", data_year="YTD Q3 2026", notes="public report page with provincial heat map")
+    if not path:
+        return None
+    parsed = parse_cvca(page_text(path))
+    if parsed["provinces_parsed"] != len(PROVINCES) or parsed["canada_deals"] is None:
+        log_issue(WORKER, "CVCA heat map parse", CVCA_URL,
+                  f"parsed {parsed['provinces_parsed']}/{len(PROVINCES)} provinces; canada_deals={parsed['canada_deals']}")
+    out = os.path.join(RAW, "cvca", "venture-capital-2026-q3.parsed.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(dict(parsed, source_url=CVCA_URL, parsed_at=now_iso()), fh, indent=2)
+    record({"local_path": "data/raw/cvca/venture-capital-2026-q3.parsed.json", "source": "CVCA Intelligence (parsed)",
+            "source_url": CVCA_URL, "table_id": "VC Q3 2026 heat map", "data_year": "YTD Q3 2026",
+            "fetched_at": now_iso(), "http_status": 200, "sha256": None, "bytes": os.path.getsize(out),
+            "is_estimated": False, "worker": WORKER, "notes": "parsed from the saved HTML; re-parse to audit"})
+    print(f"  CVCA: {parsed['period']} {parsed['canada_total_label']} {parsed['canada_deals']} deals; "
+          f"provinces {parsed['provinces_parsed']}; sum ${parsed['sum_provinces_cad_m']}M / {parsed['sum_provinces_deals']} deals; "
+          f"top4 {parsed.get('top4_share_pct')}%")
+    return parsed
+
+
+def fetch_ised():
+    path = download(ISED_GIC_URL, "ised/global-innovation-clusters.html", worker=WORKER, source="ISED",
+                    table_id="Global Innovation Clusters", data_year=None, notes="program landing page")
+    if not path:
+        return None
+    text = page_text(path)
+    snippets = []
+    for kw in ("projects", "partners", "co-invest", "as of", "DIGITAL", "Protein Industries", "NGen", "Scale AI", "Ocean"):
+        for m in re.finditer(re.escape(kw), text, flags=re.I):
+            snippets.append({"keyword": kw, "context": text[max(0, m.start() - 160): m.end() + 160]})
+            break
+    out = os.path.join(RAW, "ised", "global-innovation-clusters.snippets.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump({"source_url": ISED_GIC_URL, "parsed_at": now_iso(), "snippets": snippets}, fh, indent=2, ensure_ascii=False)
+    record({"local_path": "data/raw/ised/global-innovation-clusters.snippets.json", "source": "ISED (extracted)",
+            "source_url": ISED_GIC_URL, "table_id": "Global Innovation Clusters", "data_year": None,
+            "fetched_at": now_iso(), "http_status": 200, "sha256": None, "bytes": os.path.getsize(out),
+            "is_estimated": False, "worker": WORKER, "notes": "keyword context extracted for Phase 2 checks"})
+    print(f"  ISED GIC: {len(snippets)} keyword snippets saved")
+    return snippets
+
+
+def probe_patents():
+    for label, url in PATENT_PROBES:
+        try:
+            with request(url, timeout=60) as resp:
+                print(f"  {label}: HTTP {resp.status}")
+        except Exception as exc:
+            log_issue(WORKER, label, url, f"{exc}; bulk files moved to USPTO Open Data Portal (data.uspto.gov), "
+                      "which needs an API key")
+    log_issue(WORKER, "OECD REGPAT", "https://www.oecd.org/en/data/datasets/oecd-patent-databases.html",
+              "REGPAT is released on request via an OECD form; needs the owner to request access")
+    print("  patents: PatentsView and REGPAT need a key or access request (logged)")
+
+
+def main() -> int:
+    cvca = fetch_cvca()
+    gic = fetch_ised()
+    probe_patents()
+    print(f"Worker D: cvca={'OK' if cvca else 'FAIL'} ised={'OK' if gic else 'FAIL'} patents=BLOCKED (see data/ISSUES.md)")
+    return 0 if cvca and gic else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

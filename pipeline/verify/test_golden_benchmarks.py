@@ -52,11 +52,23 @@ def test_vc_reference_is_labelled_as_ytd_not_q3(golden):
     assert "NOT Q3 alone" in vc["period"]
 
 
-def test_every_unverified_block_is_explicit(golden):
-    # Guard against silently marking claims as confirmed without evidence.
-    assert golden["canary_cities_verified"] is False
-    assert golden["vc_reference"]["verified"] is False
-    assert golden["global_innovation_clusters"]["verified"] is False
+def test_verified_claims_cite_evidence(golden):
+    # Guard against marking claims as confirmed without saying what confirmed them.
+    for key in ("vc_reference", "global_innovation_clusters"):
+        block = golden[key]
+        assert isinstance(block["verified"], bool)
+        if block["verified"]:
+            assert block.get("evidence", "").startswith("data/raw/"), key
+    for name, block in golden["geographic_completeness"].items():
+        if block["verified"] and name != "urban_regions_total":
+            assert block.get("evidence", "").startswith("data/raw/"), name
+    assert isinstance(golden["canary_cities_verified"], bool)
+
+
+def test_canary_cities_have_coordinates(golden):
+    for c in golden["canary_cities"]:
+        assert -142 < c["lon"] < -52 and 41 < c["lat"] < 84, c["name"]
+        assert len(c["pruid"]) == 2
 
 
 def test_gdp_tolerance_and_imputation_flag(golden):

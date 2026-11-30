@@ -49,7 +49,6 @@ def main() -> None:
     if not path or not os.path.isfile(path):
         sys.exit(0)
 
-    project = os.environ.get("CLAUDE_PROJECT_DIR", os.getcwd())
     norm = os.path.normpath(path).replace("\\", "/").lower()
     in_data = "/data/" in norm or norm.endswith("/data") or "/web/public/data/" in norm
 

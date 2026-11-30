@@ -23,7 +23,9 @@ import time
 
 MAX_ATTEMPTS = 5          # consecutive blocked stops before the escape path
 CHECK_TIMEOUT = 600       # seconds per check; hook timeout in settings must exceed the total
-PROJECT = os.environ.get("CLAUDE_PROJECT_DIR", os.getcwd())
+# Resolve the project from this file's location (.claude/hooks/ -> project root), not
+# from CLAUDE_PROJECT_DIR, which can be stale when a session changes directory.
+PROJECT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 STATE = os.path.join(PROJECT, ".claude", "state", "stop_gate.json")
 LOG = os.path.join(PROJECT, "qa", "STOP_GATE_LOG.md")
 
@@ -53,6 +55,15 @@ def run(cmd, cwd):
         return False, f"timed out after {CHECK_TIMEOUT}s"
 
 
+def project_python() -> str:
+    """Prefer the project venv so the gate never depends on global packages."""
+    for rel in ((".venv", "Scripts", "python.exe"), (".venv", "bin", "python")):
+        candidate = os.path.join(PROJECT, *rel)
+        if os.path.isfile(candidate):
+            return candidate
+    return sys.executable
+
+
 def current_phase() -> int:
     """Read docs/PHASE.txt (tracked in git). Missing or unreadable means phase 0."""
     try:
@@ -69,7 +80,7 @@ def run_gate():
     if not os.path.isdir(verify_dir):
         problems.append("pipeline/verify/ does not exist yet (Phase 0 not complete)")
     else:
-        ok, out = run([sys.executable, "-m", "pytest", "pipeline/verify", "-q"], PROJECT)
+        ok, out = run([project_python(), "-m", "pytest", "pipeline/verify", "-q"], PROJECT)
         if not ok:
             problems.append("pytest pipeline/verify failed:\n" + out[-2000:])
 

@@ -1,0 +1,9 @@
+# Pipeline runtime dependencies (Phase 1+). Install into the project venv:
+#   python -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements-dev.txt
+# Standard library first; these are only for equal-area projection,
+# polygon joins, and reading the NRCan Cloud-Optimized GeoTIFF overview.
+pyproj==3.8.0
+shapely==2.2.0
+rasterio==1.5.2
+numpy==2.5.5

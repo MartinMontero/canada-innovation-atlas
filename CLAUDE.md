@@ -38,7 +38,9 @@ Full specification: [docs/SPEC.md](docs/SPEC.md). Read it before any pipeline or
 ## Commands
 
 ```powershell
-python -m pytest pipeline/verify -q     # Phase 0+ gate, part 1
+python -m venv .venv; .venv\Scripts\python -m pip install -r requirements-dev.txt   # one-time setup
+.venv\Scripts\python -m pipeline.sources.run_phase1   # Phase 1: all four workers in parallel (add --skip-openalex without a key)
+.venv\Scripts\python -m pytest pipeline/verify -q     # Phase 0+ gate, part 1
 cd web; npm run build                    # Phase 4+ gate, part 2 (required once docs/PHASE.txt >= 4)
 ```
 

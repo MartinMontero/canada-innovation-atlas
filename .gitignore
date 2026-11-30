@@ -1,4 +1,5 @@
 data/raw/
+.venv/
 .claude/state/
 __pycache__/
 *.pyc
