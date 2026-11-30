@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "phase": 0,
+  "note": "Targets to reconcile against live primary sources in Phase 2. Entries with verified=false have NOT been confirmed and must not be presented as fact.",
+  "geographic_completeness": {
+    "provinces_territories": {"expected": 13, "basis": "10 provinces + 3 territories", "verified": false},
+    "economic_regions": {"expected": 76, "basis": "StatCan 2021 SGC", "verified": false},
+    "census_divisions": {"expected": 293, "basis": "StatCan 2021 SGC", "verified": false},
+    "cmas": {"expected": 41, "basis": "StatCan 2021 SGC", "verified": false},
+    "cas": {"expected": 111, "basis": "StatCan 2021 SGC", "verified": false},
+    "urban_regions_total": {"expected": 152, "basis": "41 CMAs + 111 CAs", "verified": false}
+  },
+  "canary_cities": [
+    {"name": "Vancouver", "province": "BC"},
+    {"name": "Victoria", "province": "BC"},
+    {"name": "Calgary", "province": "AB"},
+    {"name": "Edmonton", "province": "AB"},
+    {"name": "Saskatoon", "province": "SK"},
+    {"name": "Winnipeg", "province": "MB"},
+    {"name": "Kitchener-Cambridge-Waterloo", "province": "ON"},
+    {"name": "Toronto", "province": "ON"},
+    {"name": "Ottawa-Gatineau", "province": "ON/QC"},
+    {"name": "Montréal", "province": "QC"},
+    {"name": "Québec", "province": "QC"},
+    {"name": "Halifax", "province": "NS"},
+    {"name": "St. John's", "province": "NL"},
+    {"name": "Whitehorse", "province": "YT"},
+    {"name": "Yellowknife", "province": "NT"},
+    {"name": "Iqaluit", "province": "NU"}
+  ],
+  "canary_cities_verified": false,
+  "national_bounds": {
+    "gdp_reconciliation": {
+      "cma_plus_noncma_vs_provincial_tolerance_pct": 2,
+      "tables": ["36-10-0468-01", "36-10-0222-01"],
+      "verified": false
+    },
+    "hex_grid": {
+      "base_spacing_km": 20,
+      "approx_land_hexes": 26251,
+      "area_variance_max_pct": 0.5,
+      "verified": false
+    }
+  },
+  "vc_reference": {
+    "source": "CVCA via The Logic and BetaKit (secondary)",
+    "source_url": "https://intelligence.cvca.ca/reports/venture-capital/2026/q3",
+    "period": "first nine months of 2026 (year-to-date); NOT Q3 alone",
+    "total_cad_millions": 4301.6,
+    "deals": 397,
+    "ontario_cad_millions": 2205.0,
+    "top4_provinces_share_pct": 97.49,
+    "verified": false
+  },
+  "global_innovation_clusters": {
+    "count": 5,
+    "names": ["DIGITAL", "Protein Industries Canada", "NGen", "Scale AI", "Ocean Supercluster"],
+    "min_announced_projects": 718,
+    "as_of": "2026-09-30",
+    "verified": false
+  },
+  "imputation_rules": {
+    "ca_gdp_is_estimated": true,
+    "ca_gdp_render_prefix": "≈"
+  }
+}

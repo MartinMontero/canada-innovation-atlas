@@ -1,0 +1,49 @@
+# CLAUDE.md — Atlas of Canadian Innovation
+
+Advisory instructions for Claude Code. Deterministic enforcement lives in `.claude/settings.json` and `.claude/hooks/`. If this file and a hook disagree, the hook wins.
+
+Full specification: [docs/SPEC.md](docs/SPEC.md). Read it before any pipeline or UI work.
+
+## Non-negotiable rules
+
+1. **Never invent, mock, hardcode, or fabricate statistics.** Every displayed or stored figure must trace to a raw file in `data/raw/` with provenance metadata: `source_url`, `table_id`, `data_year`, `fetched_at`, `is_estimated`.
+2. **No placeholder data in JSON.** Do not write mock, placeholder, dummy, or fake values into `data/` or `web/public/data/`. The PostToolUse hook rejects them, but do not rely on the hook to catch intent.
+3. **Missing data is N/A, not zero.** Suppressed or unavailable cells are excluded from composite averages. Never zero-fill.
+4. **If an endpoint returns HTTP 403/404 or requires a key:** stop that worker, log the exact failure in `data/ISSUES.md`, look for the official mirror (open.canada.ca, StatsCan `getAllCubesListLite`), and never substitute numbers.
+5. **Use exact "Total -" row matching** for StatsCan CSVs (see `pipeline/sources/statcan_parse.py`). Never use `startswith("Total")`.
+6. **Imputed values are flagged.** Any imputed figure (for example CA GDP apportioned from provincial residuals) must carry `is_estimated: true` and render with a `≈` prefix.
+7. **Send a descriptive User-Agent** on every HTTP request. StatsCan blocks the default Python UA. Use a generic client name; do not put personal details in headers.
+
+## Phase discipline
+
+- The build has phases 0–5 (SPEC §8). `docs/PHASE.txt` holds the current phase number.
+- Do not write UI, hex renderer, or visual assets until Phases 0–2 pass: `pytest pipeline/verify/` green, golden benchmarks reconciled, and `qa/VERIFICATION_REPORT.md` shows 0 critical failures.
+- Phase 3+ work does not start until Phase 2's gate passes.
+- Bump `docs/PHASE.txt` only when that phase's exit criteria are met, and say so in the commit message.
+
+## Verification expectations
+
+- Golden benchmarks in `pipeline/verify/golden_benchmarks.json` are **targets to check against live sources**, not truths. Entries marked `"verified": false` have not been confirmed against primary data yet. Do not present them as confirmed.
+- When citing a figure in prose, state its vintage (for example "YTD first nine months 2026" rather than "Q3 2026").
+- Do not repeat third-party statistics without a primary source. Unresolved `[unknown_url]`-style citations are not sources.
+
+## Code conventions
+
+- Pipeline: pure Python. Standard library first; `pyproj` and `shapely` only where equal-area projection and polygon joins need them.
+- Each source script writes raw downloads to `data/raw/`, appends an entry to `data/manifest.json` (URL, status, SHA-256, vintage), and never overwrites a file without recording the change.
+- Builders read only `data/raw/` and `data/processed/`. They never read from the network.
+- Frontend (Phase 4+): Vite + React + TypeScript, reading precompiled JSON from `web/public/data/`. No backend, no runtime API keys.
+- Bilingual names: keep official French names (Montréal, Capitale-Nationale, Montérégie) unchanged in the data.
+
+## Commands
+
+```powershell
+python -m pytest pipeline/verify -q     # Phase 0+ gate, part 1
+cd web; npm run build                    # Phase 4+ gate, part 2 (required once docs/PHASE.txt >= 4)
+```
+
+## Git
+
+- Commit only when asked.
+- Commit messages: imperative subject, then a body explaining the why. Name the phase when a phase exit is reached.
+- Never commit `data/raw/`, `.claude/state/`, or secrets.

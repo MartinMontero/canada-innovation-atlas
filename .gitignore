@@ -1,0 +1,7 @@
+data/raw/
+.claude/state/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+web/dist/
