@@ -187,6 +187,13 @@ export function App() {
             {bundle.layers.cluster_beacons?.display && (
               <div className="legend-item"><span className="swatch beacon" aria-hidden="true">◆</span>{t("beacons", lang)}</div>
             )}
+            {bundle.layers.ai_compute?.display && (
+              <div className="legend-item">
+                <span className="swatch compute" aria-hidden="true" />
+                {t("aiCompute", lang)} ·{" "}
+                <a href="https://bc-aicompass.ca/" target="_blank" rel="noreferrer">{t("aiComputeCredit", lang)}</a>
+              </div>
+            )}
           </div>
         </div>
         <Inspector bundle={bundle} selection={selection} lang={lang} wondersByCma={wondersByCma}

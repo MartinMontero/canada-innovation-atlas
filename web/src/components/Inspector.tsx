@@ -1,5 +1,5 @@
 import { LAYER_REASON_FR, METRIC_LABELS, OUTCOMES, STAGES, colon, formatMetric, num, period, provinceName, regionName, t } from "../i18n";
-import type { Bundle, Lang, MetricRecord, ScienceRegionContext, ScoredRegion, Selection, Wonder } from "../types";
+import type { Bundle, ComputeSite, Lang, MetricRecord, ScienceRegionContext, ScoredRegion, Selection, Wonder } from "../types";
 
 interface Props {
   bundle: Bundle;
@@ -39,6 +39,28 @@ function ScienceNotes({ ctx, lang, region = false }: { ctx: ScienceRegionContext
           .replace("{i}", num(ctx.institutions ?? 0, lang)).replace("{c}", num(ctx.coverage_pct, lang, 1))}</p>
       )}
     </>
+  );
+}
+
+// AI compute & infrastructure sites (BC AI Ecosystem Compass) in this area, each with its source and check date.
+function ComputeSites({ bundle, lang, match }: { bundle: Bundle; lang: Lang; match: (s: ComputeSite) => boolean }) {
+  if (!bundle.layers.ai_compute?.display) return null;
+  const sites = bundle.features.ai_compute.items.filter(match);
+  if (!sites.length) return null;
+  return (
+    <Section title={t("aiCompute", lang)}>
+      <ul className="compute-list">
+        {sites.map((s) => (
+          <li key={s.id}>
+            <strong>{s.name}</strong>{s.location ? ` · ${s.location}` : ""}
+            {s.geo_precision === "centroid" ? ` (${t("precisionCentroid", lang)})` : ""}{" "}
+            {s.source_url && <a href={s.source_url} target="_blank" rel="noreferrer">{t("source", lang)}</a>}
+            {s.source_date ? `, ${t("checked", lang)} ${s.source_date}` : ""}
+          </li>
+        ))}
+      </ul>
+      <p className="small">{t("aiComputeCredit", lang)}</p>
+    </Section>
   );
 }
 
@@ -158,6 +180,7 @@ export function Inspector({ bundle, selection, lang, wondersByCma, onClose }: Pr
             </ul>
           )}
         </Section>
+        <ComputeSites bundle={bundle} lang={lang} match={(s) => s.cma === c.id} />
         {c.cmatype === "B" && <Chain s={score} bundle={bundle} lang={lang} />}
         <Section title={t("unavailableData", lang)}>
           {(["patents_per_100k", "ip_retention_pct", "vc_per_capita", "federal_reach"] as const).map((k) => (
@@ -192,6 +215,7 @@ export function Inspector({ bundle, selection, lang, wondersByCma, onClose }: Pr
             <Pending layer="science" bundle={bundle} lang={lang} />
           )}
         </Section>
+        <ComputeSites bundle={bundle} lang={lang} match={(s) => s.er === e.id} />
         <Chain s={score} bundle={bundle} lang={lang} />
       </>
     );

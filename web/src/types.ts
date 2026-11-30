@@ -141,10 +141,26 @@ export interface Beacon {
   source_url: string;
 }
 
+export interface ComputeSite {
+  id: string;
+  name: string;
+  location: string | null;
+  org_type: string | null;
+  geo_precision: string | null;
+  source_url: string | null;
+  source_date: string | null;
+  q: number;
+  r: number;
+  cma: string | null;
+  er: string;
+  pr: string;
+}
+
 export interface MapFeatures {
   cities: City[];
   wonders: { source: string; rule: string; items: Wonder[] };
   beacons: { status: string; reason?: string; source?: string; method?: string; items: Beacon[] };
+  ai_compute: { status: string; scope: string; source: string; license: string | null; generated: string | null; credit: string; items: ComputeSite[] };
 }
 
 export interface Layer {

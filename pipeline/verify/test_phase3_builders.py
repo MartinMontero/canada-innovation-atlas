@@ -281,6 +281,19 @@ def test_layer_gating_follows_spec():
         assert layers[shown]["display"] is True
 
 
+def test_ai_compute_sites_match_source_and_stay_bc_only():
+    """Atlas of AI: every BC AI Compass compute record is placed, in BC, with its source and check date."""
+    raw = json.load(open(os.path.join(ROOT, "data", "raw", "bcaicompass", "ecosystem.json"), encoding="utf-8"))
+    expected = {o["id"] for o in raw["organizations"] if o.get("category") == "Compute & Infrastructure" and o.get("lat") is not None}
+    feats = json.load(open(need(os.path.join(WEB, "map_features.json")), encoding="utf-8"))["ai_compute"]
+    assert {s["id"] for s in feats["items"]} == expected and expected
+    assert all(s["pr"] == "59" and s["source_url"] and s["source_date"] for s in feats["items"])
+    assert "CC BY" in feats["credit"]
+    layers = json.load(open(os.path.join(WEB, "layers.json"), encoding="utf-8"))
+    assert layers["ai_compute"]["display"] is True and "British Columbia" in layers["ai_compute"]["scope"]
+    assert layers["ai_talent"]["display"] is False and layers["ai_talent"]["reason"]
+
+
 def test_cluster_beacons_come_from_saved_pages_and_land_in_their_province():
     """B6: each hub's postal code is re-extracted from the saved page and the hex sits in the FSA's province."""
     import re as _re
