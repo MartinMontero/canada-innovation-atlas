@@ -17,6 +17,7 @@ const RAMP: Array[Color] = [Color("#ffffcc"), Color("#a1dab4"), Color("#41b6c4")
 const NO_DATA := Color("#9aa0a6")
 const NO_DEALS := Color("#e8e2d6")
 const WONDER := Color("#7b3fa0")
+const BEACON := Color("#1f78b4")
 const MUTE_TOWARD := Color("#f3f1ec")
 
 var id: String = "terrain"

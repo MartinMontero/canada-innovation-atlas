@@ -23,6 +23,7 @@ var hover_city: String = ""
 var sel_segments := PackedVector2Array()
 var banner_hits: Array = [] ## [Rect2, cma_id]
 var wonder_hits: Array = [] ## [Rect2, wonder dict]
+var beacon_hits: Array = [] ## [Rect2, beacon dict]
 var blocked: Array[Control] = [] ## UI panels banners must not hide under
 
 
@@ -51,6 +52,7 @@ func _ws(w: Vector2) -> Vector2:
 func _draw() -> void:
 	banner_hits.clear()
 	wonder_hits.clear()
+	beacon_hits.clear()
 	if main == null or main.grid == null:
 		return
 	var cam: MapCamera = main.cam
@@ -101,6 +103,17 @@ func _draw() -> void:
 		var r := clampf(hex_px * 0.18, 6.0, 13.0)
 		_wonder_icon(sp, r, int(w["rank"]), hex_px >= 16.0)
 		wonder_hits.append([Rect2(sp - Vector2(r, r), Vector2(2 * r, 2 * r)), w])
+
+	# Global Innovation Cluster head offices: blue diamonds, lower-left of the city hex,
+	# only while layers.json cluster_beacons.display is true (as HexMap.tsx).
+	if bool(main.bundle["layers"].get("cluster_beacons", {}).get("display", false)):
+		for b in main.bundle["features"].get("beacons", {}).get("items", []):
+			var sp := _ws(HexGeo.center(int(b["q"]), int(b["r"]), grid.d)) + Vector2(-off, off)
+			if sp.x < -20 or sp.y < -20 or sp.x > vs.x + 20 or sp.y > vs.y + 20:
+				continue
+			var r := clampf(hex_px * 0.2, 7.0, 13.0)
+			AtlasOverlay.draw_beacon(self, sp, r)
+			beacon_hits.append([Rect2(sp - Vector2(r, r), Vector2(2 * r, 2 * r)), b])
 
 	# Banners: largest cities first, skipped when they would overlap one already placed
 	# (same label rule as HexMap.tsx).
@@ -282,3 +295,19 @@ static func draw_yield_icon(ci: CanvasItem, kind: String, p: Vector2, r: float, 
 			ci.draw_set_transform(p + Vector2(r * 0.35, -r * 0.45), 0.6, Vector2(1.0, 0.55))
 			ci.draw_circle(Vector2.ZERO, r * 0.55, col.lightened(0.1))
 			ci.draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## Cluster beacon: blue diamond with a small three-node network glyph.
+static func draw_beacon(ci: CanvasItem, p: Vector2, r: float) -> void:
+	var pts := PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0)])
+	ci.draw_colored_polygon(pts, Lens.BEACON)
+	pts.append(pts[0])
+	ci.draw_polyline(pts, Color.WHITE, 1.5, true)
+	if r >= 7.0:
+		var s := r * 0.38
+		var a := p + Vector2(0, -s)
+		var b := p + Vector2(-s, s * 0.7)
+		var c := p + Vector2(s, s * 0.7)
+		ci.draw_polyline(PackedVector2Array([a, b, c, a]), Color(1, 1, 1, 0.9), 1.0, true)
+		for q in [a, b, c]:
+			ci.draw_circle(q, maxf(1.2, r * 0.12), Color.WHITE)

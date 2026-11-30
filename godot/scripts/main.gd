@@ -330,6 +330,14 @@ func _on_hover(sp: Vector2) -> void:
 				I18n.num(float(w["citations_received_2021_2025"]), lang), I18n.t("citations", lang)]
 			break
 	if txt == "":
+		for h in overlay.beacon_hits:
+			if (h[0] as Rect2).has_point(sp):
+				var b: Dictionary = h[1]
+				txt = "%s
+%s (%s)
+%s" % [b["name"], I18n.t("beacons", lang), b.get("postal_code", ""), I18n.t("beaconNote", lang)]
+				break
+	if txt == "":
 		for h in overlay.banner_hits:
 			if (h[0] as Rect2).has_point(sp):
 				overlay.hover_city = h[1]
@@ -393,6 +401,10 @@ func _on_click(sp: Vector2) -> void:
 	for h in overlay.banner_hits:
 		if (h[0] as Rect2).has_point(sp):
 			select({"level": "cma", "id": h[1]})
+			return
+	for h in overlay.beacon_hits:
+		if (h[0] as Rect2).has_point(sp) and str(h[1].get("cma", "")) != "":
+			select({"level": "cma", "id": str(h[1]["cma"])})
 			return
 	for h in overlay.wonder_hits:
 		if (h[0] as Rect2).has_point(sp):
@@ -814,6 +826,8 @@ func _refresh_legend() -> void:
 		legend_box.add_child(_legend_row(Swatch.make_color(it[0]), it[1]))
 	legend_box.add_child(HSeparator.new())
 	legend_box.add_child(_legend_row(Swatch.make_wonder(), I18n.t("wonders", lang)))
+	if bool(bundle["layers"].get("cluster_beacons", {}).get("display", false)):
+		legend_box.add_child(_legend_row(Swatch.make_beacon(), I18n.t("beacons", lang)))
 	var yrow := HBoxContainer.new()
 	yrow.add_theme_constant_override("separation", 6)
 	for kind in I18n.YIELD_ORDER:
@@ -936,6 +950,11 @@ class Swatch extends Control:
 		s.kind = "wonder"
 		return s
 
+	static func make_beacon() -> Swatch:
+		var s := Swatch.new()
+		s.kind = "beacon"
+		return s
+
 	static func make_yield(k: String) -> Swatch:
 		var s := Swatch.new()
 		s.kind = "yield"
@@ -961,6 +980,8 @@ class Swatch extends Control:
 			draw_colored_polygon(pts, Lens.WONDER)
 			pts.append(pts[0])
 			draw_polyline(pts, Color("#e9c46a"), 1.2, true)
+		elif kind == "beacon":
+			AtlasOverlay.draw_beacon(self, c, 6.5)
 		else:
 			AtlasOverlay.draw_yield_icon(self, yield_kind, c, 6.0, false)
 

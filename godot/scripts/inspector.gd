@@ -186,6 +186,18 @@ static func build(box: VBoxContainer, main: Node, sel: Dictionary) -> void:
 			row.add_child(_label("%s #%d: %s — %s %s" % [I18n.t("wonderRank", lang), int(w["rank"]), w["name"],
 				I18n.num(float(w["citations_received_2021_2025"]), lang), I18n.t("citations", lang)], 12, INK))
 			box.add_child(row)
+		if bool(layers.get("cluster_beacons", {}).get("display", false)):
+			for b in bundle["features"].get("beacons", {}).get("items", []):
+				if str(b.get("cma", "")) != id:
+					continue
+				var row := HBoxContainer.new()
+				row.add_child(BeaconIcon.new())
+				var bl := _label("%s%s %s (%s). %s" % [I18n.t("beacons", lang), I18n.colon(lang), b["name"], b.get("postal_code", ""), I18n.t("beaconNote", lang)], 12, INK)
+				if b.get("source_url") != null:
+					bl.tooltip_text = str(b["source_url"])
+					bl.mouse_filter = Control.MOUSE_FILTER_PASS
+				row.add_child(bl)
+				box.add_child(row)
 		if c.get("cmatype") == "B":
 			_chain(box, main.score_cma.get(id), layers, lang)
 		_section(box, I18n.t("unavailableData", lang))
@@ -233,3 +245,12 @@ class WonderIcon extends Control:
 		draw_colored_polygon(pts, Lens.WONDER)
 		pts.append(pts[0])
 		draw_polyline(pts, Color("#e9c46a"), 1.2, true)
+
+
+class BeaconIcon extends Control:
+	func _init() -> void:
+		custom_minimum_size = Vector2(16, 16)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		AtlasOverlay.draw_beacon(self, size * 0.5, 6.5)
