@@ -78,13 +78,26 @@ official `Godot_v4.7.1-stable_export_templates.tpz` unpacked into
 Copy-Item -Recurse web\public\data godot\build\windows\data
 ```
 
-The Web export lands in `web/public/godot/`, so Vite copies it into `dist/godot/` and the
+The Web export (about 40 MB, mostly `index.wasm`) lands in `web/public/godot/`, which is
+git-ignored: run the export before `npm run build` when the 4X view should ship. It so Vite copies it into `dist/godot/` and the
 React header's **4X view** link (`godot/index.html?lang=…&lens=…`) opens it. The 4X page
 loads the bundle from `../data/`, the same files the React app serves.
 
 ```powershell
 cd web; npm run build; npm run preview   # then open http://localhost:4173/godot/index.html
 ```
+
+Verified on 2026-11-30 with Godot 4.7.1: Web export served by `vite preview`, 0 console
+errors or warnings, about 60 fps at the national view; the React "4X view" link opens it with the
+current language and lens; `?lens=science` and `atlas4x.lens("patents_ip")` are refused while those
+layers are hidden. Screenshots: `qa/screenshots/godot_national.png`,
+`godot_corridor_qc_windsor.png`, `godot_city_inspector_toronto.png`.
+
+Headless Chromium screenshot tip: a capture taken while the page is idle can return a stale
+WebGL frame; await a few `requestAnimationFrame`s in the page first.
+
+The web export does not use the browser's gzip negotiation inside Godot (`accept_gzip = false`):
+the browser already decompresses the JSON, and asking Godot to decompress again fails.
 
 On the web the page also accepts `?lang=fr|en`, `?lens=<id>`, `?preset=<id>` and
 `?select=<cma or er id>`, and exposes `window.atlas4x.{preset,select,lens,lang}` plus

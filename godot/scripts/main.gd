@@ -78,6 +78,7 @@ func _ready() -> void:
 	_build_scene()
 	_build_ui()
 	_apply_texts()
+	_sync_page_lang()
 	data = AtlasData.new()
 	add_child(data)
 	status_l.text = I18n.t("loading", lang)
@@ -486,11 +487,14 @@ func set_lang(l: String) -> void:
 		if not selection.is_empty():
 			AtlasInspector.build(inspector_box, self, selection)
 	overlay.queue_redraw()
-	if OS.has_feature("web"):
-		JavaScriptBridge.eval("try{localStorage.setItem('atlas-lang','%s')}catch(e){}; document.documentElement.lang='%s'; document.title=%s;" % [l, l, JSON.stringify(I18n.t("title", l) + " — 4X")])
-	else:
-		DisplayServer.window_set_title(I18n.t("title", l) + " — 4X")
+	_sync_page_lang()
 	_set_js_state()
+
+
+func _sync_page_lang() -> void:
+	DisplayServer.window_set_title(I18n.t("title", lang) + " — 4X")
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("try{localStorage.setItem('atlas-lang','%s')}catch(e){}; document.documentElement.lang='%s';" % [lang, lang])
 
 
 func _initial_lang() -> String:
@@ -724,7 +728,7 @@ func _build_ui() -> void:
 	_legend_toggle.add_theme_font_size_override("font_size", 12)
 	_legend_toggle.pressed.connect(func():
 		legend_box.visible = not legend_box.visible
-		_legend_toggle.text = ("▾ " if legend_box.visible else "▸ ") + I18n.t("legend", lang)
+		_legend_toggle.text = ("− " if legend_box.visible else "+ ") + I18n.t("legend", lang)
 		legend.reset_size()
 		legend.offset_top = -34 - legend.get_combined_minimum_size().y)
 	lv.add_child(_legend_toggle)
@@ -791,7 +795,7 @@ func _apply_texts() -> void:
 	subtitle_l.text = I18n.t("subtitle4x", lang)
 	lens_l.text = I18n.t("lens", lang)
 	lang_btn.text = I18n.t("language", lang)
-	back_btn.text = "← " + I18n.t("view2d", lang)
+	back_btn.text = I18n.t("view2d", lang)
 	for i in preset_btns.size():
 		var p: Dictionary = PRESETS[i]
 		preset_btns[i].text = p[lang] + (" ·10" if p.has("inset") else "")
@@ -821,7 +825,7 @@ func _refresh_lens_options() -> void:
 func _refresh_legend() -> void:
 	for ch in legend_box.get_children():
 		ch.queue_free()
-	_legend_toggle.text = ("▾ " if legend_box.visible else "▸ ") + I18n.t("legend", lang)
+	_legend_toggle.text = ("− " if legend_box.visible else "+ ") + I18n.t("legend", lang)
 	for it in lens.legend(lang):
 		legend_box.add_child(_legend_row(Swatch.make_color(it[0]), it[1]))
 	legend_box.add_child(HSeparator.new())

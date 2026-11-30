@@ -48,7 +48,8 @@ func _find_data_dir() -> String:
 func fetch_json(name: String) -> Variant:
 	if OS.has_feature("web"):
 		var http := HTTPRequest.new()
-		http.accept_gzip = true
+		# The browser already decompresses; a gzip request makes Godot decompress twice (result 8).
+		http.accept_gzip = false
 		add_child(http)
 		var err := http.request(base_url + name)
 		if err != OK:
