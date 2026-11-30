@@ -1,0 +1,198 @@
+// Shapes of the static JSON bundle written by pipeline/builders/emit.py.
+
+export type Status = "ok" | "estimated" | "na" | "blocked";
+
+export interface MetricRecord {
+  value: number | boolean | null;
+  status: Status;
+  year: string | null;
+  source: string | null;
+  is_estimated: boolean;
+  note: string | null;
+}
+
+export type Metrics = Record<string, MetricRecord>;
+
+export interface CmaRegion {
+  id: string;
+  level: "cma";
+  cmatype: "B" | "CA";
+  name: string;
+  dguid: string;
+  pruids: string[];
+  peer_set: boolean;
+  metrics: Metrics;
+}
+
+export interface ErRegion {
+  id: string;
+  level: "er";
+  name: string;
+  pruids: string[];
+  peer_set: boolean;
+  metrics: Metrics;
+}
+
+export interface PrRegion {
+  id: string;
+  level: "pr";
+  name: string;
+  name_fr: string;
+  metrics: Metrics;
+}
+
+export interface Regions {
+  cma: CmaRegion[];
+  er: ErRegion[];
+  pr: PrRegion[];
+  cd_ids: string[];
+}
+
+export interface GridColumns {
+  q: number[];
+  r: number[];
+  biome: number[];
+  pr: string[];
+  er: string[];
+  cd: string[];
+  cma: (string | null)[];
+}
+
+export interface Grid {
+  meta: {
+    crs: string;
+    orientation: string;
+    spacing_m: number;
+    hex_area_km2: number;
+    count: number;
+    biome_order?: string[];
+    members?: string[];
+    area_check?: { max_rel_dev_pct: number };
+  };
+  columns: GridColumns;
+}
+
+export interface StageDetail {
+  score: number | null;
+  indicators: Record<string, number>;
+  missing: Record<string, string>;
+  strong: boolean;
+}
+
+export interface ScoredRegion {
+  id: string;
+  name: string;
+  level: "cma" | "er";
+  stages: Record<"science" | "patents" | "startups" | "scaleup", StageDetail>;
+  track1: {
+    breaks: { from: string; to: string; drop: number }[];
+    ip_leakage_warning: boolean;
+    outcome: { label: string; missing_stages?: string[] };
+  };
+  track2: {
+    base: number | null;
+    base_partial: boolean;
+    reach: number | null;
+    category: { label: string; missing?: string[] };
+  };
+}
+
+export interface Scores {
+  cma: { regions: ScoredRegion[] };
+  er: { regions: ScoredRegion[] };
+}
+
+export interface Yield {
+  metric: string;
+  label: string;
+  value: number | null;
+  status: Status;
+  is_estimated: boolean;
+  year: string | null;
+}
+
+export interface City {
+  id: string;
+  name: string;
+  cmatype: "B" | "CA";
+  q: number;
+  r: number;
+  yields: Record<"gold" | "science" | "industry" | "growth", Yield>;
+}
+
+export interface Wonder {
+  rank: number;
+  openalex_id: string;
+  name: string;
+  city: string | null;
+  citations_received_2021_2025: number;
+  q: number;
+  r: number;
+}
+
+export interface MapFeatures {
+  cities: City[];
+  wonders: { source: string; rule: string; items: Wonder[] };
+  beacons: { status: string; reason: string; items: unknown[] };
+}
+
+export interface Layer {
+  display: boolean;
+  conditions: string[];
+  reason?: string;
+  caveats?: string[];
+  scope?: string;
+}
+
+export type Layers = Record<string, Layer>;
+
+export interface Finding {
+  id: string;
+  layer: string;
+  metric: string;
+  highlight: { level: "cma" | "pr" | "er"; ids: string[] };
+  year: string;
+  source: string;
+  title: { en: string; fr: string };
+  text: { en: string; fr: string };
+  caveat: { en: string; fr: string };
+}
+
+export interface ProvenanceInput {
+  path: string;
+  source: string | null;
+  source_url: string | null;
+  table_id: string | null;
+  data_year: string | number | null;
+  sha256: string | null;
+  fetched_at: string | null;
+}
+
+export interface Provenance {
+  built_at: string;
+  phase: number;
+  builders: string[];
+  inputs: ProvenanceInput[];
+  insets: string[];
+}
+
+export interface Bundle {
+  grid: Grid;
+  regions: Regions;
+  scores: Scores;
+  features: MapFeatures;
+  layers: Layers;
+  findings: Finding[];
+  provenance: Provenance;
+}
+
+export type Lang = "en" | "fr";
+
+export type LensId = "terrain" | "economy_gdp" | "business_density" | "venture_capital" | "science"
+  | "innovation_chain" | "federal_reach" | "patents_ip";
+
+export type Selection =
+  | { level: "cma"; id: string }
+  | { level: "er"; id: string }
+  | { level: "pr"; id: string }
+  | null;

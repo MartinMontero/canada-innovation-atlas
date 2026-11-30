@@ -26,7 +26,8 @@ PROC = os.path.join(ROOT, "data", "processed")
 RAW = os.path.join(ROOT, "data", "raw")
 WEB = os.path.join(ROOT, "web", "public", "data")
 MAX_INITIAL_BYTES = 15 * 1024 * 1024
-INITIAL = ["hex20.json", "regions.json", "scores.json", "map_features.json", "layers.json"]  # insets load on demand
+INITIAL = ["hex20.json", "regions.json", "scores.json", "map_features.json", "layers.json",
+           "findings.json", "provenance.json"]  # insets load on demand
 WONDERS = 25
 BIOME_ORDER = ["boreal_forest", "temperate_forest", "prairie_cropland", "tundra", "wetland", "alpine_barren", "urban", "water"]
 
@@ -184,11 +185,19 @@ def main() -> int:
                                "beacons": {"status": "blocked", "reason": LAYERS["cluster_beacons"]["reason"], "items": []}})
     dump("layers.json", LAYERS)
 
+    from pipeline.builders import findings as findings_builder
+    cards = findings_builder.build()
+    hidden = [c["id"] for c in cards if not LAYERS[c["layer"]]["display"]]
+    if hidden:
+        raise RuntimeError(f"findings use hidden layers: {hidden}")
+    dump("findings.json", cards)
+
     dump("provenance.json", {
         "built_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "phase": int(open(os.path.join(ROOT, "docs", "PHASE.txt")).read().strip()),
         "builders": ["pipeline.sources.normalize_boundaries", "pipeline.builders.hexgrid",
-                     "pipeline.builders.metrics", "pipeline.builders.score_pipeline", "pipeline.builders.emit"],
+                     "pipeline.builders.metrics", "pipeline.builders.score_pipeline",
+                     "pipeline.builders.findings", "pipeline.builders.emit"],
         "inputs": provenance(RAW_INPUTS),
         "insets": insets,
     })

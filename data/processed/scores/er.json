@@ -11,16 +11,16 @@
   "small_base": 40
  },
  "indicators_ranked": {
-  "science_top10_share_pct": 73,
-  "high_growth_density": 0,
-  "science_works_per_100k": 74,
-  "vc_per_capita": 0,
-  "ip_retention_pct": 0,
   "tricouncil_grants_per_capita": 0,
+  "high_growth_density": 0,
   "patents_per_100k": 0,
-  "ki_business_locations_per_1k": 0,
+  "science_works_per_100k": 74,
+  "science_top10_share_pct": 73,
   "bigs_beneficiaries_per_1k": 0,
-  "federal_reach": 0
+  "federal_reach": 0,
+  "ip_retention_pct": 0,
+  "ki_business_locations_per_1k": 0,
+  "vc_per_capita": 0
  },
  "regions": [
   {

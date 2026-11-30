@@ -3,6 +3,7 @@
   "id": "10",
   "level": "pr",
   "name": "Newfoundland and Labrador",
+  "name_fr": "Terre-Neuve-et-Labrador",
   "metrics": {
    "population": {
     "value": 552462.0,
@@ -58,6 +59,7 @@
   "id": "11",
   "level": "pr",
   "name": "Prince Edward Island",
+  "name_fr": "Île-du-Prince-Édouard",
   "metrics": {
    "population": {
     "value": 182989.0,
@@ -113,6 +115,7 @@
   "id": "12",
   "level": "pr",
   "name": "Nova Scotia",
+  "name_fr": "Nouvelle-Écosse",
   "metrics": {
    "population": {
     "value": 1103419.0,
@@ -168,6 +171,7 @@
   "id": "13",
   "level": "pr",
   "name": "New Brunswick",
+  "name_fr": "Nouveau-Brunswick",
   "metrics": {
    "population": {
     "value": 883522.0,
@@ -223,6 +227,7 @@
   "id": "24",
   "level": "pr",
   "name": "Quebec",
+  "name_fr": "Québec",
   "metrics": {
    "population": {
     "value": 9067114.0,
@@ -278,6 +283,7 @@
   "id": "35",
   "level": "pr",
   "name": "Ontario",
+  "name_fr": "Ontario",
   "metrics": {
    "population": {
     "value": 16262121.0,
@@ -333,6 +339,7 @@
   "id": "46",
   "level": "pr",
   "name": "Manitoba",
+  "name_fr": "Manitoba",
   "metrics": {
    "population": {
     "value": 1517379.0,
@@ -388,6 +395,7 @@
   "id": "47",
   "level": "pr",
   "name": "Saskatchewan",
+  "name_fr": "Saskatchewan",
   "metrics": {
    "population": {
     "value": 1278402.0,
@@ -443,6 +451,7 @@
   "id": "48",
   "level": "pr",
   "name": "Alberta",
+  "name_fr": "Alberta",
   "metrics": {
    "population": {
     "value": 5101050.0,
@@ -498,6 +507,7 @@
   "id": "59",
   "level": "pr",
   "name": "British Columbia",
+  "name_fr": "Colombie-Britannique",
   "metrics": {
    "population": {
     "value": 5710598.0,
@@ -553,6 +563,7 @@
   "id": "60",
   "level": "pr",
   "name": "Yukon",
+  "name_fr": "Yukon",
   "metrics": {
    "population": {
     "value": 50356.0,
@@ -573,10 +584,10 @@
    "gerd_pct_gdp": {
     "value": null,
     "status": "na",
-    "year": null,
+    "year": "2023",
     "source": "27-10-0359-01",
     "is_estimated": false,
-    "note": "suppressed or not published"
+    "note": "not published for 2023"
    },
    "vc_musd": {
     "value": 0.0,
@@ -608,6 +619,7 @@
   "id": "61",
   "level": "pr",
   "name": "Northwest Territories",
+  "name_fr": "Territoires du Nord-Ouest",
   "metrics": {
    "population": {
     "value": 45904.0,
@@ -628,10 +640,10 @@
    "gerd_pct_gdp": {
     "value": null,
     "status": "na",
-    "year": null,
+    "year": "2023",
     "source": "27-10-0359-01",
     "is_estimated": false,
-    "note": "suppressed or not published"
+    "note": "not published for 2023"
    },
    "vc_musd": {
     "value": 0.0,
@@ -663,6 +675,7 @@
   "id": "62",
   "level": "pr",
   "name": "Nunavut",
+  "name_fr": "Nunavut",
   "metrics": {
    "population": {
     "value": 43091.0,
@@ -683,10 +696,10 @@
    "gerd_pct_gdp": {
     "value": null,
     "status": "na",
-    "year": null,
+    "year": "2023",
     "source": "27-10-0359-01",
     "is_estimated": false,
-    "note": "suppressed or not published"
+    "note": "not published for 2023"
    },
    "vc_musd": {
     "value": 0.0,

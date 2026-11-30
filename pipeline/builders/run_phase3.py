@@ -8,11 +8,12 @@ the network and an API key; run it separately when its inputs change.
 """
 import sys
 
-from pipeline.builders import emit, hexgrid, metrics, score_pipeline
+from pipeline.builders import emit, findings, hexgrid, metrics, score_pipeline
 from pipeline.sources import normalize_boundaries
 
 STEPS = [("normalize_boundaries", normalize_boundaries.main), ("hexgrid", hexgrid.main),
-         ("metrics", metrics.main), ("score_pipeline", score_pipeline.main), ("emit", emit.main)]
+         ("metrics", metrics.main), ("score_pipeline", score_pipeline.main),
+         ("findings", findings.main), ("emit", emit.main)]
 
 
 def main() -> int:

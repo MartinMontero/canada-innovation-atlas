@@ -1,0 +1,200 @@
+import { LAYER_REASON_FR, METRIC_LABELS, OUTCOMES, STAGES, colon, formatMetric, num, period, provinceName, regionName, t } from "../i18n";
+import type { Bundle, Lang, MetricRecord, ScoredRegion, Selection, Wonder } from "../types";
+
+interface Props {
+  bundle: Bundle;
+  selection: Selection;
+  lang: Lang;
+  wondersByCma: Map<string, Wonder[]>;
+  onClose: () => void;
+}
+
+function MetricRow({ k, m, lang }: { k: string; m: MetricRecord | undefined; lang: Lang }) {
+  const label = METRIC_LABELS[k]?.[lang] ?? k;
+  return (
+    <div className={`metric metric-${m?.status ?? "na"}`}>
+      <span className="metric-label">{label}</span>
+      <span className="metric-value">{formatMetric(k, m, lang)}</span>
+      <span className="metric-badges">
+        {m?.year && m.status !== "blocked" && <span className="badge" title={m.source ?? ""}>{period(m.year, lang)}</span>}
+        {m?.status === "estimated" && <span className="badge badge-est">{t("estimated", lang)}</span>}
+      </span>
+      {m?.status === "blocked" && m.note && <span className="metric-note">{m.note}</span>}
+    </div>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="insp-section">
+      <h3>{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+function Pending({ layer, bundle, lang }: { layer: string; bundle: Bundle; lang: Lang }) {
+  const reason = lang === "fr" ? LAYER_REASON_FR[layer] : bundle.layers[layer]?.reason;
+  return (
+    <p className="pending">
+      <strong>{t("pending", lang)}.</strong> {reason}
+    </p>
+  );
+}
+
+function Chain({ s, bundle, lang }: { s: ScoredRegion | undefined; bundle: Bundle; lang: Lang }) {
+  if (!s) return null;
+  const scienceShown = bundle.layers.science?.display;
+  const order = ["science", "patents", "startups", "scaleup"] as const;
+  const outcome = s.track1.outcome;
+  return (
+    <Section title={t("chain", lang)}>
+      <p className="small">{t("stageScores", lang)}</p>
+      <div className="stages" role="list">
+        {order.map((st) => {
+          const sc = s.stages[st].score;
+          const hidden = st === "science" && !scienceShown;
+          const val = hidden || sc === null ? null : sc;
+          return (
+            <div key={st} className="stage" role="listitem">
+              <span className="stage-name">{STAGES[st]?.[lang]}</span>
+              <span className="stage-bar">
+                {val !== null && <span className={`stage-fill${val > 60 ? " strong" : ""}`} style={{ width: `${val}%` }} />}
+              </span>
+              <span className="stage-val">{hidden ? t("pending", lang) : val === null ? t("notAvailable", lang) : num(val, lang)}</span>
+            </div>
+          );
+        })}
+      </div>
+      <p className="outcome">
+        <strong>{t("outcome", lang)}{colon(lang)}</strong>{" "}
+        {outcome.label === "not computable"
+          ? `${t("notComputable", lang)} ${(outcome.missing_stages ?? []).map((m) => STAGES[m]?.[lang] ?? m).join(", ")}`
+          : OUTCOMES[outcome.label]?.[lang] ?? outcome.label}
+      </p>
+    </Section>
+  );
+}
+
+export function Inspector({ bundle, selection, lang, wondersByCma, onClose }: Props) {
+  if (!selection) {
+    return (
+      <aside className="inspector inspector-empty" aria-live="polite">
+        <p>{t("selectHint", lang)}</p>
+      </aside>
+    );
+  }
+  const prById = new Map(bundle.regions.pr.map((p) => [p.id, p]));
+  const scienceShown = bundle.layers.science?.display;
+  let header: React.ReactNode = null;
+  let body: React.ReactNode = null;
+
+  if (selection.level === "cma") {
+    const c = bundle.regions.cma.find((r) => r.id === selection.id);
+    if (!c) return null;
+    const m = c.metrics;
+    const score = bundle.scores.cma.regions.find((r) => r.id === c.id);
+    const wonders = wondersByCma.get(c.id) ?? [];
+    header = (
+      <>
+        <h2>{c.name}</h2>
+        <p className="insp-kind">{c.cmatype === "B" ? t("cma", lang) : t("ca", lang)} · {c.pruids.map((p) => provinceName(prById.get(p), lang)).join(" / ")}</p>
+      </>
+    );
+    body = (
+      <>
+        <Section title={t("economy", lang)}>
+          <MetricRow k="population" m={m.population} lang={lang} />
+          <MetricRow k="gdp_musd" m={m.gdp_musd} lang={lang} />
+          <MetricRow k="gdp_per_capita" m={m.gdp_per_capita} lang={lang} />
+          {m.gdp_boundary_flag?.value === true && <p className="caveat">{t("boundaryFlag", lang)}</p>}
+        </Section>
+        <Section title={t("business", lang)}>
+          <MetricRow k="business_locations_per_1k" m={m.business_locations_per_1k} lang={lang} />
+          <MetricRow k="ki_business_locations_per_1k" m={m.ki_business_locations_per_1k} lang={lang} />
+        </Section>
+        <Section title={t("science", lang)}>
+          {scienceShown ? (
+            <>
+              <MetricRow k="science_works_per_100k" m={m.science_works_per_100k} lang={lang} />
+              <MetricRow k="science_top10_share_pct" m={m.science_top10_share_pct} lang={lang} />
+            </>
+          ) : (
+            <Pending layer="science" bundle={bundle} lang={lang} />
+          )}
+          {wonders.length > 0 && (
+            <ul className="wonders">
+              {wonders.map((w) => (
+                <li key={w.openalex_id}>
+                  <span className="wonder-dot" aria-hidden="true">◆</span> {t("wonderRank", lang)} #{w.rank}: {w.name}
+                  <span className="small"> — {num(w.citations_received_2021_2025, lang)} {t("citations", lang)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Section>
+        {c.cmatype === "B" && <Chain s={score} bundle={bundle} lang={lang} />}
+        <Section title={t("unavailableData", lang)}>
+          {(["patents_per_100k", "ip_retention_pct", "vc_per_capita", "federal_reach"] as const).map((k) => (
+            <MetricRow key={k} k={k} m={m[k]} lang={lang} />
+          ))}
+        </Section>
+      </>
+    );
+  } else if (selection.level === "er") {
+    const e = bundle.regions.er.find((r) => r.id === selection.id);
+    if (!e) return null;
+    const score = bundle.scores.er.regions.find((r) => r.id === e.id);
+    header = (
+      <>
+        <h2>{regionName(e.name, lang)}</h2>
+        <p className="insp-kind">{t("er", lang)} · {provinceName(prById.get(e.pruids[0] ?? ""), lang)}</p>
+      </>
+    );
+    body = (
+      <>
+        <Section title={t("economy", lang)}>
+          <MetricRow k="population" m={e.metrics.population} lang={lang} />
+        </Section>
+        <Section title={t("science", lang)}>
+          {scienceShown ? (
+            <>
+              <MetricRow k="science_works_per_100k" m={e.metrics.science_works_per_100k} lang={lang} />
+              <MetricRow k="science_top10_share_pct" m={e.metrics.science_top10_share_pct} lang={lang} />
+            </>
+          ) : (
+            <Pending layer="science" bundle={bundle} lang={lang} />
+          )}
+        </Section>
+        <Chain s={score} bundle={bundle} lang={lang} />
+      </>
+    );
+  } else {
+    const p = prById.get(selection.id);
+    if (!p) return null;
+    header = (
+      <>
+        <h2>{provinceName(p, lang)}</h2>
+        <p className="insp-kind">{t("pr", lang)}</p>
+      </>
+    );
+    body = (
+      <>
+        <Section title={t("economy", lang)}>
+          {(["population", "gdp_musd", "gerd_pct_gdp"] as const).map((k) => <MetricRow key={k} k={k} m={p.metrics[k]} lang={lang} />)}
+        </Section>
+        <Section title={t("capital", lang)}>
+          {(["vc_musd", "vc_deals", "vc_per_capita"] as const).map((k) => <MetricRow key={k} k={k} m={p.metrics[k]} lang={lang} />)}
+        </Section>
+      </>
+    );
+  }
+
+  return (
+    <aside className="inspector" aria-live="polite">
+      <button type="button" className="insp-close" onClick={onClose} aria-label={t("close", lang)}>×</button>
+      {header}
+      {body}
+    </aside>
+  );
+}

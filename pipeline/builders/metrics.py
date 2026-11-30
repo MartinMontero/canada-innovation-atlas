@@ -312,6 +312,14 @@ def build_provinces():
     gerd = {}
     for r in rows("27100359", lambda r: r["DGUID"][4:9] == "A0002"):
         gerd.setdefault(r["DGUID"][-2:], {})[r["REF_DATE"]] = num(r)
+    # One common reference year for every province (latest year published for at least 10 of 13),
+    # so provinces are never compared across different years.
+    years = sorted({y for s in gerd.values() for y, v in s.items() if v is not None})
+    gerd_year = next((y for y in reversed(years) if sum(1 for s in gerd.values() if s.get(y) is not None) >= 10), None)
+    names_fr = {}
+    for f in json.load(open(os.path.join(ROOT, "data", "processed", "boundaries", "pr_2021.geojson"), encoding="utf-8"))["features"]:
+        p = f["properties"]
+        names_fr[p["PRUID"]] = p["PRNAME"].split(" / ")[-1].strip()
     cvca = json.load(open(os.path.join(RAW, "cvca", "venture-capital-2026-q3.parsed.json"), encoding="utf-8"))
     out = []
     for pr, name in PROVINCE_CODES.items():
@@ -319,18 +327,19 @@ def build_provinces():
         p26 = pop[pr].get("2026")
         g = gdp.get(pr, {})
         gyear = max((y for y, v in g.items() if v is not None), default=None)
-        gy = max((y for y, v in gerd.get(pr, {}).items() if v is not None), default=None)
+        gy = gerd_year if gerd.get(pr, {}).get(gerd_year) is not None else None
         mt = {
             "population": m(p26, year="2026", source="17-10-0005-01"),
             "gdp_musd": m(g.get(gyear), year=gyear, source="36-10-0222-01", note="expenditure-based, market prices"),
-            "gerd_pct_gdp": m(gerd[pr][gy], year=gy, source="27-10-0359-01") if gy else na("27-10-0359-01", "suppressed or not published"),
+            "gerd_pct_gdp": m(gerd[pr][gy], year=gy, source="27-10-0359-01") if gy else
+            na("27-10-0359-01", f"not published for {gerd_year}", gerd_year),
             "vc_musd": m(cv["total_cad_m"], year="YTD Q3 2026", source="CVCA heat map") if cv else na("CVCA"),
             "vc_deals": m(cv["deals"], year="YTD Q3 2026", source="CVCA heat map") if cv else na("CVCA"),
             "vc_per_capita": m(round(1e6 * cv["total_cad_m"] / p26, 2) if cv and p26 else None,
                                "ok" if cv and p26 else "na", "YTD Q3 2026 / pop 2026", "CVCA / 17-10-0005-01",
                                note="nine months of 2026, not annualized"),
         }
-        out.append({"id": pr, "level": "pr", "name": name, "metrics": mt})
+        out.append({"id": pr, "level": "pr", "name": name, "name_fr": names_fr.get(pr, name), "metrics": mt})
     return out
 
 
