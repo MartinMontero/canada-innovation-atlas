@@ -548,3 +548,341 @@ The exit criteria are met: 0 console errors, 0 uncaught exceptions and 0 JSON 40
 - N1 and N2 are not re-audited, so science stays hidden.
 - Patents, CMA-level VC, cluster beacons, and AI compute and talent sources are still blocked.
 - F5 and F10 (grant crosswalk; population-weighted FSA mapping) are still open.
+
+## 13. Re-audit of N1 and N2 (science layer)
+
+Date: 2026-11-30. Independent adversarial pass. No OpenAlex calls, `.env` not read, nothing edited outside `qa/`, no commits.
+
+- **Scripts.** `qa/audit/c01_*` to `c08_*`, each with its `.out.txt`. `c09_pytest_science.out.txt` holds the science-related pytest run (7 passed).
+- **Concurrent edits.** During the audit the working tree carried uncommitted changes by another session (cluster beacons, B6). They do not touch the science files, `openalex_cma.py`, `metrics.py` or the science gating.
+
+### 13.1 Method
+
+| Script | What it checks |
+|---|---|
+| `c01_reproduce_membership` | Re-runs `assign_cmas`, `assign_ers`, `umbrellas` and `government_excluded` offline on `institutions_ca.json`. Compares the stored exclusion sets, member counts and `queried_ids` in both files |
+| `c02_government_bodies` | Every `type == "government"` record and its treatment. Excluded works per CMA. Bodies of other types that look province-wide or governmental. Named cases |
+| `c03_rank_sensitivity` | Ranks the 41 CMAs on works per 100k: as built; with every excluded government record added back (upper bound D + own works); and with kept province-wide non-government-typed bodies removed |
+| `c04_er_audit` | Brute-force point-in-polygon on the repaired ER layer, without STRtree. Province consistency. 32 named institutions. The 2 ERs with no data. Single-institution dominance |
+| `c05_centroid_geocodes` | Institutions geocoded to a province or country centroid |
+| `c06_per_capita_recompute` | Recomputes 5 CMAs and 5 ERs from the raw 17-10-0148-01 and 17-10-0150-01 zips, read independently of `metrics.py`. N3 status |
+| `c07_small_counts_scores` | Science stage scores compared with how small the works count is |
+| `c08_integrity` | Manifest sha256 and bytes. `coverage_pct`. The top-100 cap. The bound "distinct ≤ Σ member filter counts". ER and CMA rows that have the same members |
+
+### 13.2 What is confirmed correct
+
+- **Reproducible.** Offline recomputation gives exactly the stored 320 government and 15 umbrella records. Both files carry identical exclusion sets.
+- **Membership.** All 119 CMA/CA rows and all 74 ER rows have the same members and the same top-100 `queried_ids`, with 0 mismatches. No excluded id is queried. No unit has members but no row.
+- **N2 assignment.**
+  - Brute-force point-in-polygon agrees with the pipeline for all 6,200 institutions, with 0 multi-hits.
+  - The 10 required spot checks and 22 more all land in the correct ER. Examples: UNBC → Cariboo, Lakehead → Northwest, Mount Allison → Moncton–Richibucto, CNL Deep River → Kingston–Pembroke, Maurice Lamontagne → Bas-Saint-Laurent.
+  - ER rows and CMA rows with the same members give the same counts (Halifax 29,057 in both; Fredericton 7,794).
+- **The 2 ERs without data have no institutions with output.** South Coast–Burin Peninsula contains 1 institution with 0 works; Nechako contains 2 with 0 works. Both show `na`.
+- **N6 per capita.** All 10 hand recomputations match `metrics.py` to the cent on works per 100k, top-10% share and mean population.
+  - CMAs: Ottawa–Gatineau 4,291.13; Toronto 2,881.46; Montréal 3,410.82; Saskatoon 5,878.73; Yellowknife 229.14.
+  - ERs: Montréal 7,160.31; Ottawa 4,346.24; Calgary 2,830.03; Yukon 344.11; Banff–Jasper–RMH 820.08.
+  - Using 2025 population instead of the 2021–25 mean would have biased these 2–8% low.
+- **N3.** The 33 CAs with no row all show `science_works_per_100k` with status `na` and value null, never 0. No CMA has a row with 0 works. The inspector shows the `na` note (P5-3).
+- **Integrity.**
+  - Manifest sha256 and bytes match the files for `cma_distinct_works`, `er_distinct_works`, `institutions_ca` and `institution_counts`.
+  - Distinct ≤ Σ member filter counts holds on all 19 rows where it can be checked.
+- **Top-100 cap.** It binds 9 CMAs and 10 ERs. Minimum coverage is 96.63% (Montréal CMA) and 96.85% (Toronto ER). The docstring's "≥ 96.7% everywhere" is slightly wrong; see m4.
+- **Canadian Space Agency.** Kept in Montréal (149 works; HQ and its own research centre are in Longueuil). Sensible.
+- **Umbrella rule (non-government).** It now drops 15 records, all of them real networks or HQ-geocoded national bodies: Université du Québec, Horizon, Vitalité, NL Health Services, Genome Canada and national NGOs. No campus with its own output is dropped. Network records that inflate a city without being typed government are covered under m1.
+
+### 13.3 N1 rank impact (`c03`)
+
+**What is excluded.** 320 records with 68,336 own works.
+- 56,120 of those works are geocoded to Ottawa–Gatineau: 44.7% of its D + excluded.
+- The other capital CMAs lose 1–7%: Québec 6.7%, Victoria 6.9%, Halifax 6.4%, Winnipeg 3.2%, Toronto 1.2%.
+
+**Rank among the 41 CMAs on works per 100k.**
+
+| Case | Ottawa–Gatineau rank | Any other CMA |
+|---|---|---|
+| As built | 12 | — |
+| All exclusions added back (upper bound) | 3 | moves ≤ 2 ranks |
+| Realistic estimate | about 7 | — |
+
+The realistic estimate comes from round 2:
+- Keeping about 19.8k own works of government bodies (NRCan, DND, PHAC, StatCan, HC, GoC) raised Ottawa's distinct count by 9.7k (79,083 against 69,356).
+- That is about 0.5 distinct works per own work.
+- At that ratio Ottawa would have about 97k works, about 6,000 per 100k, which is rank 7.
+
+Taking province-wide bodies that are not typed "government" out of their CMAs moves no CMA by more than 1 rank.
+
+**Conclusion:** the rule is a material choice for Ottawa–Gatineau only, which is why it needs disclosure (M1). It does not bias any other CMA materially.
+
+### 13.4 Findings
+
+**M1 — MAJOR: the display disclosures that make the N1 rule acceptable are not built.** (SPEC §5.7 F3, §5.8 N6)
+
+- `web/public/data/*` contains none of these:
+  - the `government_excluded` totals;
+  - the list of excluded records;
+  - an Ottawa–Gatineau "HQ attribution" badge;
+  - a note on the top-100 cap.
+- `HowToRead.tsx` says government output "is reported as government totals rather than credited to one city", but no totals are shown anywhere. A grep for `government_excluded`, "Agri-Food", "HQ" and "68,336" over the bundle and the components found only the Wonders rule text.
+- Ottawa ranks 12 as built, about 7 if government output were kept, and 3 at the bound (§13.3). Without this disclosure a public ranking misleads.
+
+Required before display:
+- national and provincial government science totals (68,336 works, 320 records), listing the top bodies;
+- the Ottawa–Gatineau HQ badge, and a note for the other capital CMAs that lose more than 3%;
+- disclosure of the top-100 cap on How to read: 9 CMAs and 10 ERs are lower bounds, by up to 3.4%.
+
+**M2 — MAJOR: the top-10% share is computed on tiny counts and carries half of the Science stage.** (`c07`)
+
+There is no minimum count. Examples:
+
+| Region | Works | What it gets |
+|---|---|---|
+| North Coast ER | 63 | Share 47.6%, 99th percentile; Science stage **63.5, "strong"** |
+| Notre Dame–Central Bonavista Bay ER | 9 | Science stage 52.0 |
+| Northern SK ER | 5 | Science stage 53.4 |
+| Northeast BC ER | 4 (1 in the top 10%) | Science stage 49.3 |
+| Drummondville CMA | 36 | Science stage 50.0, the median |
+
+The inspector draws these as stage bars and colours any value over 60 as strong.
+
+Fix: set `science_top10_share_pct` to `na` below a minimum count (suggest fewer than 200 distinct works), rank only the units above it, and add a test.
+
+**M3 — MAJOR: one ER is scored on an institution geocoded to Alberta's province centroid.** (`c04`, `c05`)
+
+- The Alberta Machine Intelligence Institute (Amii, Edmonton; 690 own works) has `geo.city = "Alberta"`, at (52.28, −117.47).
+- That point falls in the **Banff–Jasper–Rocky Mountain House** ER, where Amii is 79% of member output.
+- The ER shows 792 works and 820 per 100k, rank 36 of 74. Without Amii it would have at most about 100 works and about 105 per 100k, around rank 50.
+- At CMA level Amii falls in no CMA, so Edmonton loses at most 1.1%, which is negligible.
+- The other centroid geocodes are trivial: Sentinelle Nord 17 works, Grassy Narrows 13, and two records with 1 work each.
+
+Fix:
+- Never point-in-polygon a geocode whose `geo.city` is a province, a territory or "Canada".
+- Re-geocode it from ROR or drop it, and report it.
+- Add a test.
+
+**m1 — MINOR: the N1 rule depends on OpenAlex's `type` field, so it is uniform in text but not in effect.** (`c02`)
+
+Each case below moves a CMA by at most 2 ranks and 5 percentile points, so none is rank-material.
+
+- **Province-wide health bodies are split by type.**
+  - Excluded (typed government): Nova Scotia Health Authority (1,657, Halifax), Ontario Health (771) and INSPQ (1,172, Québec).
+  - Kept (other types): Alberta Health Services (4,605, Edmonton), Public Health Ontario (1,307, Toronto), Saskatchewan Health Authority (685), Shared Health (258) and BC Cancer Agency (3,960).
+  - The Provincial Health Services Authority is typed government but kept, because Vancouver is not a capital (509).
+  - NSHA is Halifax's main research hospital system. Including it would lift Halifax from rank 9 to at best 7.
+- **Federal bodies kept in Ottawa** because they are not typed government: Bank of Canada 1,088, Canadian Blood Services 906, CRC 187, CNSC 125.
+- **Local bodies excluded only because they sit in a capital:** City of Toronto 89, Toronto Public Health 127, Ville de Québec 148, City of Edmonton 43, Winnipeg Regional Health Authority 135. By contrast, the City of Calgary (150) is kept.
+- **Government labs in capitals are excluded**, contrary to §5.8's "lab location where OpenAlex has the lab as its own institution":
+  - NCFAD Winnipeg 200, Canada Grain Commission and Grain Research Lab 209, InnoTech Alberta 134, DRDC Valcartier 104.
+  - DRDC Suffield, in Medicine Hat, is kept.
+- **A provincial ministry HQ outside a capital is kept:** Ontario MNRF in Peterborough (713 own works). That is up to 18% of Peterborough's 3,886; its rank would move from 24 to about 26.
+- **The test is narrower than N1 asked.** `test_uniform_government_rule` checks 7 names and the Space Agency. It does not list every government record and its treatment.
+
+**m2 — MINOR: Whitehorse and Yellowknife (both CAs) lose 73% and 91% of their output to territorial-government exclusions.**
+- They lose 421 and 507 works, and show 153 and 52.
+- Territorial bodies such as the Yukon Geological Survey do local research.
+- CAs are not ranked, but their displayed values need a caveat.
+
+**m3 — MINOR: geocode edge cases.**
+- **Outside every ER.** 14 institutions (53 works) fall in no ER polygon. Some sit in coastal gaps 0.001–0.004° away (N5).
+  - One is Conne River Health (1 work), 0.001° outside South Coast–Burin.
+  - With a nearest-polygon fallback, that ER would show 1 work instead of `na`.
+- **Wrong province.** 5 institutions (72 works) are geocoded in a different province from their `geo.region`. Example: Heritage College, Gatineau → Ottawa ER.
+- **Ranked as 0.** North Central MB has a row with D = 0, and that 0 is ranked.
+  - Its only member, Ag Quest, has a `counts_by_year` count but returns 0 from the works filter.
+  - This is the F4 count-basis mismatch.
+
+**m4 — MINOR: labels and docs.**
+- Two ERs are both labelled "Northeast" in `metrics/er.json` (ON 3590 and BC 5980). ER names need a province qualifier.
+- The docstring says coverage is "≥ 96.7% everywhere"; the actual minimum is 96.63% (Montréal CMA).
+- Athabasca University is 95% of the Athabasca–Grande Prairie–Peace River ER. It is an online university headquartered in Athabasca, so the location is correct, but this needs an inspector note.
+
+### 13.5 Verdict
+
+| Severity | Count | Items |
+|---|---|---|
+| CRITICAL | 0 | — |
+| MAJOR | 3 | M1 (disclosures and government totals not shown), M2 (top-10% share on tiny counts), M3 (Amii centroid geocode in Banff–Jasper–RMH ER) |
+| MINOR | 4 | m1 (type-driven inconsistencies, ≤ 2 ranks), m2 (territorial CAs), m3 (geocode edges), m4 (labels and docs) |
+
+**Status of the original conditions.** The counts are correct, reproducible and hash-verified.
+- N2, N3 and N6 are **closed**.
+- N1 is **closed as a rule**, with m1 as its residual. It is **not closed as a display** (M1).
+
+VERDICT: science layer must stay hidden
+
+The layer may be switched on once all of the following hold:
+1. **M1:**
+   - The government science totals and the list of excluded records are in the bundle and on How to read.
+   - Ottawa–Gatineau carries the HQ badge, and the other capital CMAs carry a note.
+   - The top-100 cap (lower bounds, ≤ 3.4%) is disclosed.
+2. **M2:** the top-10% share is `na` below a minimum count, with a test.
+3. **M3:** centroid geocodes are re-geocoded or excluded, Banff–Jasper–RMH is recomputed, and a test covers it.
+4. **Recommended:** the m2 caveat on Whitehorse and Yellowknife, and province-qualified ER names (m4).
+
+M1 and M2 need no re-fetch. M3 needs one of two things:
+- a re-run of `openalex_cma.py`, which needs the network;
+- or a recorded exclusion of the Amii record, applied in the builder.
+
+## 14. Re-check of M1–M3
+
+Date: 2026-11-30. Same constraints as §13: no OpenAlex calls, `.env` not read, edits only under `qa/`, no commits.
+
+| Script | What it does |
+|---|---|
+| `qa/audit/c10_recheck_m1_m3.py` | Re-checks M1–M3 |
+| `qa/audit/c12_quebec_city_label.out.txt` | Holds the output of an inline check of the "Québec" city label |
+| `qa/audit/c13_er_gov_rank.py` | Tests how ER ranks change when excluded government works are added back |
+| `c11_pytest_full.out.txt` | Holds the full pytest run: **97 passed** |
+
+### 14.1 Shared checks
+
+- **Hashes.** The OpenAlex files were re-fetched at 09:47 UTC. Their manifest sha256 matches the files.
+- **Unlocated set.**
+  - Recomputing `unlocated()` offline gives exactly the stored 11 records (841 works).
+  - The CMA and ER files carry the same set.
+  - No unlocated id is queried.
+- **Membership.** It reproduces with 0 mismatches for all 119 CMA/CA rows and all 74 ER rows.
+
+### 14.2 Status of each item
+
+**M3 (centroid geocodes): RESOLVED.**
+- Amii (690 works) is excluded.
+- Banff–Jasper–RMH now has 148 works and 153.25 per 100k, rank 49 of 74 (it was 820, rank 36).
+- No two records with different city names share one point, so no other province centroid is in use.
+- The "Québec" carve-out is right: Laval, CHU de Québec and other records named "Québec" are real Québec City sites.
+- Residue (MINOR, folded into m3):
+  - About 15 records carry city "Québec" (geonames 6325494) but coordinates elsewhere, each with 1–61 works.
+  - Most of those coordinates are the real site, such as Nunavik RBHSS at Kuujjuaq.
+  - SAAQ (11 works) is placed in Outaouais.
+- The test pins Amii only. It does not check that every province, territory or country city name is caught (MINOR).
+
+**M2 (top-10% share on tiny counts): RESOLVED.**
+- Every unit under 200 works has share `na`; there are no exceptions in either direction.
+- The share is now ranked over 37 CMAs and 46 ERs.
+- No unit under 1,000 works is "strong" except one:
+  - Swift Current–Moose Jaw ER has 318 works, a share of 18.6%, and a stage of 63.55, which is "strong".
+  - The 95% CI on its share is ±4.3 points, wider than much of the spread between ERs.
+  - This is MINOR (m5). Suggest raising the threshold to 500 works, or flagging shares whose CI spans the median.
+- North Coast, Notre Dame, Northern SK and Drummondville now score on works per 100k alone, all below 11.
+
+**M1 (disclosures): PARTLY RESOLVED; it stays MAJOR at the economic-region level.**
+
+Done at CMA level:
+- `science_context.json` matches the raw file: 320 government records with 68,336 works; 15 umbrellas with 4,125; 11 unlocated with 841; cap 100.
+- `by_cma` gives Ottawa–Gatineau 98 records and 56,120 works, plus every other capital and Whitehorse/Yellowknife (which closes m2).
+- The CMA inspector shows the government-HQ note and a coverage note when coverage is below 100%.
+- How to read gains "How research output is counted", with the totals, the largest government bodies, the overlap caveat and the top-100 cap.
+
+That is adequate for CMAs. What is still open:
+
+- **M1-ER — MAJOR (open).** The ER inspector (`Inspector.tsx`, `selection.level === "er"`) shows works per 100k and share with **no** government note and **no** coverage note. `science_context.json` has no `by_er`. The ER ranks this leaves unexplained (`c13`):
+
+  | ER | Rank as built | Excluded government works | Estimate (½ added back) | Bound (all added back) |
+  |---|---|---|---|---|
+  | Ottawa | 10 | 55,985 | 2 | 1 |
+  | Capitale-Nationale | 7 | 2,753 | 7 | 5 |
+  | Northwest Territories | 40 | — | 35 | 22 |
+  | Yukon | 41 | — | 38 | 29 |
+
+  The same misleading gap that M1 closed for Ottawa–Gatineau remains for the Ottawa ER.
+
+  Fix:
+  - Add a `by_er` block: government records and works per ER, using `assign_ers` on the excluded records, plus ER `coverage_pct`.
+  - Render the same two notes in the ER inspector.
+  - Extend `test_science_disclosures_are_in_the_bundle` to cover the Ottawa ER (3510).
+
+- **m6 — MINOR.** The Region Explorer scatter adds science axes when the layer displays. It marks GDP-flagged dots but would not mark Ottawa–Gatineau's science value.
+  - The F3 ruling asks for a badge on the score itself.
+  - Add a marker in the Explorer, and on any rankings column if science is added there.
+
+**Unchanged, as stated by the main session:** m1 (type-label inconsistencies), m3 (coastal-gap ERs and wrong-province placements) and m4 (duplicate "Northeast"; the inspector shows the province beside the name, which is enough for the inspector).
+
+### 14.3 Verdict
+
+| Severity | Count | Items |
+|---|---|---|
+| CRITICAL | 0 | — |
+| MAJOR | 1 | M1-ER (no government-HQ or coverage disclosure for economic regions; Ottawa ER rank 10 against about 2) |
+| MINOR | 6 | m1, m3 (including the "Québec"-label residue), m4, m5 (share threshold borderline at 200–500 works), m6 (Explorer marker), plus the narrow unlocated test |
+
+M2 and M3 are resolved. M1 is resolved for CMAs and How to read, but not for economic regions.
+
+VERDICT: science layer must stay hidden
+
+Condition to switch it on: close M1-ER, meaning `by_er` in `science_context.json`, the government-HQ and coverage notes in the ER inspector, and a test pinning the Ottawa ER. No re-fetch is needed.
+
+Alternatively, the layer may display for CMAs only, with ER science kept `na` or hidden, if the ER science view is gated separately. With that change, the CMA science layer meets every condition from §13.
+
+Recommended, not blocking: m5 and m6.
+
+## 15. Final check of M1-ER
+
+Date: 2026-11-30. Same constraints as §13–§14: no OpenAlex calls, `.env` not read, edits only under `qa/`, no commits.
+
+- `qa/audit/c20_final_m1_er.py` and its `.out.txt` hold the checks below.
+- `c21_pytest_science.out.txt` holds the science tests: 6 passed.
+
+### 15.1 Status
+
+**M1-ER: RESOLVED.**
+
+`by_er` in `web/public/data/science_context.json` was rebuilt independently: every excluded government record was placed with `assign_ers` and summed, and coverage and institution counts were taken from the ER file.
+
+| Check | Result |
+|---|---|
+| Records and works vs the independent rebuild | 0 mismatches across 74 entries |
+| ERs with science data lacking a context row | None |
+| Government works placed in ERs | 68,336 (all of them; none fall outside an ER) |
+
+Key values in `by_er`:
+
+| ER | Records | Works | Coverage |
+|---|---|---|---|
+| Ottawa (3510) | 88 | 55,985 | 98.59% |
+| Capitale-Nationale | 34 | 2,753 | — |
+| Yukon | 9 | 421 | — |
+| Northwest Territories | 5 | 507 | — |
+
+- The coverage note appears for the 10 capped ERs.
+- The ER inspector renders the shared `ScienceNotes` from `by_er[e.id]`.
+- `test_science_disclosures_are_in_the_bundle` pins Ottawa (3510).
+
+**m5: RESOLVED.**
+- `MIN_WORKS_FOR_SHARE` is now 500. No unit breaks the threshold rule in either direction.
+- The share is ranked over 35 CMAs and 42 ERs.
+- The only "strong" science stage under 1,500 works is Cape Breton ER: 1,150 works, 95% CI about ±2 points. That is acceptable.
+- The bundle's ER share values match the processed metrics.
+
+**m6: RESOLVED.**
+- When a science measure is on an Explorer axis, any CMA with excluded government bodies (`by_cma`) is drawn as a hollow point, with the `scienceHqFlag` note.
+
+### 15.2 New and remaining MINOR items (not blocking)
+
+**New MINOR item:**
+- **m7 (wording):** in the ER inspector, the `govHq` text says "not credited to **this city**". It should read "this region", or use a separate ER string.
+
+**Still open from earlier rounds:**
+- **m1:** type-label inconsistencies, each ≤ 2 ranks.
+- **m3:** coastal-gap ERs, 5 wrong-province placements, and the "Québec"-label residue.
+- **m4:** the duplicate "Northeast" ER name; the inspector shows the province beside it.
+- **Unlocated test:** it pins only Amii.
+
+**When switching on:**
+- `layers.json` `science` still has `display: false`.
+- Its reason ("not yet re-audited") and caveat ("national totals") are now out of date. Update both when enabling the layer.
+
+### 15.3 Verdict
+
+| Severity | Count | Items |
+|---|---|---|
+| CRITICAL | 0 | — |
+| MAJOR | 0 | — |
+| MINOR | 4 | m1, m3, m4, m7, plus the narrow unlocated test |
+
+The N1, N2, N3 and N6 conditions, and M1–M3, are all closed.
+
+VERDICT: science layer may display
+
+Conditions:
+1. When the layer is switched on, update the `science` entry in `layers.json`: set `display: true`, and replace the stale reason and caveat with the government-totals wording from `science_context.json`.
+2. Keep the How to read section "How research output is counted", the government-HQ and coverage notes in the CMA and ER inspectors, and the hollow-point marking in the Explorer. These disclosures are part of what makes the layer acceptable.
+3. Recommended: fix m7 ("this region" for ERs) before or with the switch.

@@ -33,6 +33,9 @@ PROVINCE_CODES = {"10": "Newfoundland and Labrador", "11": "Prince Edward Island
                   "48": "Alberta", "59": "British Columbia", "60": "Yukon", "61": "Northwest Territories",
                   "62": "Nunavut"}
 BOUNDARY_CHANGE_FLAG_PCT = 2.0
+# Re-audit M2: a top-10%-cited share on a handful of works is noise (North Coast ER: 63 works,
+# 47.6%, ranked "strong"). Below this many distinct works the share is N/A.
+MIN_WORKS_FOR_SHARE = 500  # re-check m5: 200 still let Swift Current-Moose Jaw (318 works, ±4.3 pts) rate "strong"
 
 
 def m(value, status="ok", year=None, source=None, is_estimated=False, note=None):
@@ -178,8 +181,11 @@ def science_metrics(sci_row, pop_mean, source):
         "science_works_per_100k": m(round(1e5 * w / pop_mean, 2) if pop_mean else None,
                                     "ok" if pop_mean else "na", "2021-2025", source,
                                     note="per 100k mean 2021-2025 population (N6)"),
-        "science_top10_share_pct": m(round(100 * t / w, 2) if w else None, "ok" if w else "na",
-                                     "2021-2025", source, note="share of distinct works in the global top 10% cited"),
+        "science_top10_share_pct": (
+            m(round(100 * t / w, 2), "ok", "2021-2025", source, note="share of distinct works in the global top 10% cited")
+            if w >= MIN_WORKS_FOR_SHARE else
+            na(source, f"fewer than {MIN_WORKS_FOR_SHARE} works 2021-2025 ({w}); a share on so few works is not reliable",
+               "2021-2025")),
     }
 
 

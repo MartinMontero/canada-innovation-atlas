@@ -1,0 +1,141 @@
+  province mismatch: I4210105541 Gilead Sciences (Canada) geo.region=Ontario ER=Edmonton works=36
+  province mismatch: I2799624011 Heritage College geo.region=Quebec ER=Ottawa works=18
+  province mismatch: I4210086622 The Arctic Eider Society geo.region=Saskatchewan ER=Nunavut works=9
+  province mismatch: I4210166708 Canadian Association for Health Services and Polic geo.region=Ontario ER=Lower Mainland--Southwest / Lower Mainland--Sud-ouest works=7
+  province mismatch: I2799762440 Lloydminster Hospital geo.region=Alberta ER=Prince Albert works=2
+institutions=6200 no-geocode=0 brute-force vs pipeline mismatches=0 multi-hit=0
+geocoded but in no ER polygon: 14, works=53
+    I4210119511     31 Ottawa Allergy Research Corporation                Ottawa (-2.107,-47.824) nearest ER Halifax d=47.583 deg
+    I4210162690      5 Fishermen and Scientists Research Society          Halifax (44.656,-63.576) nearest ER Halifax d=0.001 deg
+    I4210108655      4 Essilor (Canada)                                   Montreal (45.431,-74.027) nearest ER Montérégie d=0.000 deg
+    I4210087288      4 Anglo American (Canada)                            Vancouver (49.298,-123.113) nearest ER Lower Mainland--Southwest / Lower Mainland--Sud-ouest d=0.004 deg
+    I4210092245      3 Linamar (Canada)                                   Guelph (18.722,73.860) nearest ER Avalon Peninsula d=129.717 deg
+    I4387155570      3 Prince Edward Island National Park                 Prince Edward Island National Park of Canada (46.433,-63.199) nearest ER Prince Edward Island / Île-du-Prince-Édouard d=0.003 deg
+    I4210159381      2 Celator Pharmaceuticals (Canada)                   Vancouver (49.202,-123.122) nearest ER Lower Mainland--Southwest / Lower Mainland--Sud-ouest d=0.001 deg
+    I4405285992      1 Conne River Health and Social Services             Conne River (47.867,-55.748) nearest ER South Coast--Burin Peninsula / Côte-sud--Burin Peninsula d=0.001 deg
+    I4210166637      0 Jennerex Biotherapeutics (Canada)                  Ottawa (37.795,-122.401) nearest ER Vancouver Island and Coast / Île de Vancouver et la côte d=10.563 deg
+    I4210122551      0 Conseil Régional de l'Environnement du Bas-Saint-L Rimouski (48.450,-68.532) nearest ER Bas-Saint-Laurent d=0.000 deg
+    I4210135170      0 MEG-3 (Canada)                                     Dartmouth (44.685,-63.638) nearest ER Halifax d=0.012 deg
+    I4210149623      0 Heritage Lower Saint Lawrence                      Québec (48.666,-68.018) nearest ER Bas-Saint-Laurent d=0.000 deg
+    I4210152287      0 Crescita Therapeutics (Canada)                     Mississauga (12.839,77.505) nearest ER Avalon Peninsula d=134.668 deg
+    I4210154260      0 Prime Focus World                                  Vancouver (49.291,-123.123) nearest ER Lower Mainland--Southwest / Lower Mainland--Sud-ouest d=0.000 deg
+no-geocode institutions with works: 0 works: 0
+
+Spot checks (expected ER by Statistics Canada 2021 ER definitions):
+  University of Toronto                         Toronto         -> Toronto  OK
+  University of British Columbia                Vancouver       -> Lower Mainland--Southwest / Lower Mainland--Sud-ouest  OK
+  McGill University                             Montreal        -> Montréal  OK
+  Dalhousie University                          Halifax         -> Halifax  OK
+  Memorial University of Newfoundland           St. John's      -> Avalon Peninsula  OK
+  University of Saskatchewan                    Saskatoon       -> Saskatoon--Biggar  OK
+  Université Laval                              Québec          -> Capitale-Nationale  OK
+  missing I12093191
+  University of Alberta                         Edmonton        -> Edmonton  OK
+  missing I149244909
+  University of Northern British Columbia       Prince George   -> Cariboo (CMA/CA Prince George) works=2612 
+  Lakehead University                           Thunder Bay     -> Northwest / Nord-ouest (CMA/CA Thunder Bay) works=4719 
+  University of Prince Edward Island            Charlottetown   -> Prince Edward Island / Île-du-Prince-Édouard (CMA/CA Charlottetown) works=2532 
+  Yukon University                              Whitehorse      -> Yukon (CMA/CA Whitehorse) works=153 
+  Université du Québec à Rimouski               Rimouski        -> Bas-Saint-Laurent (CMA/CA Rimouski) works=2915 
+  Université de Moncton                         Moncton         -> Moncton--Richibucto (CMA/CA Moncton) works=2528 
+  Memorial University of Newfoundland           St. John's      -> Avalon Peninsula (CMA/CA St. John's) works=15864 
+  Laurentian University                         Sudbury         -> Northeast / Nord-est (CMA/CA Greater Sudbury / Grand Sudbury) works=2968 
+  Trent University                              Peterborough    -> Muskoka--Kawarthas (CMA/CA Peterborough) works=3615 
+  University of Lethbridge                      Lethbridge      -> Lethbridge--Medicine Hat (CMA/CA Lethbridge) works=3599 
+  Maurice Lamontagne Institute                  Mont-Joli       -> Bas-Saint-Laurent (CMA/CA None) works=449 
+  Canadian Nuclear Laboratories                 Deep River      -> Kingston--Pembroke (CMA/CA None) works=513 
+  Royal Tyrrell Museum                          Drumheller      -> Camrose--Drumheller (CMA/CA None) works=310 
+  Bamfield Marine Sciences Centre               Ucluelet        -> Vancouver Island and Coast / Île de Vancouver et la côte (CMA/CA None) works=95 
+  Aurora College                                Inuvik          -> Northwest Territories / Territoires du Nord-Ouest (CMA/CA None) works=69 
+  Nunavut Arctic College                        Iqaluit         -> Nunavut (CMA/CA None) works=13 
+  Université du Québec en Abitibi-Témiscamingue Rouyn-Noranda   -> Abitibi-Témiscamingue (CMA/CA Rouyn-Noranda) works=1922 
+  Cape Breton University                        Sydney          -> Cape Breton (CMA/CA Cape Breton) works=1174 
+  St. Francis Xavier University                 Antigonish Nova Scotia -> North Shore / Côte-nord (CMA/CA None) works=2113 
+  Acadia University                             Wolfville       -> Annapolis Valley (CMA/CA None) works=1498 
+  Mount Allison University                      Sackville       -> Moncton--Richibucto (CMA/CA None) works=954 
+  Brandon University                            Brandon         -> Southwest / Sud-ouest (CMA/CA Brandon) works=1470 
+
+ERs without a row:
+  1020 South Coast--Burin Peninsula / Côte-sud--Burin Peninsula: institutions inside=1 [('Edwards and Associates (Canada)', 0, '')]; within 0.2 deg outside: [(0.001, 'I4405285992', 'Conne River Health and Social Services', 1)]
+  5970 Nechako: institutions inside=2 [('LM Forest Resource Solutions (Canada)', 0, ''), ('Woodmere Nursery (Canada)', 0, '')]; within 0.2 deg outside: [(0.063, 'I4405288087', "Liard Aboriginal Women's Society", 0)]
+
+ER dominance: largest member's own works / total member own works, and excluded works geocoded in the ER
+  North Central / Centre nord            rank/100k=74 per100k=     0.0 D=     0 inst=  1 top=Ag Quest (100%) excl_geocoded=0
+  Parklands                              rank/100k=72 per100k=     2.4 D=     1 inst=  1 top=Riding Mountain National Park (100%) excl_geocoded=0
+  Yorkton--Melville                      rank/100k=73 per100k=     1.1 D=     1 inst=  1 top=Cowessess First Nation (100%) excl_geocoded=0
+  Northeast / Nord-est                   rank/100k=71 per100k=     5.7 D=     4 inst=  1 top=Northern Lights College (100%) excl_geocoded=0
+  North Shore / Côte-nord                rank/100k=31 per100k=  1203.0 D=  1949 inst=  9 top=St. Francis Xavier University (98%) excl_geocoded=0
+  South Central / Centre sud             rank/100k=43 per100k=   323.8 D=   236 inst=  3 top=Morden Research and Development Centre (98%) excl_geocoded=0
+  Interlake                              rank/100k=55 per100k=    98.4 D=   102 inst=  3 top=Ducks Unlimited Canada (98%) excl_geocoded=2
+  Athabasca--Grande Prairie--Peace River rank/100k=39 per100k=   620.2 D=  1728 inst=  5 top=Athabasca University (95%) excl_geocoded=0
+  Outaouais                              rank/100k=38 per100k=   661.2 D=  2766 inst=  9 top=Université du Québec en Outaouais (95%) excl_geocoded=135
+  Mauricie                               rank/100k=19 per100k=  2033.5 D=  5744 inst= 17 top=Université du Québec à Trois-Rivières (94%) excl_geocoded=0
+  Annapolis Valley                       rank/100k=34 per100k=  1049.3 D=  1435 inst=  4 top=Acadia University (92%) excl_geocoded=0
+  Edmundston--Woodstock                  rank/100k=69 per100k=     8.7 D=     7 inst=  2 top=Upper River Valley Hospital (92%) excl_geocoded=0
+  Cape Breton                            rank/100k=37 per100k=   806.0 D=  1150 inst=  6 top=Cape Breton University (91%) excl_geocoded=0
+  Southern / Sud                         rank/100k=51 per100k=   123.8 D=   149 inst=  5 top=Université Sainte-Anne (91%) excl_geocoded=0
+  Avalon Peninsula                       rank/100k= 9 per100k=  4540.7 D= 13313 inst= 25 top=Memorial University of Newfoundland (90%) excl_geocoded=316
+  Cariboo                                rank/100k=22 per100k=  1462.5 D=  2498 inst=  9 top=University of Northern British Columbia (90%) excl_geocoded=0
+  Prince Edward Island / Île-du-Prince-É rank/100k=23 per100k=  1432.8 D=  2480 inst= 14 top=University of Prince Edward Island (87%) excl_geocoded=144
+  Northwest / Nord-ouest                 rank/100k=20 per100k=  1894.2 D=  4714 inst= 22 top=Lakehead University (87%) excl_geocoded=0
+  Southwest / Sud-ouest                  rank/100k=28 per100k=  1260.6 D=  1579 inst=  5 top=Brandon University (87%) excl_geocoded=0
+  Regina--Moose Mountain                 rank/100k=21 per100k=  1842.9 D=  6562 inst= 27 top=University of Regina (85%) excl_geocoded=193
+  Windsor--Sarnia                        rank/100k=32 per100k=  1126.2 D=  8088 inst= 32 top=University of Windsor (85%) excl_geocoded=0
+  Camrose--Drumheller                    rank/100k=56 per100k=    80.9 D=   171 inst=  4 top=Royal Tyrrell Museum (84%) excl_geocoded=0
+  Abitibi-Témiscamingue                  rank/100k=30 per100k=  1233.9 D=  1834 inst=  8 top=Université du Québec en Abitibi-Témiscamingue (83%) excl_geocoded=0
+  Kingston--Pembroke                     rank/100k= 3 per100k=  5466.8 D= 28487 inst= 57 top=Queen's University (82%) excl_geocoded=0
+  Saskatoon--Biggar                      rank/100k= 4 per100k=  5085.1 D= 20759 inst= 59 top=University of Saskatchewan (81%) excl_geocoded=0
+  Saguenay--Lac-Saint-Jean               rank/100k=27 per100k=  1281.0 D=  3612 inst= 20 top=Université du Québec à Chicoutimi (81%) excl_geocoded=65
+  Northern / Nord                        rank/100k=67 per100k=    13.2 D=     5 inst=  2 top=Northern Village of Île-à-la-Crosse (80%) excl_geocoded=0
+  Yukon                                  rank/100k=42 per100k=   344.1 D=   157 inst= 10 top=Yukon University (79%) excl_geocoded=421
+  Banff--Jasper--Rocky Mountain House    rank/100k=36 per100k=   820.1 D=   792 inst= 13 top=Alberta Machine Intelligence Institute (79%) excl_geocoded=0
+  Fredericton--Oromocto                  rank/100k= 6 per100k=  5009.5 D=  7794 inst= 37 top=University of New Brunswick (78%) excl_geocoded=627
+  Edmonton                               rank/100k=11 per100k=  3840.7 D= 62164 inst=154 top=University of Alberta (78%) excl_geocoded=1031
+  Notre Dame--Central Bonavista Bay      rank/100k=70 per100k=     8.4 D=     9 inst=  2 top=Terra Nova National Park (78%) excl_geocoded=0
+  Muskoka--Kawarthas                     rank/100k=35 per100k=   893.9 D=  3894 inst= 13 top=Trent University (75%) excl_geocoded=0
+  Lethbridge--Medicine Hat               rank/100k=29 per100k=  1258.7 D=  4061 inst= 16 top=University of Lethbridge (74%) excl_geocoded=0
+  Halifax                                rank/100k= 2 per100k=  5944.5 D= 29057 inst= 93 top=Dalhousie University (73%) excl_geocoded=1980
+  Swift Current--Moose Jaw               rank/100k=45 per100k=   300.8 D=   318 inst= 10 top=Swift Current Research and Development Centre (72%) excl_geocoded=0
+  London                                 rank/100k= 5 per100k=  5013.7 D= 39848 inst= 69 top=Western University (72%) excl_geocoded=0
+  Winnipeg                               rank/100k=13 per100k=  3249.4 D= 26582 inst=105 top=University of Manitoba (72%) excl_geocoded=880
+  Estrie                                 rank/100k= 8 per100k=  4645.8 D= 16286 inst= 41 top=Université de Sherbrooke (72%) excl_geocoded=0
+  Calgary                                rank/100k=16 per100k=  2830.0 D= 50976 inst=178 top=University of Calgary (71%) excl_geocoded=78
+  Thompson--Okanagan                     rank/100k=24 per100k=  1423.6 D=  9297 inst= 28 top=University of British Columbia, Okanagan Camp (71%) excl_geocoded=0
+  Bas-Saint-Laurent                      rank/100k=25 per100k=  1420.1 D=  2873 inst= 22 top=Université du Québec à Rimouski (69%) excl_geocoded=0
+  Vancouver Island and Coast / Île de Va rank/100k=18 per100k=  2066.4 D= 19221 inst= 88 top=University of Victoria (67%) excl_geocoded=1318
+  Hamilton--Niagara Peninsula            rank/100k=15 per100k=  3079.1 D= 50481 inst=132 top=McMaster University (65%) excl_geocoded=0
+  Moncton--Richibucto                    rank/100k=26 per100k=  1364.7 D=  3439 inst= 16 top=Université de Moncton (63%) excl_geocoded=0
+
+Top 15 ERs by works per 100k:
+   1 Montréal                                   7160.3  top member McGill University (27%)
+   2 Halifax                                    5944.5  top member Dalhousie University (73%)
+   3 Kingston--Pembroke                         5466.8  top member Queen's University (82%)
+   4 Saskatoon--Biggar                          5085.1  top member University of Saskatchewan (81%)
+   5 London                                     5013.7  top member Western University (72%)
+   6 Fredericton--Oromocto                      5009.5  top member University of New Brunswick (78%)
+   7 Capitale-Nationale                         4853.1  top member Université Laval (51%)
+   8 Estrie                                     4645.8  top member Université de Sherbrooke (72%)
+   9 Avalon Peninsula                           4540.7  top member Memorial University of Newfoundland (90%)
+  10 Ottawa                                     4346.2  top member University of Ottawa (43%)
+  11 Edmonton                                   3840.7  top member University of Alberta (78%)
+  12 Kitchener--Waterloo--Barrie                3723.4  top member University of Waterloo (47%)
+  13 Winnipeg                                   3249.4  top member University of Manitoba (72%)
+  14 Lower Mainland--Southwest / Lower Mainla   3130.4  top member University of British Columbia (58%)
+  15 Hamilton--Niagara Peninsula                3079.1  top member McMaster University (65%)
+
+Excluded (gov+umbrella) own works by ER:
+  Ottawa: 56018
+  Capitale-Nationale: 5419
+  Toronto: 2731
+  Halifax: 1980
+  Vancouver Island and Coast / Île de Vancouver et la côte: 1318
+  Edmonton: 1031
+  Winnipeg: 880
+  Fredericton--Oromocto: 627
+  Northwest Territories / Territoires du Nord-Ouest: 507
+  Yukon: 421
+  Avalon Peninsula: 316
+  Campbellton--Miramichi: 198
+  Regina--Moose Mountain: 193
+  Prince Edward Island / Île-du-Prince-Édouard: 144
+  Nunavut: 138

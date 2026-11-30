@@ -16,6 +16,16 @@ import time
 import urllib.error
 import urllib.request
 
+# Verify TLS against the operating system trust store (some government hosts, e.g.
+# opic-cipo.ca, omit an intermediate certificate that the OS store can resolve).
+# Verification stays ON; this only changes which trust store is used.
+try:
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:  # pragma: no cover - requirements.txt pins it
+    pass
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "raw")
 MANIFEST = os.path.join(ROOT, "data", "manifest.json")

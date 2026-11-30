@@ -27,7 +27,7 @@ RAW = os.path.join(ROOT, "data", "raw")
 WEB = os.path.join(ROOT, "web", "public", "data")
 MAX_INITIAL_BYTES = 15 * 1024 * 1024
 INITIAL = ["hex20.json", "regions.json", "scores.json", "map_features.json", "layers.json",
-           "findings.json", "provenance.json"]  # insets load on demand
+           "findings.json", "provenance.json", "science_context.json"]  # insets load on demand
 WONDERS = 25
 BIOME_ORDER = ["boreal_forest", "temperate_forest", "prairie_cropland", "tundra", "wetland", "alpine_barren", "urban", "water"]
 
@@ -38,9 +38,14 @@ LAYERS = {
                                 "13 CMAs carry a boundary-vintage flag (gdp_boundary_flag)"]},
     "business_density": {"display": True, "conditions": [],
                          "caveats": ["employer business locations, not firms (F11); CMA level only"]},
-    "science": {"display": False, "conditions": ["N1", "N2", "N3", "N6"],
-                "reason": "N1 (uniform government rule) and N2 (ER science) are implemented but not yet re-audited",
-                "caveats": ["federal/provincial government bodies in capitals are reported as national totals"]},
+    # Cleared by the independent re-audit, qa/VERIFICATION_REPORT.md §13–§15 ("VERDICT: science layer may
+    # display"). The disclosures it depends on must stay in place: science_context.json, the government-HQ
+    # and coverage notes in both inspectors, How to read, and hollow points in the Region Explorer.
+    "science": {"display": True, "conditions": [], "audit": "qa/VERIFICATION_REPORT.md §15",
+                "caveats": ["Government bodies that are a jurisdiction root or are located in a capital's CMA/CA "
+                            "are reported as government totals, not credited to a city or region",
+                            "distinct works 2021-2025 per 100k mean population; top-10% share needs >= 500 works",
+                            "in the largest regions only the 100 most active institutions are counted"]},
     "innovation_chain": {"display": False, "conditions": ["B1", "B2", "B4"],
                          "reason": "Patents and Scaleup stages are blocked, so no Track 1 outcome is computable"},
     "federal_reach": {"display": False, "conditions": ["F5", "F10"],
@@ -48,8 +53,9 @@ LAYERS = {
     "patents_ip": {"display": False, "conditions": ["B1", "B2", "B3"], "reason": "patent data blocked"},
     "venture_capital": {"display": True, "conditions": [], "scope": "province only (B4)",
                         "caveats": ["CVCA YTD Q3 2026 (nine months), provincial"]},
-    "cluster_beacons": {"display": False, "conditions": ["B6"],
-                        "reason": "no primary source for cluster hub locations (ISED pages name none)"},
+    "cluster_beacons": {"display": True, "conditions": [],
+                        "caveats": ["head-office location from each cluster's own website; cluster members and "
+                                    "projects are spread across Canada"]},
     "terrain": {"display": True, "conditions": []},
 }
 
@@ -130,6 +136,91 @@ def wonders(national):
             "items": out}
 
 
+def beacons(national):
+    """Global Innovation Cluster head offices (B6), geocoded through the repaired FSA polygons.
+
+    Postal code -> FSA (first three characters) -> FSA representative point -> nearest land hex.
+    No hand-entered coordinates: the postal codes are extracted from each cluster's saved page.
+    """
+    from shapely.geometry import shape
+
+    hubs = load(os.path.join(RAW, "clusters", "hubs.extract.json"))["hubs"]
+    fsa = {f["properties"]["CFSAUID"]: f for f in load(os.path.join(PROC, "boundaries", "fsa_2021.geojson"))["features"]}
+    t = Transformer.from_crs("EPSG:4326", "ESRI:102001", always_xy=True)
+    xs = np.array([h["x"] for h in national["hexes"]])
+    ys = np.array([h["y"] for h in national["hexes"]])
+    items = []
+    for name, h in sorted(hubs.items()):
+        if len(h["postal_codes"]) != 1:
+            continue
+        code = h["postal_codes"][0]
+        f = fsa.get(code[:3])
+        if not f:
+            continue
+        pt = shape(f["geometry"]).representative_point()
+        x, y = t.transform(pt.x, pt.y)
+        k = int(np.argmin((xs - x) ** 2 + (ys - y) ** 2))
+        hx = national["hexes"][k]
+        items.append({"name": name, "postal_code": code, "fsa": code[:3], "fsa_pruid": f["properties"]["PRUID"],
+                      "q": hx["q"], "r": hx["r"], "cma": hx["cma"], "pr": hx["pr"], "source_url": h["source_url"]})
+    return {"status": "ok", "source": "each cluster's website (data/raw/clusters/)",
+            "method": "postal code -> FSA representative point -> nearest land hex", "items": items}
+
+
+def science_context():
+    """Disclosures the science layer depends on (re-audit M1, m2): what was excluded and why."""
+    d = load(os.path.join(RAW, "openalex", "cma_distinct_works_2021_2025.json"))
+    gov, umb, unloc = d["government_excluded"], d["umbrellas_excluded"], d.get("unlocated_excluded", {})
+    per_cma = {}
+    for v in gov.values():
+        c = v.get("geocoded_cmauid")
+        if c:
+            e = per_cma.setdefault(c, {"government_records": 0, "government_own_works": 0})
+            e["government_records"] += 1
+            e["government_own_works"] += v["own_works_2021_2025"]
+    for r in d["cmas"]:
+        e = per_cma.setdefault(r["cmauid"], {"government_records": 0, "government_own_works": 0})
+        e["coverage_pct"] = r["coverage_pct"]
+        e["institutions"] = r["institutions"]
+        e["institutions_queried"] = r["institutions_queried"]
+    # Same disclosures per economic region (re-check M1-ER): government bodies are placed in ERs
+    # with the same point-in-polygon rule as the ER science source.
+    from pipeline.sources.openalex_cma import assign_ers
+
+    inst = load(os.path.join(RAW, "openalex", "institutions_ca.json"))
+    er_of, _ = assign_ers(inst)
+    er_file = load(os.path.join(RAW, "openalex", "er_distinct_works_2021_2025.json"))
+    per_er = {}
+    for iid, v in gov.items():
+        e_id = er_of.get(iid)
+        if e_id:
+            e = per_er.setdefault(e_id, {"government_records": 0, "government_own_works": 0})
+            e["government_records"] += 1
+            e["government_own_works"] += v["own_works_2021_2025"]
+    for r in er_file["ers"]:
+        e = per_er.setdefault(r["eruid"], {"government_records": 0, "government_own_works": 0})
+        e["coverage_pct"] = r["coverage_pct"]
+        e["institutions"] = r["institutions"]
+        e["institutions_queried"] = r["institutions_queried"]
+    top = lambda m, n: sorted(({"name": v["display_name"], "own_works_2021_2025": v["own_works_2021_2025"],
+                                "cmauid": v.get("geocoded_cmauid")} for v in m.values()),
+                              key=lambda x: -x["own_works_2021_2025"])[:n]
+    return {
+        "rule_government": "Government bodies that are a jurisdiction root or are located in a capital's CMA/CA "
+                           "are reported as government totals, not credited to a city.",
+        "government": {"records": len(gov), "own_works_2021_2025": sum(v["own_works_2021_2025"] for v in gov.values()),
+                       "top": top(gov, 15)},
+        "umbrellas": {"records": len(umb), "own_works_2021_2025": sum(v["own_works_2021_2025"] for v in umb.values()),
+                      "top": top(umb, 15)},
+        "unlocated": {"records": len(unloc), "own_works_2021_2025": sum(v["own_works_2021_2025"] for v in unloc.values()),
+                      "top": top(unloc, 15)},
+        "top_n_cap": 100,
+        "by_cma": per_cma,
+        "by_er": per_er,
+        "note_own_works": "Excluded totals count each body's own works; they overlap with city counts through co-authorship.",
+    }
+
+
 def provenance(inputs):
     man = {d["local_path"]: d for d in load(os.path.join(ROOT, "data", "manifest.json"))["datasets"]}
     rows = []
@@ -151,6 +242,7 @@ RAW_INPUTS = [
     "data/raw/boundaries/pr_2021.geojson", "data/raw/boundaries/er_2021.geojson",
     "data/raw/boundaries/cd_2021.geojson", "data/raw/boundaries/cma_ca_2021.geojson",
     "data/raw/nrcan/landcover-2020-overview.tif", "data/raw/nrcan/ClassIndex_v2.pdf",
+    "data/raw/clusters/hubs.extract.json", "data/raw/boundaries/fsa_2021.geojson",
 ]
 
 
@@ -181,8 +273,8 @@ def main() -> int:
         if ch:
             cities.append({"id": c["id"], "name": c["name"], "cmatype": c["cmatype"], "q": ch["q"], "r": ch["r"],
                            "yields": yields(c["metrics"])})
-    dump("map_features.json", {"cities": cities, "wonders": wonders(national),
-                               "beacons": {"status": "blocked", "reason": LAYERS["cluster_beacons"]["reason"], "items": []}})
+    dump("map_features.json", {"cities": cities, "wonders": wonders(national), "beacons": beacons(national)})
+    dump("science_context.json", science_context())
     dump("layers.json", LAYERS)
 
     from pipeline.builders import findings as findings_builder

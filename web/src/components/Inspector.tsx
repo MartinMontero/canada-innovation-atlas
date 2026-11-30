@@ -1,5 +1,5 @@
 import { LAYER_REASON_FR, METRIC_LABELS, OUTCOMES, STAGES, colon, formatMetric, num, period, provinceName, regionName, t } from "../i18n";
-import type { Bundle, Lang, MetricRecord, ScoredRegion, Selection, Wonder } from "../types";
+import type { Bundle, Lang, MetricRecord, ScienceRegionContext, ScoredRegion, Selection, Wonder } from "../types";
 
 interface Props {
   bundle: Bundle;
@@ -21,6 +21,24 @@ function MetricRow({ k, m, lang }: { k: string; m: MetricRecord | undefined; lan
       </span>
       {(m?.status === "blocked" || m?.status === "na") && m.note && <span className="metric-note">{m.note}</span>}
     </div>
+  );
+}
+
+// Disclosures required by the science re-audits (M1 for CMAs and ERs, m2): government research
+// headquartered here and not credited to the region, and the top-100 coverage note.
+function ScienceNotes({ ctx, lang, region = false }: { ctx: ScienceRegionContext | undefined; lang: Lang; region?: boolean }) {
+  if (!ctx) return null;
+  return (
+    <>
+      {ctx.government_records > 0 && (
+        <p className="caveat">{t(region ? "govHqRegion" : "govHq", lang).replace("{n}", num(ctx.government_records, lang))
+          .replace("{w}", num(ctx.government_own_works, lang))}</p>
+      )}
+      {ctx.coverage_pct !== undefined && ctx.coverage_pct < 100 && (
+        <p className="small">{t("coverage", lang).replace("{q}", num(ctx.institutions_queried ?? 0, lang))
+          .replace("{i}", num(ctx.institutions ?? 0, lang)).replace("{c}", num(ctx.coverage_pct, lang, 1))}</p>
+      )}
+    </>
   );
 }
 
@@ -112,12 +130,19 @@ export function Inspector({ bundle, selection, lang, wondersByCma, onClose }: Pr
         <Section title={t("business", lang)}>
           <MetricRow k="business_locations_per_1k" m={m.business_locations_per_1k} lang={lang} />
           <MetricRow k="ki_business_locations_per_1k" m={m.ki_business_locations_per_1k} lang={lang} />
+          {bundle.layers.cluster_beacons?.display && bundle.features.beacons.items.filter((b) => b.cma === c.id).map((b) => (
+            <p key={b.name} className="small">
+              <span className="beacon-dot" aria-hidden="true">◆</span> {t("beacons", lang)}: <strong>{b.name}</strong>{" "}
+              (<a href={b.source_url} rel="noreferrer" target="_blank">{b.postal_code}</a>). {t("beaconNote", lang)}
+            </p>
+          ))}
         </Section>
         <Section title={t("science", lang)}>
           {scienceShown ? (
             <>
               <MetricRow k="science_works_per_100k" m={m.science_works_per_100k} lang={lang} />
               <MetricRow k="science_top10_share_pct" m={m.science_top10_share_pct} lang={lang} />
+              <ScienceNotes ctx={bundle.science.by_cma[c.id]} lang={lang} />
             </>
           ) : (
             <Pending layer="science" bundle={bundle} lang={lang} />
@@ -161,6 +186,7 @@ export function Inspector({ bundle, selection, lang, wondersByCma, onClose }: Pr
             <>
               <MetricRow k="science_works_per_100k" m={e.metrics.science_works_per_100k} lang={lang} />
               <MetricRow k="science_top10_share_pct" m={e.metrics.science_top10_share_pct} lang={lang} />
+              <ScienceNotes ctx={bundle.science.by_er[e.id]} lang={lang} region />
             </>
           ) : (
             <Pending layer="science" bundle={bundle} lang={lang} />

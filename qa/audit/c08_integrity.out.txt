@@ -1,0 +1,40 @@
+data/raw/openalex/cma_distinct_works_2021_2025.json: entries=1 manifest sha=6f89df20fa448a35 file sha=6f89df20fa448a35 match=True bytes 142827 vs 142827 fetched_at=2026-11-30T08:15:28+00:00 data_year=2021-2025 is_estimated=False
+data/raw/openalex/er_distinct_works_2021_2025.json: entries=1 manifest sha=bf961078efeb6f8d file sha=bf961078efeb6f8d match=True bytes 132175 vs 132175 fetched_at=2026-11-30T08:16:05+00:00 data_year=2021-2025 is_estimated=False
+data/raw/openalex/institutions_ca.json: entries=1 manifest sha=f324433d43ec419f file sha=f324433d43ec419f match=True bytes 124502605 vs 124502605 fetched_at=2026-11-30T04:55:58+00:00 data_year=None is_estimated=False
+data/raw/openalex/institution_counts_2021_2025.json: entries=1 manifest sha=3d6f3e40e350776a file sha=3d6f3e40e350776a match=True bytes 668834 vs 668834 fetched_at=2026-11-30T05:13:26+00:00 data_year=2021-2025 is_estimated=False
+generated_at CMA 2026-11-30T08:14:24+00:00 ER 2026-11-30T08:14:24+00:00
+
+CMA: rows=119 capped at 100: 9; min coverage=96.63
+  Montréal                             inst= 590 cov=96.63% uncovered_own_works~5314
+  Toronto                              inst= 773 cov=96.96% uncovered_own_works~6166
+  Vancouver                            inst= 367 cov=98.53% uncovered_own_works~1573
+  Ottawa - Gatineau (partie du Québec  inst= 355 cov=98.6% uncovered_own_works~985
+  Québec                               inst= 158 cov=99.77% uncovered_own_works~89
+  Calgary                              inst= 177 cov=99.8% uncovered_own_works~102
+  Edmonton                             inst= 153 cov=99.88% uncovered_own_works~75
+  Winnipeg                             inst= 106 cov=99.98% uncovered_own_works~5
+  Hamilton                             inst= 105 cov=99.99% uncovered_own_works~4
+
+ER: rows=74 capped at 100: 10; min coverage=96.85
+  Toronto                              inst= 784 cov=96.85% uncovered_own_works~6533
+  Montréal                             inst= 496 cov=97.48% uncovered_own_works~3881
+  Lower Mainland--Southwest / Lower Ma inst= 381 cov=98.41% uncovered_own_works~1718
+  Ottawa                               inst= 356 cov=98.59% uncovered_own_works~959
+  Calgary                              inst= 178 cov=99.8% uncovered_own_works~102
+  Capitale-Nationale                   inst= 146 cov=99.85% uncovered_own_works~58
+  Kitchener--Waterloo--Barrie          inst= 152 cov=99.86% uncovered_own_works~83
+  Edmonton                             inst= 154 cov=99.88% uncovered_own_works~75
+  Hamilton--Niagara Peninsula          inst= 132 cov=99.93% uncovered_own_works~35
+  Winnipeg                             inst= 105 cov=99.99% uncovered_own_works~3
+
+counts basis (counts_by_year vs works filter) for 8 large institutions:
+  University of Toronto                    cby=148909 filter=136301 ratio=1.093
+  University of British Columbia           cby=98319 filter=84432 ratio=1.164
+  McGill University                        cby=72637 filter=62305 ratio=1.166
+  University of Alberta                    cby=62141 filter=56104 ratio=1.108
+  University of Calgary                    cby=54156 filter=46935 ratio=1.154
+  Université de Montréal                   cby=47528 filter=40180 ratio=1.183
+  McMaster University                      cby=47373 filter=41564 ratio=1.140
+  University of Ottawa                     cby=47065 filter=42819 ratio=1.099
+distinct <= sum(member filter counts): checked 19 rows, violations 0
+ER rows with identical member sets to a CMA row (name, CMA, ER works, CMA works): [('Halifax', 'Halifax', 29057, 29057), ('Fredericton--Oromocto', 'Fredericton', 7794, 7794), ('South Central / Centre sud', 'Winkler', 236, 236), ('Southwest / Sud-ouest', 'Brandon', 1579, 1579), ('Northeast / Nord-est', 'Dawson Creek', 4, 4)]

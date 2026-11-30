@@ -142,6 +142,42 @@ def fetch_cluster_pages():
     return out
 
 
+# Head-office pages on each cluster's own website (ISED's pages name no location; finding B6).
+CLUSTER_SITES = {
+    "DIGITAL": "https://digitalsupercluster.ca/",
+    "Protein Industries Canada": "https://www.proteinindustriescanada.ca/",
+    "NGen": "https://www.ngen.ca/contact",
+    "Scale AI": "https://www.scaleai.ca/contact",
+    "Ocean Supercluster": "https://oceansupercluster.ca/contact",
+}
+POSTAL = re.compile(r"\b([A-Z]\d[A-Z]) ?(\d[A-Z]\d)\b")
+
+
+def fetch_cluster_hubs():
+    """Save each cluster's page and extract the Canadian postal code(s) it states."""
+    out = {}
+    for name, url in CLUSTER_SITES.items():
+        slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+        path = download(url, f"clusters/{slug}.html", worker=WORKER, source=f"{name} website",
+                        table_id=f"GIC hub {name}", data_year=None, notes="cluster head-office page")
+        if not path:
+            continue
+        codes = sorted({f"{a} {b}" for a, b in POSTAL.findall(page_text(path))})
+        if len(codes) != 1:
+            log_issue(WORKER, f"cluster hub {name}", url, f"expected one postal code, found {codes}")
+        out[name] = {"source_url": url, "local_path": f"data/raw/clusters/{slug}.html", "postal_codes": codes}
+    rel = "clusters/hubs.extract.json"
+    with open(os.path.join(RAW, rel), "w", encoding="utf-8") as fh:
+        json.dump({"extracted_at": now_iso(), "hubs": out}, fh, indent=2, ensure_ascii=False)
+    record({"local_path": "data/raw/" + rel, "source": "Global Innovation Cluster websites (extracted)",
+            "source_url": "https://ised-isde.canada.ca/site/global-innovation-clusters/en", "table_id": "GIC hub postal codes",
+            "data_year": None, "fetched_at": now_iso(), "http_status": 200, "sha256": None, "bytes": None,
+            "is_estimated": False, "worker": WORKER, "notes": "postal codes regex-extracted from the saved pages"})
+    for n, v in out.items():
+        print(f"  {n}: {v['postal_codes']}")
+    return out
+
+
 def probe_patents():
     for label, url in PATENT_PROBES:
         try:
@@ -158,6 +194,7 @@ def probe_patents():
 def main() -> int:
     cvca = fetch_cvca()
     gic = fetch_ised()
+    fetch_cluster_hubs()
     probe_patents()
     print(f"Worker D: cvca={'OK' if cvca else 'FAIL'} ised={'OK' if gic else 'FAIL'} patents=BLOCKED (see data/ISSUES.md)")
     return 0 if cvca and gic else 1

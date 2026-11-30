@@ -231,12 +231,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 28.77,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (146); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -330,12 +330,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 44.44,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (9); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -825,12 +825,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 10.74,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (149); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -1023,12 +1023,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 10.53,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (19); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -1419,12 +1419,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (7); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -1518,12 +1518,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 16.67,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (60); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -2013,12 +2013,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 16.22,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (74); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -2409,12 +2409,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 20.63,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (126); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -2508,12 +2508,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 12.67,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (221); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -3003,12 +3003,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 10.78,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (102); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -3086,15 +3086,15 @@
     "note": null
    },
    "science_works_2021_2025": {
-    "value": 95,
+    "value": 79,
     "status": "ok",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "distinct works; top 9 of 9 institutions (100.0% of output)"
+    "note": "distinct works; top 8 of 8 institutions (100.0% of output)"
    },
    "science_works_per_100k": {
-    "value": 203.11,
+    "value": 168.9,
     "status": "ok",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
@@ -3102,12 +3102,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 9.47,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (79); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -3993,12 +3993,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 16.19,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (105); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -4076,15 +4076,15 @@
     "note": null
    },
    "science_works_2021_2025": {
-    "value": 6577,
+    "value": 6565,
     "status": "ok",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "distinct works; top 48 of 48 institutions (100.0% of output)"
+    "note": "distinct works; top 47 of 47 institutions (100.0% of output)"
    },
    "science_works_per_100k": {
-    "value": 1088.96,
+    "value": 1086.97,
     "status": "ok",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
@@ -4092,7 +4092,7 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 15.01,
+    "value": 15.0,
     "status": "ok",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
@@ -4290,12 +4290,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 12.5,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (56); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -4389,12 +4389,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 13.14,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (236); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -4592,7 +4592,7 @@
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (0); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -4785,12 +4785,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 21.57,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (102); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -4884,12 +4884,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (1); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -4983,12 +4983,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 16.9,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (71); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -5181,12 +5181,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 18.55,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (318); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -5379,12 +5379,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 0.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (1); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -5478,12 +5478,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 15.96,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (94); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -5577,12 +5577,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 40.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (5); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -5775,12 +5775,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 16.96,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (171); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -5957,15 +5957,15 @@
     "note": null
    },
    "science_works_2021_2025": {
-    "value": 792,
+    "value": 148,
     "status": "ok",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "distinct works; top 13 of 13 institutions (100.0% of output)"
+    "note": "distinct works; top 12 of 12 institutions (100.0% of output)"
    },
    "science_works_per_100k": {
-    "value": 820.08,
+    "value": 153.25,
     "status": "ok",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
@@ -5973,12 +5973,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 21.72,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (148); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -6072,12 +6072,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 14.43,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (492); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -6369,12 +6369,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 13.64,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (110); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -6765,12 +6765,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 15.29,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (85); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -6963,12 +6963,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 47.62,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (63); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -7153,12 +7153,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 25.0,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (4); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -7252,12 +7252,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 19.11,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (157); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -7335,15 +7335,15 @@
     "note": null
    },
    "science_works_2021_2025": {
-    "value": 180,
+    "value": 178,
     "status": "ok",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "distinct works; top 20 of 20 institutions (100.0% of output)"
+    "note": "distinct works; top 18 of 18 institutions (100.0% of output)"
    },
    "science_works_per_100k": {
-    "value": 399.94,
+    "value": 395.5,
     "status": "ok",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
@@ -7351,12 +7351,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 18.33,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (178); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,
@@ -7434,15 +7434,15 @@
     "note": null
    },
    "science_works_2021_2025": {
-    "value": 112,
+    "value": 111,
     "status": "ok",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "distinct works; top 12 of 12 institutions (100.0% of output)"
+    "note": "distinct works; top 11 of 11 institutions (100.0% of output)"
    },
    "science_works_per_100k": {
-    "value": 273.38,
+    "value": 270.94,
     "status": "ok",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
@@ -7450,12 +7450,12 @@
     "note": "per 100k mean 2021-2025 population (N6)"
    },
    "science_top10_share_pct": {
-    "value": 15.18,
-    "status": "ok",
+    "value": null,
+    "status": "na",
     "year": "2021-2025",
     "source": "OpenAlex distinct works (openalex_cma.py)",
     "is_estimated": false,
-    "note": "share of distinct works in the global top 10% cited"
+    "note": "fewer than 500 works 2021-2025 (111); a share on so few works is not reliable"
    },
    "business_locations_per_1k": {
     "value": null,

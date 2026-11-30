@@ -1,0 +1,84 @@
+  PW I126859394 Alberta Health Services                                 type=healthcare works= 4605 -> Edmonton
+  PW I1289530486 BC Cancer Agency                                        type=healthcare works= 3960 -> Vancouver
+  PW I4210125326 Public Health Ontario                                   type=healthcare works= 1307 -> Toronto
+  PW I23625684 Saskatchewan Health Authority                           type=healthcare works=  685 -> Saskatoon
+  PW I4210099267 Shared Health                                           type=healthcare works=  258 -> Winnipeg
+  PW I4405287348 Eastern Health                                          type=healthcare works=  362 -> St. John's
+  PW I4405274285 Cancer Care Alberta                                     type=healthcare works=  373 -> Edmonton
+  PW I4210091762 Saskatchewan Cancer Agency                              type=nonprofit  works=  224 -> Regina
+  PW I898769471 Bank of Canada                                          type=other      works= 1088 -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  PW I95297979 Canadian Blood Services                                 type=nonprofit  works=  906 -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  PW I4210151552 Communications Research Centre Canada                   type=facility   works=  187 -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  PW I1317414158 Canadian Nuclear Safety Commission                      type=other      works=  125 -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  PW I1286141780 Library and Archives Canada                             type=archive    works=  117 -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  PW I1281319737 Canada's Drug Agency                                    type=nonprofit  works=  148 -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  PW I4405276645 Cadham Provincial Laboratory                            type=facility   works=  114 -> Winnipeg
+  PW I156965999 Provincial Health Services Authority                    type=government works=  509 -> Vancouver
+  PW I4210123364 BC Mental Health & Substance Use Services               type=healthcare works=  265 -> Vancouver
+  PW I4405286508 BC Emergency Health Services                            type=healthcare works=  131 -> Vancouver
+  PW I4210157128 Institut National d'Excellence en Santé et en Services  type=other      works=  132 -> Montréal
+
+peers ranked: 41
+CMA                                      D gov excl  per100k rank GOV+ /100k  rk    PW- PW- /100k  rk
+Kingston                             27934        0    14889    1      14889   1      0     14889   1
+Guelph                               17521        0     9788    2       9788   2      0      9788   2
+Sherbrooke                           16230        0     6841    3       6841   4      0      6841   3
+London                               39817        0     6589    4       6589   6      0      6589   4
+Fredericton                           7794      192     6574    5       6736   5      0      6574   5
+Kitchener - Cambridge - Waterloo     41924        0     6360    6       6360   7      0      6360   6
+Saskatoon                            20758        0     5879    7       5879   9    685      5685   7
+St. John's                           13312      243     5732    8       5837  10    362      5576   9
+Halifax                              29057     1980     5638    9       6022   8      0      5638   8
+Hamilton                             44113        0     5224   10       5224  11      0      5224  10
+Québec                               38455     2753     4394   11       4709  12      0      4394  11
+Ottawa - Gatineau                    69356    56120     4291   12       7763   3   2571      4132  12
+Victoria                             17832     1318     4127   13       4432  13      0      4127  13
+Edmonton                             62165     1031     3950   14       4016  14   4978      3634  14
+Thunder Bay                           4681        0     3572   15       3572  15      0      3572  15
+Vancouver                           105426        0     3570   16       3570  16   4865      3405  17
+Montréal                            152384        0     3411   17       3411  17    132      3408  16
+Trois-Rivières                        5696        0     3376   18       3376  18      0      3376  18
+Calgary                              50935        0     3022   19       3022  20      0      3022  19
+Kelowna                               7327        0     2992   20       2992  21      0      2992  20
+Winnipeg                             26602      882     2931   21       3028  19    372      2890  22
+Lethbridge                            3918        0     2891   22       2891  23      0      2891  21
+Toronto                             196654     2349     2881   23       2916  22   1307      2862  23
+Peterborough                          3886        0     2733   24       2733  24      0      2733  24
+Greater Sudbury                       4449        0     2392   25       2392  26      0      2392  25
+Regina                                6533      193     2391   26       2462  25    224      2309  26
+Saguenay                              3608       65     2167   27       2206  27      0      2167  27
+Windsor                               7965        0     1705   28       1705  28      0      1705  28
+Moncton                               2618        0     1463   29       1463  29      0      1463  29
+St. Catharines - Niagara              6726        0     1408   30       1408  30      0      1408  30
+Oshawa                                5694        0     1227   31       1227  31      0      1227  31
+Kamloops                              1522        0     1225   32       1225  32      0      1225  32
+Nanaimo                               1080        0      862   33        862  33      0       862  33
+Saint John                             781        0      562   34        562  34      0       562  34
+Abbotsford - Mission                  1011        0      472   35        472  35      0       472  35
+Chilliwack                             213        0      171   36        171  36      0       171  36
+Red Deer                               148        0      135   37        135  37      0       135  37
+Barrie                                 227        0       95   38         95  38      0        95  38
+Brantford                               83        0       50   39         50  39      0        50  39
+Belleville - Quinte West                58        0       48   40         48  40      0        48  40
+Drummondville                           36        0       34   41         34  41      0        34  41
+
+largest GOV+ rank move: Ottawa - Gatineau 12 -> 3
+largest PW- rank move: St. John's 8 -> 9
+
+stored score record sample keys: ['id', 'name', 'level', 'stages', 'track1', 'track2']
+
+CAs / all units: excluded gov works as share of D + gov
+  Ottawa - Gatineau                  type=B  D= 69356 gov_excl= 56120 gov/(D+gov)=44.7%
+  Québec                             type=B  D= 38455 gov_excl=  2753 gov/(D+gov)=6.7%
+  Toronto                            type=B  D=196654 gov_excl=  2349 gov/(D+gov)=1.2%
+  Halifax                            type=B  D= 29057 gov_excl=  1980 gov/(D+gov)=6.4%
+  Victoria                           type=B  D= 17832 gov_excl=  1318 gov/(D+gov)=6.9%
+  Edmonton                           type=B  D= 62165 gov_excl=  1031 gov/(D+gov)=1.6%
+  Winnipeg                           type=B  D= 26602 gov_excl=   882 gov/(D+gov)=3.2%
+  Yellowknife                        type=CA D=    52 gov_excl=   507 gov/(D+gov)=90.7%
+  Whitehorse                         type=CA D=   153 gov_excl=   421 gov/(D+gov)=73.3%
+  St. John's                         type=B  D= 13312 gov_excl=   243 gov/(D+gov)=1.8%
+  Regina                             type=B  D=  6533 gov_excl=   193 gov/(D+gov)=2.9%
+  Fredericton                        type=B  D=  7794 gov_excl=   192 gov/(D+gov)=2.4%
+  Charlottetown                      type=CA D=  2446 gov_excl=   144 gov/(D+gov)=5.6%
+  Saguenay                           type=B  D=  3608 gov_excl=    65 gov/(D+gov)=1.8%

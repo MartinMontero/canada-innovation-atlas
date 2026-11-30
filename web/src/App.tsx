@@ -186,6 +186,9 @@ export function App() {
               </div>
             ))}
             <div className="legend-item"><span className="swatch wonder" aria-hidden="true">◆</span>{t("wonders", lang)}</div>
+            {bundle.layers.cluster_beacons?.display && (
+              <div className="legend-item"><span className="swatch beacon" aria-hidden="true">◆</span>{t("beacons", lang)}</div>
+            )}
           </div>
         </div>
         <Inspector bundle={bundle} selection={selection} lang={lang} wondersByCma={wondersByCma}

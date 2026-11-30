@@ -90,6 +90,8 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .legend-item { display: flex; align-items: center; gap: 6px; line-height: 1.5; }
 .swatch { width: 14px; height: 12px; border-radius: 2px; border: 1px solid rgb(0 0 0 / 0.2); flex: none; }
 .swatch.wonder { border: none; color: #7b3fa0; font-size: 12px; text-align: center; line-height: 12px; }
+.swatch.beacon { border: none; color: #1f78b4; font-size: 15px; text-align: center; line-height: 12px; }
+.beacon-dot { color: #1f78b4; }
 
 .inspector { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; position: relative; max-height: min(68vh, 720px); overflow: auto; min-height: 360px; }
 .inspector-empty { display: flex; align-items: center; color: var(--muted); }

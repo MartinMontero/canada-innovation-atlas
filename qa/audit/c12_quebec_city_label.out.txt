@@ -1,0 +1,4 @@
+I4210127590 Nunavik Regional Board of Health and Social Services 58.11258316040039 -68.38623809814453 6325494
+I4210093654 ARCTIConnexion 54.109886169433594 -73.58592224121094 6325494
+I4210143267 Quebec Automobile Insurance Corporation 45.566368103027344 -75.81069946289062 6325494
+[('Nord-du-Québec', 79, 8), ('Banff--Jasper--Rocky Mountain House', 148, 12)]

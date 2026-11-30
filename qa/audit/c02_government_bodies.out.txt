@@ -1,0 +1,350 @@
+type==government records: 481; with 2021-25 works>0: 396
+excluded: 320 records, 68336 own works (roots 14, capital 306)
+kept (government, not capital, not root): 161 records, 9990 own works
+
+== Excluded government own works by geocoded CMA/CA ==
+  Ottawa - Gatineau (partie du Québec / Quebec part) records=  98 own_works=  56120
+  Québec                                   records=  34 own_works=   2753
+  Toronto                                  records=  53 own_works=   2349
+  Halifax                                  records=  13 own_works=   1980
+  Victoria                                 records=  21 own_works=   1318
+  Edmonton                                 records=  27 own_works=   1031
+  Winnipeg                                 records=  24 own_works=    882
+  Yellowknife                              records=   5 own_works=    507
+  Whitehorse                               records=   9 own_works=    421
+  St. John's                               records=  12 own_works=    243
+  Regina                                   records=  12 own_works=    193
+  Fredericton                              records=   6 own_works=    192
+  Charlottetown                            records=   4 own_works=    144
+  (outside CMA/CA)                         records=   1 own_works=    138
+  Saguenay                                 records=   1 own_works=     65
+
+== Top 60 excluded government records by own works ==
+  I1331897569    8591  Agriculture and Agri-Food Canada                               Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I4210159778    8279  National Research Council Canada                               Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I1336338359    6256  Department of National Defence                                 Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I1281735042    5773  Natural Resources Canada                                       Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I1342547582    5648  Environment and Climate Change Canada                          Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I1319689352    4735  Fisheries and Oceans Canada                                    Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I177235860     3023  Public Health Agency of Canada                                 Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I1280367701    2047  Canadian Forest Service                                        Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I1319815248    1961  Statistics Canada                                              Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I1327020802    1956  Geological Survey of Canada                                    Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I1288894424    1819  Health Canada                                                  Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I2802394193    1657  Nova Scotia Health Authority                                   Halifax -> Halifax [government body geocoded in a capital]
+  I1307613440    1417  Canadian Food Inspection Agency                                Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I4210095493    1172  Institut National de Santé Publique du Québec                  Québec -> Québec [government body geocoded in a capital]
+  I2802286613     944  Government of Canada                                           Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [jurisdiction root]
+  I1297460800     875  Defence Research and Development Canada                        Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I4405262867     771  Ontario Health                                                 Toronto -> Toronto [government body geocoded in a capital]
+  I4210097923     507  Government of British Columbia                                 Victoria -> Victoria [jurisdiction root]
+  I4210131853     487  Ministry of Forests                                            Victoria -> Victoria [government body geocoded in a capital]
+  I4210166601     445  Ministère des Ressources naturelles et des Forêts              Québec -> Québec [government body geocoded in a capital]
+  I125932930      436  Parks Canada                                                   Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I1288675226     399  Ministry of the Environment, Conservation and Parks            Toronto -> Toronto [government body geocoded in a capital]
+  I23965814       371  Cancer Care Ontario                                            Toronto -> Toronto [government body geocoded in a capital]
+  I122879082      345  Natural Sciences and Engineering Research Council of Canada    Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I176337269      299  Canadian Institutes of Health Research                         Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I1281635806     286  Alberta Environment and Protected Areas                        Edmonton -> Edmonton [government body geocoded in a capital]
+  I4210160113     269  Government of Northwest Territories                            Yellowknife -> Yellowknife [jurisdiction root]
+  I4210089433     268  Government of Alberta                                          Edmonton -> Edmonton [jurisdiction root]
+  I4387152253     226  Ministère de l’Environnement, de la Lutte contre les changemen Québec -> Québec [government body geocoded in a capital]
+  I4210135165     211  Ministère des Ressources naturelles et des Forêts (Québec)     Québec -> Québec [government body geocoded in a capital]
+  I4405259459     200  National Centre for Foreign Animal Disease                     Winnipeg -> Winnipeg [government body geocoded in a capital]
+  I4387154949     193  Government of Yukon                                            Whitehorse -> Whitehorse [jurisdiction root]
+  I1289142772     181  International Development Research Centre                      Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I2801726813     178  Government of New Brunswick                                    Fredericton -> Fredericton [jurisdiction root]
+  I4405292062     171  Canada Centre for Mapping and Earth Observation                Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I98734588       167  Social Sciences and Humanities Research Council                Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I2801502999     157  Government of Nova Scotia                                      Halifax -> Halifax [jurisdiction root]
+  I2802685132     150  Government of Newfoundland and Labrador                        St. John's -> St. John's [jurisdiction root]
+  I4405291761     148  Ville de Québec                                                Québec -> Québec [government body geocoded in a capital]
+  I4210140587     138  Government of Nunavut                                          Iqaluit -> (outside CMA/CA) [jurisdiction root]
+  I110535807      135  Winnipeg Regional Health Authority                             Winnipeg -> Winnipeg [government body geocoded in a capital]
+  I4405253737     134  InnoTech Alberta                                               Edmonton -> Edmonton [government body geocoded in a capital]
+  I184430034      127  Toronto Public Health                                          Toronto -> Toronto [government body geocoded in a capital]
+  I4390039375     123  Canada Grain Commission                                        Winnipeg -> Winnipeg [government body geocoded in a capital]
+  I4387155898     123  Polar Knowledge Canada                                         Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I4210139508     122  Alberta Health                                                 Edmonton -> Edmonton [government body geocoded in a capital]
+  I4210149126     122  Ministère de l'Agriculture, des Pêcheries et de l'Alimentation Québec -> Québec [government body geocoded in a capital]
+  I4405292718     116  Northwest Territories Geological Survey                        Yellowknife -> Yellowknife [government body geocoded in a capital]
+  I2801862477     108  Canada Research Chairs                                         Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I4210157868     108  Yukon Department of Environment                                Whitehorse -> Whitehorse [government body geocoded in a capital]
+  I4405289616     104  Defence Research and Development Canada - Valcartier Research  Québec -> Québec [government body geocoded in a capital]
+  I4387155851     104  Northwest Territories Department of Environment and Natural Re Yellowknife -> Yellowknife [government body geocoded in a capital]
+  I1308729876      99  Ministry of Health                                             Victoria -> Victoria [government body geocoded in a capital]
+  I4405257646      90  Ontario Ministry of Health                                     Toronto -> Toronto [government body geocoded in a capital]
+  I4405269269      90  Yukon Geological Survey                                        Whitehorse -> Whitehorse [government body geocoded in a capital]
+  I4405292689      90  Health Promotion and Chronic Disease Prevention Branch         Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) [government body geocoded in a capital]
+  I4210139015      89  Ministère de la Santé et des Services Sociaux (Québec)         Québec -> Québec [government body geocoded in a capital]
+  I4405272410      89  City of Toronto                                                Toronto -> Toronto [government body geocoded in a capital]
+  I4405289288      86  Grain Research Laboratory                                      Winnipeg -> Winnipeg [government body geocoded in a capital]
+  I4210122843      83  Alberta Ministry of Agriculture and Forestry                   Edmonton -> Edmonton [government body geocoded in a capital]
+
+== Kept government records (works>0) by CMA ==
+  Montréal                                 records= 18 own_works=  6889
+        5452 Research Institute of the McGill University Health Centre (Montreal)
+         698 Hydro-Québec (Montreal)
+         162 Centres Intégré Universitaires de Santé et de Services Sociaux (Montreal)
+         149 Canadian Space Agency (Longueuil)
+         111 Bibliothèque et Archives nationales du Québec (Montreal)
+         109 Direction régionale de santé publique de Montréal (Montreal)
+  Vancouver                                records= 16 own_works=   814
+         509 Provincial Health Services Authority (Vancouver)
+         108 BC Renal (Vancouver)
+          79 Commonwealth of Learning (Burnaby)
+          34 City of Vancouver (Vancouver)
+          16 Health Quality BC (Vancouver)
+          15 Vancouver Fraser Port Authority (Vancouver)
+  Peterborough                             records=  1 own_works=   713
+         713 Ministry of Natural Resources and Forestry (Peterborough)
+  (outside CMA/CA)                         records= 33 own_works=   254
+          52 Nunatsiavut Government (Nain)
+          25 Nunavut Department of Health (Iqaluit)
+          18 Council of the Haida Nation (Haida Gwaii)
+          18 Chippewas of Nawash Unceded First Nation (Neyaashiinigmiing)
+          11 Sahtú Renewable Resources Board (Tulita)
+          10 Canada-Nunavut Geoscience Office (Iqaluit)
+  Calgary                                  records=  5 own_works=   230
+         150 City of Calgary (Calgary)
+          47 Alberta Energy Regulator (Calgary)
+          19 Health Quality Alberta (Calgary)
+          10 Canada Energy Regulator (Calgary)
+           4 Canadian Centre of Recovery Excellence (Calgary)
+  Guelph                                   records=  3 own_works=   226
+         204 Ministry of Agriculture, Food and Rural Affairs (Guelph)
+          17 Wellington-Dufferin-Guelph Public Health (Guelph)
+           5 City of Guelph (Guelph)
+  Duncan                                   records=  2 own_works=   126
+         117 Ministry of Agriculture (Duncan)
+           9 Cowichan Tribes (Duncan)
+  Medicine Hat                             records=  1 own_works=    80
+          80 Defence Research and Development Canada Suffield Research Centre (Medicine Hat)
+  Greater Sudbury / Grand Sudbury          records=  3 own_works=    74
+          61 Ontario Geological Survey (Sudbury)
+           7 Public Health Sudbury & Districts (Sudbury)
+           6 Ministry of Energy, Northern Development and Mines (Sudbury)
+  Saskatoon                                records=  3 own_works=    62
+          35 Saskatchewan Research Council (Canada) (Saskatoon)
+          19 City of Saskatoon (Saskatoon)
+           8 Métis Nation–Saskatchewan (Saskatoon)
+  Hamilton                                 records=  6 own_works=    59
+          19 National Water Research Institute (Burlington)
+          16 City of Hamilton (Hamilton)
+          15 Hamilton Public Health Services (Hamilton)
+           4 Hamilton Niagara Haldimand Brant Local Health Integration Network (Hamilton)
+           3 City of Burlington (Burlington)
+           2 Canadian Centre for Occupational Health and Safety (Hamilton)
+  Kitchener - Cambridge - Waterloo         records=  2 own_works=    55
+          51 Regional Municipality of Waterloo (Waterloo)
+           4 City of Kitchener (Kitchener)
+  Thunder Bay                              records=  3 own_works=    43
+          29 Fort William First Nation (Thunder Bay)
+           8 City of Thunder Bay (Thunder Bay)
+           6 Thunder Bay District Health Unit (Thunder Bay)
+  St. Catharines - Niagara                 records=  1 own_works=    41
+          41 Regional Municipality of Niagara (Niagara Falls)
+  Moose Jaw                                records=  1 own_works=    39
+          39 Water Security Agency (Moose Jaw)
+  London                                   records=  4 own_works=    35
+          21 City of London (London)
+           7 London Hydro (London)
+           5 Upper Thames River Conservation Authority (London)
+           2 London Police Service (London)
+  Orillia                                  records=  1 own_works=    27
+          27 Ontario Provincial Police (Orillia)
+  Abbotsford - Mission                     records=  2 own_works=    27
+          17 British Columbia Blueberry Council (Abbotsford)
+          10 City of Abbotsford (Abbotsford British Columbia)
+  Moncton                                  records=  2 own_works=    22
+          19 Employment and Social Development Canada (Moncton)
+           3 Atlantic Canada Opportunities Agency (Moncton)
+  Brantford                                records=  1 own_works=    19
+          19 Six Nations of the Grand River (Ohsweken)
+  Barrie                                   records=  2 own_works=    19
+          12 Simcoe Muskoka District Health Unit (Barrie)
+           7 Barrie Police Service (Barrie)
+  Kelowna                                  records=  2 own_works=    19
+          14 Okanagan Nation Alliance (Westbank)
+           5 Westbank First Nation (Westbank)
+  Oshawa                                   records=  2 own_works=    15
+          11 Durham Region Health Department (Whitby)
+           4 City of Oshawa (Oshawa)
+  Truro                                    records=  1 own_works=    10
+          10 Perennia Food and Agriculture Corporation (Bible Hill)
+  Wood Buffalo                             records=  1 own_works=    10
+          10 Mikisew Cree First Nation (Fort Chipewyan)
+  Trois-Rivières                           records=  3 own_works=     9
+           4 Ville de Trois-Rivières (Trois-Rivières)
+           3 GDG Environnement (Trois-Rivières)
+           2 W8banaki (Bécancour)
+  Windsor                                  records=  2 own_works=     9
+           5 Essex Region Conservation Authority (Essex)
+           4 City of Windsor (Windsor)
+  Grande Prairie                           records=  1 own_works=     8
+           8 Alberta Health Services North Zone (Grande Prairie)
+  Cornwall                                 records=  1 own_works=     7
+           7 Eastern Ontario Health Unit (Cornwall)
+  Sarnia                                   records=  1 own_works=     7
+           7 Aamjiwnaang First Nation (Sarnia)
+  Amos                                     records=  1 own_works=     6
+           6 Conseil de la Première Nation Abitibiwinni (Amos)
+  Woodstock                                records=  1 own_works=     5
+           5 County of Oxford (Woodstock)
+  Port Alberni                             records=  1 own_works=     5
+           5 Huu-ay-aht First Nations (Port Alberni)
+  North Bay                                records=  1 own_works=     4
+           4 North Bay Parry Sound District Health Unit (North Bay)
+  Owen Sound                               records=  1 own_works=     3
+           3 Grey Bruce Health Unit (Owen Sound)
+  Sherbrooke                               records=  1 own_works=     3
+           3 Ville de Sherbrooke (Sherbrooke)
+  Prince Albert                            records=  1 own_works=     3
+           3 Prince Albert Grand Council (Prince Albert)
+  Red Deer                                 records=  1 own_works=     3
+           3 City of Red Deer (Red Deer)
+  Essa                                     records=  1 own_works=     3
+           3 Nottawasaga Valley Conservation Authority (Utopia)
+  Drummondville                            records=  1 own_works=     2
+           2 Office des Personnes Handicapées du Québec (Drummondville)
+  Kenora                                   records=  1 own_works=     2
+           2 Northwestern Health Unit (Kenora)
+  Cape Breton                              records=  1 own_works=     1
+           1 Cape Breton Regional Municipality (Sydney)
+  Midland                                  records=  1 own_works=     1
+           1 Severn Sound Environmental Association (Midland)
+  Cranbrook                                records=  1 own_works=     1
+           1 Ktunaxa Nation Council (Cranbrook)
+
+== Possible false negatives: non-government-typed records with governmental / province-wide names (works>=100) ==
+  I39481719      6068 education  Institut National de la Recherche Scientifique                    -> Québec
+  I126859394     4605 healthcare Alberta Health Services                                           -> Edmonton
+  I1289530486    3960 healthcare BC Cancer Agency                                                  -> Vancouver
+  I51768193      1762 education  Royal Military College of Canada                                  -> Kingston
+  I4405293172    1352 healthcare BC Cancer Research Institute                                      -> Vancouver
+  I4405268522    1318 facility   O'Brien Institute for Public Health                               -> Calgary
+  I4210125326    1307 healthcare Public Health Ontario                                             -> Toronto
+  I898769471     1088 other      Bank of Canada                                                    -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  I95297979       906 nonprofit  Canadian Blood Services                                           -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  I4405259870     812 education  Centre de recherche en santé publique                             -> Montréal
+  I4392738268     788 healthcare Centre intégré universitaire de santé et de services sociaux de l -> Québec
+  I4392738111     745 healthcare Centre intégré universitaire de santé et de services sociaux du N -> Montréal
+  I23625684       685 healthcare Saskatchewan Health Authority                                     -> Saskatoon
+  I4405292635     546 facility   Institut de recherche d'Hydro-Québec                              -> Montréal
+  I2802125861     459 healthcare Shriners Hospitals for Children - Canada                          -> Montréal
+  I2802307166     435 healthcare Horizon Health Network                                            -> Fredericton [umbrella-excl]
+  I4392738143     399 healthcare Centre intégré universitaire de santé et de services sociaux de l -> Montréal
+  I4405274285     373 healthcare Cancer Care Alberta                                               -> Edmonton
+  I4210094787     367 healthcare Centre Intégré Universitaire de Santé et de Services Sociaux du S -> Saguenay
+  I4405287348     362 healthcare Eastern Health                                                    -> St. John's
+  I4405274529     320 education  UBC Centre for Health Services and Policy Research                -> Vancouver
+  I4405286984     286 healthcare BC Cancer – Victoria                                              -> Victoria
+  I4210146563     265 healthcare Centre intégré de santé et de services sociaux de Chaudière-Appal -> Québec
+  I4210123364     265 healthcare BC Mental Health & Substance Use Services                         -> Vancouver
+  I4210099267     258 healthcare Shared Health                                                     -> Winnipeg
+  I4210161245     258 nonprofit  Cochrane Canada                                                   -> Hamilton
+  I2799876943     241 healthcare Institut national de psychiatrie légale Philippe-Pinel            -> Montréal
+  I92389990       228 education  Royal College of Physicians and Surgeons of Canada                -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  I2799976611     225 nonprofit  Wildlife Conservation Society Canada                              -> Toronto
+  I4210091762     224 nonprofit  Saskatchewan Cancer Agency                                        -> Regina
+  I4405287691     220 healthcare BC Cancer – Kelowna                                               -> Kelowna
+  I336106212      220 other      College of Family Physicians of Canada                            -> Toronto [umbrella-excl]
+  I4210153458     198 healthcare Vitalité Health Network                                           -> Bathurst [umbrella-excl]
+  I4210151552     187 facility   Communications Research Centre Canada                             -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  I4392738324     182 healthcare Centre intégré de santé et de services sociaux de la Montérégie-C -> Montréal
+  I4405260604     164 nonprofit  Institut National du Sport du Québec                              -> Montréal
+  I4405285982     149 healthcare BC Cancer – Surrey                                                -> Vancouver
+  I1281319737     148 nonprofit  Canada's Drug Agency                                              -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  I118189293      140 company    BC Hydro (Canada)                                                 -> Vancouver
+  I4210120730     140 healthcare Centre intégré universitaire de santé et de services sociaux de l -> Trois-Rivières
+  I4210157128     132 other      Institut National d'Excellence en Santé et en Services Sociaux    -> Montréal
+  I4405286508     131 healthcare BC Emergency Health Services                                      -> Vancouver
+  I168081710      127 nonprofit  Birds Canada                                                      -> Norfolk
+  I1317414158     125 other      Canadian Nuclear Safety Commission                                -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  I1293334821     124 nonprofit  Ducks Unlimited Canada                                            -> (outside CMA/CA)
+  I33814908       118 company    Manitoba Hydro                                                    -> Winnipeg
+  I4392738116     118 healthcare Centre intégré universitaire de santé et de services sociaux de l -> (outside CMA/CA) [umbrella-excl]
+  I1286141780     117 archive    Library and Archives Canada                                       -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  I4387154007     117 nonprofit  Digital Research Alliance of Canada                               -> Ottawa - Gatineau (partie du Québec / Quebec part)
+  I4405276645     114 facility   Cadham Provincial Laboratory                                      -> Winnipeg
+  I4392738084     101 healthcare Centre intégré de santé et des services sociaux de l’Outaouais    -> Ottawa - Gatineau (partie du Québec / Quebec part)
+
+== Government-typed records outside any CMA/CA (no effect on CMA, may affect ER) ==
+  33 records, 254 works
+
+== Specific cases ==
+  [Canadian Space Agency ] I2800055578     149 government  Canadian Space Agency                                        Longueuil -> Montréal kept
+  [Nova Scotia Health    ] I2802394193    1657 government  Nova Scotia Health Authority                                 Halifax -> Halifax GOV-EXCL
+  [Nova Scotia Health    ] I4210127805      33 healthcare  Nova Scotia Health Cancer Care Program                       Halifax -> Halifax kept
+  [Nova Scotia Health    ] I4210101677       2 facility    Nova Scotia Health Research Foundation                       Halifax -> Halifax kept
+  [Public Health Agency o] I177235860     3023 government  Public Health Agency of Canada                               Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [Bedford Institute     ] I2800026062     884 facility    Bedford Institute of Oceanography                            Dartmouth -> Halifax kept
+  [Herzberg              ] I123576224     1159 facility    Herzberg Institute of Astrophysics                           Victoria -> Victoria kept
+  [Institute of Ocean Sci] I4405288717     570 facility    Institute of Ocean Sciences                                  Sidney -> Victoria kept
+  [Northern Forestry     ] I4405289939     319 facility    Northern Forestry Centre                                     Edmonton -> Edmonton kept
+  [Institut national de s] I4210095493    1172 government  Institut National de Santé Publique du Québec                Québec -> Québec GOV-EXCL
+  [Public Health Ontario ] I4210125326    1307 healthcare  Public Health Ontario                                        Toronto -> Toronto kept
+  [Alberta Health Service] I126859394     4605 healthcare  Alberta Health Services                                      Edmonton -> Edmonton kept
+  [Alberta Health Service] I4405283109       8 government  Alberta Health Services North Zone                           Grande Prairie -> Grande Prairie kept
+  [Provincial Health Serv] I156965999      509 government  Provincial Health Services Authority                         Vancouver -> Vancouver kept
+  [Shared Health         ] I4210099267     258 healthcare  Shared Health                                                Winnipeg -> Winnipeg kept
+  [Shared Health         ] I4405256094       2 government  Shared Health Manitoba                                       Winnipeg -> Winnipeg GOV-EXCL
+  [Saskatchewan Health Au] I23625684       685 healthcare  Saskatchewan Health Authority                                Saskatoon -> Saskatoon kept
+  [Health Sciences North ] I2802851750     370 healthcare  Health Sciences North                                        Sudbury -> Greater Sudbury / Grand Sudbury kept
+  [Health Sciences North ] I4405291474     347 healthcare  Health Sciences North Research Institute                     Sudbury -> Greater Sudbury / Grand Sudbury kept
+  [Ontario Ministry      ] I4405257646      90 government  Ontario Ministry of Health                                   Toronto -> Toronto GOV-EXCL
+  [Ontario Ministry      ] I1334671882       6 government  Ontario Ministry of Labour                                   Toronto -> Toronto GOV-EXCL
+  [Ontario Ministry      ] I4405292640       5 government  Ontario Ministry of Finance                                  Toronto -> Toronto GOV-EXCL
+  [Royal Tyrrell         ] I2802288275     310 archive     Royal Tyrrell Museum                                         Drumheller -> (outside CMA/CA) kept
+  [Canadian Museum of Nat] I4210115316    1572 archive     Canadian Museum of Nature                                    Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) kept
+  [Canadian Light Source ] I83308685      1145 company     Canadian Light Source (Canada)                               Saskatoon -> Saskatoon kept
+  [TRIUMF                ] I1304378839    1799 facility    TRIUMF                                                       Vancouver -> Vancouver kept
+  [Atomic Energy         ] I69816183        26 company     Atomic Energy (Canada)                                       Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) kept
+  [Canadian Nuclear Labor] I51057645       513 other       Canadian Nuclear Laboratories                                Deep River -> (outside CMA/CA) kept
+  [Defence Research      ] I1297460800     875 government  Defence Research and Development Canada                      Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [Defence Research      ] I4405289616     104 government  Defence Research and Development Canada - Valcartier Researc Québec -> Québec GOV-EXCL
+  [Defence Research      ] I4405293070      80 government  Defence Research and Development Canada Suffield Research Ce Medicine Hat -> Medicine Hat kept
+  [St. Andrews Biological] I4405289752     170 facility    St. Andrews Biological Station                               St. Andrews -> (outside CMA/CA) kept
+  [Northwest Atlantic Fis] I4405290378     340 facility    Northwest Atlantic Fisheries Centre                          St. John's -> St. John's kept
+  [Maurice Lamontagne    ] I4405292968     449 facility    Maurice Lamontagne Institute                                 Mont-Joli -> (outside CMA/CA) kept
+  [Pacific Biological    ] I4405292734     547 facility    Pacific Biological Station                                   Nanaimo -> Nanaimo kept
+  [Agriculture and Agri-F] I1331897569    8591 government  Agriculture and Agri-Food Canada                             Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [National Research Coun] I4210159778    8279 government  National Research Council Canada                             Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [National Research Coun] I4210145699       2 facility    National Research Council Institute for Biodiagnostics       Winnipeg -> Winnipeg kept
+  [Natural Resources Cana] I1281735042    5773 government  Natural Resources Canada                                     Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [Environment and Climat] I1342547582    5648 government  Environment and Climate Change Canada                        Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [Environment and Climat] I4405289493      11 government  Nova Scotia Department of Environment and Climate Change     Halifax -> Halifax GOV-EXCL
+  [Fisheries and Oceans  ] I1319689352    4735 government  Fisheries and Oceans Canada                                  Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [Health Canada         ] I1288894424    1819 government  Health Canada                                                Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [Health Canada         ] I4405269196       4 nonprofit   Digital Health Canada                                        Toronto -> Toronto kept
+  [Statistics Canada     ] I1319815248    1961 government  Statistics Canada                                            Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [Geological Survey     ] I1327020802    1956 government  Geological Survey of Canada                                  Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [Geological Survey     ] I4405292718     116 government  Northwest Territories Geological Survey                      Yellowknife -> Yellowknife GOV-EXCL
+  [Geological Survey     ] I4405269269      90 government  Yukon Geological Survey                                      Whitehorse -> Whitehorse GOV-EXCL
+  [Geological Survey     ] I4405289211      61 government  Ontario Geological Survey                                    Sudbury -> Greater Sudbury / Grand Sudbury kept
+  [Geological Survey     ] I4405257927      48 government  Manitoba Geological Survey                                   Winnipeg -> Winnipeg GOV-EXCL
+  [Geological Survey     ] I4405283791      28 government  Geological Survey of Newfoundland and Labrador               St. John's -> St. John's GOV-EXCL
+  [Canadian Forest Servic] I1280367701    2047 government  Canadian Forest Service                                      Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [Canadian Food Inspecti] I1307613440    1417 government  Canadian Food Inspection Agency                              Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [City of               ] I4405271648     150 government  City of Calgary                                              Calgary -> Calgary kept
+  [City of               ] I4405272410      89 government  City of Toronto                                              Toronto -> Toronto GOV-EXCL
+  [City of               ] I4405270429      43 government  City of Edmonton                                             Edmonton -> Edmonton GOV-EXCL
+  [City of               ] I4405270384      34 government  City of Vancouver                                            Vancouver -> Vancouver kept
+  [City of               ] I4405289614      25 government  City of Ottawa                                               Ottawa -> Ottawa - Gatineau (partie du Québec / Quebec part) GOV-EXCL
+  [City of               ] I4405292245      25 government  City of Winnipeg                                             Winnipeg -> Winnipeg GOV-EXCL
+  [City of               ] I4405287252      21 government  City of London                                               London -> London kept
+  [City of               ] I4405286368      19 government  City of Saskatoon                                            Saskatoon -> Saskatoon kept
+  [Toronto Public Health ] I184430034      127 government  Toronto Public Health                                        Toronto -> Toronto GOV-EXCL
+  [Ville de              ] I4405291761     148 government  Ville de Québec                                              Québec -> Québec GOV-EXCL
+  [Ville de              ] I4405290899      14 government  Ville de Laval                                               Laval -> Montréal kept
+  [Ville de              ] I4405293209       4 government  Ville de Trois-Rivières                                      Trois-Rivières -> Trois-Rivières kept
+  [Ville de              ] I4210115297       3 healthcare  Hôpital d'Youville de Sherbrooke                             Sherbrooke -> Sherbrooke kept
+  [Ville de              ] I4405256423       3 government  Ville de Sherbrooke                                          Sherbrooke -> Sherbrooke kept
+  [Eastern Health        ] I4405287348     362 healthcare  Eastern Health                                               St. John's -> St. John's kept
+  [Health PEI            ] I4210165879      47 healthcare  Health PEI                                                   Charlottetown -> Charlottetown kept
+  [Ontario Health        ] I4405262867     771 government  Ontario Health                                               Toronto -> Toronto GOV-EXCL
+  [Ontario Health        ] I4405287891       7 government  Eastern Ontario Health Unit                                  Cornwall -> Cornwall kept
+  [Ontario Health        ] I4405286478       3 other       Chatham-Kent Ontario Health Team                             Chatham-Kent -> Chatham-Kent kept
+  [Ontario Health        ] I4405286755       1 other       Cambridge North Dumfries Ontario Health Team                 Cambridge -> Kitchener - Cambridge - Waterloo kept
+  [Alberta Innovates     ] I4210098300      20 government  Alberta Innovates                                            Edmonton -> Edmonton GOV-EXCL
+  [Alberta Innovates     ] I4405292042       3 government  Alberta Innovates - Technology Futures                       Edmonton -> Edmonton GOV-EXCL

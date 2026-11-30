@@ -127,6 +127,26 @@ def assign_ers(inst):
     return out, names
 
 
+# Places that are not a city: OpenAlex geocodes such records to a province/country centroid
+# (re-audit M3: Amii, Edmonton, sat at Alberta's centroid in the Banff-Jasper ER). "Québec" is
+# deliberately absent: it is the city's name.
+NOT_A_CITY = {"Alberta", "British Columbia", "Manitoba", "New Brunswick", "Newfoundland and Labrador",
+              "Nova Scotia", "Ontario", "Prince Edward Island", "Quebec", "Saskatchewan", "Yukon",
+              "Northwest Territories", "Nunavut", "Canada"}
+
+
+def unlocated(by_id):
+    """Institutions whose OpenAlex location is a province, territory or country, not a city."""
+    out = {}
+    for iid, i in by_id.items():
+        city = ((i.get("geo") or {}).get("city") or "").strip()
+        if not city or city in NOT_A_CITY:
+            out[iid] = {"display_name": i["display_name"], "type": i.get("type"), "geo_city": city or None,
+                        "own_works_2021_2025": works_2021_2025(i),
+                        "reason": "located only to a province, territory or country centroid"}
+    return out
+
+
 def umbrellas(by_id, cma):
     """Academic and other non-government networks (government bodies: government_excluded)."""
     found = {}
@@ -155,7 +175,8 @@ def main() -> int:
     cma, names = assign_cmas(inst)
     umb = umbrellas(by_id, cma)
     gov = government_excluded(by_id, cma, names)
-    excluded = set(umb) | set(gov)
+    unloc = unlocated(by_id)
+    excluded = set(umb) | set(gov) | set(unloc)
     er, er_names = assign_ers(inst)
 
     key = openalex_key()
@@ -189,6 +210,7 @@ def main() -> int:
         "umbrellas_excluded": umb,
         "government_excluded": gov,
         "government_excluded_total_works_2021_2025": sum(v["own_works_2021_2025"] for v in gov.values()),
+        "unlocated_excluded": unloc,
     }
     cma_rows = run(cma, lambda c: {"name": names[c]["name"], "cmatype": names[c]["type"],
                                    "pruids": sorted(names[c]["pruids"])}, "cmauid")

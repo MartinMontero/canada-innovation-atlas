@@ -1,0 +1,93 @@
+== M3: unlocated ==
+stored CMA unlocated: 11 841 | ER file identical: True
+recomputed unlocated equals stored: True
+  I4405260365    690 Alberta Machine Intelligence Institute                  city=Alberta
+  I4392738116    118 Centre intégré universitaire de santé et de services so city=Quebec
+  I4388891864     17 Sentinelle Nord                                         city=Quebec
+  I4405268298     13 Grassy Narrows First Nation                             city=Ontario
+  I4405279227      1 Canadian Health Libraries Association                   city=Canada
+  I4387152774      1 Ukkusiksalik National Park                              city=Nunavut
+  I4405280819      1 Intuitive Surgical (Canada)                             city=Canada
+  I4387152544      0 Akami-Uapishkᵘ-KakKasuak-Mealy Mountains National Park  city=Newfoundland and Labrador
+  I4387153134      0 Qausuittuq National Park                                city=Nunavut
+  I4405279154      0 Linda C. Campbell Foundation                            city=Canada
+  I4405279725      0 Ontario Advanced Manufacturing Consortium               city=Canada
+unlocated ids queried anywhere: []
+CMA: rows=119 units-with-members=119 membership mismatches=0 missing rows=[]
+ER: rows=74 units-with-members=74 membership mismatches=0 missing rows=[]
+
+Possible escapes: records with works whose city looks like a region, or 'Québec' city far from Québec City:
+  region-like city: I197191942 2113 St. Francis Xavier University city=Antigonish Nova Scotia -> CMA None | ER North Shore / Côte-nord
+  far 'Québec': I4210127590 45 Nunavik Regional Board of Health and Social Servic d=1273 km -> ER Nord-du-Québec
+  far 'Québec': I4210092183 61 Centre de Recherche en Sciences Animales de Descha d=56 km -> ER Capitale-Nationale
+  region-like city: I4405288700 21 Abbotsford Regional Hospital and Cancer Centre city=Abbotsford British Columbia -> CMA Abbotsford - Mission | ER Lower Mainland--Southwest / Lower Mainland--Sud-ouest
+  far 'Québec': I4210151022 1 Polymer Source (Canada) d=246 km -> ER Montréal
+  far 'Québec': I4210143267 11 Quebec Automobile Insurance Corporation d=376 km -> ER Outaouais
+  region-like city: I4387152547 12 Elk Island National Park city=Elk Island National Park of Canada -> CMA None | ER Camrose--Drumheller
+  far 'Québec': I4210154799 9 MiQro Innovation Collaborative Centre d=203 km -> ER Montérégie
+  region-like city: I4387155774 15 Pacific Rim National Park Reserve city=Regional District of Alberni-Clayoquot -> CMA None | ER Vancouver Island and Coast / Île de Vancouver et la côte
+  far 'Québec': I4210164768 14 Active Ethernet Passive Optical Networks Over λ Mu d=113 km -> ER Mauricie
+  region-like city: I4405290607 13 Brian Mulroney Institute of Government city=Antigonish Nova Scotia -> CMA None | ER North Shore / Côte-nord
+  region-like city: I4387152987 9 Gulf Islands National Park Reserve city=Capital Regional District -> CMA Victoria | ER Vancouver Island and Coast / Île de Vancouver et la côte
+  far 'Québec': I4210106512 2 Corporation d’Aménagement et de Protection de la S d=48 km -> ER Capitale-Nationale
+  far 'Québec': I4210093654 5 ARCTIConnexion d=830 km -> ER Nord-du-Québec
+  far 'Québec': I4210102942 3 Klox Technologies (Canada) d=237 km -> ER Laval
+  far 'Québec': I4210130183 4 Texel (Canada) d=46 km -> ER Chaudière-Appalaches
+  far 'Québec': I4210150594 2 Canam Group (Canada) d=87 km -> ER Chaudière-Appalaches
+  region-like city: I4405291680 10 City of Abbotsford city=Abbotsford British Columbia -> CMA Abbotsford - Mission | ER Lower Mainland--Southwest / Lower Mainland--Sud-ouest
+  region-like city: I4387155545 10 Sable Island National Park Reserve city=Sable Island -> CMA Halifax | ER Halifax
+  region-like city: I4387155570 3 Prince Edward Island National Park city=Prince Edward Island National Park of Canada -> CMA None | ER None
+  region-like city: I4405289706 1 Cumberland Regional Health Care Centre city=Amherst Nova Scotia -> CMA None | ER North Shore / Côte-nord
+  far 'Québec': I4210118864 4 Soleno (Canada) d=230 km -> ER Montérégie
+  region-like city: I4210106748 3 Ontario Ginseng Growers Association city=Norfolk County -> CMA Norfolk | ER Hamilton--Niagara Peninsula
+  far 'Québec': I4210159466 1 Réseau des Centres de Ressources Périnatales d=91 km -> ER Mauricie
+  far 'Québec': I4210162552 1 Pultrall (Canada) d=78 km -> ER Chaudière-Appalaches
+  region-like city: I4210139589 1 Galiano Conservancy Association city=Galiano Island -> CMA None | ER Vancouver Island and Coast / Île de Vancouver et la côte
+  region-like city: I4401726845 1 Exergetic Systems (Canada) city=Saltspring Island -> CMA None | ER Vancouver Island and Coast / Île de Vancouver et la côte
+Banff-Jasper-RMH: 148 153.25
+  rank: 49 of 74
+Amii in unlocated: True
+
+== M2: minimum works for share ==
+cma: units with works<200 but share not na (or vice versa): []; share ranked over 37
+  D=    36 Drummondville                      stage=1.22 strong=False {'science_works_per_100k': 1.22}
+  D=    58 Belleville - Quinte West           stage=3.66 strong=False {'science_works_per_100k': 3.66}
+  D=    83 Brantford                          stage=6.1 strong=False {'science_works_per_100k': 6.1}
+  D=   148 Red Deer                           stage=10.98 strong=False {'science_works_per_100k': 10.98}
+  D=   213 Chilliwack                         stage=47.92 strong=False {'science_works_per_100k': 13.41, 'science_top10_share_pct': 82.43}
+  D=   227 Barrie                             stage=13.05 strong=False {'science_works_per_100k': 8.54, 'science_top10_share_pct': 17.57}
+  strong science with works<1000: []
+er: units with works<200 but share not na (or vice versa): []; share ranked over 46
+  D=     0 North Central                      stage=0.68 strong=False {'science_works_per_100k': 0.68}
+  D=     1 Parklands                          stage=3.38 strong=False {'science_works_per_100k': 3.38}
+  D=     1 Yorkton-Melville                   stage=2.03 strong=False {'science_works_per_100k': 2.03}
+  D=     4 Northeast                          stage=4.73 strong=False {'science_works_per_100k': 4.73}
+  D=     5 Northern                           stage=10.14 strong=False {'science_works_per_100k': 10.14}
+  D=     7 Edmundston-Woodstock               stage=7.43 strong=False {'science_works_per_100k': 7.43}
+  D=   318 Swift Current-Moose Jaw            stage=63.55 strong=True {'science_works_per_100k': 41.22, 'science_top10_share_pct': 85.87}
+  D=  1150 Cape Breton                        stage=73.3 strong=True {'science_works_per_100k': 52.03, 'science_top10_share_pct': 94.57}
+  D=  1579 Southwest                          stage=79.79 strong=True {'science_works_per_100k': 62.84, 'science_top10_share_pct': 96.74}
+  strong science with works<1000: [('Swift Current-Moose Jaw', 318, 63.55)]
+cma 200<=D<500: [('Saint-Hyacinthe', 246, 18.7, 4.9), ('Barrie', 227, 15.42, 4.7), ('Midland', 268, 17.54, 4.6), ('Winkler', 236, 13.14, 4.3), ('Swift Current', 234, 20.51, 5.2), ('Lacombe', 348, 13.22, 3.6), ('Vernon', 328, 10.98, 3.4), ('Chilliwack', 213, 18.31, 5.2), ('Campbell River', 448, 23.66, 3.9)]
+er 200<=D<500: [('Laurentides', 221, 12.67, 4.4), ('South Central', 236, 13.14, 4.3), ('Swift Current-Moose Jaw', 318, 18.55, 4.3), ('Red Deer', 492, 14.43, 3.1)]
+
+== M1: bundle ==
+gov 320 68336 umb 15 4125 unloc 11 841 cap 100
+matches raw: True True
+  by_cma[505]: {'government_records': 98, 'government_own_works': 56120, 'coverage_pct': 98.6, 'institutions': 355, 'institutions_queried': 100}
+  by_cma[421]: {'government_records': 34, 'government_own_works': 2753, 'coverage_pct': 99.77, 'institutions': 158, 'institutions_queried': 100}
+  by_cma[535]: {'government_records': 53, 'government_own_works': 2349, 'coverage_pct': 96.96, 'institutions': 773, 'institutions_queried': 100}
+  by_cma[205]: {'government_records': 13, 'government_own_works': 1980, 'coverage_pct': 100.0, 'institutions': 93, 'institutions_queried': 93}
+  by_cma[935]: {'government_records': 21, 'government_own_works': 1318, 'coverage_pct': 100.0, 'institutions': 61, 'institutions_queried': 61}
+  by_cma[835]: {'government_records': 27, 'government_own_works': 1031, 'coverage_pct': 99.88, 'institutions': 153, 'institutions_queried': 100}
+  by_cma[602]: {'government_records': 24, 'government_own_works': 882, 'coverage_pct': 99.98, 'institutions': 106, 'institutions_queried': 100}
+  by_cma[995]: {'government_records': 5, 'government_own_works': 507, 'coverage_pct': 100.0, 'institutions': 6, 'institutions_queried': 6}
+  by_cma[990]: {'government_records': 9, 'government_own_works': 421, 'coverage_pct': 100.0, 'institutions': 6, 'institutions_queried': 6}
+  by_cma[462]: {'government_records': 0, 'government_own_works': 0, 'coverage_pct': 96.63, 'institutions': 590, 'institutions_queried': 100}
+  by_cma[001]: {'government_records': 12, 'government_own_works': 243, 'coverage_pct': 100.0, 'institutions': 24, 'institutions_queried': 24}
+by_cma keys that are not CMA ids in regions: []
+ER-level disclosure in bundle (by_er or similar): ['rule_government', 'government']
+science layer: {'display': False, 'conditions': ['N1', 'N2', 'N3', 'N6'], 'reason': 'N1 (uniform government rule) and N2 (ER science) are implemented but not yet re-audited', 'caveats': ['federal/provincial government bodies in capitals are reported as national totals']}
+data/raw/openalex/cma_distinct_works_2021_2025.json manifest sha match: True 2026-11-30T09:48:45+00:00
+data/raw/openalex/er_distinct_works_2021_2025.json manifest sha match: True 2026-11-30T09:49:14+00:00
+generated_at 2026-11-30T09:47:58+00:00 2026-11-30T09:47:58+00:00

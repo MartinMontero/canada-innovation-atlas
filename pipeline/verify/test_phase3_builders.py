@@ -174,6 +174,44 @@ def test_uniform_government_rule(cma):
     assert not queried & set(sci["government_excluded"])
 
 
+def test_top10_share_needs_minimum_works():
+    """Re-audit M2: no top-10% share is shown on fewer than MIN_WORKS_FOR_SHARE works."""
+    from pipeline.builders.metrics import MIN_WORKS_FOR_SHARE
+
+    for level in ("cma", "er"):
+        for r in json.load(open(need(os.path.join(PROC, "metrics", f"{level}.json")), encoding="utf-8")):
+            share = r["metrics"].get("science_top10_share_pct")
+            works = r["metrics"].get("science_works_2021_2025")
+            if share and share["status"] == "ok":
+                assert works and works["value"] >= MIN_WORKS_FOR_SHARE, (level, r["name"])
+
+
+def test_unlocated_institutions_are_never_placed():
+    """Re-audit M3: institutions located only to a province/country centroid are not attributed."""
+    for fn in ("cma_distinct_works_2021_2025.json", "er_distinct_works_2021_2025.json"):
+        d = json.load(open(os.path.join(ROOT, "data", "raw", "openalex", fn), encoding="utf-8"))
+        unloc = set(d["unlocated_excluded"])
+        names = {v["display_name"] for v in d["unlocated_excluded"].values()}
+        assert "Alberta Machine Intelligence Institute" in names
+        rows = d.get("cmas") or d.get("ers")
+        assert not unloc & {i for r in rows for i in r["queried_ids"]}, fn
+
+
+def test_science_disclosures_are_in_the_bundle():
+    """Re-audit M1: government totals, exclusions and the top-100 cap ship with the site."""
+    ctx = json.load(open(need(os.path.join(WEB, "science_context.json")), encoding="utf-8"))
+    raw = json.load(open(os.path.join(ROOT, "data", "raw", "openalex", "cma_distinct_works_2021_2025.json"), encoding="utf-8"))
+    assert ctx["government"]["records"] == len(raw["government_excluded"])
+    assert ctx["government"]["own_works_2021_2025"] == sum(v["own_works_2021_2025"] for v in raw["government_excluded"].values())
+    assert ctx["unlocated"]["records"] == len(raw["unlocated_excluded"])
+    assert ctx["by_cma"]["505"]["government_records"] > 0, "Ottawa-Gatineau HQ note missing"
+    assert ctx["by_er"]["3510"]["government_records"] > 0, "Ottawa ER HQ note missing (re-check M1-ER)"
+    # Every ER with science data has a context row (coverage note available).
+    er_file = json.load(open(os.path.join(ROOT, "data", "raw", "openalex", "er_distinct_works_2021_2025.json"), encoding="utf-8"))
+    assert {r["eruid"] for r in er_file["ers"]} <= set(ctx["by_er"])
+    assert ctx["top_n_cap"] == 100
+
+
 def test_er_science_source_exists_for_most_ers():
     er = json.load(open(need(os.path.join(PROC, "metrics", "er.json")), encoding="utf-8"))
     assert len(er) == 76
@@ -237,10 +275,25 @@ def test_bundle_validates_and_fits_payload_budget():
 
 def test_layer_gating_follows_spec():
     layers = json.load(open(need(os.path.join(WEB, "layers.json")), encoding="utf-8"))
-    for hidden in ("science", "innovation_chain", "federal_reach", "patents_ip", "cluster_beacons"):
+    for hidden in ("innovation_chain", "federal_reach", "patents_ip"):
         assert layers[hidden]["display"] is False and layers[hidden]["reason"], hidden
-    for shown in ("economy_gdp", "business_density", "terrain"):
+    for shown in ("economy_gdp", "business_density", "terrain", "cluster_beacons"):
         assert layers[shown]["display"] is True
+
+
+def test_cluster_beacons_come_from_saved_pages_and_land_in_their_province():
+    """B6: each hub's postal code is re-extracted from the saved page and the hex sits in the FSA's province."""
+    import re as _re
+
+    feats = json.load(open(need(os.path.join(WEB, "map_features.json")), encoding="utf-8"))["beacons"]
+    assert feats["status"] == "ok" and len(feats["items"]) == 5
+    hubs = json.load(open(os.path.join(ROOT, "data", "raw", "clusters", "hubs.extract.json"), encoding="utf-8"))["hubs"]
+    for b in feats["items"]:
+        html = open(os.path.join(ROOT, hubs[b["name"]]["local_path"]), encoding="utf-8", errors="ignore").read()
+        compact = _re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", html))
+        assert b["postal_code"].replace(" ", "") in compact.replace(" ", ""), b["name"]
+        assert b["pr"] == b["fsa_pruid"], f"{b['name']}: hex province {b['pr']} vs FSA {b['fsa_pruid']}"
+        assert b["cma"], f"{b['name']}: head office not in a CMA/CA"
 
 
 def test_provenance_inputs_are_hashed_in_manifest():

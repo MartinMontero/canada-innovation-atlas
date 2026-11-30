@@ -1,0 +1,32 @@
+== er: peers ranked on science_top10_share_pct: 73
+  D=     0 North Central                      per100k=     0.0 top10share=None indicators={'science_works_per_100k': 0.68} science_stage=0.68
+  D=     1 Parklands                          per100k=     2.4 top10share=0.0 indicators={'science_works_per_100k': 3.38, 'science_top10_share_pct': 2.05} science_stage=2.71
+  D=     1 Yorkton-Melville                   per100k=     1.1 top10share=0.0 indicators={'science_works_per_100k': 2.03, 'science_top10_share_pct': 2.05} science_stage=2.04
+  D=     4 Northeast                          per100k=     5.7 top10share=25.0 indicators={'science_works_per_100k': 4.73, 'science_top10_share_pct': 93.84} science_stage=49.29
+  D=     5 Northern                           per100k=    13.2 top10share=40.0 indicators={'science_works_per_100k': 10.14, 'science_top10_share_pct': 96.58} science_stage=53.36
+  D=     7 Edmundston-Woodstock               per100k=     8.7 top10share=0.0 indicators={'science_works_per_100k': 7.43, 'science_top10_share_pct': 2.05} science_stage=4.74
+  D=     9 Notre Dame-Central Bonavista Bay   per100k=     8.4 top10share=44.44 indicators={'science_works_per_100k': 6.08, 'science_top10_share_pct': 97.95} science_stage=52.02
+  D=    19 Campbellton-Miramichi              per100k=    11.9 top10share=10.53 indicators={'science_works_per_100k': 8.78, 'science_top10_share_pct': 6.16} science_stage=7.47
+  D=    56 Southeast                          per100k=    40.2 top10share=12.5 indicators={'science_works_per_100k': 16.89, 'science_top10_share_pct': 11.64} science_stage=14.27
+  D=    60 Gaspésie-Îles-de-la-Madeleine      per100k=    65.3 top10share=16.67 indicators={'science_works_per_100k': 20.95, 'science_top10_share_pct': 55.48} science_stage=38.21
+  D=    63 North Coast                        per100k=   105.3 top10share=47.62 indicators={'science_works_per_100k': 27.7, 'science_top10_share_pct': 99.32} science_stage=63.51
+  D=    71 North                              per100k=    74.0 top10share=16.9 indicators={'science_works_per_100k': 23.65, 'science_top10_share_pct': 59.59} science_stage=41.62
+  D=    74 Centre-du-Québec                   per100k=    28.6 top10share=16.22 indicators={'science_works_per_100k': 12.84, 'science_top10_share_pct': 51.37} science_stage=32.1
+  D=    85 Kootenay                           per100k=    49.1 top10share=15.29 indicators={'science_works_per_100k': 19.59, 'science_top10_share_pct': 36.99} science_stage=28.29
+  highest science stage: [('Kitchener-Waterloo-B', 84.35, 59100), ('London', 83.61, 39848), ('Halifax', 83.23, 29057), ('Vancouver Island and', 83.04, 19221), ('Montréal', 82.88, 150142), ('Avalon Peninsula', 82.27, 13313), ('Lower Mainland-South', 80.95, 106304), ('Edmonton', 78.18, 62164)]
+== cma: peers ranked on science_top10_share_pct: 41
+  D=    36 Drummondville                      per100k=    34.0 top10share=25.0 indicators={'science_works_per_100k': 1.22, 'science_top10_share_pct': 98.78} science_stage=50.0
+  D=    58 Belleville - Quinte West           per100k=    48.0 top10share=10.34 indicators={'science_works_per_100k': 3.66, 'science_top10_share_pct': 1.22} science_stage=2.44
+  D=    83 Brantford                          per100k=    49.7 top10share=19.28 indicators={'science_works_per_100k': 6.1, 'science_top10_share_pct': 84.15} science_stage=45.12
+  D=   148 Red Deer                           per100k=   135.2 top10share=16.89 indicators={'science_works_per_100k': 10.98, 'science_top10_share_pct': 47.56} science_stage=29.27
+  D=   213 Chilliwack                         per100k=   171.5 top10share=18.31 indicators={'science_works_per_100k': 13.41, 'science_top10_share_pct': 79.27} science_stage=46.34
+  D=   227 Barrie                             per100k=    95.4 top10share=15.42 indicators={'science_works_per_100k': 8.54, 'science_top10_share_pct': 18.29} science_stage=13.41
+  D=   781 Saint John                         per100k=   562.0 top10share=12.16 indicators={'science_works_per_100k': 18.29, 'science_top10_share_pct': 3.66} science_stage=10.97
+  D=  1011 Abbotsford - Mission               per100k=   472.4 top10share=21.07 indicators={'science_works_per_100k': 15.85, 'science_top10_share_pct': 93.9} science_stage=54.88
+  D=  1080 Nanaimo                            per100k=   861.9 top10share=20.37 indicators={'science_works_per_100k': 20.73, 'science_top10_share_pct': 91.46} science_stage=56.09
+  D=  1522 Kamloops                           per100k=  1225.2 top10share=15.64 indicators={'science_works_per_100k': 23.17, 'science_top10_share_pct': 28.05} science_stage=25.61
+  D=  2618 Moncton                            per100k=  1463.3 top10share=15.13 indicators={'science_works_per_100k': 30.49, 'science_top10_share_pct': 13.41} science_stage=21.95
+  D=  3608 Saguenay                           per100k=  2166.7 top10share=15.02 indicators={'science_works_per_100k': 35.37, 'science_top10_share_pct': 10.98} science_stage=23.17
+  D=  3886 Peterborough                       per100k=  2732.7 top10share=16.37 indicators={'science_works_per_100k': 42.68, 'science_top10_share_pct': 35.37} science_stage=39.02
+  D=  3918 Lethbridge                         per100k=  2891.4 top10share=15.95 indicators={'science_works_per_100k': 47.56, 'science_top10_share_pct': 30.49} science_stage=39.02
+  highest science stage: [('Kitchener - Cambridg', 86.59, 41924), ('Guelph', 82.93, 17521), ('Victoria', 82.93, 17832), ("St. John's", 79.27, 13312), ('London', 79.26, 39817), ('Vancouver', 71.95, 105426), ('Kelowna', 70.73, 7327), ('Halifax', 69.52, 29057)]

@@ -10,7 +10,7 @@ async function getJson<T>(name: string): Promise<T> {
 }
 
 export async function loadBundle(): Promise<Bundle> {
-  const [grid, regions, scores, features, layers, findings, provenance] = await Promise.all([
+  const [grid, regions, scores, features, layers, findings, provenance, science] = await Promise.all([
     getJson<Bundle["grid"]>("hex20.json"),
     getJson<Bundle["regions"]>("regions.json"),
     getJson<Bundle["scores"]>("scores.json"),
@@ -18,8 +18,9 @@ export async function loadBundle(): Promise<Bundle> {
     getJson<Bundle["layers"]>("layers.json"),
     getJson<Bundle["findings"]>("findings.json"),
     getJson<Bundle["provenance"]>("provenance.json"),
+    getJson<Bundle["science"]>("science_context.json"),
   ]);
-  return { grid, regions, scores, features, layers, findings, provenance };
+  return { grid, regions, scores, features, layers, findings, provenance, science };
 }
 
 const insetCache = new Map<string, Promise<Grid>>();
