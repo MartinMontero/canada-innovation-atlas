@@ -16,3 +16,6 @@ data/processed/hex/
 .playwright-mcp/
 web/.playwright-mcp/
 
+
+# cf CLI build output and local state (web/: cf deploy ./dist)
+web/.cloudflare/

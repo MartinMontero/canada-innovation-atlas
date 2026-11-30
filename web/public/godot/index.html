@@ -92,7 +92,7 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<style>body{background:#0e1720}</style>
+<style>body{background:#0e1720}</style><script>/* Cloudflare Workers static assets cap each file at 25 MiB. The deployed site ships index.wasm gzipped as index.wasm-gz (web/scripts/pack-godot-for-workers.mjs); this unpacks it in the browser. Where no -gz file exists (local preview) the plain index.wasm is fetched. */(function(){var f=window.fetch.bind(window);window.fetch=async function(input,init){var u=typeof input==='string'?input:((input&&input.url)||'');var p=u.split('?')[0];if(p.endsWith('index.wasm')&&('DecompressionStream' in window)){try{var r=await f(p+'-gz',init);var t=(r.headers.get('content-type')||'');if(r.ok&&r.body&&t.indexOf('text/html')<0){return new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{status:200,headers:{'Content-Type':'application/wasm'}});}}catch(e){}}return f(input,init);};})();</script>
 	</head>
 	<body>
 		<canvas id="canvas">

@@ -7,7 +7,9 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build": "tsc --noEmit -p tsconfig.json && vite build",
-    "preview": "vite preview --port 4173 --strictPort"
+    "preview": "vite preview --port 4173 --strictPort",
+    "build:workers": "npm run build && node scripts/pack-godot-for-workers.mjs",
+    "deploy:workers": "npm run build:workers && cf deploy ./dist"
   },
   "dependencies": {
     "react": "19.1.10",

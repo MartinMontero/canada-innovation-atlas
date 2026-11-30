@@ -118,3 +118,26 @@ On the web the page also accepts `?lang=fr|en`, `?lens=<id>`, `?preset=<id>` and
 `window.atlas4xState` for browser tests. `window.atlas4x.debug()` writes the camera, the on-screen
 hit rectangles of beacons, compute sites, Wonders and banners, the tooltip, inspector, legend and
 lens-menu text to `window.atlas4xDebug` (CSS pixels), so tests can click exact markers.
+
+## Deploy to Cloudflare Workers
+
+The whole site (2D atlas, 4X view and the data bundle) is served as an assets-only Worker named
+`atlas-canadian-innovation` (the `name` in `web/package.json`). First deployed 2026-11-30 to
+`https://atlas-canadian-innovation.these3remain.workers.dev` with the `cf` CLI (1.0.0-beta.29,
+signed in with `cf auth login`; there is no Wrangler config in this repo).
+
+```powershell
+cd web; npm run deploy:workers     # npm run build, pack the 4X wasm, then: cf deploy ./dist
+```
+
+Workers static assets cap each file at 25 MiB, and `index.wasm` is about 38 MiB.
+`web/scripts/pack-godot-for-workers.mjs` therefore gzips it in `dist/` to `godot/index.wasm-gz`
+(about 9.7 MiB), removes the original from `dist/` and fails if any file is still over the limit.
+The loader patch in `export_presets.cfg` (`html/head_include`) fetches `index.wasm-gz` and unpacks it
+with the browser's `DecompressionStream`; where that file does not exist (local `npm run preview`)
+it falls back to the plain `index.wasm`. `npm run build` itself is unchanged.
+
+Custom domain: once the domain's zone is on Cloudflare, add it to the Worker (dashboard: Workers &
+Pages, atlas-canadian-innovation, Settings, Domains & Routes, Add, Custom domain), or manage it in a
+`cloudflare.config.ts` (`worker.domains`) so every deploy keeps it. The 4X view uses relative paths
+(`../data/`), so it works unchanged on any host or path.
