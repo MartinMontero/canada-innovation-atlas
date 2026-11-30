@@ -1,0 +1,39 @@
+institutions=2185 outside any CMA/CA=90 in >1 CMA/CA=0
+naive national sum of institution works (double counted) = 1,798,568
+
+region | n_inst | works_sum | top10_sum | top10_share | lineage_dup_works | works_sum_dedup_lineage | top10_dedup | pop2025 | works/100k | top10/100k | largest inst works | sum/largest
+Toronto | 414 | 387,617 | 72,401 | 18.7% | 83,350 | 304,267 | 55,260 | 7,108,874 | 4,280 | 777 | University of Toronto 136,301 | 2.84
+     lineage children double counted: [("St. Michael's Hospital", 10342), ('Princess Margaret Cancer Centre', 10341), ('Mount Sinai Hospital', 6593), ('Toronto General Hospital', 5051), ('Toronto Western Hospital', 4749), ('Li Ka Shing Knowledge Institute', 3902)]
+Montréal | 317 | 256,395 | 47,352 | 18.5% | 28,706 | 227,689 | 41,305 | 4,597,837 | 4,952 | 898 | McGill University 62,305 | 4.12
+     lineage children double counted: [('Research Institute of the McGill University Health Centre', 5253), ('Jewish General Hospital', 4797), ('Montreal Neurological Institute and Hospital', 3665), ('Lady Davis Institute for Medical Research', 2660), ('McConnell Brain Imaging Centre', 913), ('Montreal Clinical Research Institute', 895)]
+Vancouver | 196 | 156,443 | 30,303 | 19.4% | 17,068 | 139,375 | 26,858 | 3,088,036 | 4,513 | 870 | University of British Columbia 84,432 | 1.85
+     lineage children double counted: [('Vancouver General Hospital', 2490), ("BC Children's Hospital Research Institute", 2419), ('BC Centre for Disease Control', 1275), ('BC Cancer Research Institute', 1228), ('Centre for Heart Lung Innovation', 1178), ('Centre for Advancing Health Outcomes', 986)]
+Kitchener - Cambridge - Waterloo | 40 | 47,334 | 9,807 | 20.7% | 2,716 | 44,618 | 9,184 | 701,568 | 6,360 | 1,309 | University of Waterloo 34,078 | 1.39
+     lineage children double counted: [('Waterloo Institute for Nanotechnology', 1727), ('Institute for Quantum Computing', 881), ('MS2Discovery Institute', 88), ('MINT Memory Clinic', 11), ('Viessmann Centre for Engagement and Research in Sustainability', 9)]
+Calgary | 74 | 68,798 | 12,564 | 18.3% | 13,801 | 54,997 | 9,696 | 1,836,012 | 2,995 | 528 | University of Calgary 46,935 | 1.47
+     lineage children double counted: [('Hotchkiss Brain Institute', 4054), ("Alberta Children's Hospital Research Institute", 2584), ('Libin Cardiovascular Institute', 1514), ("O'Brien Institute for Public Health", 1282), ('Tom Baker Cancer Centre', 1088), ('Snyder Institute for Chronic Diseases', 675)]
+Ottawa - Gatineau | 211 | 169,781 | 29,516 | 17.4% | 45,127 | 124,654 | 21,421 | 1,700,014 | 7,333 | 1,260 | University of Ottawa 42,819 | 3.97
+     lineage children double counted: [('Ottawa Hospital Research Institute', 7506), ('Natural Resources Canada', 5876), ('Agriculture and Agri-Food Canada', 5777), ('Environment and Climate Change Canada', 4802), ('Fisheries and Oceans Canada', 3734), ('Public Health Agency of Canada', 2486)]
+Halifax | 49 | 36,300 | 6,310 | 17.4% | 2,146 | 34,154 | 5,886 | 544,834 | 6,269 | 1,080 | Dalhousie University 24,590 | 1.48
+     lineage children double counted: [('Queen Elizabeth II Health Sciences Centre', 1146), ('Canadian Centre for Vaccinology', 267), ('Centre for Water Resources Studies', 173), ('Capital District Health Authority', 105), ('Ocean Frontier Institute', 100), ('Institute for Comparative Genomics', 87)]
+Saskatoon | 31 | 24,658 | 4,203 | 17.0% | 2,348 | 22,310 | 3,700 | 378,475 | 5,895 | 978 | University of Saskatchewan 19,664 | 1.25
+     lineage children double counted: [('Canadian Light Source (Canada)', 1084), ('Global Institute for Water Security', 601), ('Royal University Hospital', 348), ('Prairie Swine Centre', 99), ("St. Paul's Hospital", 75), ('Saskatchewan Population Health and Evaluation Research Unit', 48)]
+Greater Sudbury | 15 | 5,307 | 773 | 14.6% | 164 | 5,143 | 744 | 194,278 | 2,647 | 383 | Laurentian University 2,398 | 2.21
+     lineage children double counted: [('Vale Living with Lakes Centre', 55), ('Centre for Rural and Northern Health Research', 41), ('Northeast Cancer Centre', 36), ('MIRARCO Mining Innovation', 32)]
+Whitehorse | 7 | 578 | 109 | 18.9% | 88 | 490 | 97 | 39,584 | 1,238 | 245 | Government of Yukon 227 | 2.55
+     lineage children double counted: [('Yukon Geological Survey', 88)]
+
+lat/lon pairs shared by >=5 institutions (city-centroid geocodes): 47 covering 1298 institutions; top: [((43.70643, -79.39864), 199), ((45.50884, -73.58781), 161), ((45.41117, -75.69812), 105), ((49.24966, -123.11934), 104), ((46.81228, -71.21454), 69)]
+Ottawa-Gatineau institutions: ON part 203  QC part 8
+   OG: University of Ottawa education 42819 7413
+   OG: Government of Canada government 21698 3466
+   OG: Carleton University education 17797 3007
+   OG: Ottawa Hospital healthcare 10791 1987
+   OG: National Research Council Canada government 7870 1324
+   OG: Ottawa Hospital Research Institute healthcare 7506 1536
+   OG: Natural Resources Canada government 5876 858
+   OG: Agriculture and Agri-Food Canada government 5777 962
+   OG: Environment and Climate Change Canada government 4802 857
+   OG: Children's Hospital of Eastern Ontario healthcare 4281 789
+   OG: Health Canada government 4002 847
+   OG: Fisheries and Oceans Canada government 3734 658

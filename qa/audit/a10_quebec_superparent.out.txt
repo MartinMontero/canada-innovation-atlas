@@ -1,0 +1,20 @@
+Gouvernement du Québec: works 45,616 top10 8,327 geocoded to Saguenay -> ['Saguenay']
+Ministère de la Santé et des Services Sociaux (Québec): works 45,254 top10 8,278 geocoded to Québec -> ['Québec']
+Government of Canada: works 21,698 top10 3,466 geocoded to Ottawa -> ["Ottawa - Gatineau (Ontario part / partie de l'Ontario)"]
+Ministry of Health: works 3,128 top10 585 geocoded to Victoria -> ['Victoria']
+Government of Ontario: works 119 top10 19 geocoded to Toronto -> ['Toronto']
+Government of Alberta: works 265 top10 45 geocoded to Edmonton -> ['Edmonton']
+Government of British Columbia: works 396 top10 61 geocoded to Victoria -> ['Victoria']
+Québec CMA: 102 institutions, naive works sum 150,365; of which two provincial super-parents 45,254 (30%); largest other: [('Ministère de la Santé et des Services Sociaux (Québec)', 45254), ('Université du Québec', 39524), ('Université Laval', 28577), ('CHU de Québec-Université Laval', 5736)]
+Québec naive works/100k = 16,641; excluding super-parents = 11,632
+Top 8 CMA/CAs by naive works per 100k (2025 pop):
+  Saguenay (CMA), Quebec: 29,141 per 100k (works 49,596)
+  Québec (CMA), Quebec: 16,641 per 100k (works 150,365)
+  Kingston (CMA), Ontario: 16,569 per 100k (works 32,055)
+  Guelph (CMA), Ontario: 10,987 per 100k (works 20,121)
+  Ottawa - Gatineau (CMA), Ontario/Quebec: 9,987 per 100k (works 169,781)
+  London (CMA), Ontario: 8,838 per 100k (works 55,942)
+  Sherbrooke (CMA), Quebec: 8,820 per 100k (works 21,512)
+  Fredericton (CMA), New Brunswick: 7,655 per 100k (works 9,592)
+Saguenay top institutions: [(45616, 'Gouvernement du Québec'), (3173, 'Université du Québec à Chicoutimi'), (363, 'Centre Intégré Universitaire de Santé et de Services Sociaux du Saguenay–Lac-Saint-Jean'), (121, 'ECOGENE-21')]
+Université du Québec (network): 39524 Québec

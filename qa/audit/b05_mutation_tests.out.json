@@ -1,0 +1,62 @@
+[
+ [
+  "GDP: drop Belleville 2022",
+  "FAILED (caught)",
+  "1 failed, 2 passed, 44 deselected in 0.20s"
+ ],
+ [
+  "GDP: drop Drummondville 2022",
+  "FAILED (caught)",
+  "1 failed, 2 passed, 44 deselected in 0.16s"
+ ],
+ [
+  "GDP: drop Ottawa-Gatineau QC part 2022",
+  "FAILED (caught)",
+  "1 failed, 2 passed, 44 deselected in 0.17s"
+ ],
+ [
+  "GDP: Toronto x1.0005 (+$261M)",
+  "FAILED (caught)",
+  "1 failed, 2 passed, 44 deselected in 0.18s"
+ ],
+ [
+  "GDP: Toronto x1000 (unit error)",
+  "FAILED (caught)",
+  "1 failed, 2 passed, 44 deselected in 0.17s"
+ ],
+ [
+  "CVCA: Alberta +$10M / BC -$10M in raw HTML",
+  "PASSED (test gap)",
+  "1 passed, 46 deselected in 0.70s"
+ ],
+ [
+  "OpenAlex: Saguenay distinct works back to inflated 49,596",
+  "PASSED (test gap)",
+  "1 passed, 46 deselected in 0.08s"
+ ],
+ [
+  "OpenAlex: Gouvernement du Qu\u00e9bec re-included in Saguenay",
+  "PASSED (test gap)",
+  "1 passed, 46 deselected in 0.08s"
+ ],
+ [
+  "OpenAlex: Toronto +100,000 works",
+  "PASSED (test gap)",
+  "1 passed, 46 deselected in 0.08s"
+ ],
+ [
+  "OpenAlex: Vancouver row deleted",
+  "PASSED (test gap)",
+  "1 passed, 46 deselected in 0.08s"
+ ],
+ [
+  "Manifest: every sha256 set to null",
+  "FAILED (caught)",
+  "1 failed, 46 deselected in 0.16s"
+ ],
+ [
+  "Processed CMA layer: Saskatoon polygon shifted 0.5 deg east",
+  "PASSED (test gap)",
+  "23 passed, 24 deselected in 39.26s"
+ ]
+]

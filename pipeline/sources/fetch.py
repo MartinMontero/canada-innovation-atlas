@@ -56,8 +56,20 @@ def _load_manifest() -> dict:
         return {"schema_version": 1, "datasets": []}
 
 
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def record(entry: dict) -> None:
-    """Upsert a manifest entry keyed by local_path."""
+    """Upsert a manifest entry keyed by local_path. Every entry gets a sha256 (Phase 2 finding F4)."""
+    local = os.path.join(ROOT, entry.get("local_path", ""))
+    if not entry.get("sha256") and os.path.isfile(local):
+        entry["sha256"] = sha256_file(local)
+        entry["bytes"] = os.path.getsize(local)
     with _Lock():
         man = _load_manifest()
         man["datasets"] = [d for d in man["datasets"] if d.get("local_path") != entry.get("local_path")]
@@ -68,6 +80,23 @@ def record(entry: dict) -> None:
             json.dump(man, fh, indent=2, ensure_ascii=False)
             fh.write("\n")
         os.replace(tmp, MANIFEST)
+
+
+def backfill_hashes() -> int:
+    """Add sha256/bytes to manifest entries that lack them. Returns how many were filled."""
+    with _Lock():
+        man = _load_manifest()
+        n = 0
+        for d in man["datasets"]:
+            p = os.path.join(ROOT, d.get("local_path", ""))
+            if not d.get("sha256") and os.path.isfile(p):
+                d["sha256"], d["bytes"], n = sha256_file(p), os.path.getsize(p), n + 1
+        tmp = MANIFEST + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(man, fh, indent=2, ensure_ascii=False)
+            fh.write("\n")
+        os.replace(tmp, MANIFEST)
+    return n
 
 
 def prune_missing() -> int:

@@ -72,5 +72,6 @@ def test_canary_cities_have_coordinates(golden):
 
 
 def test_gdp_tolerance_and_imputation_flag(golden):
-    assert golden["national_bounds"]["gdp_reconciliation"]["cma_plus_noncma_vs_provincial_tolerance_pct"] == 2
+    # 0.01%: tight enough that dropping any CMA fails (Phase 2 finding F8; was 2%).
+    assert golden["national_bounds"]["gdp_reconciliation"]["cma_plus_noncma_vs_provincial_tolerance_pct"] == 0.01
     assert golden["imputation_rules"]["ca_gdp_is_estimated"] is True

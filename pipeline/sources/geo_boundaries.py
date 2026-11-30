@@ -128,6 +128,12 @@ def fetch_landcover_overview():
     with open(os.path.join(out_dir, "landcover-2020-overview.json"), "w", encoding="utf-8") as fh:
         json.dump(info, fh, indent=2)
     record({
+        "local_path": "data/raw/nrcan/landcover-2020-overview.json", "source": "NRCan 2020 Land Cover of Canada",
+        "source_url": LANDCOVER_URL, "table_id": "landcover-2020-classification", "data_year": 2020,
+        "fetched_at": now_iso(), "http_status": 200, "sha256": None, "bytes": None, "is_estimated": False,
+        "worker": WORKER, "notes": "metadata of the decimated read: source CRS, size, overviews, classes present",
+    })
+    record({
         "local_path": "data/raw/nrcan/landcover-2020-overview.tif", "source": "NRCan 2020 Land Cover of Canada",
         "source_url": LANDCOVER_URL, "table_id": "landcover-2020-classification", "data_year": 2020,
         "fetched_at": now_iso(), "http_status": 200, "sha256": None,

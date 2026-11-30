@@ -1,32 +1,173 @@
 {
   "schema_version": 2,
-  "phase": 1,
+  "phase": 2,
   "note": "Targets reconciled against primary sources by pipeline/verify/test_phase1_reconciliation.py. verified=true means a Phase 1 test checked it against a downloaded primary file; verified=false means not yet confirmed.",
   "geographic_completeness": {
-    "provinces_territories": {"expected": 13, "basis": "10 provinces + 3 territories", "verified": true, "evidence": "data/raw/boundaries/pr_2021.geojson (StatCan ArcGIS 2021 cartographic, unique PRUID)"},
-    "economic_regions": {"expected": 76, "basis": "StatCan 2021 SGC", "verified": true, "evidence": "data/raw/boundaries/er_2021.geojson (unique ERUID)"},
-    "census_divisions": {"expected": 293, "basis": "StatCan 2021 SGC", "verified": true, "evidence": "data/raw/boundaries/cd_2021.geojson (unique CDUID)"},
-    "cmas": {"expected": 41, "basis": "StatCan 2021 SGC, CMATYPE B", "verified": true, "evidence": "data/raw/boundaries/cma_ca_2021.geojson"},
-    "cas": {"expected": 111, "basis": "StatCan 2021 SGC, CMATYPE D (102 tracted) + K (9 non-tracted)", "verified": true, "evidence": "data/raw/boundaries/cma_ca_2021.geojson"},
-    "urban_regions_total": {"expected": 152, "basis": "41 CMAs + 111 CAs; the layer has 156 features because 4 CMA/CAs cross provincial borders", "verified": true}
+    "provinces_territories": {
+      "expected": 13,
+      "basis": "10 provinces + 3 territories",
+      "verified": true,
+      "evidence": "data/raw/boundaries/pr_2021.geojson (StatCan ArcGIS 2021 cartographic, unique PRUID)"
+    },
+    "economic_regions": {
+      "expected": 76,
+      "basis": "StatCan 2021 SGC",
+      "verified": true,
+      "evidence": "data/raw/boundaries/er_2021.geojson (unique ERUID)"
+    },
+    "census_divisions": {
+      "expected": 293,
+      "basis": "StatCan 2021 SGC",
+      "verified": true,
+      "evidence": "data/raw/boundaries/cd_2021.geojson (unique CDUID)"
+    },
+    "cmas": {
+      "expected": 41,
+      "basis": "StatCan 2021 SGC, CMATYPE B",
+      "verified": true,
+      "evidence": "data/raw/boundaries/cma_ca_2021.geojson"
+    },
+    "cas": {
+      "expected": 111,
+      "basis": "StatCan 2021 SGC, CMATYPE D (102 tracted) + K (9 non-tracted)",
+      "verified": true,
+      "evidence": "data/raw/boundaries/cma_ca_2021.geojson"
+    },
+    "urban_regions_total": {
+      "expected": 152,
+      "basis": "41 CMAs + 111 CAs; the layer has 156 features because 4 CMA/CAs cross provincial borders",
+      "verified": true
+    }
   },
   "canary_cities": [
-    {"name": "Vancouver", "province": "BC", "pruid": "59", "lat": 49.2827, "lon": -123.1207, "expected_cma_ca": "Vancouver"},
-    {"name": "Victoria", "province": "BC", "pruid": "59", "lat": 48.4284, "lon": -123.3656, "expected_cma_ca": "Victoria"},
-    {"name": "Calgary", "province": "AB", "pruid": "48", "lat": 51.0447, "lon": -114.0719, "expected_cma_ca": "Calgary"},
-    {"name": "Edmonton", "province": "AB", "pruid": "48", "lat": 53.5461, "lon": -113.4938, "expected_cma_ca": "Edmonton"},
-    {"name": "Saskatoon", "province": "SK", "pruid": "47", "lat": 52.1332, "lon": -106.6700, "expected_cma_ca": "Saskatoon"},
-    {"name": "Winnipeg", "province": "MB", "pruid": "46", "lat": 49.8951, "lon": -97.1384, "expected_cma_ca": "Winnipeg"},
-    {"name": "Kitchener-Cambridge-Waterloo", "province": "ON", "pruid": "35", "lat": 43.4516, "lon": -80.4925, "expected_cma_ca": "Kitchener - Cambridge - Waterloo"},
-    {"name": "Toronto", "province": "ON", "pruid": "35", "lat": 43.6532, "lon": -79.3832, "expected_cma_ca": "Toronto"},
-    {"name": "Ottawa-Gatineau", "province": "ON/QC", "pruid": "35", "lat": 45.4215, "lon": -75.6972, "expected_cma_ca": "Ottawa - Gatineau"},
-    {"name": "Montréal", "province": "QC", "pruid": "24", "lat": 45.5019, "lon": -73.5674, "expected_cma_ca": "Montréal"},
-    {"name": "Québec", "province": "QC", "pruid": "24", "lat": 46.8139, "lon": -71.2080, "expected_cma_ca": "Québec"},
-    {"name": "Halifax", "province": "NS", "pruid": "12", "lat": 44.6488, "lon": -63.5752, "expected_cma_ca": "Halifax"},
-    {"name": "St. John's", "province": "NL", "pruid": "10", "lat": 47.5615, "lon": -52.7126, "expected_cma_ca": "St. John's"},
-    {"name": "Whitehorse", "province": "YT", "pruid": "60", "lat": 60.7212, "lon": -135.0568, "expected_cma_ca": "Whitehorse"},
-    {"name": "Yellowknife", "province": "NT", "pruid": "61", "lat": 62.4540, "lon": -114.3718, "expected_cma_ca": "Yellowknife"},
-    {"name": "Iqaluit", "province": "NU", "pruid": "62", "lat": 63.7467, "lon": -68.5170, "expected_cma_ca": null}
+    {
+      "name": "Vancouver",
+      "province": "BC",
+      "pruid": "59",
+      "lat": 49.2827,
+      "lon": -123.1207,
+      "expected_cma_ca": "Vancouver"
+    },
+    {
+      "name": "Victoria",
+      "province": "BC",
+      "pruid": "59",
+      "lat": 48.4284,
+      "lon": -123.3656,
+      "expected_cma_ca": "Victoria"
+    },
+    {
+      "name": "Calgary",
+      "province": "AB",
+      "pruid": "48",
+      "lat": 51.0447,
+      "lon": -114.0719,
+      "expected_cma_ca": "Calgary"
+    },
+    {
+      "name": "Edmonton",
+      "province": "AB",
+      "pruid": "48",
+      "lat": 53.5461,
+      "lon": -113.4938,
+      "expected_cma_ca": "Edmonton"
+    },
+    {
+      "name": "Saskatoon",
+      "province": "SK",
+      "pruid": "47",
+      "lat": 52.1332,
+      "lon": -106.67,
+      "expected_cma_ca": "Saskatoon"
+    },
+    {
+      "name": "Winnipeg",
+      "province": "MB",
+      "pruid": "46",
+      "lat": 49.8951,
+      "lon": -97.1384,
+      "expected_cma_ca": "Winnipeg"
+    },
+    {
+      "name": "Kitchener-Cambridge-Waterloo",
+      "province": "ON",
+      "pruid": "35",
+      "lat": 43.4516,
+      "lon": -80.4925,
+      "expected_cma_ca": "Kitchener - Cambridge - Waterloo"
+    },
+    {
+      "name": "Toronto",
+      "province": "ON",
+      "pruid": "35",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "expected_cma_ca": "Toronto"
+    },
+    {
+      "name": "Ottawa-Gatineau",
+      "province": "ON/QC",
+      "pruid": "35",
+      "lat": 45.4215,
+      "lon": -75.6972,
+      "expected_cma_ca": "Ottawa - Gatineau"
+    },
+    {
+      "name": "Montréal",
+      "province": "QC",
+      "pruid": "24",
+      "lat": 45.5019,
+      "lon": -73.5674,
+      "expected_cma_ca": "Montréal"
+    },
+    {
+      "name": "Québec",
+      "province": "QC",
+      "pruid": "24",
+      "lat": 46.8139,
+      "lon": -71.208,
+      "expected_cma_ca": "Québec"
+    },
+    {
+      "name": "Halifax",
+      "province": "NS",
+      "pruid": "12",
+      "lat": 44.6488,
+      "lon": -63.5752,
+      "expected_cma_ca": "Halifax"
+    },
+    {
+      "name": "St. John's",
+      "province": "NL",
+      "pruid": "10",
+      "lat": 47.5615,
+      "lon": -52.7126,
+      "expected_cma_ca": "St. John's"
+    },
+    {
+      "name": "Whitehorse",
+      "province": "YT",
+      "pruid": "60",
+      "lat": 60.7212,
+      "lon": -135.0568,
+      "expected_cma_ca": "Whitehorse"
+    },
+    {
+      "name": "Yellowknife",
+      "province": "NT",
+      "pruid": "61",
+      "lat": 62.454,
+      "lon": -114.3718,
+      "expected_cma_ca": "Yellowknife"
+    },
+    {
+      "name": "Iqaluit",
+      "province": "NU",
+      "pruid": "62",
+      "lat": 63.7467,
+      "lon": -68.517,
+      "expected_cma_ca": null
+    }
   ],
   "canary_cities_note": "Coordinates are approximate city-centre test fixtures, not displayed data. Iqaluit is not a CMA/CA in the 2021 SGC, so it is checked against the territory polygon only.",
   "canary_cities_verified": true,
@@ -34,10 +175,11 @@
     "gdp_reconciliation": {
       "table": "36-10-0468-01",
       "reference_year": 2022,
-      "cma_plus_noncma_vs_provincial_tolerance_pct": 2,
+      "cma_plus_noncma_vs_provincial_tolerance_pct": 0.01,
       "method": "Within 36-10-0468-01 (basic prices): sum of CMA rows + 'Non-census metropolitan areas, <province>' must match the provincial row. Provinces/territories without CMAs carry only a total.",
       "not_comparable": "36-10-0222-01 is expenditure-based GDP at market prices. It differs from basic-price GDP by taxes less subsidies on products, so the framework's cross-table +/-2% check does not hold and was replaced.",
-      "verified": true
+      "verified": true,
+      "tolerance_note": "Worst observed 2022 gap is 0.0025% (New Brunswick, rounding). 0.01% fails if any CMA is dropped (smallest effect seen: Belleville, 0.58% of Ontario). Was 2%, which passed on dropped CMAs (Phase 2 finding F8)."
     },
     "hex_grid": {
       "base_spacing_km": 20,
@@ -62,18 +204,85 @@
     "ontario_cad_millions": 2205.0,
     "top4_provinces_share_pct": 97.49,
     "verified": true,
-    "evidence": "data/raw/cvca/venture-capital-2026-q3.parsed.json (sum of 13 provincial rows)"
+    "evidence": "data/raw/cvca/venture-capital-2026-q3.parsed.json (sum of 13 provincial rows)",
+    "provinces": {
+      "Alberta": {
+        "deals": 52,
+        "total_cad_m": 489.8
+      },
+      "British Columbia": {
+        "deals": 57,
+        "total_cad_m": 635.7
+      },
+      "Manitoba": {
+        "deals": 2,
+        "total_cad_m": 19.4
+      },
+      "New Brunswick": {
+        "deals": 11,
+        "total_cad_m": 34.1
+      },
+      "Newfoundland and Labrador": {
+        "deals": 3,
+        "total_cad_m": 21.0
+      },
+      "Nova Scotia": {
+        "deals": 9,
+        "total_cad_m": 24.4
+      },
+      "Northwest Territories": {
+        "deals": 0,
+        "total_cad_m": 0.0
+      },
+      "Nunavut": {
+        "deals": 0,
+        "total_cad_m": 0.0
+      },
+      "Ontario": {
+        "deals": 166,
+        "total_cad_m": 2205.0
+      },
+      "Prince Edward Island": {
+        "deals": 0,
+        "total_cad_m": 0.0
+      },
+      "Quebec": {
+        "deals": 92,
+        "total_cad_m": 863.1
+      },
+      "Saskatchewan": {
+        "deals": 5,
+        "total_cad_m": 9.1
+      },
+      "Yukon": {
+        "deals": 0,
+        "total_cad_m": 0.0
+      }
+    },
+    "provinces_note": "All 13 rows transcribed from the CVCA YTD Q3 2026 heat map (saved HTML) and re-parsed independently in Phase 2; pinned so offsetting edits fail (finding F8)."
   },
   "global_innovation_clusters": {
     "count": 5,
-    "names": ["DIGITAL", "Protein Industries Canada", "NGen", "Scale AI", "Ocean Supercluster"],
-    "page_labels": ["Digital Technology", "Protein Industries", "Advanced Manufacturing", "Scale AI", "Ocean"],
+    "names": [
+      "DIGITAL",
+      "Protein Industries Canada",
+      "NGen",
+      "Scale AI",
+      "Ocean Supercluster"
+    ],
+    "page_labels": [
+      "Digital Technology",
+      "Protein Industries",
+      "Advanced Manufacturing",
+      "Scale AI",
+      "Ocean"
+    ],
     "min_announced_projects": 718,
     "project_partners": 3681,
     "as_of": "2026-09-30",
-    "as_of_verified": false,
+    "as_of_verified": true,
     "verified": true,
-    "evidence": "data/raw/ised/global-innovation-clusters.snippets.json ('Clusters by the numbers'); the page does not state the as-of date in the extracted text"
+    "evidence": "data/raw/ised/global-innovation-clusters.html ('Clusters by the numbers'; 'Last updated on September 30, 2026')"
   },
   "imputation_rules": {
     "ca_gdp_is_estimated": true,

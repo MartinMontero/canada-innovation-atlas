@@ -1,0 +1,27 @@
+PD tri-council rows 282,827; unique (org, ref_number) 210,977; amendment rows collapsed 71,850
+agreement_value: n=92,352 median=$40,000 max=$199,570,433 negative=0
+  cihr-irsc: latest-amendment total $5,776.1M; naive sum over all amendment rows $6,036.0M; no matching FSA $55.8M; FSA outside any CMA/CA $32.3M
+  nserc-crsng: latest-amendment total $5,544.4M; naive sum over all amendment rows $8,863.5M; no matching FSA $187.4M; FSA outside any CMA/CA $139.6M
+  sshrc-crsh: latest-amendment total $8,240.4M; naive sum over all amendment rows $8,723.6M; no matching FSA $61.6M; FSA outside any CMA/CA $77.5M
+
+File encodings: {'NSERC_FY2021_Expenditures.csv': 'utf-8', 'NSERC_FY2022_Expenditures.csv': 'utf-8', 'NSERC_FY2023_Expenditures.csv': 'cp1252', 'NSERC_FY2024_Expenditures.csv': 'utf-8', 'NSERC_FY2025_Expenditures.csv': 'utf-8', 'SSHRC_FY2021_Expenditures.csv.xls.csv': 'cp1252', 'SSHRC_FY2022_Expenditures.csv': 'utf-8', 'SSHRC_FY2023_Expenditures.csv': 'utf-8', 'SSHRC_FY2024_Expenditures.csv': 'utf-8'}
+Council-file payment totals ($M): {'NSERC': 6789.1, 'SSHRC': 4330.2, 'CIHR': 6296.5}  institution not matched to a PD postal code ($M): {'NSERC': 215.1, 'SSHRC': 124.3, 'CIHR': 1363.1}
+CIHR AmountPaidFY by fiscal year ($M): {'202122': 1318.7, '202223': 1248.4, '202324': 1213.0, '202425': 1281.7, '202526': 1234.7}
+CIHR sum of TotalAmountAwarded across FY files (wrong if used; multi-counts multi-year grants): $31,312.6M
+NSERC rows booked to NSERC itself (HQ, Ottawa): $9.6M
+
+region | A: PD agreement value NSERC/SSHRC/CIHR $M | A total $M | A $/cap | B: council payments NSERC/SSHRC/CIHR $M | B total $M | B $/cap
+Toronto | 649.8 / 1,636.6 / 1,099.6 | 3,385.9 | 476 | 812.6 / 759.4 / 1,520.6 | 3,092.6 | 435
+Montréal | 788.6 / 1,569.5 / 1,445.8 | 3,803.9 | 827 | 1,031.5 / 730.8 / 372.1 | 2,134.4 | 464
+Vancouver | 496.3 / 711.2 / 668.9 | 1,876.4 | 608 | 662.5 / 437.8 / 749.5 | 1,849.8 | 599
+Kitchener - Cambridge - Waterloo | 285.5 / 229.6 / 44.3 | 559.4 | 797 | 373.0 / 146.1 / 43.8 | 562.9 | 802
+Calgary | 188.5 / 375.2 / 322.3 | 886.0 | 483 | 265.0 / 150.4 / 330.5 | 745.9 | 406
+Ottawa - Gatineau | 256.3 / 519.9 / 331.9 | 1,108.2 | 652 | 241.8 / 264.8 / 310.6 | 817.1 | 481
+Halifax | 173.5 / 308.9 / 128.4 | 610.7 | 1,121 | 244.9 / 118.6 / 146.4 | 509.9 | 936
+Saskatoon | 108.1 / 88.7 / 88.3 | 285.1 | 753 | 166.8 / 78.1 / 87.1 | 332.0 | 877
+Greater Sudbury | 12.1 / 1.2 / 0.0 | 13.4 | 69 | 6.1 / 1.0 / 0.0 | 7.0 | 36
+Whitehorse | 0.0 / 2.7 / 2.3 | 5.0 | 126 | 2.9 / 1.9 / 6.2 | 11.0 | 277
+
+FSAs mapped to Ottawa-Gatineau: 60  K*: 46  J*: 14
+FSAs whose representative point is in no CMA/CA: 390 of 1643
+SSHRC FY2024 top programs ($M): [('Research Support Fund', 466.5), ('Insight Grants', 102.3), ('New Frontiers in Research Fund - Transformation', 71.4), ('Canada Biomedical Research Fund and Biosciences Research Infrastructure Fund', 70.0), ('Canada Research Chairs', 64.2), ('Canada First Research Excellence Fund', 59.8), ('SSHRC Doctoral Awards', 59.6), ('Canada Graduate Scholarships - Doctoral', 49.4)]

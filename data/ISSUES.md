@@ -16,6 +16,8 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 | Canada Research Chairs open dataset | **Open** | No open.canada.ca dataset found; source still to identify |
 | AI compute / talent sources (Atlas of AI) | **Open** | Business AI-use tables found (33-10-1167-01, 33-10-1207-01); compute and talent still to identify |
 | Transient WDS 502s | Retry | Re-run Worker B; downloads are idempotent |
+| ArcGIS emits some multi-shell areas as one Polygon (e.g. FSA B2G) | **Resolved by repair** | Raw geometry reads the extra shells as holes; `data/processed/boundaries/` rebuilds them. Never use raw boundaries for point-in-polygon. |
+| Phase 2 open MAJORs N1, N2, F10, F5 | **Open: Phase 3 entry conditions** | See docs/SPEC.md §5.8 and qa/VERIFICATION_REPORT.md §10 |
 
 ## Log
 

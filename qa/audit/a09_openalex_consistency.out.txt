@@ -1,0 +1,4 @@
+lineage-count / own counts_by_year(2021-25): min (0.08333333333333333, 'Alberta Society of Professional Biologists', 1, 12)  median (0.9495798319327731, 'Thales (Canada)', 113, 119)  max (701.7846153846153, 'Gouvernement du Québec', 45616, 65)
+institutions where lineage count < 0.9 x own count: 623 [('Alberta Society of Professional Biologists', 1, 12), ('Canada Council for the Arts', 3, 25), ('Department of National Defence', 1123, 6256), ('Mount Revelstoke National Park', 3, 16), ('Centre for Biodiversity Genomics', 291, 1522)]
+institutions where lineage count > 2 x own count: 42 [('Government of Canada', 21698, 944), ("CIUSSS du Centre-Ouest-de-l'Île-de-Montréal", 5068, 176), ('Ministry of Health', 3128, 99), ('Ministère de la Santé et des Services Sociaux (Québec)', 45254, 89), ('Gouvernement du Québec', 45616, 65)]
+zero top10 institutions: 177

@@ -98,6 +98,37 @@ Stages: Science → Patents & IP → Startups → Scaleups.
 - 111 CAs lack official CMA GDP. Apportion residual non-CMA provincial GDP by worker or population share.
 - Tag `is_estimated: true`. Render with ≈.
 
+### 5.7 Phase 2 method rulings (binding on Phase 3 builders)
+
+From the adversarial audit in `qa/VERIFICATION_REPORT.md`. Finding numbers refer to that report.
+
+| # | Ruling |
+|---|---|
+| F1, F2 | CMA science counts come **only** from `openalex/cma_distinct_works_2021_2025.json` (distinct works with a directly affiliated author in the CMA, umbrella records excluded). Never sum per-institution counts across institutions. Per-institution counts are for Wonders and inspector cards only. |
+| F3 | Federal-department and HQ geocoding bias stays visible: excluded umbrella records and their works are listed on "How to read". Ottawa–Gatineau's science score carries an "HQ attribution" caveat badge. |
+| F5 | Grants are attributed to CMAs through an **institution → CMA crosswalk** (council recipient institution → OpenAlex/ROR institution → CMA polygon), stored in `data/processed/` with every match method recorded and an audited match rate per council. Unmatched dollars are reported, not dropped silently. Proactive Disclosure postal codes are a secondary check, not the primary source. |
+| F6 | Grant dollars: use council **annual payment** files (NSERC/SSHRC "amount" per fiscal year; CIHR amount paid in that fiscal year), never multi-year commitment totals. Proactive Disclosure is deduplicated to the latest amendment per agreement before any use. Commitments and payments are never mixed. |
+| F7 | Tri-agency programs inside the SSHRC file (Research Support Fund, CFREF, Canada Research Chairs, NFRF, CBRF) are separated from SSHRC research grants. CRC records become the CUSTOM_SPEC C2 research-chairs layer. Fiscal-year coverage differs by council (SSHRC lacks 2025-26); per-capita grant metrics use the common window 2021-22 to 2024-25. Self-booked council admin rows are excluded. |
+| F9 | Point-in-polygon work uses the repaired layer in `data/processed/boundaries/`. |
+| F10 | FSA → CMA assignment uses area-weighted overlap of the FSA polygon with CMA/CA polygons, not a single representative point. FSAs outside every CMA/CA go to the provincial non-CMA residual. |
+| F11 | Business counts (33-10-1176-01) are **locations**, CMA level only; CAs show N/A. Joins use DGUID, never names. 33-10-0722-01 openings are used at provincial level only (91.5% suppressed below that). |
+| F12 | Every per-capita ratio uses population for the **same reference year** as its numerator (e.g., GDP 2022 ÷ population 2022). |
+| F4, F8 | Fixed in Phase 2: every manifest entry is hashed and the hash is verified by a test (so any post-fetch edit fails); tests parse raw HTML; all 13 CVCA provincial rows are pinned; every CMA/CA with institutions must have a distinct-works row; repaired boundaries are checked against raw (unchanged if valid, area within 1% and full-ring envelope within 0.01° if repaired); missing raw data fails from Phase 2; GDP tolerance 0.01%. Round-2 corruptions (Saguenay re-inflated, offsetting CVCA edit) now fail. |
+
+### 5.8 Phase 3 entry conditions (open MAJOR findings from the Phase 2 re-audit)
+
+The Phase 2 gate passed with 0 CRITICAL. These must be closed before the named layer is **displayed**; Phase 3 builders may start, but must render the layer as unavailable until its condition is met.
+
+| # | Blocks | Condition |
+|---|---|---|
+| N1 | CMA Science score | Federal and provincial government science bodies are treated **uniformly**. The children-based umbrella rule drops AAFC/NRC/ECCC/DFO (32,411 works) but keeps NRCan, DND, PHAC, StatCan and Health Canada in Ottawa, and drops the Canadian Space Agency whose HQ is in Longueuil. Required: one explicit list of government records with a stated attribution (lab location where OpenAlex has the lab as its own institution; otherwise a separate national "federal science" row), applied to every department, with a test. |
+| N2 | ER Science score | A distinct-works source for the 76 Economic Regions, built the same way as the CMA file (institutions → ER polygon → OR-query), since summing institutions is forbidden (F1/F2). |
+| F10 | Grant layer (FSA route) | FSA → CMA weighting by **population**, not area. Area weighting sends Yellowknife's X1A (273,151 km², 0.05% inside the CA) to the territory residual. Requires 2021 dissemination-area populations and boundaries as a new Phase 1 source. |
+| F5 | Grant layer | The institution → CMA crosswalk must reach ≥ 98% of dollars per council before display; unmatched dollars are reported. |
+| N3 | CMA/CA Science display | A CA with no geocoded OpenAlex institution shows "no research institutions located here", not 0 and not a percentile. |
+| N4 | Labels | Names come from the 17-10-0148-01 population table by DGUID, not from boundary-part names (CMAUID 505 is labelled with its Quebec part). |
+| N6 | Science per capita | 5-year flows (2021–2025) divide by the mean population of 2021–2025. The top-100 OR-query cap biases the 10 largest CMAs low by up to ~3%; disclose it on "How to read". |
+
 ## 6. Data sources
 
 Statistics Canada WDS REST: `https://www150.statcan.gc.ca/t1/wds/rest/getFullTableDownloadCSV/{PID}/en` → static ZIP CSV at `https://www150.statcan.gc.ca/n1/tbl/csv/{PID}-eng.zip`. Use an explicit custom User-Agent.
@@ -160,11 +191,11 @@ Phase 1 (2026-11-29). "Primary" means a test in `pipeline/verify/test_phase1_rec
 |---|---|
 | 13 PR/T, 76 ERs, 293 CDs, 41 CMAs, 111 CAs | **Confirmed, primary** (StatCan 2021 boundaries; the CMA/CA layer has 156 features because 4 cross provincial borders) |
 | 16 canary cities land in the right province and CMA/CA | **Confirmed, primary** (Iqaluit is not a CMA/CA in 2021) |
-| CMA + non-CMA GDP = provincial GDP | **Confirmed within 36-10-0468-01**; the framework's cross-table version is invalid (see §6.1) |
+| CMA + non-CMA GDP = provincial GDP | **Confirmed within 36-10-0468-01** to 0.0025% (rounding); test tolerance 0.01%. The framework's cross-table version is invalid (see §6.1) |
 | 27-10-0359-01 released 21 Oct 2026; 27-10-0273-01 27 Nov 2025; 36-10-0468-01 4 Dec 2025 | **Confirmed, primary** (WDS cube metadata) |
 | CVCA YTD Q3 2026: $4,301.6M, 397 deals, Ontario $2,205.0M, top four 97.49% | **Confirmed, primary** (CVCA public heat map; it is year-to-date, not Q3 alone) |
 | 5 Global Innovation Clusters; 718 projects; 3,681 partners; $3.68B+ co-invested; $1.37B program funds | **Confirmed, primary** (ISED page) |
-| GIC figures "as of 30 Sep 2026" | Not confirmed; the page text extracted does not state the date |
+| GIC figures "as of 30 Sep 2026" | **Confirmed, primary**: the ISED page says "Last updated on September 30, 2026" |
 | Bill C-15 royal assent 26 Mar 2026; SR&ED limit $3M → $6M; phase-out $15M–$75M | Confirmed by secondary sources (EY, BDO) and Parliament of Canada |
 | Bill C-15: LCGE $1.25M; Class 44/46/50 expensing | Not checked |
 | Karpathy usaciv build details; canadahex.ca bug list | Narrative only; not used as data |

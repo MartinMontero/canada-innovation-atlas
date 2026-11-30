@@ -1,0 +1,41 @@
+PR unique PRUID: 13
+ER unique ERUID: 76  ER PRUIDs: 13
+CD unique CDUID: 293
+CDUID prefix != PRUID: []
+CMA/CA unique UID by type: {'B': 41, 'D': 102, 'K': 9}  CMAs(B)= 41  CAs(D+K)= 111  features= 156
+17-10-0148-01 CMA/CA UIDs: 152  not in boundaries: set()  boundaries not in pop: set()
+33-10-1176-01 CMA UIDs: 41  == boundary CMAs: True
+36-10-0468-01 2022 CMA codes: 41  == boundary CMAs: True  diff: set()
+
+Canary cities (ER layer PRUID, FSA layer letter, FSA representative point -> CMA/CA):
+  Vancouver                      ER=Lower Mainland--Southwest / Lower Mainland--Sud-ouest ER.PRUID ok=True  FSA=V6B letter ok=True  FSA-rep-pt CMA=['Vancouver']
+  Victoria                       ER=Vancouver Island and Coast / Île de Vancouver et la côte ER.PRUID ok=True  FSA=V8W letter ok=True  FSA-rep-pt CMA=['Victoria']
+  Calgary                        ER=Calgary                             ER.PRUID ok=True  FSA=T2P letter ok=True  FSA-rep-pt CMA=['Calgary']
+  Edmonton                       ER=Edmonton                            ER.PRUID ok=True  FSA=T5J letter ok=True  FSA-rep-pt CMA=['Edmonton']
+  Saskatoon                      ER=Saskatoon--Biggar                   ER.PRUID ok=True  FSA=None letter ok=False  FSA-rep-pt CMA=None
+  Winnipeg                       ER=Winnipeg                            ER.PRUID ok=True  FSA=R3C letter ok=True  FSA-rep-pt CMA=['Winnipeg']
+  Kitchener-Cambridge-Waterloo   ER=Kitchener--Waterloo--Barrie         ER.PRUID ok=True  FSA=N2G letter ok=True  FSA-rep-pt CMA=['Kitchener - Cambridge - Waterloo']
+  Toronto                        ER=Toronto                             ER.PRUID ok=True  FSA=M5G letter ok=True  FSA-rep-pt CMA=['Toronto']
+  Ottawa-Gatineau                ER=Ottawa                              ER.PRUID ok=True  FSA=K1P letter ok=True  FSA-rep-pt CMA=["Ottawa - Gatineau (Ontario part / partie de l'Ontario)"]
+  Montréal                       ER=Montréal                            ER.PRUID ok=True  FSA=H3B letter ok=True  FSA-rep-pt CMA=['Montréal']
+  Québec                         ER=Capitale-Nationale                  ER.PRUID ok=True  FSA=G1R letter ok=True  FSA-rep-pt CMA=['Québec']
+  Halifax                        ER=Halifax                             ER.PRUID ok=True  FSA=B3K letter ok=True  FSA-rep-pt CMA=['Halifax']
+  St. John's                     ER=Avalon Peninsula                    ER.PRUID ok=True  FSA=A1C letter ok=True  FSA-rep-pt CMA=["St. John's"]
+  Whitehorse                     ER=Yukon                               ER.PRUID ok=True  FSA=Y1A letter ok=True  FSA-rep-pt CMA=['Whitehorse']
+  Yellowknife                    ER=Northwest Territories / Territoires du Nord-Ouest ER.PRUID ok=True  FSA=X1A letter ok=True  FSA-rep-pt CMA=[]
+  Iqaluit                        ER=Nunavut                             ER.PRUID ok=True  FSA=X0A letter ok=True  FSA-rep-pt CMA=[]
+invalid geometries in pr: 11 of 13 [('10', 'Self-intersection[-52.7419056280716 47.3229032356988]'), ('11', 'Self-intersection[-62.4221466940736 46.2724700216471]'), ('12', 'Self-intersection[-59.7164140746926 45.9979980552604]'), ('13', 'Self-intersection[-63.9887740572792 46.1753566348449]'), ('24', 'Self-intersection[-57.5821714953337 51.4713245077538]')]
+invalid geometries in er: 51 of 76 [('10', 'Self-intersection[-52.7419056280716 47.3229032356988]'), ('10', 'Self-intersection[-54.1187763225806 47.4713447096774]'), ('10', 'Self-intersection[-55.2919342368421 52.0112161578947]'), ('10', 'Self-intersection[-53.0328751724138 48.65465]'), ('11', 'Self-intersection[-62.4221466940736 46.2724700216471]')]
+invalid geometries in cd: 139 of 293 [('10', 'Self-intersection[-52.7419056280716 47.3229032356988]'), ('10', 'Self-intersection[-54.1187763225806 47.4713447096774]'), ('10', 'Self-intersection[-54.9354533544201 47.7891067196328]'), ('10', 'Self-intersection[-58.4594486022795 48.5171977024595]'), ('10', 'Self-intersection[-56.78996 49.8579476470588]')]
+invalid geometries in cma_ca: 46 of 156 [('10', 'Self-intersection[-52.9630941373316 47.5273370708388]'), ('11', 'Self-intersection[-63.0917785402013 46.2696787852136]'), ('11', 'Self-intersection[-63.8042547610372 46.4868201785389]'), ('12', 'Self-intersection[-62.1596109016525 44.9236038697257]'), ('12', 'Self-intersection[-62.4549420912753 45.6469054000753]')]
+invalid geometries in fsa: 300 of 1643 [('10', 'Self-intersection[-52.7419056280716 47.3229032356988]'), ('10', 'Self-intersection[-53.6121194486937 47.5380398713619]'), ('10', 'Self-intersection[-53.0328751724138 48.65465]'), ('10', 'Self-intersection[-53.6869461456483 47.9194014031972]'), ('10', 'Self-intersection[-53.5227791914431 49.2033239031907]')]
+
+Border tests (grid ~0.005 deg inside each cross-border CMA/CA union, plus 2 km buffer):
+  505 Ottawa - Gatineau (partie du Québe: CMA part-part overlap=3.45e-05 deg2; PR-PR overlap in bbox=0.00e+00 deg2; grid pts=39527; in no PR=0; in 2 PR=0; PR != part PRUID=2
+  840 Lloydminster (Saskatchewan part / : CMA part-part overlap=0.00e+00 deg2; PR-PR overlap in bbox=0.00e+00 deg2; grid pts=11202; in no PR=0; in 2 PR=0; PR != part PRUID=0
+  502 Hawkesbury (partie du Québec / Que: CMA part-part overlap=8.92e-06 deg2; PR-PR overlap in bbox=0.00e+00 deg2; grid pts=79; in no PR=0; in 2 PR=0; PR != part PRUID=0
+  330 Campbellton (New Brunswick part / : CMA part-part overlap=0.00e+00 deg2; PR-PR overlap in bbox=3.76e-06 deg2; grid pts=7346; in no PR=1; in 2 PR=0; PR != part PRUID=0
+Saskatoon: nearest FSA S7L at 0.00 km (deg*111); rep-point CMA ['Saskatoon']
+    S7L area share in Saskatoon: 100.0%
+Yellowknife: nearest FSA X1A at 0.00 km (deg*111); rep-point CMA []
+    X1A area share in Yellowknife: 0.0%

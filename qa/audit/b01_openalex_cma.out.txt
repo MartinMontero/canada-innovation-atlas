@@ -1,0 +1,74 @@
+rows=119 umbrellas=36 outside={'count': 252, 'own_works_2021_2025': 11843}
+queried ids not inside their CMA (processed layer): 0 []
+queried ids whose CMA differs raw vs processed layer: 0
+excluded umbrellas that were still queried: []
+rows violating max-own*0.8 <= distinct <= sum-own or top10 > works: [('Campbellton (New Brunswick part / partie du Nouveau-Brunswick)', 14, 5, 18, 21), ('Centre Wellington', 4, 2, 6, 6), ('Guelph', 17521, 3107, 22068, 27015), ('Winkler', 236, 31, 296, 302), ('Campbell River', 448, 106, 672, 706)]
+  Gouvernement du Québec: own 2021-25=65; excluded=yes; queried in=[]; geo=Saguenay
+  Ministère de la Santé et des Services Sociaux (Québec): own 2021-25=89; excluded=NO; queried in=['Québec']; geo=Québec
+  Université du Québec: own 2021-25=2,666; excluded=yes; queried in=[]; geo=Québec
+  Government of Canada: own 2021-25=944; excluded=NO; queried in=['Ottawa - Gatineau (partie du Québec / Quebec part)']; geo=Ottawa
+  Natural Resources Canada: own 2021-25=5,773; excluded=NO; queried in=['Ottawa - Gatineau (partie du Québec / Quebec part)']; geo=Ottawa
+  National Research Council Canada: own 2021-25=8,279; excluded=yes; queried in=[]; geo=Ottawa
+  Agriculture and Agri-Food Canada: own 2021-25=8,591; excluded=yes; queried in=[]; geo=Ottawa
+  Health Canada: own 2021-25=1,819; excluded=NO; queried in=['Ottawa - Gatineau (partie du Québec / Quebec part)']; geo=Ottawa
+  Public Health Agency of Canada: own 2021-25=3,023; excluded=NO; queried in=['Ottawa - Gatineau (partie du Québec / Quebec part)']; geo=Ottawa
+  Statistics Canada: own 2021-25=1,961; excluded=NO; queried in=['Ottawa - Gatineau (partie du Québec / Quebec part)']; geo=Ottawa
+  Canadian Space Agency: own 2021-25=149; excluded=yes; queried in=[]; geo=Longueuil
+  Ministry of Health: own 2021-25=99; excluded=yes; queried in=[]; geo=Victoria
+
+CMA/CAs with a row: 119 of 152; missing CMAs (type CMA): []
+missing CAs: 33; e.g. [('Bathurst (CA), New Brunswick', '328'), ('Brooks (CA), Alberta', '806'), ('Corner Brook (CA), Newfoundland and Labrador', '015'), ('Cowansville (CA), Quebec', '437'), ('Dolbeau-Mistassini (CA), Quebec', '411'), ('Edmundston (CA), New Brunswick', '335'), ('Elliot Lake (CA), Ontario', '582'), ('Estevan (CA), Saskatchewan', '750')]
+rows labelled with a provincial 'part' name: [('330', 'Campbellton (New Brunswick part / partie du Nouveau-Brunswick)'), ('505', 'Ottawa - Gatineau (partie du Québec / Quebec part)'), ('840', 'Lloydminster (Saskatchewan part / partie de la Saskatchewan)')]
+
+region | distinct works | top10 | top10 share | works/100k | top10/100k | coverage% | institutions (queried)
+Toronto | 196,875 | 34,186 | 17.4% | 2,769 | 481 | 96.67 | 815 (100)
+Montréal | 152,379 | 26,486 | 17.4% | 3,314 | 576 | 96.68 | 588 (100)
+Vancouver | 105,426 | 19,867 | 18.8% | 3,414 | 643 | 98.53 | 367 (100)
+Kitchener - Cambridge - Waterloo | 41,924 | 8,402 | 20.0% | 5,976 | 1,198 | 100.0 | 90 (90)
+Calgary | 50,935 | 9,044 | 17.8% | 2,774 | 493 | 99.8 | 177 (100)
+Ottawa - Gatineau | 79,083 | 13,166 | 16.6% | 4,652 | 774 | 98.05 | 423 (100)
+Halifax | 29,466 | 5,145 | 17.5% | 5,408 | 944 | 99.99 | 105 (100)
+Saskatoon | 20,758 | 3,470 | 16.7% | 5,485 | 917 | 100.0 | 58 (58)
+Greater Sudbury | 4,449 | 626 | 14.1% | 2,290 | 322 | 100.0 | 23 (23)
+Whitehorse | 391 | 76 | 19.4% | 988 | 192 | 100.0 | 14 (14)
+Saguenay | 3,608 | 542 | 15.0% | 2,120 | 318 | 100.0 | 17 (17)
+Québec | 39,519 | 6,046 | 15.3% | 4,373 | 669 | 99.54 | 186 (100)
+
+Top 10 by distinct works per 100k:
+  Kingston (CMA), Ontario: 14,439 (works 27,934)
+  Guelph (CMA), Ontario: 9,567 (works 17,521)
+  Sherbrooke (CMA), Quebec: 6,654 (works 16,230)
+  Fredericton (CMA), New Brunswick: 6,303 (works 7,898)
+  London (CMA), Ontario: 6,290 (works 39,817)
+  Kitchener - Cambridge - Waterloo (CMA), Ontario: 5,976 (works 41,924)
+  St. John's (CMA), Newfoundland and Labrador: 5,501 (works 13,393)
+  Saskatoon (CMA), Saskatchewan: 5,485 (works 20,758)
+  Halifax (CMA), Nova Scotia: 5,408 (works 29,466)
+  Hamilton (CMA), Ontario: 5,064 (works 44,113)
+
+CMAs where one non-education institution's own output > 50% of distinct works:
+  Kentville: Kentville Research and Development Centre (facility) own 114 vs distinct 102; geo city Kentville
+  Saint-Hyacinthe: Saint-Hyacinthe Research and Development Centre (facility) own 125 vs distinct 246; geo city Saint-Hyacinthe
+  Sorel-Tracy: Finkl Steel-Sorel (Canada) (company) own 31 vs distinct 59; geo city Saint-Joseph-de-Sorel
+  Joliette: Centre intégré de santé et de services sociaux de Lanaudière (healthcare) own 57 vs distinct 78; geo city Joliette
+  Norfolk: Birds Canada (nonprofit) own 127 vs distinct 105; geo city Port Rowan
+  Barrie: Royal Victoria Regional Health Centre (healthcare) own 159 vs distinct 227; geo city Barrie
+  Orillia: Soldiers' Memorial Hospital (healthcare) own 27 vs distinct 51; geo city Orillia
+  Orillia: Ontario Provincial Police (government) own 27 vs distinct 51; geo city Orillia
+  Midland: Waypoint Centre for Mental Health Care (healthcare) own 316 vs distinct 268; geo city Midland
+  Winkler: Morden Research and Development Centre (facility) own 296 vs distinct 236; geo city Morden
+  Swift Current: Swift Current Research and Development Centre (facility) own 272 vs distinct 234; geo city Swift Current
+  Medicine Hat: Defence Research and Development Canada Suffield Research Centre (government) own 80 vs distinct 129; geo city Medicine Hat
+  Canmore: Yellowstone to Yukon Conservation Initiative (nonprofit) own 30 vs distinct 53; geo city Canmore
+  Canmore: Curvenote Inc. (Canada) (company) own 27 vs distinct 53; geo city Canmore
+  Lacombe: Lacombe Research and Development Centre (facility) own 287 vs distinct 348; geo city Lacombe
+  Wood Buffalo: Syncrude (Canada) (company) own 46 vs distinct 76; geo city Fort McMurray
+  Vernon: Canadian Quantum Research Center (facility) own 291 vs distinct 328; geo city Vernon Lake
+  Chilliwack: Agassiz Research and Development Centre (facility) own 213 vs distinct 213; geo city Agassiz
+  Duncan: Ministry of Agriculture (government) own 117 vs distinct 97; geo city Duncan
+  Nanaimo: Pacific Biological Station (facility) own 547 vs distinct 1,080; geo city Nanaimo
+  Campbell River: Hakai Institute (nonprofit) own 672 vs distinct 448; geo city Campbell River
+  Yellowknife: Government of Northwest Territories (government) own 269 vs distinct 367; geo city Yellowknife
+
+Own works of umbrellas excluded from Ottawa-Gatineau: 32,411 (vs Ottawa-Gatineau distinct 79,083)
+Excluded own works by geocoded CMA: {'505': 32411, '421': 2797, '529': 713, '320': 435, '535': 410, '328': 198, '462': 151, None: 125}

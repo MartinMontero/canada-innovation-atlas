@@ -1,0 +1,5 @@
+Guelph distinct 17521 [('University of Guelph', 22068, 16815), ('Ontario Veterinary College', 1894, 1624), ('Centre for Biodiversity Genomics', 1522, 291)]
+Campbell River distinct 448 [('Hakai Institute', 672, 425), ('Cermaq (Canada)', 10, 3), ('Yellow Island Aquaculture (Canada)', 7, None)]
+Winkler distinct 236 [('Morden Research and Development Centre', 296, 230), ('Eden Mental Health Centre', 4, None), ('DL Seeds (Canada)', 2, None)]
+Toronto distinct 196875 [('University of Toronto', 148909, 136301), ('University Health Network', 25004, 30573), ('York University', 23535, 20428)]
+Kingston distinct 27934 [("Queen's University", 29761, 26153), ('Royal Military College of Canada', 1762, 1673), ('Kingston Health Sciences Centre', 1602, 1930)]

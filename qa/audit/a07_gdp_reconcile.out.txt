@@ -1,0 +1,32 @@
+
+2021:
+  Newfoundland and Labrador: CMA 13,744 + non-CMA 21,986 = 35,730 vs province 35,730  diff +0.0000%
+  Prince Edward Island: no CMA rows (total only) 7,761
+  Nova Scotia: CMA 26,967 + non-CMA 19,652 = 46,619 vs province 46,618  diff +0.0021%
+  New Brunswick: CMA 21,979 + non-CMA 15,311 = 37,290 vs province 37,290  diff +0.0000%
+  Quebec: CMA 356,212 + non-CMA 112,645 = 468,857 vs province 468,856  diff +0.0002%
+  Ontario: CMA 783,041 + non-CMA 120,162 = 903,203 vs province 903,203  diff +0.0000%
+  Manitoba: CMA 48,388 + non-CMA 25,072 = 73,460 vs province 73,459  diff +0.0014%
+  Saskatchewan: CMA 41,496 + non-CMA 41,186 = 82,682 vs province 82,682  diff +0.0000%
+  Alberta: CMA 221,259 + non-CMA 145,477 = 366,736 vs province 366,736  diff +0.0000%
+  British Columbia: CMA 246,528 + non-CMA 84,345 = 330,873 vs province 330,874  diff -0.0003%
+  Yukon: no CMA rows (total only) 3,496
+  Northwest Territories: no CMA rows (total only) 4,577
+  Nunavut: no CMA rows (total only) 4,323
+  sum of 13 PR/T + enclaves 2,366,370 vs Canada 2,366,372 diff -0.0001%
+
+2022:
+  Newfoundland and Labrador: CMA 14,573 + non-CMA 24,529 = 39,102 vs province 39,102  diff +0.0000%
+  Prince Edward Island: no CMA rows (total only) 8,602
+  Nova Scotia: CMA 30,305 + non-CMA 20,648 = 50,953 vs province 50,953  diff +0.0000%
+  New Brunswick: CMA 24,266 + non-CMA 16,150 = 40,416 vs province 40,417  diff -0.0025%
+  Quebec: CMA 393,044 + non-CMA 119,778 = 512,822 vs province 512,823  diff -0.0002%
+  Ontario: CMA 858,570 + non-CMA 129,221 = 987,791 vs province 987,791  diff +0.0000%
+  Manitoba: CMA 52,090 + non-CMA 29,803 = 81,893 vs province 81,892  diff +0.0012%
+  Saskatchewan: CMA 49,418 + non-CMA 61,371 = 110,789 vs province 110,790  diff -0.0009%
+  Alberta: CMA 247,261 + non-CMA 209,179 = 456,440 vs province 456,440  diff +0.0000%
+  British Columbia: CMA 272,676 + non-CMA 99,527 = 372,203 vs province 372,204  diff -0.0003%
+  Yukon: no CMA rows (total only) 3,739
+  Northwest Territories: no CMA rows (total only) 5,121
+  Nunavut: no CMA rows (total only) 4,310
+  sum of 13 PR/T + enclaves 2,674,955 vs Canada 2,674,953 diff +0.0001%

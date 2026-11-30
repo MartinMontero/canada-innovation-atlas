@@ -8,3 +8,6 @@ __pycache__/
 .pytest_cache/
 node_modules/
 web/dist/
+qa/audit/__pycache__/
+# 132 MB, derived from data/raw by pipeline.sources.normalize_boundaries
+data/processed/boundaries/

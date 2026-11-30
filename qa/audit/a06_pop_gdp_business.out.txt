@@ -1,0 +1,33 @@
+36-10-0468-01 UOM/scalar: {('Dollars', 'millions')}
+
+region | type | pop 2025 | pop 2022 | GDP 2022 $M | GDP/cap 2022 $ (GDP*1e6/pop2022) | [wrong: GDP/pop2025] | bus. w/ employees Jun-2026 | per 1,000 pop 2025
+Toronto | CMA | 7,108,874 | 6,591,642 | 522,379 | 79,249 | 73,483 | 262,535 | 36.9
+      GDP rows: [('Toronto, Ontario', '2011S0503535', '522379', '')]
+      BC row: 2021S0503535 [('Toronto', '262535', '', '')]
+Montréal | CMA | 4,597,837 | 4,372,296 | 279,501 | 63,925 | 60,790 | 139,898 | 30.4
+      GDP rows: [('Montréal, Quebec', '2011S0503462', '279501', '')]
+      BC row: 2021S0503462 [('Montréal', '139898', '', '')]
+Vancouver | CMA | 3,088,036 | 2,855,205 | 202,459 | 70,909 | 65,562 | 121,423 | 39.3
+      GDP rows: [('Vancouver, British Columbia', '2011S0503933', '202459', '')]
+      BC row: 2021S0503933 [('Vancouver', '121423', '', '')]
+Kitchener - Cambridge - Waterloo | CMA | 701,568 | 627,929 | 40,274 | 64,138 | 57,406 | 18,531 | 26.4
+      GDP rows: [('Kitchener – Cambridge – Waterloo, Ontario', '2011S0503541', '40274', '')]
+      BC row: 2021S0503541 [('Kitchener - Cambridge - Waterloo', '18531', '', '')]
+Calgary | CMA | 1,836,012 | 1,587,723 | 129,957 | 81,851 | 70,782 | 65,650 | 35.8
+      GDP rows: [('Calgary, Alberta', '2011S0503825', '129957', '')]
+      BC row: 2021S0503825 [('Calgary', '65650', '', '')]
+Ottawa - Gatineau | CMA | 1,700,014 | 1,568,982 | 105,824 | 67,448 | 62,249 | 42,163 | 24.8
+      GDP rows: [('Ottawa – Gatineau, Quebec part, Ontario/Quebec', '2011S050524505', '17810', ''), ('Ottawa – Gatineau, Ontario part, Ontario/Quebec', '2011S050535505', '88014', '')]
+      BC row: 2021S0503505 [('Ottawa - Gatineau', '42163', '', '')]
+Halifax | CMA | 544,834 | 498,222 | 30,305 | 60,826 | 55,622 | 15,804 | 29.0
+      GDP rows: [('Halifax, Nova Scotia', '2011S0503205', '30305', '')]
+      BC row: 2021S0503205 [('Halifax', '15804', '', '')]
+Saskatoon | CMA | 378,475 | 336,168 | 26,516 | 78,877 | 70,060 | 11,602 | 30.7
+      GDP rows: [('Saskatoon, Saskatchewan', '2011S0503725', '26516', '')]
+      BC row: 2021S0503725 [('Saskatoon', '11602', '', '')]
+Greater Sudbury | CMA | 194,278 | 180,295 | 12,176 | 67,534 | 62,673 | 4,693 | 24.2
+      GDP rows: [('Greater Sudbury, Ontario', '2011S0503580', '12176', '')]
+      BC row: 2021S0503580 [('Greater Sudbury', '4693', '', '')]
+Whitehorse | CA | 39,584 | 35,213 | N/A (CA) | N/A | - | N/A (CAs not in table) | N/A
+Whitehorse CSD row (NOT the CA): 2021A00056001009 [('Whitehorse', '1594', '', '')]  CSD-only per 1,000 CA pop: 40.3
+Employment size labels: ['1 to 4 employees', '10 to 19 employees', '100 to 199 employees', '20 to 49 employees', '200 to 499 employees', '5 to 9 employees', '50 to 99 employees', '500 plus employees', 'Total, with employees']

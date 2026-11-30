@@ -1,0 +1,20 @@
+ok   GDP: drop Belleville 2022: fails | 1 failed, 2 passed, 44 deselected in 0.20s
+ok   GDP: drop Drummondville 2022: fails | 1 failed, 2 passed, 44 deselected in 0.16s
+ok   GDP: drop Ottawa-Gatineau QC part 2022: fails | 1 failed, 2 passed, 44 deselected in 0.17s
+ok   GDP: Toronto x1.0005 (+$261M): fails | 1 failed, 2 passed, 44 deselected in 0.18s
+ok   GDP: Toronto x1000 (unit error): fails | 1 failed, 2 passed, 44 deselected in 0.17s
+GAP  CVCA: Alberta +$10M / BC -$10M in raw HTML: passes | 1 passed, 46 deselected in 0.70s
+GAP  OpenAlex: Saguenay distinct works back to inflated 49,596: passes | 1 passed, 46 deselected in 0.08s
+GAP  OpenAlex: Gouvernement du Québec re-included in Saguenay: passes | 1 passed, 46 deselected in 0.08s
+GAP  OpenAlex: Toronto +100,000 works: passes | 1 passed, 46 deselected in 0.08s
+GAP  OpenAlex: Vancouver row deleted: passes | 1 passed, 46 deselected in 0.08s
+ok   Manifest: every sha256 set to null: fails | 1 failed, 46 deselected in 0.16s
+GAP  Processed CMA layer: Saskatoon polygon shifted 0.5 deg east: passes | 23 passed, 24 deselected in 39.26s
+
+Notes (adjudicator):
+- "Manifest: every sha256 set to null" failed in the temp copy only because the copy omits large manifest files (grants.csv etc.).
+  In the real repo the manifest test PASSES while data/raw/openalex/cma_distinct_works_2021_2025.json has sha256=null:
+  test_manifest_entries_have_provenance_and_exist does not assert sha256. => GAP.
+- Saskatoon shift 0.5 deg passed (canary point still inside the shifted polygon); a 2.0 deg shift is caught by
+  test_canary_city_point_in_polygon[Saskatoon]. test_processed_boundaries_are_valid_and_complete never compares geometry
+  or area against raw, so any processed-geometry drift away from the 16 canary points goes undetected. => GAP (minor).
