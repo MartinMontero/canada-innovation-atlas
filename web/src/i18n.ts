@@ -12,6 +12,11 @@ export const UI: Dict = {
   howToRead: { en: "How to read", fr: "Mode d'emploi" },
   language: { en: "Français", fr: "English" },
   languageLabel: { en: "Switch to French", fr: "Passer à l'anglais" },
+  view4x: { en: "4X view", fr: "Vue 4X" },
+  view4xLabel: {
+    en: "Open the 4X hex view (Godot; same data, same rules)",
+    fr: "Ouvrir la vue hexagonale 4X (Godot; mêmes données, mêmes règles)",
+  },
   findings: { en: "Key findings", fr: "Constats clés" },
   rankings: { en: "Rankings", fr: "Classements" },
   explorer: { en: "Region Explorer", fr: "Explorateur de régions" },

@@ -1,0 +1,235 @@
+class_name AtlasInspector
+extends RefCounted
+## Builds the inspector panel for a selection, mirroring web/src/components/Inspector.tsx:
+## same sections, same gating (science hidden while layers.science.display is false),
+## same N/A / Not available / ≈ rules. Adds the city's 4X yields at the top.
+
+const GOLD := Color("#e9c46a")
+const MUTED := Color("#9fb0bf")
+const INK := Color("#f6efd9")
+
+
+static func _label(text: String, size: int = 14, col: Color = INK, wrap: bool = true) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", col)
+	if wrap:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return l
+
+
+static func _section(box: VBoxContainer, title: String) -> void:
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 6)
+	box.add_child(gap)
+	box.add_child(_label(title.to_upper(), 12, GOLD))
+	var sep := HSeparator.new()
+	box.add_child(sep)
+
+
+static func _metric_row(box: VBoxContainer, k: String, m: Variant, lang: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	var name := _label(I18n.pick(I18n.METRIC_LABELS, k, lang), 13, MUTED)
+	name.custom_minimum_size = Vector2(150, 0)
+	row.add_child(name)
+	var status: String = str(m.get("status", "na")) if typeof(m) == TYPE_DICTIONARY else "na"
+	var val := _label(I18n.format_metric(k, m, lang), 14, INK if status in ["ok", "estimated"] else MUTED, false)
+	val.size_flags_horizontal = Control.SIZE_SHRINK_END
+	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(val)
+	box.add_child(row)
+	if typeof(m) == TYPE_DICTIONARY:
+		var badges := []
+		if m.get("year") != null and status != "blocked":
+			badges.append(I18n.period(m.get("year"), lang))
+		if status == "estimated":
+			badges.append(I18n.t("estimated", lang))
+		if badges.size() > 0:
+			var b := _label(" · ".join(badges), 11, MUTED)
+			b.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			box.add_child(b)
+		if m.get("source") != null:
+			row.tooltip_text = I18n.t("source", lang) + I18n.colon(lang) + " " + str(m["source"])
+			row.mouse_filter = Control.MOUSE_FILTER_PASS
+		if status in ["blocked", "na"] and m.get("note") != null:
+			box.add_child(_label(str(m["note"]), 11, MUTED))
+
+
+static func _pending(box: VBoxContainer, layer: String, layers: Dictionary, lang: String) -> void:
+	var l := _label(I18n.t("pending", lang) + ". " + I18n.layer_reason(layers, layer, lang), 12, Color("#f4d58d"))
+	box.add_child(l)
+
+
+static func _yields(box: VBoxContainer, city: Dictionary, layers: Dictionary, lang: String) -> void:
+	_section(box, I18n.t("yields", lang))
+	for kind in I18n.YIELD_ORDER:
+		var y: Variant = city["yields"].get(kind)
+		var yv := I18n.yield_view(kind, y, layers, lang)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		var icon := YieldIcon.new()
+		icon.kind = kind
+		icon.dim = yv["state"] in ["na", "blocked", "pending"]
+		row.add_child(icon)
+		var metric: String = str(y.get("metric", "")) if typeof(y) == TYPE_DICTIONARY else ""
+		var nm: String = I18n.YIELDS[kind][lang]
+		if metric != "":
+			nm += " · " + I18n.pick(I18n.METRIC_LABELS, metric, lang)
+		var name := _label(nm, 13, MUTED)
+		row.add_child(name)
+		var val := _label(yv["long"] if yv["state"] != "pending" else I18n.t("pending", lang), 13, INK if not icon.dim else MUTED)
+		val.size_flags_horizontal = Control.SIZE_SHRINK_END
+		val.custom_minimum_size = Vector2(110, 0)
+		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		row.add_child(val)
+		box.add_child(row)
+		if yv["state"] == "pending":
+			box.add_child(_label(yv["long"], 11, Color("#f4d58d")))
+
+
+static func _chain(box: VBoxContainer, s: Variant, layers: Dictionary, lang: String) -> void:
+	if typeof(s) != TYPE_DICTIONARY:
+		return
+	_section(box, I18n.t("chain", lang))
+	box.add_child(_label(I18n.t("stageScores", lang), 11, MUTED))
+	var science_shown: bool = bool(layers.get("science", {}).get("display", false))
+	for st in ["science", "patents", "startups", "scaleup"]:
+		var sc: Variant = s["stages"][st].get("score")
+		var hidden: bool = st == "science" and not science_shown
+		var row := HBoxContainer.new()
+		var nm := _label(I18n.pick(I18n.STAGES, st, lang), 12, MUTED, false)
+		nm.custom_minimum_size = Vector2(120, 0)
+		nm.size_flags_horizontal = Control.SIZE_FILL
+		row.add_child(nm)
+		var bar := ProgressBar.new()
+		bar.show_percentage = false
+		bar.min_value = 0
+		bar.max_value = 100
+		bar.custom_minimum_size = Vector2(90, 10)
+		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var shown_val: bool = not hidden and I18n.is_number(sc)
+		bar.value = float(sc) if shown_val else 0.0
+		var fill := StyleBoxFlat.new()
+		fill.bg_color = Color("#4aa3df") if not (shown_val and float(sc) > 60.0) else Color("#e9c46a")
+		fill.set_corner_radius_all(3)
+		bar.add_theme_stylebox_override("fill", fill)
+		row.add_child(bar)
+		var txt: String
+		if hidden:
+			txt = I18n.t("pending", lang)
+		elif not I18n.is_number(sc):
+			txt = I18n.t("notAvailable", lang)
+		else:
+			txt = I18n.num(float(sc), lang)
+		var v := _label(txt, 12, INK if shown_val else MUTED, false)
+		v.size_flags_horizontal = Control.SIZE_SHRINK_END
+		v.custom_minimum_size = Vector2(70, 0)
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		row.add_child(v)
+		box.add_child(row)
+	var outcome: Dictionary = s["track1"]["outcome"]
+	var txt2: String
+	if outcome.get("label") == "not computable":
+		var miss := []
+		for m in outcome.get("missing_stages", []):
+			miss.append(I18n.pick(I18n.STAGES, m, lang))
+		txt2 = I18n.t("notComputable", lang) + " " + ", ".join(miss)
+	else:
+		txt2 = I18n.pick(I18n.OUTCOMES, str(outcome.get("label")), lang)
+	box.add_child(_label(I18n.t("outcome", lang) + I18n.colon(lang) + " " + txt2, 13, INK))
+
+
+static func build(box: VBoxContainer, main: Node, sel: Dictionary) -> void:
+	for ch in box.get_children():
+		ch.queue_free()
+	var lang: String = main.lang
+	var bundle: Dictionary = main.bundle
+	var layers: Dictionary = bundle["layers"]
+	var science_shown: bool = bool(layers.get("science", {}).get("display", false))
+	var level: String = sel.get("level", "")
+	var id: String = sel.get("id", "")
+	if level == "cma":
+		var c: Variant = main.cma_by_id.get(id)
+		if c == null:
+			return
+		var m: Dictionary = c["metrics"]
+		var provs := []
+		for p in c.get("pruids", []):
+			provs.append(I18n.province_name(main.pr_by_id.get(p), lang))
+		box.add_child(_label(str(c["name"]), 22, GOLD))
+		box.add_child(_label(I18n.t("cma" if c.get("cmatype") == "B" else "ca", lang) + " · " + " / ".join(provs), 12, MUTED))
+		var city: Variant = main.city_by_id.get(id)
+		if city != null:
+			_yields(box, city, layers, lang)
+		_section(box, I18n.t("economy", lang))
+		for k in ["population", "gdp_musd", "gdp_per_capita"]:
+			_metric_row(box, k, m.get(k), lang)
+		if m.get("gdp_boundary_flag", {}).get("value") == true:
+			box.add_child(_label(I18n.t("boundaryFlag", lang), 11, Color("#f4d58d")))
+		_section(box, I18n.t("business", lang))
+		for k in ["business_locations_per_1k", "ki_business_locations_per_1k"]:
+			_metric_row(box, k, m.get(k), lang)
+		_section(box, I18n.t("science", lang))
+		if science_shown:
+			for k in ["science_works_per_100k", "science_top10_share_pct"]:
+				_metric_row(box, k, m.get(k), lang)
+		else:
+			_pending(box, "science", layers, lang)
+		for w in main.wonders_by_cma.get(id, []):
+			var row := HBoxContainer.new()
+			var ic := WonderIcon.new()
+			row.add_child(ic)
+			row.add_child(_label("%s #%d: %s — %s %s" % [I18n.t("wonderRank", lang), int(w["rank"]), w["name"],
+				I18n.num(float(w["citations_received_2021_2025"]), lang), I18n.t("citations", lang)], 12, INK))
+			box.add_child(row)
+		if c.get("cmatype") == "B":
+			_chain(box, main.score_cma.get(id), layers, lang)
+		_section(box, I18n.t("unavailableData", lang))
+		for k in ["patents_per_100k", "ip_retention_pct", "vc_per_capita", "federal_reach"]:
+			_metric_row(box, k, m.get(k), lang)
+	elif level == "er":
+		var e: Variant = main.er_by_id.get(id)
+		if e == null:
+			return
+		box.add_child(_label(I18n.region_name(str(e["name"]), lang), 22, GOLD))
+		var pr0: String = e.get("pruids", [""])[0]
+		box.add_child(_label(I18n.t("er", lang) + " · " + I18n.province_name(main.pr_by_id.get(pr0), lang), 12, MUTED))
+		_section(box, I18n.t("economy", lang))
+		_metric_row(box, "population", e["metrics"].get("population"), lang)
+		_section(box, I18n.t("science", lang))
+		if science_shown:
+			for k in ["science_works_per_100k", "science_top10_share_pct"]:
+				_metric_row(box, k, e["metrics"].get(k), lang)
+		else:
+			_pending(box, "science", layers, lang)
+		_chain(box, main.score_er.get(id), layers, lang)
+
+
+class YieldIcon extends Control:
+	var kind := "gold"
+	var dim := false
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(16, 16)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		AtlasOverlay.draw_yield_icon(self, kind, size * 0.5, 6.5, dim)
+
+
+class WonderIcon extends Control:
+	func _init() -> void:
+		custom_minimum_size = Vector2(16, 16)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var c := size * 0.5
+		var r := 6.0
+		var pts := PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)])
+		draw_colored_polygon(pts, Lens.WONDER)
+		pts.append(pts[0])
+		draw_polyline(pts, Color("#e9c46a"), 1.2, true)

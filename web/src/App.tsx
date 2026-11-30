@@ -158,6 +158,8 @@ export function App() {
             </select>
           </label>
           <button type="button" onClick={() => setHowto(true)}>{t("howToRead", lang)}</button>
+          <a className="button-link" href={`godot/index.html?lang=${lang}&lens=${lens}`}
+             title={t("view4xLabel", lang)}>{t("view4x", lang)}</a>
           <button type="button" lang={lang === "en" ? "fr" : "en"} aria-label={t("languageLabel", lang)}
                   onClick={() => setLang(lang === "en" ? "fr" : "en")}>{t("language", lang)}</button>
         </div>
