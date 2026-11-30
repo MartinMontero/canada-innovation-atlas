@@ -4,8 +4,26 @@
     {
       "name": "atlas-preview",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "web", "run", "preview"],
+      "runtimeArgs": [
+        "--prefix",
+        "web",
+        "run",
+        "preview"
+      ],
       "port": 4173
+    },
+    {
+      "name": "godot-4x-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "../canada-innovation-atlas-godot/web/node_modules/vite/bin/vite.js",
+        "preview",
+        "../canada-innovation-atlas-godot/web",
+        "--port",
+        "4180",
+        "--strictPort"
+      ],
+      "port": 4180
     }
   ]
 }

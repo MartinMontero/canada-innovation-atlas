@@ -57,6 +57,13 @@ LAYERS = {
                         "caveats": ["head-office location from each cluster's own website; cluster members and "
                                     "projects are spread across Canada"]},
     "terrain": {"display": True, "conditions": []},
+    "ai_compute": {"display": True, "conditions": [], "scope": "British Columbia only",
+                   "caveats": ["AI compute and infrastructure organizations in British Columbia only, from the "
+                               "BC AI Ecosystem Compass (bc-aicompass.ca, CC BY 4.0); other provinces have no "
+                               "comparable verified list, so absence elsewhere means 'not covered', not 'none'"]},
+    "ai_talent": {"display": False, "conditions": ["CIFAR-pages"],
+                  "reason": "cifar.ca refuses automated clients; the Canada CIFAR AI Chairs roster pages must be "
+                            "saved from a browser into data/raw/cifar/ before this layer can be built"},
 }
 
 
@@ -167,6 +174,28 @@ def beacons(national):
             "method": "postal code -> FSA representative point -> nearest land hex", "items": items}
 
 
+def ai_compute(national):
+    """BC AI compute & infrastructure organizations (BC AI Ecosystem Compass, CC BY 4.0)."""
+    d = load(os.path.join(RAW, "bcaicompass", "ecosystem.json"))
+    t = Transformer.from_crs("EPSG:4326", "ESRI:102001", always_xy=True)
+    xs = np.array([h["x"] for h in national["hexes"]])
+    ys = np.array([h["y"] for h in national["hexes"]])
+    items = []
+    for o in d["organizations"]:
+        if o.get("category") != "Compute & Infrastructure" or o.get("lat") is None:
+            continue
+        x, y = t.transform(o["lng"], o["lat"])
+        k = int(np.argmin((xs - x) ** 2 + (ys - y) ** 2))
+        hx = national["hexes"][k]
+        items.append({"id": o["id"], "name": o["name"], "location": o.get("location"), "org_type": o.get("orgType"),
+                      "geo_precision": o.get("geoPrecision"), "source_url": o.get("sourceUrl"),
+                      "source_date": o.get("sourceDate"), "q": hx["q"], "r": hx["r"], "cma": hx["cma"], "er": hx["er"],
+                      "pr": hx["pr"]})
+    return {"status": "ok", "scope": "British Columbia only", "source": d.get("url") or "https://bc-aicompass.ca/",
+            "license": d.get("license"), "generated": d.get("generated"),
+            "credit": "BC AI Ecosystem Compass (bc-aicompass.ca), CC BY 4.0", "items": items}
+
+
 def science_context():
     """Disclosures the science layer depends on (re-audit M1, m2): what was excluded and why."""
     d = load(os.path.join(RAW, "openalex", "cma_distinct_works_2021_2025.json"))
@@ -243,6 +272,7 @@ RAW_INPUTS = [
     "data/raw/boundaries/cd_2021.geojson", "data/raw/boundaries/cma_ca_2021.geojson",
     "data/raw/nrcan/landcover-2020-overview.tif", "data/raw/nrcan/ClassIndex_v2.pdf",
     "data/raw/clusters/hubs.extract.json", "data/raw/boundaries/fsa_2021.geojson",
+    "data/raw/bcaicompass/ecosystem.json",
 ]
 
 
@@ -273,7 +303,8 @@ def main() -> int:
         if ch:
             cities.append({"id": c["id"], "name": c["name"], "cmatype": c["cmatype"], "q": ch["q"], "r": ch["r"],
                            "yields": yields(c["metrics"])})
-    dump("map_features.json", {"cities": cities, "wonders": wonders(national), "beacons": beacons(national)})
+    dump("map_features.json", {"cities": cities, "wonders": wonders(national), "beacons": beacons(national),
+                               "ai_compute": ai_compute(national)})
     dump("science_context.json", science_context())
     dump("layers.json", LAYERS)
 

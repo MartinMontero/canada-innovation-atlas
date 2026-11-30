@@ -17,6 +17,7 @@ export const NO_DATA = "#9aa0a6";
 export const NO_DEALS = "#e8e2d6";
 export const WONDER = "#7b3fa0";
 export const BEACON = "#1f78b4";
+export const COMPUTE = "#e66101";
 
 // Blend a hex colour toward a background colour (for muted context hexes).
 export function mute(hex: string, toward: string, amount: number): string {

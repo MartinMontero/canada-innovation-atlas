@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BEACON, WONDER } from "../colors";
+import { BEACON, COMPUTE, WONDER } from "../colors";
 import { NEIGHBOURS, center, edgeOffsets, key, pointToHex, vertices } from "../hex";
 import { formatMetric, regionName, t } from "../i18n";
 import type { LensStyle } from "../lens";
@@ -285,6 +285,24 @@ export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitReq
         ctx.strokeStyle = "#fff";
         ctx.lineWidth = 1.5;
         ctx.stroke();
+      }
+    }
+    // AI compute & infrastructure (BC only): orange squares, upper-left of the hex; several on one hex fan out.
+    if (bundle.layers.ai_compute?.display) {
+      const perHex = new Map<string, number>();
+      for (const s of bundle.features.ai_compute.items) {
+        const k = `${s.q},${s.r}`;
+        const n = perHex.get(k) ?? 0;
+        perHex.set(k, n + 1);
+        const [sx, sy] = toScreen(...center(s.q, s.r, d));
+        const off = Math.max(6, hexPx * 0.28);
+        const cx = sx - off + (n % 3) * 7;
+        const cy = sy - off + Math.floor(n / 3) * 7;
+        ctx.fillStyle = COMPUTE;
+        ctx.fillRect(cx - 4, cy - 4, 8, 8);
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(cx - 4, cy - 4, 8, 8);
       }
     }
     ctx.font = "600 12px system-ui, -apple-system, 'Segoe UI', sans-serif";

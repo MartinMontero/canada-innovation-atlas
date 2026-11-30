@@ -15,9 +15,11 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 | OECD REGPAT on request only | **Open: needs owner** (optional) | Submit OECD access request |
 | Patents & IP retention (B1–B3) via CIPO | **Unblocked, not built** | CIPO open data (open.canada.ca `fe1dfbb9…`, snapshot 2024-10-11) has `PT_Interested_Party` with party type (inventor/owner), city, province, **postal code** and **country**, so Canadian-inventor patents by CMA and the domestic-retention share can be computed. Covers patents filed in Canada only. |
 | CIPO host TLS chain | **Resolved** | `opic-cipo.ca` omits an intermediate certificate; `fetch.py` now verifies against the OS trust store via `truststore` (verification stays on). |
-| City-level venture capital (B4) | **Open: needs owner** | No open source. CVCA publishes provinces plus a municipal top-10. CMA-level needs licensed deal data (CVCA Intelligence member access, PitchBook, Crunchbase or Dealroom). |
+| City-level venture capital (B4) | **Deferred by owner** (2026-11-30) | VC stays at province level (CVCA). No open CMA-level source exists; the owner is contacting VCs directly. |
 | Canada Research Chairs open dataset | **Open** | No open.canada.ca dataset found; source still to identify |
-| AI compute / talent sources (Atlas of AI) | **Open: needs a decision** | Business AI-use tables found (33-10-1167-01, 33-10-1207-01). No open list of AI compute sites exists; federal Sovereign AI Compute awards are only in news releases. Talent could come from CIFAR AI Chairs (cifar.ca roster, web page, not open data) or StatCan occupation tables. |
+| AI compute (Atlas of AI) | **Resolved, BC only** (2026-11-30) | 13 "Compute & Infrastructure" records from the BC AI Ecosystem Compass open dataset (bc-aicompass.ca/ecosystem.json, CC BY 4.0, credited on the map), each with source URL and check date. Shown as BC site markers, never as a national metric. |
+| AI talent: Canada CIFAR AI Chairs | **Open: needs owner** | cifar.ca refuses automated clients (HTTP 403). Not worked around. Save the roster from a browser as `data/raw/cifar/chairs_p1.html` (https://cifar.ca/ai/canada-cifar-ai-chairs/) and `chairs_p2.html` (same URL with `?fwp_paged=2`), then run `pipeline.sources.atlas_of_ai`. 148 chairs expected. |
+| AI compute / talent sources (Atlas of AI), earlier note | superseded | Business AI-use tables found (33-10-1167-01, 33-10-1207-01). No open list of AI compute sites exists; federal Sovereign AI Compute awards are only in news releases. Talent could come from CIFAR AI Chairs (cifar.ca roster, web page, not open data) or StatCan occupation tables. |
 | Transient WDS 502s | Retry | Re-run Worker B; downloads are idempotent |
 | ArcGIS emits some multi-shell areas as one Polygon (e.g. FSA B2G) | **Resolved by repair** | Raw geometry reads the extra shells as holes; `data/processed/boundaries/` rebuilds them. Never use raw boundaries for point-in-polygon. |
 | Phase 2 open MAJORs N1, N2, F10, F5 | **N1, N2 closed; science layer displays** (2026-11-30). F10, F5 open | Independent re-audit, qa/VERIFICATION_REPORT.md §13–§15: "VERDICT: science layer may display". Fixes that got there: province-centroid institutions excluded (M3, Amii), top-10% share needs ≥ 500 works (M2, m5), government totals, HQ and coverage disclosures for CMAs and ERs (M1, m2, m6, m7). Remaining MINOR: m1, m3, m4 |
@@ -71,3 +73,9 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-11-30T09:38:03+00:00 · D · CIPO patent data (open.canada.ca fe1dfbb9)**: download failed after retries (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>)  
   URL: `https://opic-cipo.ca/cipo/client_downloads/IP_Horizon_Resources/PT_Data_Dictionary.zip`
+
+- **2026-11-30T16:26:31+00:00 · E · CIFAR AI Chairs**: curl failed: exit 22   
+  URL: `https://cifar.ca/ai/canada-cifar-ai-chairs/`
+
+- **2026-11-30T16:26:31+00:00 · E · CIFAR AI Chairs**: curl failed: exit 22   
+  URL: `https://cifar.ca/ai/canada-cifar-ai-chairs/?fwp_paged=2`
