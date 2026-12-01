@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 
 type IconName = "lab" | "shield" | "rocket" | "growth" | "lens" | "pin" | "compare" | "gold" | "science" | "industry" | "alarm"
-  | "menu" | "spark" | "hex" | "wonder" | "beacon" | "compass" | "chart" | "info" | "terrain" | "chain" | "globe";
+  | "menu" | "spark" | "hex" | "wonder" | "beacon" | "compass" | "chart" | "info" | "terrain" | "chain" | "globe"
+  | "people" | "chip";
 
 export function Icon({ name, size = 22 }: { name: IconName | string; size?: number }) {
   const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -74,6 +75,12 @@ export function Icon({ name, size = 22 }: { name: IconName | string; size?: numb
       break;
     case "chain":
       body = <><path {...p} d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path {...p} d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></>;
+      break;
+    case "people":
+      body = <><circle {...p} cx="9" cy="8" r="3" /><path {...p} d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6" /><circle {...p} cx="17" cy="9" r="2.4" /><path {...p} d="M15.5 14.3c2.9-.4 5.5 1.8 5.5 5" /></>;
+      break;
+    case "chip":
+      body = <><rect {...p} x="7" y="7" width="10" height="10" rx="1.5" /><rect {...p} x="10" y="10" width="4" height="4" /><path {...p} d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" /></>;
       break;
     default:
       body = <circle {...p} cx="12" cy="12" r="8" />;

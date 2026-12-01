@@ -1,0 +1,128 @@
+"""Federal grants and contributions (Proactive Disclosure) by place: technology areas and federal reach.
+
+Source: open.canada.ca "Proactive Disclosure - Grants and Contributions" (432527ab..., grants.csv), no network.
+These are COMMITMENTS (agreement_value over the life of an agreement), never mixed with the councils'
+annual payments (SPEC F6). Each agreement is deduplicated to its latest amendment first (F6).
+
+  tech_funding       CUSTOM_SPEC C4: agreements whose programme name, title or description names a strategy
+                     area (artificial intelligence / machine learning, quantum, semiconductors), English or
+                     French. Shown as its own lens; not part of the Track 1 score.
+  federal_reach      Track 2: NRC-IRAP, the Strategic Innovation Fund and the Global Innovation Clusters
+                     (and the Innovation Superclusters Initiative they grew from). BDC and the Canada Growth
+                     Fund are Crown corporations outside Proactive Disclosure, so they are not included.
+
+Window: agreements starting in fiscal 2021-22 to 2024-25 (2021-04-01 to 2025-03-31), recipients in Canada with
+a valid postal code, placed by population-weighted FSA (F10). Annual mean of committed dollars.
+
+Writes data/processed/inputs/federal_funding.json and federal_funding_audit.json (no recipient names).
+
+Usage:  .venv\\Scripts\\python -m pipeline.builders.federal_funding
+"""
+import csv
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+PD = os.path.join(ROOT, "data", "raw", "open_canada", "432527ab-7aac-45b5-81d6-7597107a7013", "grants.csv")
+OUT = os.path.join(ROOT, "data", "processed", "inputs")
+START, END = "2021-04-01", "2025-03-31"
+YEARS = 4
+POSTAL = re.compile(r"^([A-Z]\d[A-Z])\s?\d[A-Z]\d$")
+
+AREAS = {
+    "ai": re.compile(r"artificial intelligence|intelligence artificielle|machine learning|apprentissage automatique|"
+                     r"deep learning|apprentissage profond", re.I),
+    "quantum": re.compile(r"\bquantum\b|\bquantique", re.I),
+    "semiconductors": re.compile(r"semiconductor|semi-conducteur|semiconducteur|microelectronic|microélectronique", re.I),
+}
+AI_ACRONYM = re.compile(r"\bAI\b|\bIA\b")  # upper case only, on the original text
+
+REACH = {
+    "irap": re.compile(r"Industrial Research Assistance Program", re.I),
+    "sif": re.compile(r"Strategic Innovation Fund", re.I),
+    "gic": re.compile(r"Global Innovation Cluster|Innovation Superclusters? Initiative", re.I),
+}
+
+
+def latest_agreements():
+    csv.field_size_limit(10 ** 8)
+    latest = {}
+    with open(PD, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            key = (r["owner_org"], r["ref_number"])
+            try:
+                amend = int(r["amendment_number"] or 0)
+            except ValueError:
+                amend = 0
+            if key not in latest or amend >= latest[key][0]:
+                text = " ".join((r["prog_name_en"], r["prog_name_fr"], r["agreement_title_en"], r["agreement_title_fr"],
+                                 r["description_en"], r["description_fr"]))
+                latest[key] = (amend, r["agreement_start_date"], r["recipient_country"], r["recipient_postal_code"],
+                               r["agreement_value"], r["prog_name_en"] + " " + r["prog_name_fr"], text)
+    return latest
+
+
+def build():
+    weights = json.load(open(os.path.join(ROOT, "data", "processed", "fsa", "fsa_weights.json"), encoding="utf-8"))
+    keys = list(AREAS) + ["tech_total"] + list(REACH) + ["reach_total"]
+    acc = {lvl: defaultdict(lambda: {k: 0.0 for k in keys} | {"reach_agreements": 0.0}) for lvl in ("cma", "er")}
+    audit = defaultdict(float)
+    for _amend, start, country, postal, value, prog, text in latest_agreements().values():
+        if not (START <= (start or "")[:10] <= END):
+            continue
+        try:
+            dollars = float(value)
+        except (TypeError, ValueError):
+            continue
+        areas = [a for a, rx in AREAS.items() if rx.search(text)]
+        if "ai" not in areas and AI_ACRONYM.search(text):
+            areas.append("ai")
+        reach = [k for k, rx in REACH.items() if rx.search(prog)]
+        if not areas and not reach:
+            continue
+        audit["agreements_tagged"] += 1
+        audit["dollars_tagged"] += dollars
+        m = POSTAL.match((postal or "").strip().upper())
+        w = weights.get(m.group(1)) if m and (country or "CA") == "CA" else None
+        if w is None:
+            audit["dollars_not_placed"] += dollars
+            continue
+        audit["dollars_placed"] += dollars
+        for lvl in ("cma", "er"):
+            for uid, share in w[lvl].items():
+                row = acc[lvl][uid]
+                for a in areas:
+                    row[a] += dollars * share
+                if areas:
+                    row["tech_total"] += dollars * share
+                for k in reach:
+                    row[k] += dollars * share
+                if reach:
+                    row["reach_total"] += dollars * share
+                    row["reach_agreements"] += share
+    out = {}
+    for lvl, d in acc.items():
+        out[lvl] = {uid: {k: round(v / YEARS, 2) if k != "reach_agreements" else round(v, 2) for k, v in row.items()}
+                    | {"year": "fiscal 2021-22 to 2024-25", "source": "Proactive Disclosure G&C (commitments)"}
+                    for uid, row in d.items()}
+    audit = {k: round(v, 1) for k, v in audit.items()}
+    audit["placed_share_of_dollars"] = round(audit.get("dollars_placed", 0) / audit["dollars_tagged"], 4)
+    return out, audit
+
+
+def main() -> int:
+    out, audit = build()
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "federal_funding.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1)
+    with open(os.path.join(OUT, "federal_funding_audit.json"), "w", encoding="utf-8") as f:
+        json.dump(audit, f, indent=1)
+    print(json.dumps(audit, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

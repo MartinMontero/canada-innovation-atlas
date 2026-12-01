@@ -13,10 +13,12 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 | OpenAlex group_by truncated at 10,000 groups | **Resolved** | Cursor-paged group_by is key-ordered and includes foreign co-author institutions, so the cap dropped Canadian institutions (one with 72,637 works). Replaced by per-institution lineage counts for the ~2,185 institutions with ≥ 10 works 2021–25; truncated files deleted. |
 | PatentsView bulk moved; old S3 returns 403 | **Open: needs owner** (optional now) | USPTO Open Data Portal key needs a USPTO.gov account with MFA (data.uspto.gov/apis/getting-started). Optional, since CIPO data below covers Canadian filings. |
 | OECD REGPAT on request only | **Open: needs owner** (optional) | Submit OECD access request |
-| Patents & IP retention (B1–B3) via CIPO | **Unblocked, not built** | CIPO open data (open.canada.ca `fe1dfbb9…`, snapshot 2024-10-11) has `PT_Interested_Party` with party type (inventor/owner), city, province, **postal code** and **country**, so Canadian-inventor patents by CMA and the domestic-retention share can be computed. Covers patents filed in Canada only. |
+| Patents & IP retention (B1–B3) via CIPO | **Built (2026-11-30), waiting on F10** | `pipeline/builders/patents.py` (applications filed 2017–2021, by inventor postal code; retention by current owner). Earlier note: | CIPO open data (open.canada.ca `fe1dfbb9…`, snapshot 2024-10-11) has `PT_Interested_Party` with party type (inventor/owner), city, province, **postal code** and **country**, so Canadian-inventor patents by CMA and the domestic-retention share can be computed. Covers patents filed in Canada only. |
 | CIPO host TLS chain | **Resolved** | `opic-cipo.ca` omits an intermediate certificate; `fetch.py` now verifies against the OS trust store via `truststore` (verification stays on). |
 | City-level venture capital (B4) | **Deferred by owner** (2026-11-30) | VC stays at province level (CVCA). No open CMA-level source exists; the owner is contacting VCs directly. |
-| Canada Research Chairs open dataset | **Open** | No open.canada.ca dataset found; source still to identify |
+| Canada Research Chairs open dataset | **Resolved** (2026-11-30) | No roster dataset, but the NSERC, SSHRC and CIHR award files list every chair payment: 2,279 CRC + CERC in 2024-25 (`stage_inputs.py`, docs/STAGES.md) |
+| StatCan ArcGIS dissemination-block layer (F10) | **Open: retry** (2026-11-30) | HTTP 504 on every layer of `geo.statcan.gc.ca/geo_wa` (service-wide). Run `python -m pipeline.sources.population_points`, then `run_phase3`; patents, federal reach, technology funding and the chain diagnosis switch on when F10 passes |
+| BIGS beneficiaries, high-growth enterprises | **Canada only** | 33-10-0219/0221-01 and 33-10-0143-01 (ends 2013) have no regional rows; startup and scale-up stages use 33-10-0270-01 openings and 33-10-1176-01 locations with 100+ employees (docs/STAGES.md) |
 | AI compute (Atlas of AI) | **Resolved, BC only** (2026-11-30) | 13 "Compute & Infrastructure" records from the BC AI Ecosystem Compass open dataset (bc-aicompass.ca/ecosystem.json, CC BY 4.0, credited on the map), each with source URL and check date. Shown as BC site markers, never as a national metric. |
 | AI talent: Canada CIFAR AI Chairs | **Open: needs owner** | cifar.ca refuses automated clients (HTTP 403). Not worked around. Save the roster from a browser as `data/raw/cifar/chairs_p1.html` (https://cifar.ca/ai/canada-cifar-ai-chairs/) and `chairs_p2.html` (same URL with `?fwp_paged=2`), then run `pipeline.sources.atlas_of_ai`. 148 chairs expected. |
 | AI compute / talent sources (Atlas of AI), earlier note | superseded | Business AI-use tables found (33-10-1167-01, 33-10-1207-01). No open list of AI compute sites exists; federal Sovereign AI Compute awards are only in news releases. Talent could come from CIFAR AI Chairs (cifar.ca roster, web page, not open data) or StatCan occupation tables. |
@@ -79,3 +81,45 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-11-30T16:26:31+00:00 · E · CIFAR AI Chairs**: curl failed: exit 22   
   URL: `https://cifar.ca/ai/canada-cifar-ai-chairs/?fwp_paged=2`
+
+- **2026-12-01T05:51:23+00:00 · F · StatCan ArcGIS (DA/DB/FSA/CMA layers)**: HTTP 504 Gateway Time-out on every layer, including objectIds=1,2 (service-wide outage at time of request); F10 block points to be fetched on retry  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T06:10:20+00:00 · F · ArcGIS dissemination blocks PRUID 11**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T06:17:49+00:00 · F · ArcGIS dissemination blocks PRUID 11**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T06:25:08+00:00 · F · ArcGIS dissemination blocks PRUID 11**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T06:34:25+00:00 · F · ArcGIS dissemination blocks PRUID 11**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T07:38:32+00:00 · F · ArcGIS dissemination blocks PRUID 10**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T07:44:14+00:00 · F · ArcGIS dissemination blocks PRUID 11**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T07:49:55+00:00 · F · ArcGIS dissemination blocks PRUID 12**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T07:55:37+00:00 · F · ArcGIS dissemination blocks PRUID 13**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T08:01:51+00:00 · F · ArcGIS dissemination blocks PRUID 24**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T08:07:33+00:00 · F · ArcGIS dissemination blocks PRUID 35**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T08:12:14+00:00 · F · ArcGIS dissemination blocks PRUID 46**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T08:17:56+00:00 · F · ArcGIS dissemination blocks PRUID 47**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-01T08:23:37+00:00 · F · ArcGIS dissemination blocks PRUID 48**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`

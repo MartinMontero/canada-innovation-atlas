@@ -44,11 +44,16 @@ STRONG, BREAK_DROP, BREAK_FROM, DISCONNECT = 60, 20, 50, 25
 IP_PATENT_MIN, IP_RETENTION_MAX = 60, 40
 SMALL_BASE = 40
 
+# Indicators per stage. BIGS beneficiaries and high-growth density (the framework's choices) are published
+# for Canada only, so the startup stage uses business openings (33-10-0270-01) and the scale-up stage uses
+# locations with 100+ employees (33-10-1176-01), a size measure, alongside VC (blocked at CMA level, B4).
+# Research chairs are the fifth science indicator (CUSTOM_SPEC C2).
 STAGES = [
-    ("science", ["science_works_per_100k", "science_top10_share_pct", "tricouncil_grants_per_capita"]),
+    ("science", ["science_works_per_100k", "science_top10_share_pct", "tricouncil_grants_per_capita",
+                 "research_chairs_per_100k"]),
     ("patents", ["patents_per_100k"]),
-    ("startups", ["ki_business_locations_per_1k", "bigs_beneficiaries_per_1k"]),
-    ("scaleup", ["vc_per_capita", "high_growth_density"]),
+    ("startups", ["ki_business_locations_per_1k", "business_opening_rate"]),
+    ("scaleup", ["vc_per_capita", "large_employer_locations_per_10k"]),
 ]
 
 

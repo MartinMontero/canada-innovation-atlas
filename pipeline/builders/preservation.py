@@ -73,12 +73,17 @@ def identify(path: str) -> dict:
 
 
 def charset(path: str) -> str | None:
-    """UTF-8 if the whole file decodes as UTF-8, else Windows-1252 if it decodes as that, else None."""
-    with open(path, "rb") as f:
-        data = f.read()
+    """UTF-8 if the whole file decodes as UTF-8, else Windows-1252 if it decodes as that, else None.
+
+    Streams the file through incremental decoders, so multi-gigabyte CSVs need no more than 1 MB of memory."""
+    import codecs
     for name in ("utf-8", "cp1252"):
+        dec = codecs.getincrementaldecoder(name)(errors="strict")
         try:
-            data.decode(name, errors="strict")
+            with open(path, "rb") as f:
+                for block in iter(lambda: f.read(1 << 20), b""):
+                    dec.decode(block)
+                dec.decode(b"", final=True)
             return "UTF-8" if name == "utf-8" else "windows-1252"
         except UnicodeDecodeError:
             continue

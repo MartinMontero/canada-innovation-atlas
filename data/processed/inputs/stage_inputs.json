@@ -1,0 +1,2844 @@
+{
+ "tricouncil_dollars": {
+  "cma": {
+   "933": {
+    "num": 314670818.77,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "535": {
+    "num": 556465154.58,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "537": {
+    "num": 133987999.55,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "462": {
+    "num": 509535831.31,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "825": {
+    "num": 128396765.0,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "835": {
+    "num": 152114311.27,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "421": {
+    "num": 130907522.1,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "555": {
+    "num": 86379526.36,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "602": {
+    "num": 71843517.22,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "505": {
+    "num": 171104848.36,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "205": {
+    "num": 85324200.84,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "521": {
+    "num": 69868276.23,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "433": {
+    "num": 55678085.99,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "725": {
+    "num": 57851892.84,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "935": {
+    "num": 49236058.73,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "541": {
+    "num": 98563052.58,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "550": {
+    "num": 50042193.7,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "001": {
+    "num": 25354297.02,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "705": {
+    "num": 10909325.01,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "559": {
+    "num": 15961019.98,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "810": {
+    "num": 9476607.07,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "970": {
+    "num": 4845087.56,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "995": {
+    "num": 2150781.75,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "595": {
+    "num": 7007603.46,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "990": {
+    "num": 2121156.65,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "539": {
+    "num": 12087331.75,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "532": {
+    "num": 9758651.67,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "320": {
+    "num": 11793615.23,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "408": {
+    "num": 7086856.82,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "442": {
+    "num": 16185034.86,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "305": {
+    "num": 2990205.42,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "925": {
+    "num": 2436731.5,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "610": {
+    "num": 1550702.28,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "932": {
+    "num": 847753.25,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "529": {
+    "num": 8000597.5,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "938": {
+    "num": 902659.25,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "580": {
+    "num": 10042146.84,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "485": {
+    "num": 6085183.82,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "404": {
+    "num": 6138716.63,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "105": {
+    "num": 4060393.22,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "225": {
+    "num": 1217359.25,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "571": {
+    "num": 138584.75,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "575": {
+    "num": 1279733.75,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "562": {
+    "num": 5186526.68,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "943": {
+    "num": 759177.46,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "590": {
+    "num": 741787.0,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "512": {
+    "num": 6863.75,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "920": {
+    "num": 2500.0,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "915": {
+    "num": 811819.96,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "452": {
+    "num": 2814618.38,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "430": {
+    "num": 2289293.1,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "410": {
+    "num": 1472383.46,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "412": {
+    "num": 1209362.32,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "830": {
+    "num": 1192151.07,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "405": {
+    "num": 1008732.71,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "444": {
+    "num": 1716103.82,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "440": {
+    "num": 1089906.82,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "568": {
+    "num": 1034002.07,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "406": {
+    "num": 870520.89,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "329": {
+    "num": 803091.85,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "522": {
+    "num": 794857.22,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "454": {
+    "num": 562301.15,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "403": {
+    "num": 500239.35,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "850": {
+    "num": 794669.21,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "710": {
+    "num": 179688.35,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "832": {
+    "num": 90049.5,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "805": {
+    "num": 63564.32,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "501": {
+    "num": 38125.0,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "918": {
+    "num": 1225.0,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "447": {
+    "num": 480045.0,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "860": {
+    "num": 44817.75,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   }
+  },
+  "er": {
+   "5920": {
+    "num": 315518572.02,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "3530": {
+    "num": 566223806.25,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "3550": {
+    "num": 146075331.3,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2440": {
+    "num": 505841653.46,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4830": {
+    "num": 129518430.4,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4860": {
+    "num": 152114311.27,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2420": {
+    "num": 129723594.75,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "3560": {
+    "num": 86379526.36,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4650": {
+    "num": 71841017.22,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "3510": {
+    "num": 165928198.2,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1250": {
+    "num": 85324200.84,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "3515": {
+    "num": 70693133.46,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2430": {
+    "num": 55678085.99,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4730": {
+    "num": 57851892.84,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "5910": {
+    "num": 50935245.45,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "3540": {
+    "num": 149786496.85,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1010": {
+    "num": 25354297.02,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4710": {
+    "num": 10909325.01,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "3570": {
+    "num": 21147546.66,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4810": {
+    "num": 9540171.39,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "5950": {
+    "num": 4845087.56,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "6110": {
+    "num": 2854484.15,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "3595": {
+    "num": 7007603.46,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "6010": {
+    "num": 2121156.65,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "6210": {
+    "num": 1215904.25,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1340": {
+    "num": 11793615.23,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2475": {
+    "num": 8923725.74,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2470": {
+    "num": 17901138.68,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1320": {
+    "num": 4729429.88,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "5930": {
+    "num": 3252276.46,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4870": {
+    "num": 2276398.54,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2460": {
+    "num": 5221638.92,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4630": {
+    "num": 1550702.28,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "3520": {
+    "num": 8000597.5,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "3590": {
+    "num": 12063667.59,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2465": {
+    "num": 6085183.82,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1220": {
+    "num": 3050296.62,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2415": {
+    "num": 9553679.3,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1230": {
+    "num": 1829025.08,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1110": {
+    "num": 4060393.22,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1210": {
+    "num": 1217359.25,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1240": {
+    "num": 211626.75,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4660": {
+    "num": 60000.0,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2435": {
+    "num": 5693808.21,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4680": {
+    "num": 937.5,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2425": {
+    "num": 3473220.45,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "5940": {
+    "num": 1666511.21,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2480": {
+    "num": 2079883.21,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4850": {
+    "num": 1282200.57,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2410": {
+    "num": 1018104.6,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2455": {
+    "num": 1116774.9,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2433": {
+    "num": 1574158.57,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1310": {
+    "num": 803091.85,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1030": {
+    "num": 731072.6,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4820": {
+    "num": 688754.72,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "2445": {
+    "num": 260514.28,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4740": {
+    "num": 179688.35,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "1330": {
+    "num": 2492.75,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   },
+   "4880": {
+    "num": 44817.75,
+    "year": "2021-22 to 2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "NSERC + SSHRC + CIHR annual payments, mean of fiscal 2021-22 to 2024-25, at the paid institution (grants.py crosswalk); tri-agency TIPS programmes excluded"
+   }
+  }
+ },
+ "research_chairs": {
+  "cma": {
+   "602": {
+    "num": 60,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "835": {
+    "num": 127,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "462": {
+    "num": 420,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "933": {
+    "num": 240,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "550": {
+    "num": 30,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "433": {
+    "num": 45,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "505": {
+    "num": 106,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "535": {
+    "num": 421,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "537": {
+    "num": 89,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "825": {
+    "num": 84,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "521": {
+    "num": 55,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "541": {
+    "num": 83,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "001": {
+    "num": 19,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "555": {
+    "num": 71,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "725": {
+    "num": 16,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "705": {
+    "num": 10,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "580": {
+    "num": 1,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "205": {
+    "num": 68,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "421": {
+    "num": 122,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "935": {
+    "num": 33,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "595": {
+    "num": 12,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "810": {
+    "num": 11,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "225": {
+    "num": 7,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "408": {
+    "num": 11,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "404": {
+    "num": 6,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "559": {
+    "num": 8,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "590": {
+    "num": 5,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "442": {
+    "num": 13,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "532": {
+    "num": 8,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "485": {
+    "num": 5,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "925": {
+    "num": 6,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "529": {
+    "num": 9,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "539": {
+    "num": 13,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "320": {
+    "num": 11,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "305": {
+    "num": 8,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "575": {
+    "num": 4,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "970": {
+    "num": 5,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "938": {
+    "num": 5,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "610": {
+    "num": 4,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "105": {
+    "num": 4,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "932": {
+    "num": 2,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   }
+  },
+  "er": {
+   "4650": {
+    "num": 60,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "4860": {
+    "num": 127,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "2440": {
+    "num": 420,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "5920": {
+    "num": 242,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "3540": {
+    "num": 113,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "2430": {
+    "num": 45,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "3510": {
+    "num": 98,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "3530": {
+    "num": 429,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "3550": {
+    "num": 102,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "4830": {
+    "num": 84,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "3515": {
+    "num": 55,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "1010": {
+    "num": 19,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "3560": {
+    "num": 71,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "4730": {
+    "num": 16,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "4710": {
+    "num": 10,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "3590": {
+    "num": 10,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "1250": {
+    "num": 68,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "2420": {
+    "num": 122,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "5910": {
+    "num": 38,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "1320": {
+    "num": 13,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "2460": {
+    "num": 8,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "3595": {
+    "num": 12,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "4810": {
+    "num": 11,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "1230": {
+    "num": 4,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "1210": {
+    "num": 7,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "2475": {
+    "num": 11,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "2415": {
+    "num": 6,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "3570": {
+    "num": 8,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "2470": {
+    "num": 13,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "2465": {
+    "num": 5,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "5930": {
+    "num": 6,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "3520": {
+    "num": 9,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "1340": {
+    "num": 11,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "5950": {
+    "num": 5,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "1220": {
+    "num": 5,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "4870": {
+    "num": 5,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "4630": {
+    "num": 4,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "1110": {
+    "num": 4,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "1240": {
+    "num": 1,
+    "year": "2024-25",
+    "source": "NSERC / SSHRC / CIHR award files",
+    "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   }
+  }
+ },
+ "business_openings": {
+  "cma": {
+   "825": {
+    "num": 33506.0,
+    "den": 47049.3,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "915": {
+    "num": 4245.0,
+    "den": 7432.0,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "433": {
+    "num": 2089.0,
+    "den": 5547.8,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "568": {
+    "num": 3193.0,
+    "den": 5177.4,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "522": {
+    "num": 1125.0,
+    "den": 2290.9,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "932": {
+    "num": 4010.0,
+    "den": 5838.1,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "550": {
+    "num": 2241.0,
+    "den": 4100.7,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "602": {
+    "num": 10681.0,
+    "den": 19328.1,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "532": {
+    "num": 5058.0,
+    "den": 7284.3,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "725": {
+    "num": 4580.0,
+    "den": 8334.9,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "595": {
+    "num": 1351.0,
+    "den": 2837.7,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "543": {
+    "num": 1987.0,
+    "den": 3323.7,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "541": {
+    "num": 8104.0,
+    "den": 13297.1,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "535": {
+    "num": 128163.0,
+    "den": 187893.4,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "001": {
+    "num": 2972.0,
+    "den": 5871.8,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "421": {
+    "num": 7038.0,
+    "den": 20442.8,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "305": {
+    "num": 2052.0,
+    "den": 4209.9,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "505": {
+    "num": 16084.0,
+    "den": 30552.8,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "529": {
+    "num": 1454.0,
+    "den": 2994.8,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "310": {
+    "num": 1526.0,
+    "den": 3005.0,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "810": {
+    "num": 1883.0,
+    "den": 3517.5,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "539": {
+    "num": 5338.0,
+    "den": 8956.4,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "580": {
+    "num": 1729.0,
+    "den": 3482.3,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "408": {
+    "num": 1122.0,
+    "den": 3615.2,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "933": {
+    "num": 55723.0,
+    "den": 89061.5,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "935": {
+    "num": 5909.0,
+    "den": 11329.4,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "462": {
+    "num": 50078.0,
+    "den": 105544.0,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "835": {
+    "num": 26936.0,
+    "den": 39933.0,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "521": {
+    "num": 2104.0,
+    "den": 3940.2,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "705": {
+    "num": 3275.0,
+    "den": 6222.5,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "559": {
+    "num": 5121.0,
+    "den": 8897.3,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "537": {
+    "num": 10859.0,
+    "den": 18318.7,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "555": {
+    "num": 6625.0,
+    "den": 11838.2,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "442": {
+    "num": 1170.0,
+    "den": 3746.6,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "205": {
+    "num": 6220.0,
+    "den": 11397.8,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   }
+  },
+  "er": {}
+ },
+ "large_employers": {
+  "cma": {
+   "001": {
+    "num": 210.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "205": {
+    "num": 384.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "305": {
+    "num": 137.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "310": {
+    "num": 100.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "320": {
+    "num": 91.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "408": {
+    "num": 115.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "421": {
+    "num": 781.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "433": {
+    "num": 150.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "442": {
+    "num": 122.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "447": {
+    "num": 72.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "462": {
+    "num": 3287.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "505": {
+    "num": 1061.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "521": {
+    "num": 98.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "522": {
+    "num": 65.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "529": {
+    "num": 72.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "532": {
+    "num": 167.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "535": {
+    "num": 5339.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "537": {
+    "num": 496.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "539": {
+    "num": 258.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "541": {
+    "num": 449.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "543": {
+    "num": 95.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "550": {
+    "num": 139.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "555": {
+    "num": 385.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "559": {
+    "num": 288.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "568": {
+    "num": 107.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "580": {
+    "num": 134.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "595": {
+    "num": 105.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "602": {
+    "num": 678.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "705": {
+    "num": 229.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "725": {
+    "num": 264.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "810": {
+    "num": 85.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "825": {
+    "num": 1348.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "830": {
+    "num": 62.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "835": {
+    "num": 1220.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "915": {
+    "num": 142.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "925": {
+    "num": 66.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "930": {
+    "num": 66.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "932": {
+    "num": 119.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "933": {
+    "num": 2194.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "935": {
+    "num": 283.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   },
+   "938": {
+    "num": 59.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+   }
+  },
+  "er": {}
+ },
+ "stem_workforce": {
+  "cma": {
+   "015": {
+    "num": 415.0,
+    "den": 15370.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "011": {
+    "num": 230.0,
+    "den": 7155.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "010": {
+    "num": 110.0,
+    "den": 6780.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "001": {
+    "num": 8130.0,
+    "den": 120515.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "105": {
+    "num": 2680.0,
+    "den": 47010.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "110": {
+    "num": 320.0,
+    "den": 10025.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "225": {
+    "num": 955.0,
+    "den": 47320.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "205": {
+    "num": 18355.0,
+    "den": 275590.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "210": {
+    "num": 430.0,
+    "den": 14325.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "220": {
+    "num": 475.0,
+    "den": 17150.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "215": {
+    "num": 595.0,
+    "den": 24460.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "328": {
+    "num": 425.0,
+    "den": 15605.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "330": {
+    "num": 155.0,
+    "den": 6555.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "335": {
+    "num": 250.0,
+    "den": 11305.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "320": {
+    "num": 4955.0,
+    "den": 63105.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "329": {
+    "num": 270.0,
+    "den": 14290.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "305": {
+    "num": 4220.0,
+    "den": 90810.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "310": {
+    "num": 3775.0,
+    "den": 71480.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "410": {
+    "num": 500.0,
+    "den": 15570.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "481": {
+    "num": 290.0,
+    "den": 10670.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "406": {
+    "num": 490.0,
+    "den": 14300.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "437": {
+    "num": 145.0,
+    "den": 7465.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "411": {
+    "num": 150.0,
+    "den": 7780.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "447": {
+    "num": 2015.0,
+    "den": 55355.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "450": {
+    "num": 2345.0,
+    "den": 49390.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "456": {
+    "num": 575.0,
+    "den": 25370.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "468": {
+    "num": 95.0,
+    "den": 6600.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "403": {
+    "num": 210.0,
+    "den": 9440.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "462": {
+    "num": 179670.0,
+    "den": 2454065.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "421": {
+    "num": 38575.0,
+    "den": 485960.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "404": {
+    "num": 1460.0,
+    "den": 28850.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "405": {
+    "num": 720.0,
+    "den": 16420.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "485": {
+    "num": 1165.0,
+    "den": 23940.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "408": {
+    "num": 4455.0,
+    "den": 85920.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "428": {
+    "num": 725.0,
+    "den": 19265.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "452": {
+    "num": 1300.0,
+    "den": 32375.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "467": {
+    "num": 240.0,
+    "den": 10425.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "423": {
+    "num": 325.0,
+    "den": 7505.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "465": {
+    "num": 595.0,
+    "den": 21985.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "412": {
+    "num": 590.0,
+    "den": 15410.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "444": {
+    "num": 855.0,
+    "den": 23055.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "433": {
+    "num": 6945.0,
+    "den": 124955.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "454": {
+    "num": 725.0,
+    "den": 20020.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "430": {
+    "num": 445.0,
+    "den": 13725.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "442": {
+    "num": 3385.0,
+    "den": 84385.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "480": {
+    "num": 905.0,
+    "den": 19300.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "440": {
+    "num": 1015.0,
+    "den": 27775.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "568": {
+    "num": 5115.0,
+    "den": 123070.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "522": {
+    "num": 1695.0,
+    "den": 56805.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "543": {
+    "num": 2615.0,
+    "den": 78545.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "512": {
+    "num": 545.0,
+    "den": 15860.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "531": {
+    "num": 715.0,
+    "den": 17655.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "556": {
+    "num": 1770.0,
+    "den": 53275.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "527": {
+    "num": 280.0,
+    "den": 9495.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "567": {
+    "num": 460.0,
+    "den": 13165.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "501": {
+    "num": 715.0,
+    "den": 29580.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "582": {
+    "num": 65.0,
+    "den": 4050.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "563": {
+    "num": 345.0,
+    "den": 13410.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "580": {
+    "num": 4325.0,
+    "den": 92000.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "550": {
+    "num": 6730.0,
+    "den": 98415.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "537": {
+    "num": 25400.0,
+    "den": 433460.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "502": {
+    "num": 110.0,
+    "den": 5445.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "533": {
+    "num": 270.0,
+    "den": 7615.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "530": {
+    "num": 1045.0,
+    "den": 39115.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "598": {
+    "num": 165.0,
+    "den": 8325.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "521": {
+    "num": 4650.0,
+    "den": 94365.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "541": {
+    "num": 30450.0,
+    "den": 333145.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "555": {
+    "num": 15310.0,
+    "den": 295470.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "571": {
+    "num": 365.0,
+    "den": 13180.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "547": {
+    "num": 790.0,
+    "den": 34525.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "575": {
+    "num": 1260.0,
+    "den": 37285.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "569": {
+    "num": 420.0,
+    "den": 16940.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "532": {
+    "num": 13585.0,
+    "den": 227050.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "505": {
+    "num": 88825.0,
+    "den": 851290.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "566": {
+    "num": 355.0,
+    "den": 16790.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "515": {
+    "num": 435.0,
+    "den": 11835.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "516": {
+    "num": 405.0,
+    "den": 10070.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "529": {
+    "num": 2550.0,
+    "den": 66110.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "528": {
+    "num": 350.0,
+    "den": 8965.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "562": {
+    "num": 2270.0,
+    "den": 48995.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "590": {
+    "num": 1400.0,
+    "den": 38670.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "539": {
+    "num": 7370.0,
+    "den": 227020.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "553": {
+    "num": 700.0,
+    "den": 18825.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "595": {
+    "num": 2435.0,
+    "den": 65475.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "546": {
+    "num": 275.0,
+    "den": 9150.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "586": {
+    "num": 775.0,
+    "den": 22500.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "535": {
+    "num": 312100.0,
+    "den": 3539900.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "565": {
+    "num": 350.0,
+    "den": 11345.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "559": {
+    "num": 12630.0,
+    "den": 217790.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "544": {
+    "num": 790.0,
+    "den": 25505.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "610": {
+    "num": 725.0,
+    "den": 30760.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "607": {
+    "num": 125.0,
+    "den": 6870.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "605": {
+    "num": 255.0,
+    "den": 9665.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "640": {
+    "num": 175.0,
+    "den": 6970.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "603": {
+    "num": 320.0,
+    "den": 17350.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "602": {
+    "num": 23060.0,
+    "den": 475610.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "750": {
+    "num": 150.0,
+    "den": 7545.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "715": {
+    "num": 395.0,
+    "den": 18385.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "735": {
+    "num": 60.0,
+    "den": 10225.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "745": {
+    "num": 400.0,
+    "den": 22545.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "705": {
+    "num": 7740.0,
+    "den": 141535.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "725": {
+    "num": 9395.0,
+    "den": 183065.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "720": {
+    "num": 235.0,
+    "den": 10725.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "755": {
+    "num": 145.0,
+    "den": 6770.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "710": {
+    "num": 265.0,
+    "den": 11005.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "806": {
+    "num": 100.0,
+    "den": 8140.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "825": {
+    "num": 73360.0,
+    "den": 865260.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "833": {
+    "num": 190.0,
+    "den": 9815.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "828": {
+    "num": 585.0,
+    "den": 10630.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "835": {
+    "num": 41735.0,
+    "den": 809705.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "850": {
+    "num": 925.0,
+    "den": 38945.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "821": {
+    "num": 165.0,
+    "den": 7485.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "832": {
+    "num": 190.0,
+    "den": 7285.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "810": {
+    "num": 1980.0,
+    "den": 68510.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "840": {
+    "num": 585.0,
+    "den": 21290.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "805": {
+    "num": 990.0,
+    "den": 41125.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "820": {
+    "num": 840.0,
+    "den": 17110.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "830": {
+    "num": 1470.0,
+    "den": 56705.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "826": {
+    "num": 230.0,
+    "den": 7920.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "831": {
+    "num": 160.0,
+    "den": 9650.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "865": {
+    "num": 70.0,
+    "den": 6245.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "860": {
+    "num": 2150.0,
+    "den": 45300.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "932": {
+    "num": 2380.0,
+    "den": 110030.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "944": {
+    "num": 665.0,
+    "den": 21030.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "930": {
+    "num": 1335.0,
+    "den": 59425.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "943": {
+    "num": 1095.0,
+    "den": 32330.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "905": {
+    "num": 325.0,
+    "den": 14775.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "975": {
+    "num": 110.0,
+    "den": 10360.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "937": {
+    "num": 755.0,
+    "den": 24010.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "977": {
+    "num": 540.0,
+    "den": 17775.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "925": {
+    "num": 2095.0,
+    "den": 62945.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "915": {
+    "num": 5225.0,
+    "den": 128845.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "936": {
+    "num": 245.0,
+    "den": 7455.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "938": {
+    "num": 2335.0,
+    "den": 62195.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "907": {
+    "num": 600.0,
+    "den": 11205.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "939": {
+    "num": 430.0,
+    "den": 12570.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "913": {
+    "num": 615.0,
+    "den": 24410.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "940": {
+    "num": 255.0,
+    "den": 12365.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "945": {
+    "num": 185.0,
+    "den": 8580.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "970": {
+    "num": 1540.0,
+    "den": 51330.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "955": {
+    "num": 185.0,
+    "den": 7830.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "952": {
+    "num": 195.0,
+    "den": 11650.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "920": {
+    "num": 285.0,
+    "den": 9950.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "934": {
+    "num": 970.0,
+    "den": 15720.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "965": {
+    "num": 305.0,
+    "den": 11600.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "910": {
+    "num": 250.0,
+    "den": 7100.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "933": {
+    "num": 110485.0,
+    "den": 1564385.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "918": {
+    "num": 1115.0,
+    "den": 34745.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "935": {
+    "num": 14920.0,
+    "den": 231730.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "950": {
+    "num": 215.0,
+    "den": 12900.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "990": {
+    "num": 995.0,
+    "den": 20600.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   },
+   "995": {
+    "num": 725.0,
+    "den": 13370.0,
+    "year": "2021",
+    "source": "98-10-0454-01",
+    "note": "people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)"
+   }
+  },
+  "er": {}
+ }
+}

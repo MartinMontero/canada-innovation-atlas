@@ -248,7 +248,7 @@ export interface Bundle {
 export type Lang = "en" | "fr";
 
 export type LensId = "terrain" | "economy_gdp" | "business_density" | "venture_capital" | "science"
-  | "innovation_chain" | "federal_reach" | "patents_ip";
+  | "innovation_chain" | "federal_reach" | "patents_ip" | "stem_workforce" | "research_chairs" | "tech_funding";
 
 export type Selection =
   | { level: "cma"; id: string }

@@ -31,6 +31,18 @@ INITIAL = ["hex20.json", "regions.json", "scores.json", "map_features.json", "la
 WONDERS = 25
 BIOME_ORDER = ["boreal_forest", "temperate_forest", "prairie_cropland", "tundra", "wetland", "alpine_barren", "urban", "water"]
 
+NEW_LAYER = "new in this build: checked by the pipeline tests; independent re-audit pending"
+
+
+def f10_closed():
+    """F10 is closed when the population-weighted postal areas exist and place >= 99% of the population."""
+    path = os.path.join(PROC, "fsa", "fsa_audit.json")
+    if not os.path.exists(path):
+        return False
+    a = json.load(open(path, encoding="utf-8"))
+    return a["placed"] >= 0.99 * a["da_population"]
+
+
 # SPEC §5.8 display gating. A layer displays only when every condition is closed AND verified.
 LAYERS = {
     "economy_gdp": {"display": True, "conditions": [],
@@ -46,11 +58,36 @@ LAYERS = {
                             "are reported as government totals, not credited to a city or region",
                             "distinct works 2021-2025 per 100k mean population; top-10% share needs >= 500 works",
                             "in the largest regions only the 100 most active institutions are counted"]},
-    "innovation_chain": {"display": False, "conditions": ["B1", "B2", "B4"],
-                         "reason": "Patents and Scaleup stages are blocked, so no Track 1 outcome is computable"},
-    "federal_reach": {"display": False, "conditions": ["F5", "F10"],
-                      "reason": "grant crosswalk and population-weighted FSA mapping not built"},
-    "patents_ip": {"display": False, "conditions": ["B1", "B2", "B3"], "reason": "patent data blocked"},
+    # B1-B3 (USPTO / REGPAT) are replaced by CIPO filings (pipeline/builders/patents.py); B4 (CMA-level VC)
+    # stays blocked, and the scale-up stage uses locations with 100+ employees instead. F5 passes
+    # (docs/GRANTS.md). What is left is F10, the population-weighted postal areas: these layers switch on
+    # when data/processed/fsa/fsa_weights.json exists and places at least 99% of the 2021 population.
+    "innovation_chain": {"display": False, "conditions": ["F10"],
+                         "reason": "the Patents stage needs population-weighted postal areas (F10)",
+                         "caveats": ["Patents & IP from CIPO filings in Canada only",
+                                     "startups: knowledge-intensive locations and business openings (CMAs only)",
+                                     "scale-up: locations with 100+ employees (a size measure); CMA-level VC is blocked (B4)",
+                                     NEW_LAYER]},
+    "federal_reach": {"display": False, "conditions": ["F10"],
+                      "reason": "recipients are placed by population-weighted postal areas (F10), not built yet",
+                      "caveats": ["NRC-IRAP, Strategic Innovation Fund and Global Innovation Clusters commitments",
+                                  "BDC and the Canada Growth Fund are not in Proactive Disclosure", NEW_LAYER]},
+    "patents_ip": {"display": False, "conditions": ["F10"],
+                   "reason": "inventors are placed by population-weighted postal areas (F10), not built yet",
+                   "caveats": ["CIPO applications filed 2017-2021, by inventor home; filings abroad only are not counted",
+                               "IP retention: current owners include a Canadian party (CIPO snapshot 2024-10-11)",
+                               NEW_LAYER]},
+    "tech_funding": {"display": False, "conditions": ["F10"],
+                     "reason": "recipients are placed by population-weighted postal areas (F10), not built yet",
+                     "caveats": ["commitments (agreement values), not payments; latest amendment of each agreement",
+                                 "tagged by AI, quantum and semiconductor words in programme, title and description",
+                                 NEW_LAYER]},
+    "stem_workforce": {"display": True, "conditions": [],
+                       "caveats": ["2021 Census (25% sample), by where people live", NEW_LAYER]},
+    "research_chairs": {"display": True, "conditions": [],
+                        "caveats": ["Canada Research Chairs and Canada Excellence Research Chairs paid in 2024-25, "
+                                    "by host institution", "INRS chairs are not placed (a multi-site network)",
+                                    NEW_LAYER]},
     "venture_capital": {"display": True, "conditions": [], "scope": "province only (B4)",
                         "caveats": ["CVCA YTD Q3 2026 (nine months), provincial"]},
     "cluster_beacons": {"display": True, "conditions": [],
@@ -306,6 +343,11 @@ def main() -> int:
     dump("map_features.json", {"cities": cities, "wonders": wonders(national), "beacons": beacons(national),
                                "ai_compute": ai_compute(national)})
     dump("science_context.json", science_context())
+    closed = {"F10"} if f10_closed() else set()
+    for layer in LAYERS.values():
+        if layer["conditions"] and set(layer["conditions"]) <= closed:
+            layer["display"] = True
+            layer.pop("reason", None)
     dump("layers.json", LAYERS)
 
     from pipeline.builders import findings as findings_builder

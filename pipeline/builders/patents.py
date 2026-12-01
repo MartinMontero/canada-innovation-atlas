@@ -1,0 +1,129 @@
+"""Patents & IP stage from CIPO open data (snapshot 2024-10-11), no network.
+
+Counts Canadian patent applications (filed with CIPO) by where their inventors live, and how many of them
+are still owned in Canada:
+
+  patents      applications filed 2017-2021 with at least one inventor in the place, counted fractionally:
+               each application is 1, split equally among all its inventors (Canadian or not); a Canadian
+               inventor's fraction goes to places through the postal-area weights (F10). Annual mean.
+  retained     of those fractional counts, the share whose CURRENT owners (OWNR with no ownership end date;
+               applicants when no owner is listed) include at least one Canadian party. A patent sold to a
+               foreign buyer after filing counts as not retained.
+
+Window: filing years 2017-2021. 2022 is incomplete (PCT applications may enter Canada up to 30 months after
+first filing) and 2023 is nearly empty in this snapshot. Covers filings with CIPO only: Canadians who file
+only abroad are not counted (USPTO / REGPAT remain blocked, data/ISSUES.md).
+
+Writes data/processed/inputs/patents.json and patents_audit.json. Inventor and owner names are never stored.
+
+Usage:  .venv\\Scripts\\python -m pipeline.builders.patents
+"""
+import csv
+import io
+import json
+import os
+import re
+import sys
+import zipfile
+from collections import defaultdict
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+CIPO = os.path.join(ROOT, "data", "raw", "cipo")
+OUT = os.path.join(ROOT, "data", "processed", "inputs")
+YEARS = range(2017, 2022)
+POSTAL = re.compile(r"^([A-Z]\d[A-Z])\s?\d[A-Z]\d$")
+
+
+def rows(name):
+    z = zipfile.ZipFile(os.path.join(CIPO, name))
+    with z.open(z.infolist()[0]) as f:
+        r = csv.reader(io.TextIOWrapper(f, encoding="utf-8", newline=""), delimiter="|")
+        next(r)
+        yield from r
+
+
+def filed():
+    keep = {}
+    for part in ("PT_main_1_to_2000000_2024-10-11.zip", "PT_main_2000001_to_4000000_2024-10-11.zip"):
+        for row in rows(part):
+            y = row[1][:4]
+            if y.isdigit() and int(y) in YEARS:
+                keep[row[0]] = int(y)
+    return keep
+
+
+def parties(keep):
+    inv = defaultdict(list)          # patent -> [(country, fsa or None)]
+    owners = defaultdict(set)        # patent -> countries of current owners
+    applicants = defaultdict(set)    # patent -> countries of applicants
+    for part in ("PT_interested_party_1_to_2000000_2024-10-11.zip",
+                 "PT_interested_party_2000001_to_4000000_2024-10-11.zip"):
+        for row in rows(part):
+            pn = row[0]
+            if pn not in keep:
+                continue
+            kind, country = row[3], row[17]
+            if kind == "INVT":
+                m = POSTAL.match((row[16] or "").strip().upper())
+                inv[pn].append((country, m.group(1) if m and country == "CA" else None))
+            elif kind == "OWNR" and row[6] in ("NULL", ""):
+                owners[pn].add(country)
+            elif kind == "APPL":
+                applicants[pn].add(country)
+    return inv, owners, applicants
+
+
+def build():
+    keep = filed()
+    inv, owners, applicants = parties(keep)
+    weights = json.load(open(os.path.join(ROOT, "data", "processed", "fsa", "fsa_weights.json"), encoding="utf-8"))
+    acc = {"cma": defaultdict(lambda: [0.0, 0.0]), "er": defaultdict(lambda: [0.0, 0.0])}
+    audit = defaultdict(float)
+    for pn, people in inv.items():
+        ca = [p for p in people if p[0] == "CA"]
+        if not ca:
+            continue
+        audit["applications_with_canadian_inventor"] += 1
+        own = owners.get(pn) or applicants.get(pn) or set()
+        retained = "CA" in own
+        audit["retained_applications"] += retained
+        audit["no_owner_listed"] += not own
+        frac = 1 / len(people)
+        for _country, fsa in ca:
+            audit["canadian_inventor_fractions"] += frac
+            w = weights.get(fsa) if fsa else None
+            if w is None:
+                audit["fractions_without_usable_postal_code"] += frac
+                continue
+            audit["fractions_located"] += frac
+            for lvl in ("cma", "er"):
+                for uid, share in w[lvl].items():
+                    acc[lvl][uid][0] += frac * share
+                    acc[lvl][uid][1] += frac * share * retained
+    n_years = len(YEARS)
+    note = (f"CIPO applications filed {YEARS[0]}-{YEARS[-1]}, fractional by inventor, placed by inventor postal "
+            "code (population-weighted FSA, F10); annual mean")
+    out = {}
+    for lvl, d in acc.items():
+        out[lvl] = {uid: {"patents_per_year": round(p / n_years, 3), "patents_total": round(p, 3),
+                          "retained_share": round(r / p, 4) if p else None, "year": f"{YEARS[0]}-{YEARS[-1]}",
+                          "source": "CIPO patent data 2024-10-11", "note": note} for uid, (p, r) in d.items()}
+    audit = {k: round(v, 1) for k, v in audit.items()}
+    audit["applications_filed_in_window"] = len(keep)
+    audit["located_share"] = round(audit["fractions_located"] / audit["canadian_inventor_fractions"], 4)
+    return out, audit
+
+
+def main() -> int:
+    out, audit = build()
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "patents.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1)
+    with open(os.path.join(OUT, "patents_audit.json"), "w", encoding="utf-8") as f:
+        json.dump(audit, f, indent=1)
+    print(json.dumps(audit, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

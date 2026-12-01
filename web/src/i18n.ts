@@ -48,6 +48,7 @@ export const UI: Dict = {
   science: { en: "Science", fr: "Science" },
   chain: { en: "Innovation chain", fr: "Chaîne d'innovation" },
   capital: { en: "Venture capital (province)", fr: "Capital de risque (province)" },
+  patentsFunding: { en: "Patents & federal funding", fr: "Brevets et financement fédéral" },
   unavailableData: { en: "Not available yet", fr: "Pas encore disponible" },
   stageScores: { en: "Stage percentiles (0–100, median 50)", fr: "Centiles par étape (0 à 100, médiane 50)" },
   outcome: { en: "Diagnosis", fr: "Diagnostic" },
@@ -119,14 +120,18 @@ export const LENSES: { id: LensId; en: string; fr: string }[] = [
   { id: "innovation_chain", en: "Where the chain breaks", fr: "Où la chaîne se brise" },
   { id: "federal_reach", en: "Deep tech & federal reach", fr: "Technologies de pointe et portée fédérale" },
   { id: "patents_ip", en: "Patents & IP retention", fr: "Brevets et rétention de la PI" },
+  { id: "stem_workforce", en: "STEM workforce", fr: "Main-d'œuvre STIM" },
+  { id: "research_chairs", en: "Research chairs", fr: "Chaires de recherche" },
+  { id: "tech_funding", en: "AI, quantum & chips funding", fr: "Financement IA, quantique et puces" },
 ];
 
 // French versions of the reasons in layers.json (which are written in English by the builder).
 export const LAYER_REASON_FR: Record<string, string> = {
   science: "Les règles N1 (organismes gouvernementaux) et N2 (régions économiques) sont mises en œuvre, mais pas encore vérifiées de façon indépendante.",
-  innovation_chain: "Les étapes Brevets et Expansion sont bloquées; aucun diagnostic n'est calculable.",
-  federal_reach: "Le tableau de correspondance des subventions et la répartition des codes postaux selon la population ne sont pas encore construits.",
-  patents_ip: "Les données sur les brevets ne sont pas disponibles.",
+  innovation_chain: "L'étape Brevets a besoin des secteurs postaux pondérés selon la population (F10).",
+  federal_reach: "Les bénéficiaires sont situés par secteurs postaux pondérés selon la population (F10), pas encore construits.",
+  patents_ip: "Les inventeurs sont situés par secteurs postaux pondérés selon la population (F10), pas encore construits.",
+  tech_funding: "Les bénéficiaires sont situés par secteurs postaux pondérés selon la population (F10), pas encore construits.",
   cluster_beacons: "Aucune source primaire n'indique l'emplacement des grappes (les pages d'ISDE n'en nomment aucun).",
   ai_talent: "cifar.ca refuse les clients automatisés; les pages de la liste des chaires en IA Canada-CIFAR doivent être enregistrées depuis un navigateur avant de construire cette couche.",
 };
@@ -149,7 +154,20 @@ export const METRIC_LABELS: Dict = {
   vc_musd: { en: "Venture capital ($ millions)", fr: "Capital de risque (millions $)" },
   vc_deals: { en: "Venture capital deals", fr: "Transactions de capital de risque" },
   gerd_pct_gdp: { en: "R&D spending (% of GDP)", fr: "Dépenses de R-D (% du PIB)" },
-  federal_reach: { en: "Federal & deep-tech reach", fr: "Portée fédérale et technologies de pointe" },
+  federal_reach: { en: "Federal innovation funding per person ($/yr)", fr: "Financement fédéral de l'innovation par habitant ($/an)" },
+  federal_reach_agreements: { en: "Federal innovation agreements (2021–25)", fr: "Ententes fédérales d'innovation (2021-2025)" },
+  tricouncil_grants_per_capita: { en: "Research council grants per person ($/yr)", fr: "Subventions des conseils de recherche par habitant ($/an)" },
+  research_chairs: { en: "Research chairs (2024–25)", fr: "Chaires de recherche (2024-2025)" },
+  research_chairs_per_100k: { en: "Research chairs per 100k", fr: "Chaires de recherche pour 100 000 hab." },
+  business_opening_rate: { en: "Business openings per 100 active (12 months)", fr: "Ouvertures d'entreprises pour 100 actives (12 mois)" },
+  large_employer_locations_per_10k: { en: "Locations with 100+ employees per 10k", fr: "Établissements de 100 employés et plus pour 10 000 hab." },
+  stem_share_pct: { en: "Workers in STEM occupations (%)", fr: "Travailleurs en professions STIM (%)" },
+  tech_funding_per_capita: { en: "AI, quantum & chips funding per person ($/yr)", fr: "Financement IA, quantique et puces par habitant ($/an)" },
+  tech_funding_ai_per_capita: { en: "of which AI ($/yr per person)", fr: "dont IA ($/an par habitant)" },
+  tech_funding_quantum_per_capita: { en: "of which quantum ($/yr per person)", fr: "dont quantique ($/an par habitant)" },
+  tech_funding_semiconductors_per_capita: { en: "of which semiconductors ($/yr per person)", fr: "dont semi-conducteurs ($/an par habitant)" },
+  bigs_beneficiaries_per_1k: { en: "Firms with federal innovation support per 1,000", fr: "Entreprises avec soutien fédéral à l'innovation pour 1 000" },
+  high_growth_density: { en: "High-growth firms", fr: "Entreprises à forte croissance" },
 };
 
 export const STAGES: Dict = {
@@ -194,6 +212,8 @@ export function decimalsFor(metric: string): number {
   if (metric === "ki_business_locations_per_1k" || metric === "business_locations_per_1k") return 1;
   if (metric === "gerd_pct_gdp" || metric === "science_top10_share_pct") return 1;
   if (metric === "vc_per_capita") return 2;
+  if (["stem_share_pct", "business_opening_rate", "large_employer_locations_per_10k", "research_chairs_per_100k",
+       "patents_per_100k", "ip_retention_pct"].includes(metric)) return 1;
   return 0;
 }
 

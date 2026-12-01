@@ -11,7 +11,8 @@ status is one of:
 Rulings applied (docs/SPEC.md §5.7/§5.8): distinct works only (F1/F2), names by
 DGUID (N4), mean 2021-25 population for 5-year flows (N6), same-year
 population for GDP per capita (F12), business counts are locations at CMA
-level only (F11), patents/IP retention and CMA-level VC are BLOCKED.
+level only (F11). Chain-stage inputs come from data/processed/inputs/ (stage_inputs.py,
+patents.py, federal_funding.py); CMA-level VC stays BLOCKED (B4).
 
 Usage:  .venv\\Scripts\\python -m pipeline.builders.metrics
 """
@@ -189,6 +190,87 @@ def science_metrics(sci_row, pop_mean, source):
     }
 
 
+# ---------------------------------------------------------------- stage inputs (stage_inputs.py, patents.py,
+# federal_funding.py). Missing input files mean the step has not run yet: blocked, never zero.
+
+INPUTS = os.path.join(ROOT, "data", "processed", "inputs")
+MIN_PATENTS_FOR_SHARE = 20  # fractional applications 2017-2021; a retention share on fewer is not reliable
+
+
+def load_input(name):
+    path = os.path.join(INPUTS, name)
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else None
+
+
+def stage_metrics(level, uid, cmatype, pop21, pmean, pop25, si, pat, fed):
+    """Chain-stage and lens metrics for one CMA/CA or ER. si/pat/fed are the input files (or None)."""
+    out = {}
+    row = lambda key: (si or {}).get(key, {}).get(level, {}).get(uid)
+
+    g = row("tricouncil_dollars")
+    out["tricouncil_grants_per_capita"] = (
+        m(round(g["num"] / pmean, 2), year=g["year"], source=g["source"], note=g["note"] + "; $ per person per year")
+        if g and pmean else na("NSERC / SSHRC / CIHR award files", "no council payments to an institution here", "2021-22 to 2024-25"))
+    c = row("research_chairs")
+    out["research_chairs_per_100k"] = (
+        m(round(1e5 * c["num"] / pop25, 2), year=c["year"], source=c["source"], note=c["note"] + "; per 100k, population 2025")
+        if c and pop25 else na("NSERC / SSHRC / CIHR award files", "no research chair at an institution here", "2024-25"))
+    out["research_chairs"] = m(c["num"], year=c["year"], source=c["source"], note=c["note"]) if c else \
+        na("NSERC / SSHRC / CIHR award files", "no research chair at an institution here", "2024-25")
+
+    o = row("business_openings")
+    out["business_opening_rate"] = (
+        m(round(100 * o["num"] / o["den"], 2), year=o["year"], source=o["source"], note=o["note"]) if o else
+        na("33-10-0270-01", "published for 35 of 41 CMAs; not for CAs or economic regions"))
+    big = row("large_employers")
+    out["large_employer_locations_per_10k"] = (
+        m(round(1e4 * big["num"] / pop25, 2), year=big["year"] + " / pop 2025", source=big["source"], note=big["note"])
+        if big and pop25 else na("33-10-1176-01", "CMA level only (F11)"))
+    st = row("stem_workforce")
+    out["stem_share_pct"] = (m(round(100 * st["num"] / st["den"], 2), year=st["year"], source=st["source"], note=st["note"])
+                             if st else na("98-10-0454-01", "published for CMAs and CAs only"))
+    out["bigs_beneficiaries_per_1k"] = na("33-10-0219-01", "BIGS beneficiaries are published for Canada only")
+    out["high_growth_density"] = na("33-10-0143-01", "high-growth enterprises are published for Canada only (to 2013)")
+
+    if pat is None:
+        out["patents_per_100k"] = blocked("awaiting the population-weighted postal areas (F10); CIPO data is in place")
+        out["ip_retention_pct"] = blocked("awaiting the population-weighted postal areas (F10)")
+    else:
+        p = pat.get(level, {}).get(uid)
+        if p and pop21:
+            out["patents_per_100k"] = m(round(1e5 * p["patents_per_year"] / pop21, 2), year=p["year"], source=p["source"],
+                                        note=p["note"] + "; per 100k, population 2021")
+            out["ip_retention_pct"] = (
+                m(round(100 * p["retained_share"], 1), year=p["year"], source=p["source"],
+                  note="share of these applications whose current owners include a Canadian party (CIPO 2024-10-11)")
+                if p["patents_total"] >= MIN_PATENTS_FOR_SHARE else
+                na(p["source"], f"fewer than {MIN_PATENTS_FOR_SHARE} applications {p['year']} ({p['patents_total']}); "
+                                "a share on so few is not reliable", p["year"]))
+        else:
+            out["patents_per_100k"] = na("CIPO patent data 2024-10-11", "no Canadian-inventor application placed here", "2017-2021")
+            out["ip_retention_pct"] = na("CIPO patent data 2024-10-11", "no Canadian-inventor application placed here", "2017-2021")
+
+    if fed is None:
+        out["federal_reach"] = blocked("awaiting the population-weighted postal areas (F10)")
+        out["tech_funding_per_capita"] = blocked("awaiting the population-weighted postal areas (F10)")
+    else:
+        f = fed.get(level, {}).get(uid)
+        if f and pop25:
+            note = "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+            out["federal_reach"] = m(round(f["reach_total"] / pop25, 2), year=f["year"], source=f["source"],
+                                     note="NRC-IRAP + Strategic Innovation Fund + Global Innovation Clusters; " + note)
+            out["federal_reach_agreements"] = m(round(f["reach_agreements"], 1), year=f["year"], source=f["source"],
+                                                note="agreements weighted by recipient postal-area population share")
+            out["tech_funding_per_capita"] = m(round(f["tech_total"] / pop25, 2), year=f["year"], source=f["source"],
+                                               note="AI, quantum and semiconductor agreements; " + note)
+            for a in ("ai", "quantum", "semiconductors"):
+                out[f"tech_funding_{a}_per_capita"] = m(round(f[a] / pop25, 2), year=f["year"], source=f["source"], note=note)
+        else:
+            out["federal_reach"] = na("Proactive Disclosure G&C", "no IRAP, SIF or cluster agreement placed here")
+            out["tech_funding_per_capita"] = na("Proactive Disclosure G&C", "no AI, quantum or semiconductor agreement placed here")
+    return out
+
+
 # ---------------------------------------------------------------- builders
 
 def build_cmas():
@@ -198,6 +280,7 @@ def build_cmas():
     gdp, vintage, noncma_gdp, _ = gdp_2022()
     biz, ki = business_locations()
     sci, _ = science("cma")
+    si, pat, fed = load_input("stage_inputs.json"), load_input("patents.json"), load_input("federal_funding.json")
 
     # Non-CMA population 2022 per province (2021 boundaries) for CA GDP imputation (SPEC §5.6).
     # Province of each CMA/CA comes from the boundary layer; cross-border CMAs use their published parts.
@@ -278,10 +361,8 @@ def build_cmas():
             mt["ki_business_locations_per_1k"] = na("33-10-1176-01", reason)
 
         mt.update(science_metrics(sci.get(uid), pmean, "OpenAlex distinct works (openalex_cma.py)"))
-        mt["patents_per_100k"] = blocked("PatentsView / REGPAT not available (B1, B2)")
-        mt["ip_retention_pct"] = blocked("depends on patent data (B3)")
+        mt.update(stage_metrics("cma", uid, info["type"], p.get("2021"), pmean, pop25, si, pat, fed))
         mt["vc_per_capita"] = blocked("CVCA publishes provinces only (B4)")
-        mt["federal_reach"] = blocked("grant crosswalk not built (F5, F10)")
         rec["metrics"] = mt
         out.append(rec)
     return out
@@ -290,6 +371,7 @@ def build_cmas():
 def build_ers():
     pop, names = er_population()
     sci, _ = science("er")
+    si, pat, fed = load_input("stage_inputs.json"), load_input("patents.json"), load_input("federal_funding.json")
     out = []
     for uid, nm in sorted(names.items()):
         p = pop[uid]
@@ -301,10 +383,8 @@ def build_ers():
         for k, why in (("business_locations_per_1k", "not published by economic region"),
                        ("ki_business_locations_per_1k", "not published by economic region")):
             mt[k] = na("33-10-1176-01", why)
-        mt["patents_per_100k"] = blocked("PatentsView / REGPAT not available (B1, B2)")
-        mt["ip_retention_pct"] = blocked("depends on patent data (B3)")
+        mt.update(stage_metrics("er", uid, None, p.get("2021"), pmean, p.get("2025"), si, pat, fed))
         mt["vc_per_capita"] = blocked("CVCA publishes provinces only (B4)")
-        mt["federal_reach"] = blocked("grant crosswalk not built (F5, F10)")
         out.append({"id": uid, "level": "er", "name": nm, "pruids": [uid[:2]], "peer_set": True, "metrics": mt})
     return out
 

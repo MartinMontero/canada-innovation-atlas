@@ -11,16 +11,17 @@
   "small_base": 40
  },
  "indicators_ranked": {
-  "federal_reach": 0,
-  "patents_per_100k": 0,
-  "bigs_beneficiaries_per_1k": 0,
-  "science_works_per_100k": 41,
-  "high_growth_density": 0,
-  "tricouncil_grants_per_capita": 0,
-  "ip_retention_pct": 0,
   "ki_business_locations_per_1k": 41,
+  "science_top10_share_pct": 35,
+  "ip_retention_pct": 0,
+  "research_chairs_per_100k": 33,
+  "tricouncil_grants_per_capita": 38,
+  "business_opening_rate": 35,
+  "federal_reach": 0,
+  "science_works_per_100k": 41,
   "vc_per_capita": 0,
-  "science_top10_share_pct": 35
+  "large_employer_locations_per_10k": 41,
+  "patents_per_100k": 0
  },
  "regions": [
   {
@@ -29,14 +30,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 81.57,
+     "score": 74.51,
      "indicators": {
       "science_works_per_100k": 81.71,
-      "science_top10_share_pct": 81.43
+      "science_top10_share_pct": 81.43,
+      "tricouncil_grants_per_capita": 69.74,
+      "research_chairs_per_100k": 65.15
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -48,23 +49,23 @@
      "strong": false
     },
     "startups": {
-     "score": 62.2,
+     "score": 46.1,
      "indicators": {
-      "ki_business_locations_per_1k": 62.2
+      "ki_business_locations_per_1k": 62.2,
+      "business_opening_rate": 30.0
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
-     "strong": true
+     "missing": {},
+     "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 96.34,
+     "indicators": {
+      "large_employer_locations_per_10k": 96.34
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -73,13 +74,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 71.88,
+    "base": 60.31,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -96,14 +96,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 70.35,
+     "score": 79.46,
      "indicators": {
       "science_works_per_100k": 79.27,
-      "science_top10_share_pct": 61.43
+      "science_top10_share_pct": 61.43,
+      "tricouncil_grants_per_capita": 90.79,
+      "research_chairs_per_100k": 86.36
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -115,23 +115,23 @@
      "strong": false
     },
     "startups": {
-     "score": 59.76,
+     "score": 54.88,
      "indicators": {
-      "ki_business_locations_per_1k": 59.76
+      "ki_business_locations_per_1k": 59.76,
+      "business_opening_rate": 50.0
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 69.51,
+     "indicators": {
+      "large_employer_locations_per_10k": 69.51
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -140,13 +140,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 65.05,
+    "base": 67.17,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -163,14 +162,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 21.67,
+     "score": 21.45,
      "indicators": {
       "science_works_per_100k": 30.49,
-      "science_top10_share_pct": 12.86
+      "science_top10_share_pct": 12.86,
+      "tricouncil_grants_per_capita": 19.74,
+      "research_chairs_per_100k": 22.73
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -182,23 +181,23 @@
      "strong": false
     },
     "startups": {
-     "score": 35.37,
+     "score": 28.4,
      "indicators": {
-      "ki_business_locations_per_1k": 35.37
+      "ki_business_locations_per_1k": 35.37,
+      "business_opening_rate": 21.43
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 63.41,
+     "indicators": {
+      "large_employer_locations_per_10k": 63.41
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -207,13 +206,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 28.52,
+    "base": 24.92,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -236,7 +234,8 @@
       "science_top10_share_pct": 1.43
      },
      "missing": {
-      "tricouncil_grants_per_capita": "not built"
+      "tricouncil_grants_per_capita": "na",
+      "research_chairs_per_100k": "na"
      },
      "strong": false
     },
@@ -249,21 +248,21 @@
      "strong": false
     },
     "startups": {
-     "score": 40.24,
+     "score": 36.55,
      "indicators": {
-      "ki_business_locations_per_1k": 40.24
+      "ki_business_locations_per_1k": 40.24,
+      "business_opening_rate": 32.86
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 59.76,
+     "indicators": {
+      "large_employer_locations_per_10k": 59.76
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -274,13 +273,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 25.05,
+    "base": 23.2,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -297,14 +295,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 63.8,
+     "score": 64.4,
      "indicators": {
       "science_works_per_100k": 89.02,
-      "science_top10_share_pct": 38.57
+      "science_top10_share_pct": 38.57,
+      "tricouncil_grants_per_capita": 61.84,
+      "research_chairs_per_100k": 68.18
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -321,18 +319,19 @@
       "ki_business_locations_per_1k": 64.63
      },
      "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
+      "business_opening_rate": "na"
      },
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 81.71,
+     "indicators": {
+      "large_employer_locations_per_10k": 81.71
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -341,13 +340,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 64.22,
+    "base": 64.52,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -364,14 +362,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 22.68,
+     "score": 31.97,
      "indicators": {
       "science_works_per_100k": 35.37,
-      "science_top10_share_pct": 10.0
+      "science_top10_share_pct": 10.0,
+      "tricouncil_grants_per_capita": 35.53,
+      "research_chairs_per_100k": 46.97
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -383,21 +381,21 @@
      "strong": false
     },
     "startups": {
-     "score": 6.1,
+     "score": 3.76,
      "indicators": {
-      "ki_business_locations_per_1k": 6.1
+      "ki_business_locations_per_1k": 6.1,
+      "business_opening_rate": 1.43
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 54.88,
+     "indicators": {
+      "large_employer_locations_per_10k": 54.88
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -408,13 +406,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 14.39,
+    "base": 17.86,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -431,15 +428,15 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 45.05,
+     "score": 65.59,
      "indicators": {
       "science_works_per_100k": 74.39,
-      "science_top10_share_pct": 15.71
+      "science_top10_share_pct": 15.71,
+      "tricouncil_grants_per_capita": 82.89,
+      "research_chairs_per_100k": 89.39
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
-     "strong": false
+     "missing": {},
+     "strong": true
     },
     "patents": {
      "score": null,
@@ -450,23 +447,23 @@
      "strong": false
     },
     "startups": {
-     "score": 69.51,
+     "score": 38.33,
      "indicators": {
-      "ki_business_locations_per_1k": 69.51
+      "ki_business_locations_per_1k": 69.51,
+      "business_opening_rate": 7.14
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
-     "strong": true
+     "missing": {},
+     "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 98.78,
+     "indicators": {
+      "large_employer_locations_per_10k": 98.78
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -475,13 +472,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 57.28,
+    "base": 51.96,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -498,15 +494,15 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 50.52,
+     "score": 72.48,
      "indicators": {
       "science_works_per_100k": 93.9,
-      "science_top10_share_pct": 7.14
+      "science_top10_share_pct": 7.14,
+      "tricouncil_grants_per_capita": 93.42,
+      "research_chairs_per_100k": 95.45
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
-     "strong": false
+     "missing": {},
+     "strong": true
     },
     "patents": {
      "score": null,
@@ -517,21 +513,21 @@
      "strong": false
     },
     "startups": {
-     "score": 45.12,
+     "score": 27.56,
      "indicators": {
-      "ki_business_locations_per_1k": 45.12
+      "ki_business_locations_per_1k": 45.12,
+      "business_opening_rate": 10.0
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 42.68,
+     "indicators": {
+      "large_employer_locations_per_10k": 42.68
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -542,13 +538,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 47.82,
+    "base": 50.02,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -565,14 +560,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 40.8,
+     "score": 47.8,
      "indicators": {
       "science_works_per_100k": 57.32,
-      "science_top10_share_pct": 24.29
+      "science_top10_share_pct": 24.29,
+      "tricouncil_grants_per_capita": 56.58,
+      "research_chairs_per_100k": 53.03
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -584,23 +579,23 @@
      "strong": false
     },
     "startups": {
-     "score": 15.85,
+     "score": 10.07,
      "indicators": {
-      "ki_business_locations_per_1k": 15.85
+      "ki_business_locations_per_1k": 15.85,
+      "business_opening_rate": 4.29
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 67.07,
+     "indicators": {
+      "large_employer_locations_per_10k": 67.07
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -609,13 +604,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 28.32,
+    "base": 28.93,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -632,13 +626,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 1.22,
+     "score": 5.22,
      "indicators": {
-      "science_works_per_100k": 1.22
+      "science_works_per_100k": 1.22,
+      "tricouncil_grants_per_capita": 9.21
      },
      "missing": {
       "science_top10_share_pct": "na",
-      "tricouncil_grants_per_capita": "not built"
+      "research_chairs_per_100k": "na"
      },
      "strong": false
     },
@@ -656,16 +651,17 @@
       "ki_business_locations_per_1k": 8.54
      },
      "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
+      "business_opening_rate": "na"
      },
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 52.44,
+     "indicators": {
+      "large_employer_locations_per_10k": 52.44
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -676,13 +672,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 4.88,
+    "base": 6.88,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -699,15 +694,15 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 57.73,
+     "score": 66.18,
      "indicators": {
       "science_works_per_100k": 59.76,
-      "science_top10_share_pct": 55.71
+      "science_top10_share_pct": 55.71,
+      "tricouncil_grants_per_capita": 75.0,
+      "research_chairs_per_100k": 74.24
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
-     "strong": false
+     "missing": {},
+     "strong": true
     },
     "patents": {
      "score": null,
@@ -718,23 +713,23 @@
      "strong": false
     },
     "startups": {
-     "score": 86.59,
+     "score": 49.73,
      "indicators": {
-      "ki_business_locations_per_1k": 86.59
+      "ki_business_locations_per_1k": 86.59,
+      "business_opening_rate": 12.86
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
-     "strong": true
+     "missing": {},
+     "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 76.83,
+     "indicators": {
+      "large_employer_locations_per_10k": 76.83
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -743,13 +738,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 72.16,
+    "base": 57.95,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -766,14 +760,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 59.55,
+     "score": 56.12,
      "indicators": {
       "science_works_per_100k": 71.95,
-      "science_top10_share_pct": 47.14
+      "science_top10_share_pct": 47.14,
+      "tricouncil_grants_per_capita": 64.47,
+      "research_chairs_per_100k": 40.91
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -785,21 +779,21 @@
      "strong": false
     },
     "startups": {
-     "score": 84.15,
+     "score": 62.79,
      "indicators": {
-      "ki_business_locations_per_1k": 84.15
+      "ki_business_locations_per_1k": 84.15,
+      "business_opening_rate": 41.43
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 45.12,
+     "indicators": {
+      "large_employer_locations_per_10k": 45.12
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -810,13 +804,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 71.85,
+    "base": 59.45,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -833,14 +826,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 65.82,
+     "score": 82.2,
      "indicators": {
       "science_works_per_100k": 98.78,
-      "science_top10_share_pct": 32.86
+      "science_top10_share_pct": 32.86,
+      "tricouncil_grants_per_capita": 98.68,
+      "research_chairs_per_100k": 98.48
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -852,21 +845,21 @@
      "strong": false
     },
     "startups": {
-     "score": 28.05,
+     "score": 36.17,
      "indicators": {
-      "ki_business_locations_per_1k": 28.05
+      "ki_business_locations_per_1k": 28.05,
+      "business_opening_rate": 44.29
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 12.2,
+     "indicators": {
+      "large_employer_locations_per_10k": 12.2
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -877,13 +870,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 46.93,
+    "base": 59.19,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -900,13 +892,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 3.66,
+     "score": 7.75,
      "indicators": {
-      "science_works_per_100k": 3.66
+      "science_works_per_100k": 3.66,
+      "tricouncil_grants_per_capita": 11.84
      },
      "missing": {
       "science_top10_share_pct": "na",
-      "tricouncil_grants_per_capita": "not built"
+      "research_chairs_per_100k": "na"
      },
      "strong": false
     },
@@ -919,21 +912,21 @@
      "strong": false
     },
     "startups": {
-     "score": 1.22,
+     "score": 12.75,
      "indicators": {
-      "ki_business_locations_per_1k": 1.22
+      "ki_business_locations_per_1k": 1.22,
+      "business_opening_rate": 24.29
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 20.73,
+     "indicators": {
+      "large_employer_locations_per_10k": 20.73
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -944,13 +937,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 2.44,
+    "base": 10.25,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -967,14 +959,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 39.2,
+     "score": 39.92,
      "indicators": {
       "science_works_per_100k": 42.68,
-      "science_top10_share_pct": 35.71
+      "science_top10_share_pct": 35.71,
+      "tricouncil_grants_per_capita": 43.42,
+      "research_chairs_per_100k": 37.88
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -986,21 +978,21 @@
      "strong": false
     },
     "startups": {
-     "score": 20.73,
+     "score": 19.65,
      "indicators": {
-      "ki_business_locations_per_1k": 20.73
+      "ki_business_locations_per_1k": 20.73,
+      "business_opening_rate": 18.57
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 8.54,
+     "indicators": {
+      "large_employer_locations_per_10k": 8.54
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -1011,13 +1003,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 29.97,
+    "base": 29.79,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1034,14 +1025,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 33.52,
+     "score": 24.91,
      "indicators": {
       "science_works_per_100k": 25.61,
-      "science_top10_share_pct": 41.43
+      "science_top10_share_pct": 41.43,
+      "tricouncil_grants_per_capita": 25.0,
+      "research_chairs_per_100k": 7.58
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -1053,38 +1044,43 @@
      "strong": false
     },
     "startups": {
-     "score": 74.39,
+     "score": 85.05,
      "indicators": {
-      "ki_business_locations_per_1k": 74.39
+      "ki_business_locations_per_1k": 74.39,
+      "business_opening_rate": 95.71
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 1.22,
+     "indicators": {
+      "large_employer_locations_per_10k": 1.22
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
    },
    "track1": {
-    "breaks": [],
+    "breaks": [
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 83.83
+     }
+    ],
     "ip_leakage_warning": false,
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 53.95,
+    "base": 54.98,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1101,14 +1097,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 48.99,
+     "score": 46.7,
      "indicators": {
       "science_works_per_100k": 45.12,
-      "science_top10_share_pct": 52.86
+      "science_top10_share_pct": 52.86,
+      "tricouncil_grants_per_capita": 53.95,
+      "research_chairs_per_100k": 34.85
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -1120,23 +1116,23 @@
      "strong": false
     },
     "startups": {
-     "score": 98.78,
+     "score": 94.39,
      "indicators": {
-      "ki_business_locations_per_1k": 98.78
+      "ki_business_locations_per_1k": 98.78,
+      "business_opening_rate": 90.0
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 86.59,
+     "indicators": {
+      "large_employer_locations_per_10k": 86.59
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -1145,13 +1141,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 73.89,
+    "base": 70.55,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1168,14 +1163,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 70.56,
+     "score": 75.98,
      "indicators": {
       "science_works_per_100k": 76.83,
-      "science_top10_share_pct": 64.29
+      "science_top10_share_pct": 64.29,
+      "tricouncil_grants_per_capita": 85.53,
+      "research_chairs_per_100k": 77.27
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -1187,38 +1182,43 @@
      "strong": false
     },
     "startups": {
-     "score": 79.27,
+     "score": 74.63,
      "indicators": {
-      "ki_business_locations_per_1k": 79.27
+      "ki_business_locations_per_1k": 79.27,
+      "business_opening_rate": 70.0
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 32.93,
+     "indicators": {
+      "large_employer_locations_per_10k": 32.93
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
    },
    "track1": {
-    "breaks": [],
+    "breaks": [
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 41.7
+     }
+    ],
     "ip_leakage_warning": false,
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 74.91,
+    "base": 75.31,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1235,14 +1235,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 53.31,
+     "score": 36.97,
      "indicators": {
       "science_works_per_100k": 28.05,
-      "science_top10_share_pct": 78.57
+      "science_top10_share_pct": 78.57,
+      "tricouncil_grants_per_capita": 27.63,
+      "research_chairs_per_100k": 13.64
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -1254,21 +1254,21 @@
      "strong": false
     },
     "startups": {
-     "score": 18.29,
+     "score": 45.58,
      "indicators": {
-      "ki_business_locations_per_1k": 18.29
+      "ki_business_locations_per_1k": 18.29,
+      "business_opening_rate": 72.86
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 15.85,
+     "indicators": {
+      "large_employer_locations_per_10k": 15.85
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -1279,13 +1279,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 35.8,
+    "base": 41.27,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1302,14 +1301,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 86.87,
+     "score": 84.33,
      "indicators": {
       "science_works_per_100k": 86.59,
-      "science_top10_share_pct": 87.14
+      "science_top10_share_pct": 87.14,
+      "tricouncil_grants_per_capita": 80.26,
+      "research_chairs_per_100k": 83.33
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -1321,38 +1320,43 @@
      "strong": false
     },
     "startups": {
-     "score": 71.95,
+     "score": 75.26,
      "indicators": {
-      "ki_business_locations_per_1k": 71.95
+      "ki_business_locations_per_1k": 71.95,
+      "business_opening_rate": 78.57
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 50.0,
+     "indicators": {
+      "large_employer_locations_per_10k": 50.0
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
    },
    "track1": {
-    "breaks": [],
+    "breaks": [
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 25.26
+     }
+    ],
     "ip_leakage_warning": false,
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 79.41,
+    "base": 79.8,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1375,7 +1379,8 @@
      },
      "missing": {
       "science_top10_share_pct": "na",
-      "tricouncil_grants_per_capita": "not built"
+      "tricouncil_grants_per_capita": "na",
+      "research_chairs_per_100k": "na"
      },
      "strong": false
     },
@@ -1388,21 +1393,21 @@
      "strong": false
     },
     "startups": {
-     "score": 10.98,
+     "score": 43.34,
      "indicators": {
-      "ki_business_locations_per_1k": 10.98
+      "ki_business_locations_per_1k": 10.98,
+      "business_opening_rate": 75.71
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 28.05,
+     "indicators": {
+      "large_employer_locations_per_10k": 28.05
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -1413,13 +1418,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 8.54,
+    "base": 24.72,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1436,14 +1440,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 84.6,
+     "score": 89.42,
      "indicators": {
       "science_works_per_100k": 96.34,
-      "science_top10_share_pct": 72.86
+      "science_top10_share_pct": 72.86,
+      "tricouncil_grants_per_capita": 96.05,
+      "research_chairs_per_100k": 92.42
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -1455,23 +1459,23 @@
      "strong": false
     },
     "startups": {
-     "score": 76.83,
+     "score": 64.84,
      "indicators": {
-      "ki_business_locations_per_1k": 76.83
+      "ki_business_locations_per_1k": 76.83,
+      "business_opening_rate": 52.86
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 89.02,
+     "indicators": {
+      "large_employer_locations_per_10k": 89.02
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -1480,13 +1484,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 80.72,
+    "base": 77.13,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1503,14 +1506,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 80.73,
+     "score": 79.85,
      "indicators": {
       "science_works_per_100k": 91.46,
-      "science_top10_share_pct": 70.0
+      "science_top10_share_pct": 70.0,
+      "tricouncil_grants_per_capita": 77.63,
+      "research_chairs_per_100k": 80.3
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -1522,21 +1525,21 @@
      "strong": false
     },
     "startups": {
-     "score": 30.49,
+     "score": 45.96,
      "indicators": {
-      "ki_business_locations_per_1k": 30.49
+      "ki_business_locations_per_1k": 30.49,
+      "business_opening_rate": 61.43
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 40.24,
+     "indicators": {
+      "large_employer_locations_per_10k": 40.24
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -1547,13 +1550,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 55.61,
+    "base": 62.91,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1570,14 +1572,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 25.75,
+     "score": 23.09,
      "indicators": {
       "science_works_per_100k": 32.93,
-      "science_top10_share_pct": 18.57
+      "science_top10_share_pct": 18.57,
+      "tricouncil_grants_per_capita": 30.26,
+      "research_chairs_per_100k": 10.61
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -1589,21 +1591,21 @@
      "strong": false
     },
     "startups": {
-     "score": 13.41,
+     "score": 40.27,
      "indicators": {
-      "ki_business_locations_per_1k": 13.41
+      "ki_business_locations_per_1k": 13.41,
+      "business_opening_rate": 67.14
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 35.37,
+     "indicators": {
+      "large_employer_locations_per_10k": 35.37
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -1614,13 +1616,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 19.58,
+    "base": 31.68,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1637,13 +1638,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 8.54,
+     "score": 7.56,
      "indicators": {
-      "science_works_per_100k": 8.54
+      "science_works_per_100k": 8.54,
+      "tricouncil_grants_per_capita": 6.58
      },
      "missing": {
       "science_top10_share_pct": "na",
-      "tricouncil_grants_per_capita": "not built"
+      "research_chairs_per_100k": "na"
      },
      "strong": false
     },
@@ -1656,38 +1658,43 @@
      "strong": false
     },
     "startups": {
-     "score": 50.0,
+     "score": 65.72,
      "indicators": {
-      "ki_business_locations_per_1k": 50.0
+      "ki_business_locations_per_1k": 50.0,
+      "business_opening_rate": 81.43
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
-     "strong": false
+     "missing": {},
+     "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 3.66,
+     "indicators": {
+      "large_employer_locations_per_10k": 3.66
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
    },
    "track1": {
-    "breaks": [],
+    "breaks": [
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 62.06
+     }
+    ],
     "ip_leakage_warning": false,
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 29.27,
+    "base": 36.64,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1704,14 +1711,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 22.27,
+     "score": 21.71,
      "indicators": {
       "science_works_per_100k": 40.24,
-      "science_top10_share_pct": 4.29
+      "science_top10_share_pct": 4.29,
+      "tricouncil_grants_per_capita": 40.79,
+      "research_chairs_per_100k": 1.52
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -1723,21 +1730,21 @@
      "strong": false
     },
     "startups": {
-     "score": 3.66,
+     "score": 15.4,
      "indicators": {
-      "ki_business_locations_per_1k": 3.66
+      "ki_business_locations_per_1k": 3.66,
+      "business_opening_rate": 27.14
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 57.32,
+     "indicators": {
+      "large_employer_locations_per_10k": 57.32
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -1748,13 +1755,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 12.96,
+    "base": 18.55,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1771,14 +1777,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 43.03,
+     "score": 48.86,
      "indicators": {
       "science_works_per_100k": 64.63,
-      "science_top10_share_pct": 21.43
+      "science_top10_share_pct": 21.43,
+      "tricouncil_grants_per_capita": 38.16,
+      "research_chairs_per_100k": 71.21
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -1790,23 +1796,23 @@
      "strong": false
     },
     "startups": {
-     "score": 32.93,
+     "score": 24.32,
      "indicators": {
-      "ki_business_locations_per_1k": 32.93
+      "ki_business_locations_per_1k": 32.93,
+      "business_opening_rate": 15.71
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 91.46,
+     "indicators": {
+      "large_employer_locations_per_10k": 91.46
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -1815,13 +1821,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 37.98,
+    "base": 36.59,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1838,14 +1843,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 50.0,
+     "score": 48.81,
      "indicators": {
       "science_works_per_100k": 50.0,
-      "science_top10_share_pct": 50.0
+      "science_top10_share_pct": 50.0,
+      "tricouncil_grants_per_capita": 51.32,
+      "research_chairs_per_100k": 43.94
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -1857,23 +1862,23 @@
      "strong": false
     },
     "startups": {
-     "score": 25.61,
+     "score": 42.09,
      "indicators": {
-      "ki_business_locations_per_1k": 25.61
+      "ki_business_locations_per_1k": 25.61,
+      "business_opening_rate": 58.57
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 74.39,
+     "indicators": {
+      "large_employer_locations_per_10k": 74.39
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -1882,13 +1887,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 37.8,
+    "base": 45.45,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1905,14 +1909,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 48.19,
+     "score": 36.48,
      "indicators": {
       "science_works_per_100k": 37.8,
-      "science_top10_share_pct": 58.57
+      "science_top10_share_pct": 58.57,
+      "tricouncil_grants_per_capita": 32.89,
+      "research_chairs_per_100k": 16.67
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -1924,23 +1928,23 @@
      "strong": false
     },
     "startups": {
-     "score": 47.56,
+     "score": 43.06,
      "indicators": {
-      "ki_business_locations_per_1k": 47.56
+      "ki_business_locations_per_1k": 47.56,
+      "business_opening_rate": 38.57
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 93.9,
+     "indicators": {
+      "large_employer_locations_per_10k": 93.9
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -1949,13 +1953,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 47.88,
+    "base": 39.77,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -1972,14 +1975,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 64.22,
+     "score": 60.59,
      "indicators": {
       "science_works_per_100k": 84.15,
-      "science_top10_share_pct": 44.29
+      "science_top10_share_pct": 44.29,
+      "tricouncil_grants_per_capita": 88.16,
+      "research_chairs_per_100k": 25.76
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -1991,23 +1994,23 @@
      "strong": false
     },
     "startups": {
-     "score": 42.68,
+     "score": 49.2,
      "indicators": {
-      "ki_business_locations_per_1k": 42.68
+      "ki_business_locations_per_1k": 42.68,
+      "business_opening_rate": 55.71
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 63.41,
+     "indicators": {
+      "large_employer_locations_per_10k": 63.41
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -2016,13 +2019,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 53.45,
+    "base": 54.9,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2039,14 +2041,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 38.78,
+     "score": 45.67,
      "indicators": {
       "science_works_per_100k": 47.56,
-      "science_top10_share_pct": 30.0
+      "science_top10_share_pct": 30.0,
+      "tricouncil_grants_per_capita": 46.05,
+      "research_chairs_per_100k": 59.09
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -2058,21 +2060,21 @@
      "strong": false
     },
     "startups": {
-     "score": 52.44,
+     "score": 49.79,
      "indicators": {
-      "ki_business_locations_per_1k": 52.44
+      "ki_business_locations_per_1k": 52.44,
+      "business_opening_rate": 47.14
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 37.8,
+     "indicators": {
+      "large_employer_locations_per_10k": 37.8
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -2083,13 +2085,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 45.61,
+    "base": 47.73,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2106,15 +2107,15 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 65.3,
+     "score": 52.02,
      "indicators": {
       "science_works_per_100k": 54.88,
-      "science_top10_share_pct": 75.71
+      "science_top10_share_pct": 75.71,
+      "tricouncil_grants_per_capita": 48.68,
+      "research_chairs_per_100k": 28.79
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
-     "strong": true
+     "missing": {},
+     "strong": false
     },
     "patents": {
      "score": null,
@@ -2125,23 +2126,23 @@
      "strong": false
     },
     "startups": {
-     "score": 96.34,
+     "score": 97.45,
      "indicators": {
-      "ki_business_locations_per_1k": 96.34
+      "ki_business_locations_per_1k": 96.34,
+      "business_opening_rate": 98.57
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 84.15,
+     "indicators": {
+      "large_employer_locations_per_10k": 84.15
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -2150,13 +2151,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 80.82,
+    "base": 74.73,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2173,13 +2173,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 10.98,
+     "score": 14.04,
      "indicators": {
-      "science_works_per_100k": 10.98
+      "science_works_per_100k": 10.98,
+      "tricouncil_grants_per_capita": 17.11
      },
      "missing": {
       "science_top10_share_pct": "na",
-      "tricouncil_grants_per_capita": "not built"
+      "research_chairs_per_100k": "na"
      },
      "strong": false
     },
@@ -2197,33 +2198,39 @@
       "ki_business_locations_per_1k": 57.32
      },
      "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
+      "business_opening_rate": "na"
      },
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 25.61,
+     "indicators": {
+      "large_employer_locations_per_10k": 25.61
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
    },
    "track1": {
-    "breaks": [],
+    "breaks": [
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 31.71
+     }
+    ],
     "ip_leakage_warning": false,
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 34.15,
+    "base": 35.68,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2240,14 +2247,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 67.1,
+     "score": 62.37,
      "indicators": {
       "science_works_per_100k": 67.07,
-      "science_top10_share_pct": 67.14
+      "science_top10_share_pct": 67.14,
+      "tricouncil_grants_per_capita": 59.21,
+      "research_chairs_per_100k": 56.06
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -2259,23 +2266,23 @@
      "strong": false
     },
     "startups": {
-     "score": 81.71,
+     "score": 84.42,
      "indicators": {
-      "ki_business_locations_per_1k": 81.71
+      "ki_business_locations_per_1k": 81.71,
+      "business_opening_rate": 87.14
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 79.27,
+     "indicators": {
+      "large_employer_locations_per_10k": 79.27
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -2284,13 +2291,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 74.41,
+    "base": 73.39,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2307,15 +2313,16 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 71.22,
+     "score": 47.92,
      "indicators": {
       "science_works_per_100k": 52.44,
-      "science_top10_share_pct": 90.0
+      "science_top10_share_pct": 90.0,
+      "tricouncil_grants_per_capita": 1.32
      },
      "missing": {
-      "tricouncil_grants_per_capita": "not built"
+      "research_chairs_per_100k": "na"
      },
-     "strong": true
+     "strong": false
     },
     "patents": {
      "score": null,
@@ -2326,38 +2333,43 @@
      "strong": false
     },
     "startups": {
-     "score": 89.02,
+     "score": 76.66,
      "indicators": {
-      "ki_business_locations_per_1k": 89.02
+      "ki_business_locations_per_1k": 89.02,
+      "business_opening_rate": 64.29
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 30.49,
+     "indicators": {
+      "large_employer_locations_per_10k": 30.49
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
    },
    "track1": {
-    "breaks": [],
+    "breaks": [
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 46.17
+     }
+    ],
     "ip_leakage_warning": false,
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 80.12,
+    "base": 62.29,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2374,14 +2386,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 25.16,
+     "score": 26.12,
      "indicators": {
       "science_works_per_100k": 23.17,
-      "science_top10_share_pct": 27.14
+      "science_top10_share_pct": 27.14,
+      "tricouncil_grants_per_capita": 22.37,
+      "research_chairs_per_100k": 31.82
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -2398,33 +2410,39 @@
       "ki_business_locations_per_1k": 54.88
      },
      "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
+      "business_opening_rate": "na"
      },
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 18.29,
+     "indicators": {
+      "large_employer_locations_per_10k": 18.29
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
    },
    "track1": {
-    "breaks": [],
+    "breaks": [
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 36.59
+     }
+    ],
     "ip_leakage_warning": false,
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 40.02,
+    "base": 40.5,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2447,7 +2465,8 @@
      },
      "missing": {
       "science_top10_share_pct": "na",
-      "tricouncil_grants_per_capita": "not built"
+      "tricouncil_grants_per_capita": "na",
+      "research_chairs_per_100k": "na"
      },
      "strong": false
     },
@@ -2465,16 +2484,17 @@
       "ki_business_locations_per_1k": 23.17
      },
      "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
+      "business_opening_rate": "na"
      },
      "strong": false
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 12.2,
+     "indicators": {
+      "large_employer_locations_per_10k": 12.2
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -2485,8 +2505,7 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
@@ -2508,14 +2527,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 55.78,
+     "score": 30.01,
      "indicators": {
       "science_works_per_100k": 15.85,
-      "science_top10_share_pct": 95.71
+      "science_top10_share_pct": 95.71,
+      "tricouncil_grants_per_capita": 3.95,
+      "research_chairs_per_100k": 4.55
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -2527,38 +2546,43 @@
      "strong": false
     },
     "startups": {
-     "score": 37.8,
+     "score": 65.33,
      "indicators": {
-      "ki_business_locations_per_1k": 37.8
+      "ki_business_locations_per_1k": 37.8,
+      "business_opening_rate": 92.86
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
-     "strong": false
+     "missing": {},
+     "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 23.17,
+     "indicators": {
+      "large_employer_locations_per_10k": 23.17
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
    },
    "track1": {
-    "breaks": [],
+    "breaks": [
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 42.16
+     }
+    ],
     "ip_leakage_warning": false,
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 46.79,
+    "base": 47.67,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2575,14 +2599,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 73.25,
+     "score": 68.93,
      "indicators": {
       "science_works_per_100k": 62.2,
-      "science_top10_share_pct": 84.29
+      "science_top10_share_pct": 84.29,
+      "tricouncil_grants_per_capita": 67.11,
+      "research_chairs_per_100k": 62.12
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -2594,23 +2618,23 @@
      "strong": false
     },
     "startups": {
-     "score": 93.9,
+     "score": 89.09,
      "indicators": {
-      "ki_business_locations_per_1k": 93.9
+      "ki_business_locations_per_1k": 93.9,
+      "business_opening_rate": 84.29
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
-     "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+     "score": 71.95,
+     "indicators": {
+      "large_employer_locations_per_10k": 71.95
      },
-     "strong": false
+     "missing": {
+      "vc_per_capita": "blocked"
+     },
+     "strong": true
     }
    },
    "track1": {
@@ -2619,13 +2643,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 83.58,
+    "base": 79.01,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2642,14 +2665,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 84.04,
+     "score": 72.61,
      "indicators": {
       "science_works_per_100k": 69.51,
-      "science_top10_share_pct": 98.57
+      "science_top10_share_pct": 98.57,
+      "tricouncil_grants_per_capita": 72.37,
+      "research_chairs_per_100k": 50.0
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "patents": {
@@ -2661,21 +2684,21 @@
      "strong": false
     },
     "startups": {
-     "score": 91.46,
+     "score": 63.58,
      "indicators": {
-      "ki_business_locations_per_1k": 91.46
+      "ki_business_locations_per_1k": 91.46,
+      "business_opening_rate": 35.71
      },
-     "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
-     },
+     "missing": {},
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 47.56,
+     "indicators": {
+      "large_employer_locations_per_10k": 47.56
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
@@ -2686,13 +2709,12 @@
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 87.75,
+    "base": 68.09,
     "base_partial": true,
     "reach": null,
     "category": {
@@ -2709,14 +2731,14 @@
    "level": "cma",
    "stages": {
     "science": {
-     "score": 56.8,
+     "score": 36.94,
      "indicators": {
       "science_works_per_100k": 20.73,
-      "science_top10_share_pct": 92.86
+      "science_top10_share_pct": 92.86,
+      "tricouncil_grants_per_capita": 14.47,
+      "research_chairs_per_100k": 19.7
      },
-     "missing": {
-      "tricouncil_grants_per_capita": "not built"
-     },
+     "missing": {},
      "strong": false
     },
     "patents": {
@@ -2733,33 +2755,39 @@
       "ki_business_locations_per_1k": 67.07
      },
      "missing": {
-      "bigs_beneficiaries_per_1k": "not built"
+      "business_opening_rate": "na"
      },
      "strong": true
     },
     "scaleup": {
-     "score": null,
-     "indicators": {},
+     "score": 6.1,
+     "indicators": {
+      "large_employer_locations_per_10k": 6.1
+     },
      "missing": {
-      "vc_per_capita": "blocked",
-      "high_growth_density": "not built"
+      "vc_per_capita": "blocked"
      },
      "strong": false
     }
    },
    "track1": {
-    "breaks": [],
+    "breaks": [
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 60.97
+     }
+    ],
     "ip_leakage_warning": false,
     "outcome": {
      "label": "not computable",
      "missing_stages": [
-      "patents",
-      "scaleup"
+      "patents"
      ]
     }
    },
    "track2": {
-    "base": 61.93,
+    "base": 52.0,
     "base_partial": true,
     "reach": null,
     "category": {

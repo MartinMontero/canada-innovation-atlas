@@ -43,6 +43,14 @@ TABLES = [
     ("33-10-1207-01", "Atlas of AI: business plans to use AI over the next 12 months, Q3 2026"),
     # Phase 3: per-capita denominators for the 76 economic regions.
     ("17-10-0150-01", "Population estimates, economic regions, 2021 boundaries"),
+    # F10: 2021 Census populations for population-weighted FSA -> CMA/CA and ER shares.
+    ("98-10-0015-01", "2021 Census population: provinces, CSDs and dissemination areas (F10 weights)"),
+    ("98-10-0019-01", "2021 Census population: forward sortation areas (F10 check)"),
+    # Census 2021 labour profile: STEM occupations by CMA/CA (talent lens).
+    ("98-10-0454-01", "2021 Census: occupation (STEM and non-STEM), CMAs and CAs"),
+    # Startup and scale-up stages: the BIGS and business-dynamics tables above are Canada-wide only.
+    ("33-10-0270-01", "Experimental business openings and closures: provinces and CMAs, seasonally adjusted (startup stage)"),
+    ("33-10-0143-01", "High-growth enterprises by employees and revenue (scale-up stage)"),
 ]
 SUPERSEDED = {"17-10-0135-01", "27-10-0024-01", "33-10-0304-01"}
 
@@ -101,11 +109,18 @@ def fetch_table(pid: str, purpose: str) -> dict:
 
 
 def main(argv=None) -> int:
-    results = [fetch_table(pid, purpose) for pid, purpose in TABLES]
+    # --only 98-10-0015-01,98-10-0019-01 fetches just those tables and merges their metadata.
+    argv = sys.argv[1:] if argv is None else argv
+    only = set(argv[argv.index("--only") + 1].split(",")) if "--only" in argv else None
+    results = [fetch_table(pid, purpose) for pid, purpose in TABLES if only is None or pid in only]
     out = os.path.join(RAW, "statcan", "_cube_metadata.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    tables = results
+    if only is not None and os.path.exists(out):
+        kept = [t for t in json.load(open(out, encoding="utf-8"))["tables"] if t["pid"] not in only]
+        tables = kept + results
     with open(out, "w", encoding="utf-8") as fh:
-        json.dump({"fetched_at": now_iso(), "tables": results}, fh, indent=2, ensure_ascii=False)
+        json.dump({"fetched_at": now_iso(), "tables": tables}, fh, indent=2, ensure_ascii=False)
     record({
         "local_path": "data/raw/statcan/_cube_metadata.json", "source": "Statistics Canada WDS",
         "source_url": f"{WDS}/getCubeMetadata", "table_id": None, "data_year": None,

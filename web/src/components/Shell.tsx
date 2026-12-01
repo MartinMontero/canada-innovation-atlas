@@ -70,9 +70,9 @@ const tx = (o: L, lang: Lang) => o[lang];
 // Lens groups for the rail; ids come from i18n LENSES so labels stay in one place.
 const GROUPS: { title: L; items: { id: LensId; icon: string }[] }[] = [
   { title: { en: "Overview", fr: "Aperçu" }, items: [{ id: "terrain", icon: "terrain" }] },
-  { title: { en: "Economy", fr: "Économie" }, items: [{ id: "economy_gdp", icon: "gold" }, { id: "business_density", icon: "industry" }] },
-  { title: { en: "Capital", fr: "Capital" }, items: [{ id: "venture_capital", icon: "growth" }] },
-  { title: { en: "Science", fr: "Science" }, items: [{ id: "science", icon: "science" }] },
+  { title: { en: "Economy", fr: "Économie" }, items: [{ id: "economy_gdp", icon: "gold" }, { id: "business_density", icon: "industry" }, { id: "stem_workforce", icon: "people" }] },
+  { title: { en: "Capital", fr: "Capital" }, items: [{ id: "venture_capital", icon: "growth" }, { id: "tech_funding", icon: "chip" }] },
+  { title: { en: "Science", fr: "Science" }, items: [{ id: "science", icon: "science" }, { id: "research_chairs", icon: "lab" }] },
   { title: { en: "Innovation chain", fr: "Chaîne d'innovation" }, items: [{ id: "innovation_chain", icon: "chain" }, { id: "federal_reach", icon: "compare" }, { id: "patents_ip", icon: "shield" }] },
 ];
 
@@ -83,6 +83,12 @@ const QUALITY: Record<string, L> = {
   business_density: { en: "Official statistics · metropolitan areas only", fr: "Statistiques officielles · RMR seulement" },
   venture_capital: { en: "Industry report · provinces only", fr: "Rapport sectoriel · provinces seulement" },
   science: { en: "Research database (OpenAlex) · re-audited", fr: "Base de données de recherche (OpenAlex) · revérifiée" },
+  stem_workforce: { en: "Census 2021 · CMAs and CAs", fr: "Recensement 2021 · RMR et AR" },
+  research_chairs: { en: "Council award files · by host institution", fr: "Fichiers des conseils · selon l'établissement hôte" },
+  tech_funding: { en: "Federal agreements · commitments, keyword-tagged", fr: "Ententes fédérales · engagements, repérés par mots clés" },
+  patents_ip: { en: "CIPO filings in Canada · by inventor home", fr: "Demandes à l'OPIC · selon le domicile de l'inventeur" },
+  federal_reach: { en: "Federal agreements · commitments by recipient", fr: "Ententes fédérales · engagements selon le bénéficiaire" },
+  innovation_chain: { en: "Diagnosis from four stages · built from ranks", fr: "Diagnostic sur quatre étapes · fondé sur des rangs" },
 };
 
 const LENS_WHAT: Record<string, L> = {
@@ -91,6 +97,12 @@ const LENS_WHAT: Record<string, L> = {
   business_density: { en: "Employer business locations per 1,000 people, in five equal-sized groups.", fr: "Établissements employeurs pour 1 000 habitants, en cinq groupes de même taille." },
   venture_capital: { en: "Venture capital per person, by province.", fr: "Capital de risque par habitant, par province." },
   science: { en: "Distinct research works per 100,000 people (2021–2025).", fr: "Publications distinctes pour 100 000 habitants (2021-2025)." },
+  stem_workforce: { en: "Share of workers in science, technology, engineering and math occupations, 2021 Census.", fr: "Part des travailleurs dans des professions en sciences, technologie, génie et mathématiques, Recensement de 2021." },
+  research_chairs: { en: "Canada Research Chairs and Canada Excellence Research Chairs per 100,000 people, by host institution (2024–25).", fr: "Chaires de recherche du Canada et chaires d'excellence en recherche du Canada pour 100 000 habitants, selon l'établissement hôte (2024-2025)." },
+  tech_funding: { en: "Federal grants and contributions naming AI, quantum or semiconductors, per person per year (commitments, 2021–22 to 2024–25).", fr: "Subventions et contributions fédérales qui mentionnent l'IA, le quantique ou les semi-conducteurs, par habitant et par an (engagements, 2021-2022 à 2024-2025)." },
+  patents_ip: { en: "Patent applications filed in Canada per 100,000 people, by where inventors live (2017–2021); the inspector shows how many are still owned in Canada.", fr: "Demandes de brevet déposées au Canada pour 100 000 habitants, selon le domicile des inventeurs (2017-2021); l'inspecteur indique combien appartiennent encore à des intérêts canadiens." },
+  federal_reach: { en: "IRAP, Strategic Innovation Fund and innovation-cluster commitments per person per year (2021–22 to 2024–25).", fr: "Engagements du PARI, du Fonds stratégique pour l'innovation et des grappes d'innovation par habitant et par an (2021-2022 à 2024-2025)." },
+  innovation_chain: { en: "Where each city's chain from lab to scale-up breaks, from its four stage ranks.", fr: "Où se brise la chaîne de chaque ville, du labo à l'expansion, selon ses rangs aux quatre étapes." },
 };
 
 export function TopBar({ bundle, lang, onFind, onStories, onExplorer, onGuide, onLang, lens, onMenu, view, onView }: {
