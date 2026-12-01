@@ -140,6 +140,7 @@ export const METRIC_LABELS: Dict = {
     en: "Knowledge-intensive business locations per 1,000",
     fr: "Établissements à forte intensité de savoir pour 1 000 hab.",
   },
+  science_works_2021_2025: { en: "Distinct research works (2021–25)", fr: "Publications distinctes (2021-2025)" },
   science_works_per_100k: { en: "Research works per 100k (2021–25)", fr: "Publications pour 100 000 hab. (2021-2025)" },
   science_top10_share_pct: { en: "Share in global top 10% cited (%)", fr: "Part dans le 10 % le plus cité (%)" },
   patents_per_100k: { en: "Patents per 100k", fr: "Brevets pour 100 000 hab." },

@@ -14,7 +14,8 @@ export interface LensStyle {
   level: "cma" | "pr" | null;
 }
 
-const MUTE_TOWARD = "#f3f1ec";
+// Context hexes (outside the measured places) fade toward the dark map ground so the data colours stand out.
+const MUTE_TOWARD = "#1d3440";
 
 export function buildLens(bundle: Bundle, lens: LensId): LensStyle {
   const order = bundle.grid.meta.biome_order ?? [];

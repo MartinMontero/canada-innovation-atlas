@@ -2,12 +2,15 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Explorer } from "./components/Explorer";
 import { Findings } from "./components/Findings";
 import { HexMap, gridBounds, type Bounds, type PresetId } from "./components/HexMap";
-import { HowToRead } from "./components/HowToRead";
+import { AboutCard } from "./components/AboutCard";
+import { FieldGuide } from "./components/FieldGuide";
+import { ABOUT, type GuideTab } from "./guide";
+import { LegendCard, LensRail, Modal, SHELL, TopBar, WelcomeCard } from "./components/Shell";
 import { Inspector } from "./components/Inspector";
 import { Rankings } from "./components/Rankings";
 import { loadBundle, loadInset } from "./data";
 import { key } from "./hex";
-import { LAYER_REASON_FR, LENSES, t } from "./i18n";
+import { t } from "./i18n";
 import { buildLens } from "./lens";
 import { computeStats } from "./stats";
 import type { Bundle, Finding, Grid, Lang, LensId, Selection, Wonder } from "./types";
@@ -22,6 +25,7 @@ const PRESETS: { id: PresetId; en: string; fr: string; inset?: string; pr?: stri
 ];
 
 type Panel = "findings" | "rankings" | "explorer";
+const WELCOME_KEY = "atlas-welcome-v1";
 
 function initialLang(): Lang {
   try {
@@ -41,8 +45,28 @@ export function App() {
   const [selection, setSelection] = useState<Selection>(null);
   const [highlight, setHighlight] = useState<Finding | null>(null);
   const [panel, setPanel] = useState<Panel>("findings");
-  const [howto, setHowto] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [guideTab, setGuideTab] = useState<GuideTab>("chain");
+  const [guideFocus, setGuideFocus] = useState<string | null>(null);
+  const openGuide = (tab: GuideTab = "chain", focus: string | null = null) => {
+    setGuideTab(tab);
+    setGuideFocus(focus);
+    setGuideOpen(true);
+  };
   const [preset, setPreset] = useState<PresetId>("national");
+  const [welcome, setWelcome] = useState<boolean>(() => {
+    try { return localStorage.getItem(WELCOME_KEY) !== "1"; } catch { return true; }
+  });
+  const [explorerOpen, setExplorerOpen] = useState(false);
+  const [railOpen, setRailOpen] = useState(false);
+  // Phones open on the map; the About card waits behind its chip.
+  const [aboutOpen, setAboutOpen] = useState(() => window.innerWidth >= 900);
+  const [vw, setVw] = useState(() => window.innerWidth);
+  useEffect(() => {
+    const on = () => setVw(window.innerWidth);
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
   const [inset, setInset] = useState<Grid | null>(null);
   const [fitRequest, setFitRequest] = useState<{ bounds: Bounds; seq: number } | null>(null);
 
@@ -59,6 +83,10 @@ export function App() {
     }
   }, [lang]);
 
+  // Screen space covered by the floating panels, so fits centre the map in what is left.
+  const safe = useMemo(() => vw < 900
+    ? { top: 64, right: 0, bottom: 0, left: 0 }
+    : { top: 78, right: selection !== null || aboutOpen ? 400 : 0, bottom: 0, left: vw >= 1500 ? 380 : 210 }, [vw, selection, aboutOpen]);
   const lensStyle = useMemo(() => (bundle ? buildLens(bundle, lens) : null), [bundle, lens]);
   const stats = useMemo(() => (bundle ? computeStats(bundle) : null), [bundle]);
 
@@ -128,95 +156,70 @@ export function App() {
   if (error) return <main className="status"><p>{t("loadError", lang)}</p><pre>{error}</pre></main>;
   if (!bundle || !lensStyle || !stats) return <main className="status"><p>{t("loading", lang)}</p></main>;
 
-  const lensReason = (id: string) => (lang === "fr" ? LAYER_REASON_FR[id] : bundle.layers[id]?.reason) ?? "";
+  const welcomeDone = () => {
+    setWelcome(false);
+    try { localStorage.setItem(WELCOME_KEY, "1"); } catch { /* storage unavailable */ }
+  };
+  const paneOpen = selection !== null || aboutOpen;
+  const findCity = (id: string) => selectAndFit({ level: "cma", id });
 
   return (
-    <div className="app">
+    <div className={`app-shell${paneOpen ? " has-pane" : ""}`}>
       <a className="skip" href="#map">{t("skip", lang)}</a>
-      <header className="top">
-        <div className="brand">
-          <h1>{t("title", lang)}</h1>
-          <p>{t("subtitle", lang)}</p>
-        </div>
-        <div className="controls">
-          <label className="lens-ctl">
-            <span>{t("lens", lang)}</span>
-            <select value={lens} onChange={(e) => {
-              // Defence in depth: never switch to a gated lens, even if the disabled option is bypassed.
-              const next = e.target.value as LensId;
-              if (next === "terrain" || bundle.layers[next]?.display) setLens(next);
-              else e.target.value = lens;
-            }}>
-              {LENSES.map((l) => {
-                const shown = l.id === "terrain" || bundle.layers[l.id]?.display;
-                return (
-                  <option key={l.id} value={l.id} disabled={!shown} title={shown ? undefined : lensReason(l.id)}>
-                    {l[lang]}{shown ? "" : ` — ${t("hiddenLens", lang)}`}
-                  </option>
-                );
-              })}
-            </select>
-          </label>
-          <button type="button" onClick={() => setHowto(true)}>{t("howToRead", lang)}</button>
-          <a className="button-link" href={`godot/index.html?lang=${lang}&lens=${lens}`}
-             title={t("view4xLabel", lang)}>{t("view4x", lang)}</a>
-          <button type="button" lang={lang === "en" ? "fr" : "en"} aria-label={t("languageLabel", lang)}
-                  onClick={() => setLang(lang === "en" ? "fr" : "en")}>{t("language", lang)}</button>
-        </div>
-      </header>
-
-      <nav className="presets" aria-label={t("zoom", lang)}>
-        {PRESETS.map((p) => (
-          <button key={p.id} type="button" aria-pressed={preset === p.id} onClick={() => void goPreset(p)}>
-            {p[lang]}{p.inset ? " ·10" : ""}
-          </button>
-        ))}
-        {inset && <span className="badge detail">{t("detail10", lang)}</span>}
-      </nav>
-
-      <div className="main">
-        <div className="map-col" id="map">
-          <HexMap bundle={bundle} lens={lensStyle} lang={lang} selection={selection} highlight={highlight}
-                  inset={inset} fitRequest={fitRequest} onSelect={setSelection} />
-          <div className="legend" aria-label={t("legend", lang)}>
-            {lensStyle.legend(lang).map((it) => (
-              <div key={it.label} className="legend-item">
-                <span className="swatch" style={{ background: it.color }} aria-hidden="true" />
-                {it.label}
-              </div>
-            ))}
-            <div className="legend-item"><span className="swatch wonder" aria-hidden="true">◆</span>{t("wonders", lang)}</div>
-            {bundle.layers.cluster_beacons?.display && (
-              <div className="legend-item"><span className="swatch beacon" aria-hidden="true">◆</span>{t("beacons", lang)}</div>
-            )}
-            {bundle.layers.ai_compute?.display && (
-              <div className="legend-item">
-                <span className="swatch compute" aria-hidden="true" />
-                {t("aiCompute", lang)} ·{" "}
-                <a href="https://bc-aicompass.ca/" target="_blank" rel="noreferrer">{t("aiComputeCredit", lang)}</a>
-              </div>
-            )}
-          </div>
-        </div>
-        <Inspector bundle={bundle} selection={selection} lang={lang} wondersByCma={wondersByCma}
-                   onClose={() => setSelection(null)} />
+      <h1 className="visually-hidden">{t("title", lang)}</h1>
+      <div className="map-stage" id="map">
+        <HexMap bundle={bundle} lens={lensStyle} lang={lang} selection={selection} highlight={highlight}
+                inset={inset} fitRequest={fitRequest} onSelect={setSelection} safe={safe} />
       </div>
 
-      <section className="panel">
+      <TopBar bundle={bundle} lang={lang} lens={lens} onFind={findCity} onStories={() => setWelcome(true)}
+              onExplorer={() => setExplorerOpen(true)} onGuide={() => openGuide()} onMenu={() => setRailOpen(!railOpen)}
+              onLang={() => setLang(lang === "en" ? "fr" : "en")} />
+
+      <LensRail bundle={bundle} lang={lang} lens={lens} open={railOpen} onClose={() => setRailOpen(false)}
+                onLens={(l) => { if (l === "terrain" || bundle.layers[l]?.display) setLens(l); }}
+                presets={PRESETS} preset={preset} onPreset={(id) => { const p = PRESETS.find((x) => x.id === id); if (p) void goPreset(p); }} />
+
+      <LegendCard bundle={bundle} lang={lang} lens={lens} style={lensStyle} onGuide={() => openGuide("read")} />
+      {inset && <span className="detail-badge">{t("detail10", lang)}</span>}
+
+      <div className="pane">
+        {selection
+          ? <Inspector bundle={bundle} selection={selection} lang={lang} wondersByCma={wondersByCma}
+                       onClose={() => setSelection(null)} />
+          : aboutOpen
+            ? <AboutCard bundle={bundle} lang={lang} onGuide={() => openGuide()} onClose={() => setAboutOpen(false)}
+                         onExample={() => openGuide("chain", "Patents leaking abroad")} />
+            : <button type="button" className="about-chip" onClick={() => setAboutOpen(true)}>{ABOUT.title[lang]}</button>}
+      </div>
+
+      <Modal open={explorerOpen} onClose={() => setExplorerOpen(false)} labelledBy="explorer-title" className="explorer-modal">
+        <header className="modal-head">
+          <h2 id="explorer-title">{SHELL.explorer[lang]}</h2>
+          <button type="button" className="round-btn" onClick={() => setExplorerOpen(false)} aria-label={t("close", lang)}>×</button>
+        </header>
         <div className="tabs" role="tablist">
           {(["findings", "rankings", "explorer"] as Panel[]).map((p) => (
             <button key={p} type="button" role="tab" aria-selected={panel === p} onClick={() => setPanel(p)}>{t(p, lang)}</button>
           ))}
         </div>
-        {panel === "findings" && <Findings findings={bundle.findings} lang={lang} nCma={stats.nCma} active={highlight} onPick={pickFinding} />}
-        {panel === "rankings" && <Rankings bundle={bundle} lang={lang} selection={selection} onSelect={selectAndFit} />}
-        {panel === "explorer" && <Explorer bundle={bundle} lang={lang} selection={selection} onSelect={selectAndFit} />}
-      </section>
+        <div className="modal-body">
+          {panel === "findings" && <Findings findings={bundle.findings} lang={lang} nCma={stats.nCma} active={highlight}
+                                             onPick={(f) => { pickFinding(f); if (f) setExplorerOpen(false); }} />}
+          {panel === "rankings" && <Rankings bundle={bundle} lang={lang} selection={selection}
+                                             onSelect={(s) => { selectAndFit(s); setExplorerOpen(false); }} />}
+          {panel === "explorer" && <Explorer bundle={bundle} lang={lang} selection={selection}
+                                             onSelect={(s) => { selectAndFit(s); setExplorerOpen(false); }} />}
+        </div>
+      </Modal>
 
-      <footer className="foot">
-        <p>{t("disclaimer", lang)}</p>
-      </footer>
-      <HowToRead bundle={bundle} lang={lang} open={howto} onClose={() => setHowto(false)} />
+      <WelcomeCard bundle={bundle} lang={lang} open={welcome} onClose={welcomeDone} findings={bundle.findings.slice(0, 2)}
+                   onFinding={(f) => { welcomeDone(); pickFinding(f); }}
+                   onChain={() => { welcomeDone(); openGuide("chain"); }} />
+      <FieldGuide bundle={bundle} lang={lang} open={guideOpen} tab={guideTab} focus={guideFocus}
+                  onTab={setGuideTab} onClose={() => setGuideOpen(false)}
+                  onLens={(l) => { if (l === "terrain" || bundle.layers[l]?.display) setLens(l); }}
+                  onPreset={(id) => { const p = PRESETS.find((x) => x.id === id); if (p) void goPreset(p); }} />
     </div>
   );
 }

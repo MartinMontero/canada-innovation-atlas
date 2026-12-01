@@ -21,6 +21,8 @@ interface Props {
   highlight: Finding | null;
   inset: Grid | null;
   fitRequest: { bounds: Bounds; seq: number } | null;
+  /** Screen space covered by floating panels; fits centre the map in what is left. */
+  safe?: { top: number; right: number; bottom: number; left: number };
   onSelect: (s: Selection) => void;
 }
 
@@ -30,6 +32,7 @@ interface Built {
   fills: Map<string, Path2D>;
   provinces: Path2D;
   cmas: Path2D;
+  coast: Path2D;
 }
 
 function buildPaths(grid: Grid, lens: LensStyle): Built {
@@ -42,6 +45,7 @@ function buildPaths(grid: Grid, lens: LensStyle): Built {
   const fills = new Map<string, Path2D>();
   const provinces = new Path2D();
   const cmas = new Path2D();
+  const coast = new Path2D();
   for (let i = 0; i < c.q.length; i++) {
     const q = c.q[i]!;
     const r = c.r[i]!;
@@ -58,6 +62,10 @@ function buildPaths(grid: Grid, lens: LensStyle): Built {
     NEIGHBOURS.forEach(([dq, dr], n) => {
       const j = idx.get(key(q + dq, r + dr));
       const [a, b] = edges[n]!;
+      if (j === undefined) {
+        coast.moveTo(x + a[0], y + a[1]);
+        coast.lineTo(x + b[0], y + b[1]);
+      }
       if (j === undefined || c.pr[j] !== c.pr[i]) {
         provinces.moveTo(x + a[0], y + a[1]);
         provinces.lineTo(x + b[0], y + b[1]);
@@ -67,7 +75,7 @@ function buildPaths(grid: Grid, lens: LensStyle): Built {
       }
     });
   }
-  return { fills, provinces, cmas };
+  return { fills, provinces, cmas, coast };
 }
 
 // Outline of the set of hexes for which `inSet(i)` is true.
@@ -105,7 +113,7 @@ export function gridBounds(grid: Grid, keep: (i: number) => boolean = () => true
   return [x0 - d, y0 - d, x1 + d, y1 + d];
 }
 
-export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitRequest, onSelect }: Props) {
+export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitRequest, onSelect, safe }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState<[number, number]>([800, 600]);
@@ -147,9 +155,20 @@ export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitReq
 
   const fit = useCallback((b: Bounds) => {
     const [w, h] = size;
-    const k = Math.min(w / (b[2] - b[0]), h / (b[3] - b[1])) * 0.95;
-    setView({ cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2, k });
-  }, [size]);
+    // Fit into the area the floating panels leave free (when it is big enough), centred there.
+    const s = safe && w - safe.left - safe.right > 240 && h - safe.top - safe.bottom > 200 ? safe : { top: 0, right: 0, bottom: 0, left: 0 };
+    const fw = w - s.left - s.right;
+    const fh = h - s.top - s.bottom;
+    const k = Math.min(fw / (b[2] - b[0]), fh / (b[3] - b[1])) * 0.95;
+    const fcx = s.left + fw / 2;
+    const fcy = s.top + fh / 2;
+    setView({ cx: (b[0] + b[2]) / 2 + (w / 2 - fcx) / k, cy: (b[1] + b[3]) / 2 - (h / 2 - fcy) / k, k });
+  }, [size, safe]);
+
+  // Canvas labels use the page's web font: redraw once fonts have loaded.
+  useEffect(() => {
+    document.fonts?.ready.then(() => setSize((s) => [s[0], s[1]])).catch(() => {});
+  }, []);
 
   useEffect(() => {
     const el = wrap.current;
@@ -196,12 +215,21 @@ export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitReq
     const toWorld = () => ctx.setTransform(dpr * view.k, 0, 0, -dpr * view.k, dpr * (w / 2 - view.cx * view.k), dpr * (h / 2 + view.cy * view.k));
     toWorld();
     const px = 1 / view.k;
+    const cssv = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+    const glow = cssv("--map-coast-glow", "");
     const paint = (b: Built, cmaWidth: number) => {
+      if (glow) {
+        // Shallow-water glow along the coast, drawn under the land so only its outer half shows.
+        ctx.strokeStyle = glow;
+        ctx.lineWidth = 9 * px;
+        ctx.lineJoin = "round";
+        ctx.stroke(b.coast);
+      }
       b.fills.forEach((path, color) => {
         ctx.fillStyle = color;
         ctx.fill(path);
       });
-      ctx.strokeStyle = "rgba(40,40,40,0.55)";
+      ctx.strokeStyle = cssv("--map-cma-line", "rgba(40,40,40,0.55)");
       ctx.lineWidth = cmaWidth * px;
       ctx.stroke(b.cmas);
       ctx.strokeStyle = css.getPropertyValue("--map-border").trim() || "#3a3a3a";
@@ -216,10 +244,10 @@ export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitReq
       ctx.stroke(highlightPath);
     }
     if (selectionPath) {
-      ctx.strokeStyle = "#111";
+      ctx.strokeStyle = cssv("--map-select-under", "#111");
       ctx.lineWidth = 3.2 * px;
       ctx.stroke(selectionPath);
-      ctx.strokeStyle = "#fff";
+      ctx.strokeStyle = cssv("--map-select", "#fff");
       ctx.lineWidth = 1.4 * px;
       ctx.stroke(selectionPath);
     }
@@ -230,7 +258,7 @@ export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitReq
       ctx.moveTo(x + v[0]![0], y + v[0]![1]);
       for (let k = 1; k < 6; k++) ctx.lineTo(x + v[k]![0], y + v[k]![1]);
       ctx.closePath();
-      ctx.strokeStyle = "#111";
+      ctx.strokeStyle = cssv("--map-select", "#111");
       ctx.lineWidth = 2 * px;
       ctx.stroke();
     }
@@ -246,9 +274,9 @@ export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitReq
       if (sx < -20 || sy < -20 || sx > w + 20 || sy > h + 20) continue;
       ctx.beginPath();
       ctx.arc(sx, sy, isCma ? 3.4 : 2.2, 0, 2 * Math.PI);
-      ctx.fillStyle = "#1b1b1b";
+      ctx.fillStyle = cssv("--map-city", "#1b1b1b");
       ctx.fill();
-      ctx.strokeStyle = "#fff";
+      ctx.strokeStyle = cssv("--map-city-ring", "#fff");
       ctx.lineWidth = 1.2;
       ctx.stroke();
     }
@@ -305,7 +333,7 @@ export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitReq
         ctx.strokeRect(cx - 4, cy - 4, 8, 8);
       }
     }
-    ctx.font = "600 12px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.font = cssv("--map-label-font", "600 12px system-ui, -apple-system, 'Segoe UI', sans-serif");
     ctx.textBaseline = "middle";
     // Labels: largest cities first; a label is placed right of its dot, else left, and skipped
     // if it would overlap a label already placed (Phase 5: overlapping labels in the corridor view).
@@ -328,9 +356,9 @@ export function HexMap({ bundle, lens, lang, selection, highlight, inset, fitReq
       if (!box) continue;
       placed.push(box);
       ctx.lineWidth = 3;
-      ctx.strokeStyle = "rgba(255,255,255,0.9)";
+      ctx.strokeStyle = cssv("--map-label-halo", "rgba(255,255,255,0.9)");
       ctx.strokeText(c.name, box[0] + 2, sy);
-      ctx.fillStyle = "#111";
+      ctx.fillStyle = cssv("--map-label", "#111");
       ctx.fillText(c.name, box[0] + 2, sy);
     }
   }, [view, size, built, builtInset, highlightPath, selectionPath, hover, bundle, cols, d, cmaById]);

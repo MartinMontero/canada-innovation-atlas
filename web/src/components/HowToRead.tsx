@@ -1,15 +1,8 @@
-import { useEffect, useRef } from "react";
 import { FEEDBACK_URL } from "../config";
 import { LAYER_REASON_FR, LENSES, num, period, t } from "../i18n";
 import { computeStats, type Stats } from "../stats";
 import type { Bundle, Lang } from "../types";
 
-interface Props {
-  bundle: Bundle;
-  lang: Lang;
-  open: boolean;
-  onClose: () => void;
-}
 
 // Prose templates: every count comes from computeStats(bundle). The 10 km inset spacing and the
 // 10%/20% high-growth thresholds are published definitions, not statistics.
@@ -83,41 +76,34 @@ const TEXT = {
   },
 };
 
-export function HowToRead({ bundle, lang, open, onClose }: Props) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-  }, [open]);
-
+/** Every method note, caveat, science-counting rule, hidden layer, vintage and the feedback link,
+ *  as expandable sections (progressive disclosure) for the Field guide's "Limits & sources" tab. */
+export function Reference({ bundle, lang }: { bundle: Bundle; lang: Lang }) {
   const stats = computeStats(bundle);
   const hidden = Object.entries(bundle.layers).filter(([, l]) => !l.display);
   const lensName = (id: string) => LENSES.find((l) => l.id === id)?.[lang] ?? id.replace(/_/g, " ");
   const inputs = bundle.provenance.inputs.filter((i) => i.table_id || i.source);
 
   return (
-    <dialog ref={ref} className="howto" onClose={onClose} aria-labelledby="howto-title">
-      <div className="howto-head">
-        <h2 id="howto-title">{t("howToRead", lang)}</h2>
-        <button type="button" onClick={onClose} aria-label={t("close", lang)}>×</button>
-      </div>
-      <section>
-        <h3>{TEXT.aboutTitle[lang]}</h3>
-        <p>{TEXT.about[lang]}</p>
-        <p className="disclaimer">{t("disclaimer", lang)}</p>
-      </section>
-      <section>
-        <h3>{TEXT.methodTitle[lang]}</h3>
-        {method(stats, lang).map((p, i) => <p key={i}>{p}</p>)}
-      </section>
-      <section>
-        <h3>{TEXT.caveatTitle[lang]}</h3>
+    <>
+      <details open>
+        <summary>{TEXT.caveatTitle[lang]}</summary>
         <ul>{caveats(stats, lang).map((c, i) => <li key={i}>{c}</li>)}</ul>
-      </section>
-      <section>
-        <h3>{TEXT.scienceTitle[lang]}</h3>
+      </details>
+      <details>
+        <summary>{TEXT.hiddenTitle[lang]}</summary>
+        <ul>
+          {hidden.map(([id, l]) => (
+            <li key={id}><strong>{lensName(id)}</strong> — {lang === "fr" ? LAYER_REASON_FR[id] ?? l.reason : l.reason}</li>
+          ))}
+        </ul>
+      </details>
+      <details>
+        <summary>{TEXT.methodTitle[lang]}</summary>
+        {method(stats, lang).map((p, i) => <p key={i}>{p}</p>)}
+      </details>
+      <details>
+        <summary>{TEXT.scienceTitle[lang]}</summary>
         <p>{TEXT.scienceRule[lang]}</p>
         <ul>
           <li>{TEXT.govLine[lang].replace("{n}", num(bundle.science.government.records, lang))
@@ -137,17 +123,9 @@ export function HowToRead({ bundle, lang, open, onClose }: Props) {
           </ul>
         </details>
         <p className="small">{TEXT.ownWorksNote[lang]}</p>
-      </section>
-      <section>
-        <h3>{TEXT.hiddenTitle[lang]}</h3>
-        <ul>
-          {hidden.map(([id, l]) => (
-            <li key={id}><strong>{lensName(id)}</strong> — {lang === "fr" ? LAYER_REASON_FR[id] ?? l.reason : l.reason}</li>
-          ))}
-        </ul>
-      </section>
-      <section>
-        <h3>{TEXT.vintageTitle[lang]}</h3>
+      </details>
+      <details>
+        <summary>{TEXT.vintageTitle[lang]}</summary>
         <div className="table-scroll">
           <table className="vintages">
             <tbody>
@@ -162,13 +140,18 @@ export function HowToRead({ bundle, lang, open, onClose }: Props) {
           </table>
         </div>
         <p className="small">{TEXT.built[lang]} {bundle.provenance.built_at}</p>
-      </section>
-      <section>
-        <h3>{TEXT.feedbackTitle[lang]}</h3>
+      </details>
+      <details>
+        <summary>{TEXT.aboutTitle[lang]}</summary>
+        <p>{TEXT.about[lang]}</p>
+        <p className="disclaimer">{t("disclaimer", lang)}</p>
+      </details>
+      <details>
+        <summary>{TEXT.feedbackTitle[lang]}</summary>
         {FEEDBACK_URL
           ? <p><a href={`${FEEDBACK_URL}?lang=${lang}`} target="_blank" rel="noreferrer">{TEXT.feedbackLink[lang]}</a></p>
           : <p>{TEXT.feedbackNone[lang]}</p>}
-      </section>
-    </dialog>
+      </details>
+    </>
   );
 }
