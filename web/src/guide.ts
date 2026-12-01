@@ -9,26 +9,27 @@ type T = Record<Lang, string>;
 export const ABOUT = {
   title: { en: "About this atlas", fr: "À propos de cet atlas" } as T,
   lead: {
-    en: "A free, interactive map that turns government spreadsheets into a strategy-game board of honeycomb tiles, showing where Canadian ideas take off and where they get stuck.",
-    fr: "Une carte interactive et gratuite qui transforme des tableurs gouvernementaux en plateau de jeu de stratégie fait d'alvéoles, pour montrer où les idées canadiennes décollent et où elles restent coincées.",
+    en: "The Atlas of Canadian Innovation is a free, interactive website that takes complicated government spreadsheets and turns them into a colourful strategy-game map of honeycomb tiles, showing where Canadian ideas succeed and where they get stuck.",
+    fr: "L'Atlas de l'innovation canadienne est un site Web interactif et gratuit qui transforme des tableurs gouvernementaux complexes en une carte colorée de jeu de stratégie faite d'alvéoles, pour montrer où les idées canadiennes réussissent et où elles restent coincées.",
   } as T,
   stagesLabel: { en: "Four stages from idea to company", fr: "Quatre étapes, de l'idée à l'entreprise" } as T,
+  // Shown in full under the lead: the four stages (with the flow diagram after it), then the rest.
+  stages: {
+    en: "Instead of hiding local realities behind broad provincial averages, the map zooms into Canada's cities and regions to track the four key stages of bringing new ideas to life: making scientific discoveries in labs, protecting those inventions with patents, launching startups, and helping local businesses scale up with investment.",
+    fr: "Plutôt que de cacher les réalités locales derrière de vastes moyennes provinciales, la carte s'approche des villes et des régions du Canada pour suivre les quatre étapes clés qui donnent vie aux idées : faire des découvertes scientifiques en laboratoire, protéger ces inventions par des brevets, lancer des jeunes pousses et aider les entreprises locales à prendre de l'ampleur grâce à l'investissement.",
+  } as T,
   more: [
     {
-      en: "Instead of hiding local realities behind provincial averages, it zooms into Canada's cities and regions and follows the four stages that bring ideas to life: discoveries in labs, patents that protect them, startups that launch them, and investment that helps local firms scale up.",
-      fr: "Plutôt que de cacher les réalités locales derrière des moyennes provinciales, elle s'approche des villes et des régions du Canada et suit les quatre étapes qui donnent vie aux idées : les découvertes en laboratoire, les brevets qui les protègent, les jeunes pousses qui les lancent et l'investissement qui aide les entreprises locales à prendre de l'ampleur.",
+      en: "As you explore, each region shows game-style scores for local wealth and research, highlights top universities and the head offices of federally funded innovation clusters, and is built to sound an alarm when a community's inventions stall out or are bought up by foreign buyers instead of staying in Canada. That alarm switches on once patent data is available.",
+      fr: "Au fil de l'exploration, chaque région affiche des scores de style jeu pour la richesse locale et la recherche, met en valeur les grandes universités et les sièges des grappes d'innovation financées par le fédéral, et est conçue pour sonner l'alarme quand les inventions d'une collectivité stagnent ou sont rachetées par des acheteurs étrangers au lieu de rester au Canada. Cette alarme s'activera dès que les données sur les brevets seront disponibles.",
     },
     {
-      en: "Each place shows game-style scores for local wealth, research, industry and growth, marks leading universities and federally funded innovation cluster head offices, and is built to raise an alarm when a community's inventions stall or are sold to foreign buyers instead of staying in Canada. That alarm switches on once patent data is available.",
-      fr: "Chaque lieu affiche des scores de style jeu pour la richesse, la recherche, l'industrie et la croissance, signale les grandes universités et les sièges des grappes d'innovation financées par le fédéral, et est conçu pour sonner l'alarme quand les inventions d'une collectivité stagnent ou sont vendues à l'étranger au lieu de rester au Canada. Cette alarme s'activera dès que les données sur les brevets seront disponibles.",
+      en: "This matters because Canada is world-class at funding smart research and educating top talent, but has long struggled to turn those discoveries into homegrown companies and high-paying jobs.",
+      fr: "C'est important parce que le Canada excelle à financer une recherche de pointe et à former des talents de premier plan, mais peine depuis longtemps à transformer ces découvertes en entreprises d'ici et en emplois bien rémunérés.",
     },
     {
-      en: "Why it matters: Canada funds world-class research and educates top talent, but has long struggled to turn those discoveries into homegrown companies and well-paid jobs.",
-      fr: "Pourquoi c'est important : le Canada finance une recherche de calibre mondial et forme des talents de premier plan, mais peine depuis longtemps à transformer ces découvertes en entreprises d'ici et en emplois bien rémunérés.",
-    },
-    {
-      en: "By laying the facts out in plain view, the atlas gives citizens, founders and community leaders an easy magnifying glass: where a regional economy is thriving, where it is leaking opportunity, and where support such as research tax credits could make the biggest difference.",
-      fr: "En exposant les faits au grand jour, l'atlas offre aux citoyens, aux fondateurs et aux leaders locaux une loupe simple : où l'économie régionale prospère, où elle laisse fuir des occasions, et où un soutien comme les crédits d'impôt à la recherche pourrait faire la plus grande différence.",
+      en: "By laying out the facts in plain view, the atlas gives everyday citizens, local founders and community leaders an easy-to-use magnifying glass: where their regional economy is thriving, where it is leaking opportunities, and where support such as research tax credits could make the biggest difference.",
+      fr: "En exposant les faits au grand jour, l'atlas offre aux citoyens, aux fondateurs locaux et aux leaders communautaires une loupe facile à utiliser : où leur économie régionale prospère, où elle laisse fuir des occasions, et où un soutien comme les crédits d'impôt à la recherche pourrait faire la plus grande différence.",
     },
   ] as T[],
   readMore: { en: "Read more", fr: "Lire la suite" } as T,
