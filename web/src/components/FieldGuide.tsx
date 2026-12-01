@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CHAIN, GUIDE, READ, REACH, STAGES4, YIELDS, type GuideTab } from "../guide";
+import { CHAIN, GUIDE, NUMBERS, READ, REACH, STAGES4, YIELDS, type GuideTab } from "../guide";
 import { LAYER_REASON_FR, METRIC_LABELS, OUTCOMES, STAGES, num, t } from "../i18n";
 import { computeStats } from "../stats";
 import type { Bundle, Lang, LensId } from "../types";
@@ -251,6 +251,18 @@ function ReadTab({ bundle, lang, onPreset }: { bundle: Bundle; lang: Lang; onPre
         <div className="read-card"><p>{READ.insets[lang]}</p>
           <button type="button" onClick={() => onPreset("qc_windsor")}>{READ.insetBtn[lang]}</button></div>
       </div>
+      <section className="numbers" aria-labelledby="numbers-title">
+        <h3 id="numbers-title">{NUMBERS.title[lang]}</h3>
+        <p>{NUMBERS.intro[lang]}</p>
+        {NUMBERS.items.map((it) => (
+          <details key={it.id}>
+            <summary>{it.title[lang]}</summary>
+            <p>{it.body[lang]}</p>
+            {it.link && it.linkLabel && <p className="small"><a href={it.link[lang]} target="_blank" rel="noreferrer">{it.linkLabel[lang]}</a></p>}
+          </details>
+        ))}
+        <p className="small"><a href="https://github.com/suhailkhalid/canciv" target="_blank" rel="noreferrer">{NUMBERS.credit[lang]}</a></p>
+      </section>
     </div>
   );
 }

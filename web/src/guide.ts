@@ -198,3 +198,80 @@ export const READ = {
     { icon: "compare", en: ["Compare", "Rankings and the Region Explorer."], fr: ["Comparez", "Classements et explorateur de régions."] },
   ],
 };
+
+// "Reading the numbers": plain-language notes on how to read official statistics, adapted from the
+// data-literacy entries of canciv's Codex (github.com/suhailkhalid/canciv, MIT; after Karpathy's usaciv).
+// Words only: no figures here, so nothing to source beyond the definitions linked.
+export const NUMBERS = {
+  title: { en: "Reading the numbers", fr: "Lire les chiffres" } as T,
+  intro: {
+    en: "Seven habits that keep a map of official statistics honest.",
+    fr: "Sept réflexes pour lire honnêtement une carte de statistiques officielles.",
+  } as T,
+  credit: {
+    en: "Adapted from the Codex of canciv by Suhail Khalid (MIT), itself after Andrej Karpathy's usaciv.",
+    fr: "Adapté du Codex de canciv de Suhail Khalid (MIT), lui-même inspiré d'usaciv d'Andrej Karpathy.",
+  } as T,
+  items: [
+    {
+      id: "kinds",
+      title: { en: "Counts, estimates and surveys", fr: "Dénombrements, estimations et enquêtes" },
+      body: {
+        en: "A census counts everyone once every five years. Population estimates update it each year from births, deaths and migration. Surveys ask a sample and carry sampling error. Each lens says which kind it uses; the atlas shows published figures only and marks its own estimates with ≈.",
+        fr: "Le recensement dénombre tout le monde tous les cinq ans. Les estimations de population le mettent à jour chaque année à partir des naissances, des décès et des migrations. Les enquêtes interrogent un échantillon et comportent une erreur d'échantillonnage. Chaque lentille indique le type utilisé; l'atlas ne montre que des chiffres publiés et marque ses propres estimations d'un ≈.",
+      },
+      link: { en: "https://www12.statcan.gc.ca/census-recensement/index-eng.cfm", fr: "https://www12.statcan.gc.ca/census-recensement/index-fra.cfm" },
+      linkLabel: { en: "Statistics Canada: Census of Population", fr: "Statistique Canada : Recensement de la population" },
+    },
+    {
+      id: "places",
+      title: { en: "CMA, CA and economic region", fr: "RMR, AR et région économique" },
+      body: {
+        en: "A census metropolitan area (CMA) is a large urban area and the places tied to it by commuting; a census agglomeration (CA) is a smaller one. Economic regions group whole census divisions and cover all of Canada, including the land outside cities. A CMA can cross a provincial border (Ottawa – Gatineau).",
+        fr: "Une région métropolitaine de recensement (RMR) est une grande zone urbaine et les lieux qui y sont liés par les déplacements domicile-travail; une agglomération de recensement (AR) est plus petite. Les régions économiques regroupent des divisions de recensement entières et couvrent tout le Canada, y compris hors des villes. Une RMR peut chevaucher une frontière provinciale (Ottawa – Gatineau).",
+      },
+      link: { en: "https://www12.statcan.gc.ca/census-recensement/2021/ref/dict/index-eng.cfm", fr: "https://www12.statcan.gc.ca/census-recensement/2021/ref/dict/index-fra.cfm" },
+      linkLabel: { en: "Census Dictionary 2021", fr: "Dictionnaire du recensement 2021" },
+    },
+    {
+      id: "rates",
+      title: { en: "Per person, not totals", fr: "Par personne, pas en totaux" },
+      body: {
+        en: "Big places have more of everything, so the atlas divides by population (per person, per 1,000, per 100,000). Rates for small places swing more from year to year: one large grant or company can move them a lot.",
+        fr: "Les grands lieux ont plus de tout; l'atlas divise donc par la population (par personne, pour 1 000, pour 100 000). Les taux des petits lieux varient davantage d'une année à l'autre : une seule grosse subvention ou entreprise peut les déplacer beaucoup.",
+      },
+    },
+    {
+      id: "classes",
+      title: { en: "Five equal-sized groups", fr: "Cinq groupes de même taille" },
+      body: {
+        en: "Each colour holds about the same number of places, ranked by value. The darkest group is the top fifth, not a pass mark, and two places on either side of a boundary can be almost equal.",
+        fr: "Chaque couleur regroupe à peu près le même nombre de lieux, classés selon leur valeur. Le groupe le plus foncé est le cinquième supérieur, pas une note de passage, et deux lieux de part et d'autre d'une limite peuvent être presque égaux.",
+      },
+    },
+    {
+      id: "vintage",
+      title: { en: "Every figure has a year", fr: "Chaque chiffre a une année" },
+      body: {
+        en: "Sources are published at different times, so one place can show GDP for one year and population for another. The year sits next to every figure, and agencies revise past numbers: a later release can differ.",
+        fr: "Les sources paraissent à des moments différents; un même lieu peut donc afficher le PIB d'une année et la population d'une autre. L'année figure à côté de chaque chiffre, et les organismes révisent les données passées : une publication ultérieure peut différer.",
+      },
+    },
+    {
+      id: "where",
+      title: { en: "Money is counted where it is booked", fr: "L'argent est compté là où il est inscrit" },
+      body: {
+        en: "Grants are counted at the institution that receives them and venture capital in the province where the company is based. Research by government bodies headquartered in capitals is reported as a government total rather than credited to that city. Work done elsewhere, in a field station or a branch lab, is not moved to where it happens.",
+        fr: "Les subventions sont comptées à l'établissement qui les reçoit, et le capital de risque dans la province où l'entreprise est établie. La recherche des organismes publics dont le siège est dans une capitale est présentée comme un total gouvernemental plutôt qu'attribuée à cette ville. Le travail fait ailleurs, dans une station de terrain ou un laboratoire secondaire, n'est pas déplacé là où il a lieu.",
+      },
+    },
+    {
+      id: "cause",
+      title: { en: "Together is not because", fr: "Ensemble ne veut pas dire à cause de" },
+      body: {
+        en: "Two measures that rise together in the same places do not show that one causes the other; both may follow city size, a university or an industry. The atlas describes where things are, not why.",
+        fr: "Deux mesures qui augmentent ensemble aux mêmes endroits ne montrent pas que l'une cause l'autre; les deux peuvent suivre la taille de la ville, une université ou une industrie. L'atlas décrit où se trouvent les choses, pas pourquoi.",
+      },
+    },
+  ] as { id: string; title: T; body: T; link?: T; linkLabel?: T }[],
+};

@@ -1,0 +1,414 @@
+{
+ "NSERC": {
+  "fiscal_years": [
+   "2021-22",
+   "2022-23",
+   "2023-24",
+   "2024-25"
+  ],
+  "dollars_total": 5363434811.2,
+  "dollars_by_outcome": {
+   "matched, located only to a province": 0.0,
+   "no OpenAlex match": 17912527.53,
+   "no institution named": 0.0,
+   "outside Canada": 52699178.61,
+   "placed": 5292823105.06
+  },
+  "dollars_by_method": {
+   "exact": 5193642763.62,
+   "hand": 98654190.44,
+   "variant": 526151.0
+  },
+  "dollars_named_canadian_payee": 5310735632.59,
+  "match_rate_named_canadian": 0.9966,
+  "match_rate_all_dollars": 0.9868,
+  "dollars_in_a_cma_ca": 5238941284.19,
+  "f5_threshold": 0.98,
+  "f5_pass": true,
+  "largest_unmatched": [
+   {
+    "payee": "Consortium MEDTEQ",
+    "dollars": 1914000.0
+   },
+   {
+    "payee": "Ulnooweg",
+    "dollars": 810000.0
+   },
+   {
+    "payee": "IndigeSTEAM",
+    "dollars": 573200.0
+   },
+   {
+    "payee": "Coopérative FA",
+    "dollars": 560000.0
+   },
+   {
+    "payee": "ASTC Science World Society",
+    "dollars": 560000.0
+   },
+   {
+    "payee": "Confederation College of Applied Arts and Technology",
+    "dollars": 533357.13
+   },
+   {
+    "payee": "Canadore College of Applied Arts and Technology",
+    "dollars": 528125.4
+   },
+   {
+    "payee": "Chuntoh Education Society",
+    "dollars": 454998.0
+   },
+   {
+    "payee": "Techsploration Inc.",
+    "dollars": 449400.0
+   },
+   {
+    "payee": "Water Rangers",
+    "dollars": 440194.0
+   },
+   {
+    "payee": "Parkland College",
+    "dollars": 440000.0
+   },
+   {
+    "payee": "Cégep John Abbott College",
+    "dollars": 440000.0
+   },
+   {
+    "payee": "Visions of Science Network for Learning Inc.",
+    "dollars": 400000.0
+   },
+   {
+    "payee": "Water First Education & Training Inc.",
+    "dollars": 360000.0
+   },
+   {
+    "payee": "Water First",
+    "dollars": 360000.0
+   },
+   {
+    "payee": "FortWhyte Alive",
+    "dollars": 347000.0
+   },
+   {
+    "payee": "Visions of Science Network for Learning Inc (VoSNL)",
+    "dollars": 345000.0
+   },
+   {
+    "payee": "Groupe d'éducation et d'écosurveillance de l'eau",
+    "dollars": 335400.0
+   },
+   {
+    "payee": "Science Rendezvous",
+    "dollars": 334995.0
+   },
+   {
+    "payee": "Elephant Thoughts Educational Outreach",
+    "dollars": 313000.0
+   },
+   {
+    "payee": "Girls on Ice Canada",
+    "dollars": 270000.0
+   },
+   {
+    "payee": "World Fisheries Trust",
+    "dollars": 237215.0
+   },
+   {
+    "payee": "Comité de valorisation de la rivière Beauport",
+    "dollars": 229647.0
+   },
+   {
+    "payee": "Esteem Women Inc.",
+    "dollars": 227800.0
+   },
+   {
+    "payee": "Ottawa Riverkeeper",
+    "dollars": 226500.0
+   }
+  ]
+ },
+ "SSHRC": {
+  "fiscal_years": [
+   "2021-22",
+   "2022-23",
+   "2023-24",
+   "2024-25"
+  ],
+  "dollars_total": 1569871348.86,
+  "dollars_by_outcome": {
+   "matched, located only to a province": 0.0,
+   "no OpenAlex match": 2578672.0,
+   "no institution named": 51742871.21,
+   "outside Canada": 23817252.46,
+   "placed": 1491732553.19
+  },
+  "dollars_by_method": {
+   "exact": 1421827984.4,
+   "hand": 3676465.0,
+   "variant": 66228103.79
+  },
+  "dollars_named_canadian_payee": 1494311225.19,
+  "match_rate_named_canadian": 0.9983,
+  "match_rate_all_dollars": 0.9502,
+  "dollars_in_a_cma_ca": 1482321822.05,
+  "f5_threshold": 0.98,
+  "f5_pass": true,
+  "largest_unmatched": [
+   {
+    "payee": "Canadian Centre for Housing Rights",
+    "dollars": 367730.0
+   },
+   {
+    "payee": "Ndinawemaaganag Endaawaad Inc",
+    "dollars": 327818.0
+   },
+   {
+    "payee": "The Michener Institute of Education at UHN",
+    "dollars": 277238.0
+   },
+   {
+    "payee": "Parkland College",
+    "dollars": 239524.0
+   },
+   {
+    "payee": "Victoria University, Toronto",
+    "dollars": 195431.0
+   },
+   {
+    "payee": "Dechinta Centre",
+    "dollars": 149350.0
+   },
+   {
+    "payee": "Canadian Association of Elizabeth Fry Societies",
+    "dollars": 133936.0
+   },
+   {
+    "payee": "RRC Polytech",
+    "dollars": 120000.0
+   },
+   {
+    "payee": "Canadian Woman Studies",
+    "dollars": 120000.0
+   },
+   {
+    "payee": "Universities Canada",
+    "dollars": 100000.0
+   },
+   {
+    "payee": "Group of Canadian Research Universities (U15)",
+    "dollars": 100000.0
+   },
+   {
+    "payee": "Dechinta Centre for Research and Learning",
+    "dollars": 100000.0
+   },
+   {
+    "payee": "Centre for Equality Rights in Accommodation",
+    "dollars": 79980.0
+   },
+   {
+    "payee": "The Institute for Peace & Diplomacy",
+    "dollars": 70000.0
+   },
+   {
+    "payee": "Toronto Biennial of Art",
+    "dollars": 50000.0
+   },
+   {
+    "payee": "First Nations Information Governance Centre",
+    "dollars": 50000.0
+   },
+   {
+    "payee": "Québec Science",
+    "dollars": 44800.0
+   },
+   {
+    "payee": "Fraser Health Authority",
+    "dollars": 39665.0
+   },
+   {
+    "payee": "Black Lives Matter Canada",
+    "dollars": 13200.0
+   }
+  ]
+ },
+ "TIPS": {
+  "fiscal_years": [
+   "2021-22",
+   "2022-23",
+   "2023-24",
+   "2024-25"
+  ],
+  "dollars_total": 2760294983.13,
+  "dollars_by_outcome": {
+   "matched, located only to a province": 0.0,
+   "no OpenAlex match": 933296.0,
+   "no institution named": 94520.33,
+   "outside Canada": 0.0,
+   "placed": 2759267166.8
+  },
+  "dollars_by_method": {
+   "exact": 2651368017.34,
+   "hand": 2000664.0,
+   "variant": 105898485.46
+  },
+  "dollars_named_canadian_payee": 2760200462.8,
+  "match_rate_named_canadian": 0.9997,
+  "match_rate_all_dollars": 0.9996,
+  "dollars_in_a_cma_ca": 2739381177.8,
+  "f5_threshold": 0.98,
+  "f5_pass": true,
+  "largest_unmatched": [
+   {
+    "payee": "CIUSSS-ODIM - Douglas Research Centre",
+    "dollars": 374822.0
+   },
+   {
+    "payee": "University Blue Quills",
+    "dollars": 264014.0
+   },
+   {
+    "payee": "The Royal's Institute of Mental Health Research",
+    "dollars": 125000.0
+   },
+   {
+    "payee": "RMC Club of Canada Foundation",
+    "dollars": 116000.0
+   },
+   {
+    "payee": "RRC Polytech",
+    "dollars": 53460.0
+   }
+  ]
+ },
+ "CIHR": {
+  "fiscal_years": [
+   "2021-22",
+   "2022-23",
+   "2023-24",
+   "2024-25"
+  ],
+  "dollars_total": 5061797771.04,
+  "dollars_by_outcome": {
+   "matched, located only to a province": 0.0,
+   "no OpenAlex match": 21583296.27,
+   "no institution named": 121429.0,
+   "outside Canada": 37345267.25,
+   "placed": 5002747778.52
+  },
+  "dollars_by_method": {
+   "exact": 4841192409.59,
+   "hand": 160954696.93,
+   "variant": 600672.0
+  },
+  "dollars_named_canadian_payee": 5024331074.79,
+  "match_rate_named_canadian": 0.9957,
+  "match_rate_all_dollars": 0.9883,
+  "dollars_in_a_cma_ca": 4994563353.52,
+  "f5_threshold": 0.98,
+  "f5_pass": true,
+  "largest_unmatched": [
+   {
+    "payee": "INRS -",
+    "dollars": 10371701.31
+   },
+   {
+    "payee": "Communities, Alliances & Networks",
+    "dollars": 4258680.67
+   },
+   {
+    "payee": "MEDTEQ",
+    "dollars": 3190000.0
+   },
+   {
+    "payee": "Fraser Health Authority",
+    "dollars": 1976864.0
+   },
+   {
+    "payee": "The First Nations Information Governance Centre",
+    "dollars": 645833.0
+   },
+   {
+    "payee": "Centre of Excellence for Women's Health",
+    "dollars": 269840.0
+   },
+   {
+    "payee": "Anansi Health and Innovation Consortium",
+    "dollars": 124951.0
+   },
+   {
+    "payee": "Schlegel-UW Research Institute for Aging",
+    "dollars": 112945.29
+   },
+   {
+    "payee": "L'Ass. Québéc. pour la promotion de la santé des per. utilis. de drogues",
+    "dollars": 100000.0
+   },
+   {
+    "payee": "Algonquins of Barrière Lake Health Centre",
+    "dollars": 96000.0
+   },
+   {
+    "payee": "Niagara College Canada - Niagara-on-the-Lake Campus",
+    "dollars": 90098.0
+   },
+   {
+    "payee": "Universities Canada",
+    "dollars": 75000.0
+   },
+   {
+    "payee": "Regroup. des ctres d'amitié autochtones du QC",
+    "dollars": 56888.0
+   },
+   {
+    "payee": "World Non-Communicable Diseases Congress",
+    "dollars": 25000.0
+   },
+   {
+    "payee": "Arthritis Research Centre Society of Canada",
+    "dollars": 25000.0
+   },
+   {
+    "payee": "COCQ-Sida",
+    "dollars": 20000.0
+   },
+   {
+    "payee": "INRS - Énergie Matériaux Télécommunications Research Centre",
+    "dollars": 19500.0
+   },
+   {
+    "payee": "Friends of Canadian Institutes of Health Research",
+    "dollars": 18000.0
+   },
+   {
+    "payee": "NeurAlbertaTech Neurotechnologies Ltd.",
+    "dollars": 15000.0
+   },
+   {
+    "payee": "Council of Senior Citizens' Organization of BC",
+    "dollars": 14995.0
+   },
+   {
+    "payee": "The Canadian Association for the Study of Liver",
+    "dollars": 10000.0
+   },
+   {
+    "payee": "Re$earch Money",
+    "dollars": 10000.0
+   },
+   {
+    "payee": "Planned Parenthood Newfoundland and Labrador Sexual Health Centre",
+    "dollars": 10000.0
+   },
+   {
+    "payee": "Loch Lomond Villa Inc.",
+    "dollars": 10000.0
+   },
+   {
+    "payee": "International Zebrafish Society",
+    "dollars": 10000.0
+   }
+  ]
+ }
+}
