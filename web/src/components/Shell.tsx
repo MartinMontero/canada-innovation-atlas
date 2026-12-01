@@ -12,6 +12,9 @@ export const SHELL = {
   modeAnalysis: { en: "Innovation analysis", fr: "Analyse de l'innovation" },
   modeGame: { en: "Economy map", fr: "Carte économique" },
   gameTag: { en: "GAME STYLE", fr: "STYLE JEU" },
+  globe: { en: "3D globe", fr: "Globe 3D" },
+  globeTag: { en: "NEXT", fr: "BIENTÔT" },
+  globeSoon: { en: "Coming next: the same hexes raised by their values on a 3D globe with real terrain.", fr: "Bientôt : les mêmes hexagones surélevés selon leurs valeurs sur un globe 3D avec le vrai relief." },
   find: { en: "Find a city", fr: "Trouver une ville" },
   stories: { en: "Stories", fr: "Histoires" },
   explorer: { en: "Explorer", fr: "Explorateur" },
@@ -106,6 +109,7 @@ export function TopBar({ bundle, lang, onFind, onStories, onExplorer, onGuide, o
       <nav className="modes" aria-label={lang === "en" ? "Map style" : "Style de carte"}>
         <span className="mode on" aria-current="page"><Icon name="spark" size={16} />{tx(SHELL.modeAnalysis, lang)}</span>
         <a className="mode" href={`godot/index.html?lang=${lang}&lens=${lens}`}><Icon name="hex" size={16} />{tx(SHELL.modeGame, lang)}<sup>{tx(SHELL.gameTag, lang)}</sup></a>
+        <span className="mode soon" aria-disabled="true" title={tx(SHELL.globeSoon, lang)}><Icon name="globe" size={16} />{tx(SHELL.globe, lang)}<sup>{tx(SHELL.globeTag, lang)}</sup></span>
       </nav>
       <div className="stats">
         <Stat icon="pin" value={num(nCma, lang)} label={tx(SHELL.statCma, lang)} />

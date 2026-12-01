@@ -69,6 +69,7 @@ a { color: var(--accent); }
 .modes { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--edge); border-radius: 8px; }
 .mode { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 16px; white-space: nowrap; }
 .mode:hover { color: var(--accent); }
+.mode.soon { opacity: 0.6; cursor: help; }
 .mode.on { color: var(--accent); background: rgb(227 192 106 / 0.12); outline: 1px solid var(--edge); }
 .mode sup { font-family: "Cinzel", serif; font-size: 9px; letter-spacing: 0.08em; color: var(--accent); margin-left: 2px; }
 .stats { display: flex; gap: 16px; }
@@ -166,7 +167,7 @@ table th, table td { border-bottom-color: var(--line); }
 .topbar { overflow: hidden; }
 @media (max-width: 1760px) { .stats .stat:nth-child(n + 3) { display: none; } }
 @media (max-width: 1540px) { .stats { display: none; } .find input { width: 180px; } }
-@media (max-width: 1240px) { .actions button span { display: none; } .mode sup { display: none; } }
+@media (max-width: 1360px) { .actions button span { display: none; } .mode sup { display: none; } }
 @media (max-width: 1060px) { .find { display: none; } }
 @media (max-width: 900px) {
   :root { font-size: 16px; }

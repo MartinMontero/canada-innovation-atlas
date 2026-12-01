@@ -9,7 +9,9 @@
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "build:workers": "npm run build && node scripts/pack-godot-for-workers.mjs",
-    "deploy:workers": "npm run build:workers && cf deploy ./dist"
+    "deploy:workers": "npm run build:workers && cf deploy ./dist",
+    "check:geo": "node scripts/check-geo.mjs",
+    "check:cesium-token": "node scripts/check-cesium-token.mjs"
   },
   "dependencies": {
     "react": "19.1.10",

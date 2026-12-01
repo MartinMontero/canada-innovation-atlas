@@ -33,6 +33,7 @@ Full specification: [docs/SPEC.md](docs/SPEC.md). Read it before any pipeline or
 - Each source script writes raw downloads to `data/raw/`, appends an entry to `data/manifest.json` (URL, status, SHA-256, vintage), and never overwrites a file without recording the change.
 - Builders read only `data/raw/` and `data/processed/`. They never read from the network.
 - Frontend (Phase 4+): Vite + React + TypeScript, reading precompiled JSON from `web/public/data/`. No backend, no runtime API keys.
+  One owner-approved exception: the Cesium ion token for the 3D globe view (read-only scope, restricted to the site URLs, kept in git-ignored `web/.env.local`, loaded only by the lazy globe chunk; never commit or print it). See [docs/CESIUM.md](docs/CESIUM.md).
 - Bilingual names: keep official French names (Montréal, Capitale-Nationale, Montérégie) unchanged in the data.
 
 ## Commands
