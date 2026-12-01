@@ -3,6 +3,7 @@
 // counted from the bundle; labels and explanations are words only.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ABOUT } from "../guide";
+import { RAMP } from "../colors";
 import { LAYER_REASON_FR, LENSES, METRIC_LABELS, colon, num, period, t } from "../i18n";
 import type { LegendItem, LensStyle } from "../lens";
 import type { Bundle, Finding, Lang, LensId } from "../types";
@@ -17,6 +18,13 @@ export const SHELL = {
   globeSoon: { en: "The same hexes on a 3D globe, raised by their legend class, over real terrain.", fr: "Les mêmes hexagones sur un globe 3D, surélevés selon leur classe de légende, sur le vrai relief." },
   globeHeight: { en: "On the globe, taller hexes are in higher classes. Grey hexes have no ranked value and stay low.", fr: "Sur le globe, les hexagones plus hauts sont dans des classes plus élevées. Les gris n'ont pas de valeur classée et restent bas." },
   globeTerrain: { en: "On the globe, the terrain lens shows real imagery instead of hexes.", fr: "Sur le globe, la lentille du relief montre l'imagerie réelle au lieu des hexagones." },
+  heightScale: { en: "Column height by legend class", fr: "Hauteur des colonnes par classe de légende" },
+  tour: { en: "Tour", fr: "Visite" },
+  tourFindings: { en: "Tour key findings", fr: "Visiter les constats clés" },
+  previousFinding: { en: "Previous finding", fr: "Constat précédent" },
+  nextFinding: { en: "Next finding", fr: "Constat suivant" },
+  stopTour: { en: "Stop tour", fr: "Arrêter la visite" },
+  globeUnavailable: { en: "3D is not available on this device; showing the 2D map.", fr: "La 3D n’est pas disponible sur cet appareil; la carte 2D est affichée." },
   find: { en: "Find a city", fr: "Trouver une ville" },
   stories: { en: "Stories", fr: "Histoires" },
   explorer: { en: "Explorer", fr: "Explorateur" },
@@ -179,8 +187,34 @@ export function LensRail({ bundle, lang, lens, onLens, presets, preset, onPreset
   );
 }
 
-export function LegendCard({ bundle, lang, lens, style, onGuide, globe = false }: {
-  bundle: Bundle; lang: Lang; lens: LensId; style: LensStyle; onGuide: () => void; globe?: boolean;
+function HeightScale({ items, lang }: { items: LegendItem[]; lang: Lang }) {
+  const ranked = items.filter((item) => RAMP.includes(item.color)).slice(0, RAMP.length);
+  if (ranked.length !== RAMP.length) return null;
+  return (
+    <svg className="height-scale" viewBox="0 0 280 112" role="img" aria-label={tx(SHELL.heightScale, lang)}>
+      <title>{tx(SHELL.heightScale, lang)}</title>
+      {ranked.map((item, i) => {
+        const range = item.label.replace(/^.*?:\s*/u, "");
+        const parts = range.split(" – ");
+        const height = (i + 1) * 9;
+        const x = 6 + i * 55;
+        return (
+          <g key={item.color}>
+            <title>{item.label}</title>
+            <rect x={x} y={62 - height} width="44" height={height} fill={item.color} stroke="#0f222d" />
+            <text x={x + 22} y="78" textAnchor="middle">
+              <tspan x={x + 22}>{parts[0]}</tspan>
+              {parts[1] && <tspan x={x + 22} dy="13">– {parts[1]}</tspan>}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function LegendCard({ bundle, lang, lens, style, onGuide, globe = false, onTour }: {
+  bundle: Bundle; lang: Lang; lens: LensId; style: LensStyle; onGuide: () => void; globe?: boolean; onTour?: () => void;
 }) {
   // Phones start with the legend folded to its title so the map shows first.
   const [open, setOpen] = useState(() => window.innerWidth >= 900);
@@ -222,6 +256,8 @@ export function LegendCard({ bundle, lang, lens, style, onGuide, globe = false }
             ))}
           </ul>
           {globe && <p className="globe-note">{tx(style.metric ? SHELL.globeHeight : SHELL.globeTerrain, lang)}</p>}
+          {globe && style.metric && <HeightScale items={items} lang={lang} />}
+          {globe && onTour && <button type="button" className="tour-btn" onClick={onTour} aria-label={tx(SHELL.tourFindings, lang)}>{tx(SHELL.tour, lang)}</button>}
           {vintage && <p className="src"><strong>{tx(SHELL.source, lang)}{colon(lang)}</strong> {vintage}</p>}
           <button type="button" className="link-btn" aria-expanded={more} onClick={() => setMore(!more)}>
             {more ? tx(SHELL.fewer, lang) : tx(SHELL.details, lang)}

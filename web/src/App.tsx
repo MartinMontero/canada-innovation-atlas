@@ -59,6 +59,7 @@ export function App() {
   };
   const [preset, setPreset] = useState<PresetId>("national");
   const [view, setView] = useState<View>(initialView);
+  const [globeNotice, setGlobeNotice] = useState(false);
   const [welcome, setWelcome] = useState<boolean>(() => {
     try { return localStorage.getItem(WELCOME_KEY) !== "1"; } catch { return true; }
   });
@@ -74,6 +75,7 @@ export function App() {
   }, []);
   const [inset, setInset] = useState<Grid | null>(null);
   const [fitRequest, setFitRequest] = useState<{ bounds: Bounds; seq: number } | null>(null);
+  const [tourIndex, setTourIndex] = useState<number | null>(null);
 
   useEffect(() => {
     loadBundle().then(setBundle).catch((e: unknown) => setError(String(e)));
@@ -92,6 +94,15 @@ export function App() {
   const safe = useMemo(() => vw < 900
     ? { top: 64, right: 0, bottom: 0, left: 0 }
     : { top: 78, right: selection !== null || aboutOpen ? 400 : 0, bottom: 0, left: vw >= 1500 ? 380 : 210 }, [vw, selection, aboutOpen]);
+  // The globe is framed clear of the legend card too (216 px + 300 px wide), not just the rail:
+  // a tilted globe has no empty margin to hide it in, so Halifax or Toronto would sit under it.
+  // While touring, the caption covers the top of the screen; frame the finding below it.
+  const touring = tourIndex !== null;
+  const globeSafe = useMemo(() => {
+    // Phones: the caption takes about 250 px at the top and the legend (Tour button) up to 40% at the bottom.
+    if (vw < 900) return touring ? { ...safe, top: 260, bottom: Math.round(window.innerHeight * 0.4) } : safe;
+    return { ...safe, top: touring ? 240 : safe.top, left: Math.max(safe.left, 524) };
+  }, [vw, safe, touring]);
   const lensStyle = useMemo(() => (bundle ? buildLens(bundle, lens) : null), [bundle, lens]);
   const stats = useMemo(() => (bundle ? computeStats(bundle) : null), [bundle]);
 
@@ -144,6 +155,19 @@ export function App() {
     if (Number.isFinite(b[0])) fitTo(b);
   }, [bundle, fitTo]);
 
+  const stopTour = useCallback(() => {
+    setTourIndex(null);
+    setHighlight(null);
+  }, []);
+
+  useEffect(() => {
+    if (tourIndex === null || !bundle) return;
+    const finding = bundle.findings[tourIndex];
+    if (!finding) { stopTour(); return; }
+    if (bundle.layers[finding.layer]?.display) setLens(finding.layer as LensId);
+    pickFinding(finding);
+  }, [tourIndex, bundle, pickFinding, stopTour]);
+
   const goPreset = useCallback(async (p: (typeof PRESETS)[number]) => {
     if (!bundle) return;
     setPreset(p.id);
@@ -160,6 +184,7 @@ export function App() {
 
   // Switch between the 2D hex map and the 3D globe; keep ?view= in the address so it can be shared.
   const switchView = (v: View) => {
+    if (v === "globe") setGlobeNotice(false);
     setView(v);
     const u = new URL(window.location.href);
     if (v === "globe") u.searchParams.set("view", "globe"); else u.searchParams.delete("view");
@@ -174,6 +199,7 @@ export function App() {
     try { localStorage.setItem(WELCOME_KEY, "1"); } catch { /* storage unavailable */ }
   };
   const paneOpen = selection !== null || aboutOpen;
+  const tourFinding = tourIndex === null ? null : bundle.findings[tourIndex] ?? null;
   const findCity = (id: string) => selectAndFit({ level: "cma", id });
 
   return (
@@ -184,7 +210,8 @@ export function App() {
         {view === "globe"
           ? <Suspense fallback={<div className="globe-busy">{lang === "en" ? "Loading the 3D globe…" : "Chargement du globe 3D…"}</div>}>
               <GlobeView bundle={bundle} lens={lensStyle} lensId={lens} lang={lang} selection={selection}
-                         fitRequest={fitRequest} onSelect={setSelection} />
+                         inset={inset} fitRequest={fitRequest} onSelect={setSelection} safe={globeSafe}
+                         onFallback={() => { setGlobeNotice(true); switchView("map"); }} />
             </Suspense>
           : <HexMap bundle={bundle} lens={lensStyle} lang={lang} selection={selection} highlight={highlight}
                     inset={inset} fitRequest={fitRequest} onSelect={setSelection} safe={safe} />}
@@ -193,13 +220,26 @@ export function App() {
       <TopBar bundle={bundle} lang={lang} lens={lens} onFind={findCity} onStories={() => setWelcome(true)}
               onExplorer={() => setExplorerOpen(true)} onGuide={() => openGuide()} onMenu={() => setRailOpen(!railOpen)}
               onLang={() => setLang(lang === "en" ? "fr" : "en")} view={view} onView={switchView} />
+      {globeNotice && <p className="globe-fallback" role="status">{SHELL.globeUnavailable[lang]}</p>}
 
       <LensRail bundle={bundle} lang={lang} lens={lens} open={railOpen} onClose={() => setRailOpen(false)}
                 onLens={(l) => { if (l === "terrain" || bundle.layers[l]?.display) setLens(l); }}
                 presets={PRESETS} preset={preset} onPreset={(id) => { const p = PRESETS.find((x) => x.id === id); if (p) void goPreset(p); }} />
 
-      <LegendCard bundle={bundle} lang={lang} lens={lens} style={lensStyle} onGuide={() => openGuide("read")} globe={view === "globe"} />
-      {inset && view === "map" && <span className="detail-badge">{t("detail10", lang)}</span>}
+      <LegendCard bundle={bundle} lang={lang} lens={lens} style={lensStyle} onGuide={() => openGuide("read")}
+                  globe={view === "globe"} onTour={() => setTourIndex(0)} />
+      {view === "globe" && tourFinding && (
+        <section className="tour-caption" aria-label={tourFinding.title[lang]} aria-live="polite">
+          <h2>{tourFinding.title[lang]}</h2>
+          <p>{tourFinding.text[lang]}</p>
+          <div className="tour-controls">
+            <button type="button" disabled={tourIndex === 0} onClick={() => setTourIndex((i) => Math.max(0, (i ?? 0) - 1))}>{SHELL.previousFinding[lang]}</button>
+            <button type="button" disabled={tourIndex === bundle.findings.length - 1} onClick={() => setTourIndex((i) => Math.min(bundle.findings.length - 1, (i ?? 0) + 1))}>{SHELL.nextFinding[lang]}</button>
+            <button type="button" onClick={stopTour}>{SHELL.stopTour[lang]}</button>
+          </div>
+        </section>
+      )}
+      {inset && <span className="detail-badge">{t("detail10", lang)}</span>}
 
       <div className="pane">
         {selection

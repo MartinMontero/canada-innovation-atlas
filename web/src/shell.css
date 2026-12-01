@@ -81,6 +81,8 @@ a { color: var(--accent); }
 .globe-credits img { max-height: 18px; vertical-align: middle; }
 .globe-busy { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 12; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 8px; background: var(--chrome); color: var(--accent); }
 .globe-wrap .map-tip { position: absolute; z-index: 13; pointer-events: none; }
+.globe-marker-error { position: absolute; top: 78px; left: 50%; transform: translateX(-50%); z-index: 12; max-width: min(420px, calc(100% - 24px)); padding: 6px 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--chrome); color: var(--ink); }
+.globe-fallback { position: fixed; top: 78px; left: 50%; transform: translateX(-50%); z-index: 18; width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 8px 14px; border: 1px solid var(--edge); border-radius: 8px; background: var(--chrome); color: var(--ink); text-align: center; }
 .mode.on { color: var(--accent); background: rgb(227 192 106 / 0.12); outline: 1px solid var(--edge); }
 .mode sup { font-family: "Cinzel", serif; font-size: 9px; letter-spacing: 0.08em; color: var(--accent); margin-left: 2px; }
 .stats { display: flex; gap: 16px; }
@@ -126,10 +128,19 @@ a { color: var(--accent); }
 .mk.compute { width: 10px; height: 10px; margin: 0 6px; background: #e66101; border: 1px solid #fff; }
 .legend-card .note { margin: 6px 0 0; font-size: 14px; color: var(--muted); line-height: 1.35; }
 .legend-card .globe-note { margin: 8px 0 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: rgb(227 192 106 / 0.08); font-size: 14px; line-height: 1.35; }
+.height-scale { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; }
+.height-scale text { fill: var(--ink); font-family: "Crimson Text", Georgia, serif; font-size: 10px; font-variant-numeric: tabular-nums; }
 .legend-card .src { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 .legend-card .src strong { color: var(--ink); }
 .legend-card .disc { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
 .detail-badge { position: fixed; top: 84px; left: 50%; transform: translateX(-50%); z-index: 14; padding: 3px 12px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 14px; }
+.tour-btn { width: 100%; min-height: 44px; margin-top: 8px; padding: 6px 10px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.tour-btn:hover { color: var(--accent-ink); border-color: var(--ink); }
+.tour-caption { position: fixed; top: 78px; left: 50%; transform: translateX(-50%); z-index: 16; width: min(560px, calc(100% - 32px)); padding: 12px 16px; background: var(--chrome); border: 1px solid var(--edge); border-radius: 10px; }
+.tour-caption h2 { margin: 0 0 4px; color: var(--accent); font-size: 20px; }
+.tour-caption p { margin: 0; line-height: 1.4; color: var(--ink); }
+.tour-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tour-controls button { min-height: 44px; padding: 5px 12px; }
 
 /* ---------------------------------------------------------------- right pane */
 .pane { position: fixed; top: 78px; right: 10px; bottom: 10px; width: 380px; z-index: 15; pointer-events: none; }
@@ -194,11 +205,14 @@ table th, table td { border-bottom-color: var(--line); }
   .rail { top: 64px; left: 6px; bottom: auto; max-height: calc(100vh - 76px); transform: translateX(-110%); transition: transform 0.2s; width: min(280px, calc(100% - 12px)); }
   .rail.open { transform: none; }
   .legend-card { left: 6px; right: 6px; bottom: 6px; width: auto; max-height: 40vh; }
+  .tour-caption { top: 64px; width: calc(100% - 12px); max-height: calc(60vh - 64px); overflow-y: auto; }
+  .globe-fallback { top: 64px; }
   .pane { top: auto; bottom: 6px; left: 6px; right: 6px; width: auto; height: auto; max-height: 55vh; }
   .pane .inspector { max-height: 55vh; height: auto; }
   .has-pane .map-stage .map-zoom { right: 18px; bottom: calc(55vh + 16px); }
   .has-pane .legend-card { display: none; }
-  .about-chip { top: auto; bottom: 0; right: 0; }
+  .app-shell:not(.has-pane) .pane { top: 64px; bottom: auto; left: auto; }
+  .app-shell:not(.has-pane) .about-chip { position: static; }
   .pane { pointer-events: none; }
   .welcome h2 { font-size: 23px; }
 }

@@ -1,63 +1,100 @@
 # 3D globe view (Cesium)
 
-Status: live as "3D globe · BETA" in the top bar (or `?view=globe`), Cesium 1.147.0.
+Status: live as **3D globe · BETA** in the top bar (or `?view=globe`), using CesiumJS 1.147.0.
+The globe reads the same immutable bundle in `web/public/data/` as the 2D map; it adds no data and no
+backend.
 
-## What it adds
+## Camera and layout
 
-The same hex grid and lenses on a 3D globe: each hex raised by its lens value (class height, never
-a made-up number: N/A and blocked hexes stay flat and grey), real terrain under it, and camera
-"stories" that fly between places (Windsor–Québec corridor, BC coast, Calgary–Edmonton). It is a
-third mode beside Innovation analysis (2D) and Economy map (Godot 4X), reading the same bundle in
-`web/public/data/`; no new data and no backend.
+`GlobeView.tsx` frames every start, place, search and tour fit inside the free screen rectangle that
+App passes as `safe` (`globeSafe` in `App.tsx`): the top bar, the left rail and the legend card (so the
+left inset is at least 524 px on screens 900 px and wider), the right pane while it is open, and the
+tour caption while a tour runs (on phones the caption above and the legend below).
 
-## Groundwork in place
+A resize, or the pane opening or closing, re-frames the last target only if the camera is still where
+that fit left it (or still flying there). Once the reader has dragged or zoomed, the camera stays put,
+so clicking a place never throws away their view. Reduced motion makes every fit instant.
 
-| Piece | Where | Checked by |
+## Grids and prisms
+
+- The base layer uses the existing 20 km axial grid. Choosing Windsor–Québec, BC coast or
+  Calgary–Edmonton loads its existing 10 km JSON through `loadInset`; overlapping base cells are omitted
+  and the fine cells use offset picking IDs. Leaving the corridor restores the base-only grid.
+- Each lens uses one synchronous Cesium `Primitive` containing custom batched prism `Geometry`: six ground
+  vertices, six top vertices, top and bottom fans, and six side walls. `PolygonGeometry` is no longer used
+  by the globe renderer. Per-instance colours preserve picking and reversible gold selection.
+- Column height encodes legend class only: class k of five is k/5 × 250 km. Unranked grey cells remain
+  4 km high. Missing values stay N/A, blocked values say Not available, and estimated values retain ≈.
+  The terrain lens draws imagery without a metric height scale.
+- The globe legend adds a five-column SVG height scale. Its labels come from the active lens legend; no
+  scale is invented for terrain.
+
+## Markers
+
+Original low-poly GLBs live in `web/public/models/`:
+
+| Marker | File | Licence |
 | --- | --- | --- |
-| Canada Albers (ESRI:102001) ⇄ longitude/latitude, so hex centres and corners can be placed on a globe | `web/src/geo.ts` | `npm run check:geo`: agrees with pyproj on 14 real hex centres to under 1 mm |
-| Token type and settings (camera start, extrusion scale) | `web/src/vite-env.d.ts`, `web/src/cesium/config.ts` | `tsc` in `npm run build` |
-| Token present and well-formed, never printed | `web/.env.local` (git-ignored) | `npm run check:cesium-token` |
-| Mode slot in the top bar | `web/src/components/Shell.tsx` | browser check at 390–1920 px |
+| University Wonder: purple columned temple with gold trim | `university-wonder.glb` | CC0 1.0 |
+| Cluster beacon: blue faceted diamond on a plinth | `cluster-beacon.glb` | CC0 1.0 |
+| AI compute: orange server block | `ai-compute.glb` | CC0 1.0 |
 
-`web/src/cesium/config.ts` is not imported yet, so the build tree-shakes it and the token is not in
-`dist/` (checked by searching the build output for it).
+`scripts/generate-globe-models.py` regenerates them with Python's standard library. Wonders always render;
+beacons and AI compute follow their `layers.json` display flags. Distance scaling in `scene.preRender`
+keeps them approximately constant in screen size, and picking opens the shared place inspector.
 
-## Token rule
+Each marker is its own `Model` (`Model.fromGltfAsync`) loading one of the three shared GLBs; there is no
+GPU instancing (see Known limits).
 
-`CLAUDE.md` says "no runtime API keys". The owner accepted one exception: a Cesium ion token with
-read-only scope, restricted in the ion dashboard to the site's URLs. It ships inside the page by
-design, as ion requires for browser apps. Never commit it, never log it, and load it only from the
-lazily loaded globe chunk. Without the token the globe still works with open terrain and imagery.
+## Findings tour and phones
 
-## How it is built
+The legend's Tour control steps through `findings.json` in order, selecting each finding's displayed lens
+and highlighted places. English and French captions come from the bundle. Previous, next and stop are
+native buttons and work by keyboard; reduced-motion tours jump without camera animation.
 
-- `web/src/components/GlobeView.tsx`, loaded with `React.lazy` only when the globe opens. The main
-  bundle stays about 300 kB; the globe chunk is about 4.2 MB (1.1 MB gzipped) and holds Cesium and
-  the token.
-- Cesium's static files (workers, wasm, textures, widget CSS, about 8 MB) are copied from
-  `node_modules` to `web/public/cesium/` by `scripts/copy-cesium-assets.mjs` before `dev` and
-  `build` (git-ignored); `CESIUM_BASE_URL` points there.
-- With a token: Cesium World Terrain and ion world imagery. Without one (empty
-  `VITE_CESIUM_ION_TOKEN`): the Natural Earth II texture shipped with Cesium and no ion requests.
-- Hexes: one `Primitive` of extruded `PolygonGeometry` per lens, corners from `geo.ts`. Height is the
-  legend class (class 1 to 5 of 5 rises to 250 km in equal steps); grey "no ranked value" hexes stay
-  4 km high; the terrain lens draws no hexes (the imagery is the terrain). Venture capital is
-  provincial, so whole provinces rise.
-- Markers: University Wonders, cluster beacons and AI compute sites as points, gated by `layers.json`;
-  CMA names as labels that fade in by population as the camera comes closer.
-- Hover shows the place, province and lens value; a click opens the same inspector as the 2D map
-  and turns the place's hexes gold. Places and search fly the camera (tilted view from the south;
-  steeper and further back on portrait screens; no animation under reduced motion).
+Below 900 px, browser-recommended resolution is disabled and Cesium's drawing buffer is capped at 1.5×
+CSS size. A WebGL2 probe runs before Viewer construction; if WebGL2 or Viewer creation fails, App returns
+to the ordinary 2D canvas map and shows a short bilingual message.
+
+## Token and lazy loading
+
+Read `import.meta.env.VITE_CESIUM_ION_TOKEN` only through `web/src/cesium/config.ts`, imported by the lazy
+globe chunk. Never commit, request, log or print a token. With a token, the existing configuration selects
+Cesium World Terrain and ion world imagery. Without one, the globe uses Cesium's local Natural Earth II
+texture and makes no ion requests.
+
+Cesium's workers, WASM, textures and widget CSS are copied to `web/public/cesium/` before development and
+builds. `CESIUM_BASE_URL` points there. The main bundle does not import Cesium or the token configuration.
 
 ## Checks (2026-11-30)
 
-Browser runs against `vite preview`: with the token, every lens builds in 2–6 s, hover and click
-select the right place, places fly correctly, switching 2D ⇄ globe keeps `?view=`, 0 console errors
-and no failed requests; with the token blanked, the globe renders on Natural Earth II with 0 ion
-requests; phone (390 px) fits. The token is only in the GlobeView chunk.
+Kimi 3D Make (K3.1 Pro) wrote the prisms, corridors, markers, height scale, tour and phone handling;
+Claude Code reviewed, fixed and verified them against `vite preview` in Chromium, with the ion token
+and with `VITE_CESIUM_ION_TOKEN=""`, at 1440×900 and 390×844.
+
+- `npm run build`, `npm run check:geo` (14 centres, 0.0005 m) and `pytest pipeline/verify -q`
+  (98 passed) pass. Main JS 297.9 kB, GlobeView chunk 4.19 MB (1.12 MB gzip). The main bundle holds
+  no Cesium code and no token. The three GLBs regenerate byte-for-byte from
+  `scripts/generate-globe-models.py`.
+- Lens ready times with the token: Terrain 1.0 s, GDP per person 0.4 s, Business density 0.4 s,
+  Venture capital 0.9 s, Science 0.4 s (2–6 s with the old per-hex `PolygonGeometry`).
+- Every place button, the three 10 km corridors, search (Halifax), hover on hexes and markers, clicks
+  on hexes and on a Wonder marker, the tour (4 findings, previous / next / stop), 2D ⇄ globe and the
+  phone layout ran with 0 console errors or warnings and 0 failed requests. Without the token: Natural
+  Earth II and 0 requests to Cesium ion.
+- Spot checks against `regions.json`: Halifax GDP per person 60,826 (2022) sits in the 57,729 – 60,826
+  class; Calgary 81,851 (2022) in the top class with the tallest column; Kingston-Pembroke shows
+  "Not available" for the stages it lacks.
+
+Fixed in review: markers were about 1.6× too large on wide screens (Cesium's `fov` spans the wider side;
+scaling now uses `fovy`) and are smaller so the hex colours stay readable; the camera no longer snaps
+back to the last fit after the reader moves it; places no longer land under the legend card or the tour
+caption.
 
 ## Known limits
 
-- Cameras centre on the whole screen, so a region can sit behind the legend or the right-hand panel
-  (drag or close the panel).
-- The 10 km corridor grids are 2D only; on the globe the corridor buttons just move the camera.
+- Markers are separate `Model` instances sharing three small GLBs, not GPU instancing. With 25 Wonders,
+  the beacons and the AI sites this is fast enough; revisit if marker counts grow.
+- Phone frame rate was measured only in desktop Chromium at phone size (60 fps); not yet on a real phone.
+- With the About or place pane open on a 900–1100 px wide screen, the free rectangle is too narrow and
+  fits fall back to the whole screen.

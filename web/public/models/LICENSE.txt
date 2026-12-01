@@ -1,0 +1,12 @@
+Atlas of Canadian Innovation globe marker models
+
+Files: university-wonder.glb, cluster-beacon.glb, ai-compute.glb
+Source: web/scripts/generate-globe-models.py
+
+These original procedural models were created for the Atlas of Canadian Innovation.
+To the extent possible under law, the author has waived all copyright and related or
+neighbouring rights under Creative Commons CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+No third-party mesh or texture assets are included. The purple, blue and orange colours
+come from web/src/colors.ts; gold and plinth colours use the existing shell palette.
