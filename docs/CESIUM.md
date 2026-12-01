@@ -1,6 +1,6 @@
-# 3D globe view (Cesium): plan and groundwork
+# 3D globe view (Cesium)
 
-Status: groundwork done, view not built. The top bar shows "3D globe · NEXT" (disabled).
+Status: live as "3D globe · BETA" in the top bar (or `?view=globe`), Cesium 1.147.0.
 
 ## What it adds
 
@@ -29,15 +29,35 @@ read-only scope, restricted in the ion dashboard to the site's URLs. It ships in
 design, as ion requires for browser apps. Never commit it, never log it, and load it only from the
 lazily loaded globe chunk. Without the token the globe still works with open terrain and imagery.
 
-## Build steps (next)
+## How it is built
 
-1. Add `cesium` pinned to an exact version (the pytest gate requires exact pins), loaded only by a
-   lazily imported `GlobeView` so the 2D map's download size does not change.
-2. Copy Cesium's static assets (Workers, Assets, Widgets) into `dist/` at build time and set
-   `CESIUM_BASE_URL`; check every file stays under the 25 MiB Workers asset limit.
-3. Build one `Primitive` of extruded hex polygons per lens (≈28,000 hexes; corners from `geo.ts`),
-   with per-instance colours from `lens.ts` so classes and legend match the 2D map exactly.
-4. Markers: University Wonders, cluster beacons and AI compute sites as billboards, gated by
-   `layers.json` like the other views.
-5. Inspector and legend reuse the 2D components; clicking a hex selects its CMA or region.
-6. Verify in a browser (0 console errors, frame rate, phone fallback to the 2D map), then deploy.
+- `web/src/components/GlobeView.tsx`, loaded with `React.lazy` only when the globe opens. The main
+  bundle stays about 300 kB; the globe chunk is about 4.2 MB (1.1 MB gzipped) and holds Cesium and
+  the token.
+- Cesium's static files (workers, wasm, textures, widget CSS, about 8 MB) are copied from
+  `node_modules` to `web/public/cesium/` by `scripts/copy-cesium-assets.mjs` before `dev` and
+  `build` (git-ignored); `CESIUM_BASE_URL` points there.
+- With a token: Cesium World Terrain and ion world imagery. Without one (empty
+  `VITE_CESIUM_ION_TOKEN`): the Natural Earth II texture shipped with Cesium and no ion requests.
+- Hexes: one `Primitive` of extruded `PolygonGeometry` per lens, corners from `geo.ts`. Height is the
+  legend class (class 1 to 5 of 5 rises to 250 km in equal steps); grey "no ranked value" hexes stay
+  4 km high; the terrain lens draws no hexes (the imagery is the terrain). Venture capital is
+  provincial, so whole provinces rise.
+- Markers: University Wonders, cluster beacons and AI compute sites as points, gated by `layers.json`;
+  CMA names as labels that fade in by population as the camera comes closer.
+- Hover shows the place, province and lens value; a click opens the same inspector as the 2D map
+  and turns the place's hexes gold. Places and search fly the camera (tilted view from the south;
+  steeper and further back on portrait screens; no animation under reduced motion).
+
+## Checks (2026-11-30)
+
+Browser runs against `vite preview`: with the token, every lens builds in 2–6 s, hover and click
+select the right place, places fly correctly, switching 2D ⇄ globe keeps `?view=`, 0 console errors
+and no failed requests; with the token blanked, the globe renders on Natural Earth II with 0 ion
+requests; phone (390 px) fits. The token is only in the GlobeView chunk.
+
+## Known limits
+
+- Cameras centre on the whole screen, so a region can sit behind the legend or the right-hand panel
+  (drag or close the panel).
+- The 10 km corridor grids are 2D only; on the globe the corridor buttons just move the camera.

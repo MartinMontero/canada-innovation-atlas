@@ -13,8 +13,10 @@ export const SHELL = {
   modeGame: { en: "Economy map", fr: "Carte économique" },
   gameTag: { en: "GAME STYLE", fr: "STYLE JEU" },
   globe: { en: "3D globe", fr: "Globe 3D" },
-  globeTag: { en: "NEXT", fr: "BIENTÔT" },
-  globeSoon: { en: "Coming next: the same hexes raised by their values on a 3D globe with real terrain.", fr: "Bientôt : les mêmes hexagones surélevés selon leurs valeurs sur un globe 3D avec le vrai relief." },
+  globeTag: { en: "BETA", fr: "BÊTA" },
+  globeSoon: { en: "The same hexes on a 3D globe, raised by their legend class, over real terrain.", fr: "Les mêmes hexagones sur un globe 3D, surélevés selon leur classe de légende, sur le vrai relief." },
+  globeHeight: { en: "On the globe, taller hexes are in higher classes. Grey hexes have no ranked value and stay low.", fr: "Sur le globe, les hexagones plus hauts sont dans des classes plus élevées. Les gris n'ont pas de valeur classée et restent bas." },
+  globeTerrain: { en: "On the globe, the terrain lens shows real imagery instead of hexes.", fr: "Sur le globe, la lentille du relief montre l'imagerie réelle au lieu des hexagones." },
   find: { en: "Find a city", fr: "Trouver une ville" },
   stories: { en: "Stories", fr: "Histoires" },
   explorer: { en: "Explorer", fr: "Explorateur" },
@@ -83,9 +85,10 @@ const LENS_WHAT: Record<string, L> = {
   science: { en: "Distinct research works per 100,000 people (2021–2025).", fr: "Publications distinctes pour 100 000 habitants (2021-2025)." },
 };
 
-export function TopBar({ bundle, lang, onFind, onStories, onExplorer, onGuide, onLang, lens, onMenu }: {
+export function TopBar({ bundle, lang, onFind, onStories, onExplorer, onGuide, onLang, lens, onMenu, view, onView }: {
   bundle: Bundle; lang: Lang; lens: LensId;
   onFind: (id: string) => void; onStories: () => void; onExplorer: () => void; onGuide: () => void; onLang: () => void; onMenu: () => void;
+  view: "map" | "globe"; onView: (v: "map" | "globe") => void;
 }) {
   const nCma = bundle.regions.cma.filter((c) => c.cmatype === "B").length;
   const nCities = bundle.features.cities.length;
@@ -107,9 +110,9 @@ export function TopBar({ bundle, lang, onFind, onStories, onExplorer, onGuide, o
         <span className="brand-big">{lang === "en" ? "Canadian Innovation" : "l'innovation canadienne"}</span>
       </div>
       <nav className="modes" aria-label={lang === "en" ? "Map style" : "Style de carte"}>
-        <span className="mode on" aria-current="page"><Icon name="spark" size={16} />{tx(SHELL.modeAnalysis, lang)}</span>
+        <button type="button" className={`mode${view === "map" ? " on" : ""}`} aria-pressed={view === "map"} onClick={() => onView("map")}><Icon name="spark" size={16} />{tx(SHELL.modeAnalysis, lang)}</button>
         <a className="mode" href={`godot/index.html?lang=${lang}&lens=${lens}`}><Icon name="hex" size={16} />{tx(SHELL.modeGame, lang)}<sup>{tx(SHELL.gameTag, lang)}</sup></a>
-        <span className="mode soon" aria-disabled="true" title={tx(SHELL.globeSoon, lang)}><Icon name="globe" size={16} />{tx(SHELL.globe, lang)}<sup>{tx(SHELL.globeTag, lang)}</sup></span>
+        <button type="button" className={`mode${view === "globe" ? " on" : ""}`} aria-pressed={view === "globe"} title={tx(SHELL.globeSoon, lang)} onClick={() => onView("globe")}><Icon name="globe" size={16} />{tx(SHELL.globe, lang)}<sup>{tx(SHELL.globeTag, lang)}</sup></button>
       </nav>
       <div className="stats">
         <Stat icon="pin" value={num(nCma, lang)} label={tx(SHELL.statCma, lang)} />
@@ -176,8 +179,8 @@ export function LensRail({ bundle, lang, lens, onLens, presets, preset, onPreset
   );
 }
 
-export function LegendCard({ bundle, lang, lens, style, onGuide }: {
-  bundle: Bundle; lang: Lang; lens: LensId; style: LensStyle; onGuide: () => void;
+export function LegendCard({ bundle, lang, lens, style, onGuide, globe = false }: {
+  bundle: Bundle; lang: Lang; lens: LensId; style: LensStyle; onGuide: () => void; globe?: boolean;
 }) {
   // Phones start with the legend folded to its title so the map shows first.
   const [open, setOpen] = useState(() => window.innerWidth >= 900);
@@ -218,6 +221,7 @@ export function LegendCard({ bundle, lang, lens, style, onGuide }: {
               <li key={it.label}><span className="sw" style={{ background: it.color }} aria-hidden="true" />{it.label}</li>
             ))}
           </ul>
+          {globe && <p className="globe-note">{tx(style.metric ? SHELL.globeHeight : SHELL.globeTerrain, lang)}</p>}
           {vintage && <p className="src"><strong>{tx(SHELL.source, lang)}{colon(lang)}</strong> {vintage}</p>}
           <button type="button" className="link-btn" aria-expanded={more} onClick={() => setMore(!more)}>
             {more ? tx(SHELL.fewer, lang) : tx(SHELL.details, lang)}

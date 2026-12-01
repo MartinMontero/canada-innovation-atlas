@@ -19,3 +19,6 @@ web/.playwright-mcp/
 
 # cf CLI build output and local state (web/: cf deploy ./dist)
 web/.cloudflare/
+
+# Cesium static files, copied from node_modules by web/scripts/copy-cesium-assets.mjs
+web/public/cesium/

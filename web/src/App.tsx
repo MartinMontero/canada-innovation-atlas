@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { Explorer } from "./components/Explorer";
 import { Findings } from "./components/Findings";
 import { HexMap, gridBounds, type Bounds, type PresetId } from "./components/HexMap";
@@ -26,6 +26,10 @@ const PRESETS: { id: PresetId; en: string; fr: string; inset?: string; pr?: stri
 
 type Panel = "findings" | "rankings" | "explorer";
 const WELCOME_KEY = "atlas-welcome-v1";
+// The 3D globe (Cesium, ~4 MB) loads only when someone opens it.
+const GlobeView = lazy(() => import("./components/GlobeView"));
+type View = "map" | "globe";
+const initialView = (): View => (new URLSearchParams(window.location.search).get("view") === "globe" ? "globe" : "map");
 
 function initialLang(): Lang {
   try {
@@ -54,6 +58,7 @@ export function App() {
     setGuideOpen(true);
   };
   const [preset, setPreset] = useState<PresetId>("national");
+  const [view, setView] = useState<View>(initialView);
   const [welcome, setWelcome] = useState<boolean>(() => {
     try { return localStorage.getItem(WELCOME_KEY) !== "1"; } catch { return true; }
   });
@@ -153,6 +158,14 @@ export function App() {
     }
   }, [bundle, fitTo]);
 
+  // Switch between the 2D hex map and the 3D globe; keep ?view= in the address so it can be shared.
+  const switchView = (v: View) => {
+    setView(v);
+    const u = new URL(window.location.href);
+    if (v === "globe") u.searchParams.set("view", "globe"); else u.searchParams.delete("view");
+    window.history.replaceState(null, "", u);
+  };
+
   if (error) return <main className="status"><p>{t("loadError", lang)}</p><pre>{error}</pre></main>;
   if (!bundle || !lensStyle || !stats) return <main className="status"><p>{t("loading", lang)}</p></main>;
 
@@ -168,20 +181,25 @@ export function App() {
       <a className="skip" href="#map">{t("skip", lang)}</a>
       <h1 className="visually-hidden">{t("title", lang)}</h1>
       <div className="map-stage" id="map">
-        <HexMap bundle={bundle} lens={lensStyle} lang={lang} selection={selection} highlight={highlight}
-                inset={inset} fitRequest={fitRequest} onSelect={setSelection} safe={safe} />
+        {view === "globe"
+          ? <Suspense fallback={<div className="globe-busy">{lang === "en" ? "Loading the 3D globe…" : "Chargement du globe 3D…"}</div>}>
+              <GlobeView bundle={bundle} lens={lensStyle} lensId={lens} lang={lang} selection={selection}
+                         fitRequest={fitRequest} onSelect={setSelection} />
+            </Suspense>
+          : <HexMap bundle={bundle} lens={lensStyle} lang={lang} selection={selection} highlight={highlight}
+                    inset={inset} fitRequest={fitRequest} onSelect={setSelection} safe={safe} />}
       </div>
 
       <TopBar bundle={bundle} lang={lang} lens={lens} onFind={findCity} onStories={() => setWelcome(true)}
               onExplorer={() => setExplorerOpen(true)} onGuide={() => openGuide()} onMenu={() => setRailOpen(!railOpen)}
-              onLang={() => setLang(lang === "en" ? "fr" : "en")} />
+              onLang={() => setLang(lang === "en" ? "fr" : "en")} view={view} onView={switchView} />
 
       <LensRail bundle={bundle} lang={lang} lens={lens} open={railOpen} onClose={() => setRailOpen(false)}
                 onLens={(l) => { if (l === "terrain" || bundle.layers[l]?.display) setLens(l); }}
                 presets={PRESETS} preset={preset} onPreset={(id) => { const p = PRESETS.find((x) => x.id === id); if (p) void goPreset(p); }} />
 
-      <LegendCard bundle={bundle} lang={lang} lens={lens} style={lensStyle} onGuide={() => openGuide("read")} />
-      {inset && <span className="detail-badge">{t("detail10", lang)}</span>}
+      <LegendCard bundle={bundle} lang={lang} lens={lens} style={lensStyle} onGuide={() => openGuide("read")} globe={view === "globe"} />
+      {inset && view === "map" && <span className="detail-badge">{t("detail10", lang)}</span>}
 
       <div className="pane">
         {selection

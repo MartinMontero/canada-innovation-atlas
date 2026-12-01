@@ -69,7 +69,18 @@ a { color: var(--accent); }
 .modes { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--edge); border-radius: 8px; }
 .mode { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 16px; white-space: nowrap; }
 .mode:hover { color: var(--accent); }
-.mode.soon { opacity: 0.6; cursor: help; }
+.modes button.mode { border: none; background: transparent; font: inherit; cursor: pointer; }
+.modes button.mode.on { color: var(--accent); background: rgb(227 192 106 / 0.12); outline: 1px solid var(--edge); }
+
+/* ---------------------------------------------------------------- 3D globe */
+.globe-wrap { position: absolute; inset: 0; background: #0b1a22; }
+.globe-host { position: absolute; inset: 0; }
+.globe-host .cesium-widget, .globe-host .cesium-viewer { width: 100%; height: 100%; }
+.globe-credits { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 12; font-size: 11px; color: var(--muted); max-width: 46vw; text-align: center; }
+.globe-credits a { color: var(--muted); }
+.globe-credits img { max-height: 18px; vertical-align: middle; }
+.globe-busy { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 12; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 8px; background: var(--chrome); color: var(--accent); }
+.globe-wrap .map-tip { position: absolute; z-index: 13; pointer-events: none; }
 .mode.on { color: var(--accent); background: rgb(227 192 106 / 0.12); outline: 1px solid var(--edge); }
 .mode sup { font-family: "Cinzel", serif; font-size: 9px; letter-spacing: 0.08em; color: var(--accent); margin-left: 2px; }
 .stats { display: flex; gap: 16px; }
@@ -114,6 +125,7 @@ a { color: var(--accent); }
 .mk.beacon { color: #5fb0f0; }
 .mk.compute { width: 10px; height: 10px; margin: 0 6px; background: #e66101; border: 1px solid #fff; }
 .legend-card .note { margin: 6px 0 0; font-size: 14px; color: var(--muted); line-height: 1.35; }
+.legend-card .globe-note { margin: 8px 0 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: rgb(227 192 106 / 0.08); font-size: 14px; line-height: 1.35; }
 .legend-card .src { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 .legend-card .src strong { color: var(--ink); }
 .legend-card .disc { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
@@ -174,7 +186,7 @@ table th, table td { border-bottom-color: var(--line); }
   .topbar { top: 6px; left: 6px; right: 6px; gap: 8px; padding: 6px 8px; min-height: 52px; }
   .menu-btn { display: grid; }
   .brand-big { font-size: 15px; }
-  .modes .mode { padding: 5px 7px; font-size: 0; gap: 0; }
+  .modes .mode, .modes button.mode { padding: 5px 7px; font-size: 0; gap: 0; }
   .modes .mode .icon { width: 18px; height: 18px; }
   .modes .mode sup { display: none; }
   .find { display: none; }

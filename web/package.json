@@ -11,9 +11,12 @@
     "build:workers": "npm run build && node scripts/pack-godot-for-workers.mjs",
     "deploy:workers": "npm run build:workers && cf deploy ./dist",
     "check:geo": "node scripts/check-geo.mjs",
-    "check:cesium-token": "node scripts/check-cesium-token.mjs"
+    "check:cesium-token": "node scripts/check-cesium-token.mjs",
+    "predev": "node scripts/copy-cesium-assets.mjs",
+    "prebuild": "node scripts/copy-cesium-assets.mjs"
   },
   "dependencies": {
+    "cesium": "1.147.0",
     "react": "19.1.10",
     "react-dom": "19.1.10"
   },
