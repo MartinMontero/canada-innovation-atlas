@@ -43,6 +43,7 @@ python -m venv .venv; .venv\Scripts\python -m pip install -r requirements-dev.tx
 .venv\Scripts\python -m pipeline.sources.run_phase1   # Phase 1: all four workers in parallel (add --skip-openalex without a key)
 .venv\Scripts\python -m pipeline.sources.openalex_cma   # OpenAlex distinct works per CMA/CA and ER (network + key)
 .venv\Scripts\python -m pipeline.builders.run_phase3    # Phase 3: repaired boundaries, hex grids, metrics, scores, web bundle (no network)
+.venv\Scripts\python -m pipeline.builders.preservation --check   # re-verify fixity of data/raw and the published bundle (docs/PRESERVATION.md)
 .venv\Scripts\python -m pytest pipeline/verify -q     # Phase 0+ gate, part 1
 cd web; npm ci; npm run build           # Phase 4+ gate, part 2 (required once docs/PHASE.txt >= 4)
 cd web; npm run preview                  # serve the built site at http://localhost:4173

@@ -255,3 +255,36 @@ export type Selection =
   | { level: "er"; id: string }
   | { level: "pr"; id: string }
   | null;
+
+// preservation.json (pipeline/builders/preservation.py): PREMIS-style events and the SHA-256
+// manifest of the published data files. Loaded only when the Preservation record is opened.
+export interface PreservationFile {
+  path: string;
+  bytes: number;
+  sha256: string;
+  format: { mime: string; basis: string; charset?: string | null } | null;
+  validation: { ok: boolean; note: string };
+}
+
+export interface PreservationEvent {
+  id: string;
+  type: string;
+  agent: string;
+  date: string | { from: string; to: string } | null;
+  outcome: "success" | "failure";
+  objects: number;
+  detail: string;
+  failed?: string[];
+}
+
+export interface Preservation {
+  created: string;
+  standard: { events: string; vocabulary: string; manifest: string };
+  summary: {
+    sources: number; sources_feeding_map: number; source_bytes: number; fixity_pass: number;
+    format_valid: number; bundle_files: number; bundle_bytes: number; payload_oxum: string;
+  };
+  agents: { id: string; type: string; name: string }[];
+  events: PreservationEvent[];
+  bundle: PreservationFile[];
+}

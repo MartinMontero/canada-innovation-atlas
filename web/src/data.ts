@@ -1,4 +1,4 @@
-import type { Bundle, Grid } from "./types";
+import type { Bundle, Grid, Preservation } from "./types";
 
 // Relative URLs so the static build works from any path (vite base "./").
 const BASE = "data/";
@@ -33,4 +33,12 @@ export function loadInset(id: string): Promise<Grid> {
     insetCache.set(id, p);
   }
   return p;
+}
+
+let preservation: Promise<Preservation> | null = null;
+
+// The preservation record is reference material: fetched only when a reader opens it.
+export function loadPreservation(): Promise<Preservation> {
+  preservation ??= getJson<Preservation>("preservation.json").catch((err) => { preservation = null; throw err; });
+  return preservation;
 }

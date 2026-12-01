@@ -167,3 +167,18 @@
   .inspector.about-card { min-height: 0; max-height: none; }
   .chain-flow:not(.compact) text { font-size: 20px; }
 }
+
+/* Preservation record (components/Preservation.tsx) */
+.preservation h4 { margin: 12px 0 4px; font-size: 15px; }
+.premis-events { margin: 0 0 10px; padding-left: 0; list-style: none; }
+.premis-events li { padding: 3px 0; border-bottom: 1px solid var(--line); }
+.premis-events .ev-ok { color: #8fd19e; font-weight: 700; margin-right: 6px; }
+.premis-events .ev-fail { color: #ff9b8a; font-weight: 700; margin-right: 6px; }
+.premis-events .ev-date { color: var(--muted); font-variant-numeric: tabular-nums; }
+.fixity-btn { min-height: 44px; padding: 6px 14px; margin: 4px 0 8px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.fixity-btn:disabled { opacity: 0.7; cursor: progress; }
+.fixity { width: 100%; font-size: 13px; }
+.fixity th, .fixity td { text-align: left; padding: 3px 6px; white-space: nowrap; }
+.fixity code { font-size: 12px; }
+.fixity-ok { color: #8fd19e; }
+.fixity-bad { color: #ff9b8a; }

@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { FEEDBACK_URL } from "../config";
 import { LAYER_REASON_FR, LENSES, num, period, t } from "../i18n";
 import { computeStats, type Stats } from "../stats";
 import type { Bundle, Lang } from "../types";
+import { PRESERVATION_TITLE, PreservationRecord } from "./Preservation";
 
 
 // Prose templates: every count comes from computeStats(bundle). The 10 km inset spacing and the
@@ -83,6 +85,7 @@ export function Reference({ bundle, lang }: { bundle: Bundle; lang: Lang }) {
   const hidden = Object.entries(bundle.layers).filter(([, l]) => !l.display);
   const lensName = (id: string) => LENSES.find((l) => l.id === id)?.[lang] ?? id.replace(/_/g, " ");
   const inputs = bundle.provenance.inputs.filter((i) => i.table_id || i.source);
+  const [preservationOpen, setPreservationOpen] = useState(false);
 
   return (
     <>
@@ -140,6 +143,10 @@ export function Reference({ bundle, lang }: { bundle: Bundle; lang: Lang }) {
           </table>
         </div>
         <p className="small">{TEXT.built[lang]} {bundle.provenance.built_at}</p>
+      </details>
+      <details onToggle={(e) => setPreservationOpen(e.currentTarget.open)}>
+        <summary>{PRESERVATION_TITLE[lang]}</summary>
+        <PreservationRecord lang={lang} active={preservationOpen} />
       </details>
       <details>
         <summary>{TEXT.aboutTitle[lang]}</summary>
