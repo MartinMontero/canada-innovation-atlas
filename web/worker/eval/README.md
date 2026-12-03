@@ -17,7 +17,8 @@ Done by the owner, in their own Cloudflare account (Task 8):
 - `npx wrangler login`.
 - Create the D1 database `atlas-ask`, a KV namespace and the Vectorize index `atlas-ask`.
 - Apply the remote schema: `npx wrangler d1 execute atlas-ask --remote --file=worker/schema.sql`.
-- Measure the embedding dimensions with the indexer's `/dims` route (Vectorize needs them at creation), then load the index with `npm run chat:index`.
+- Measure the embedding dimensions with the indexer's `/dims` route (Vectorize needs them at creation), then load the index with `npm run chat:index`. The indexer answers only requests that carry its header:
+  `Invoke-RestMethod http://127.0.0.1:8788/dims -Headers @{ "X-Atlas-Indexer" = "1" }`
 - Replace `PASTE_D1_ID` in both `worker/wrangler.jsonc` and `worker/wrangler.indexer.jsonc`, and `PASTE_KV_ID` in `worker/wrangler.jsonc`, with the real ids.
   Until this is done, `wrangler dev` with remote bindings fails.
 
