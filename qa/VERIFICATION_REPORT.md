@@ -914,7 +914,7 @@ A reviewer with fresh context should cover:
 1. Checker bypasses: wording that carries a trend, ranking or equality claim, or a number, past the lexical checker.
 2. Corpus fidelity: every card against the published bundle, and every method and policy passage against its source.
 3. Hidden-layer leakage: no card, method passage or answer for a layer the site hides.
-4. French number formats: separators, `%`, `$`, `M`/`G`, "million" and "milliard", spaces before units.
+4. French number formats: separators, `%`, `$`, `M`/`G`/`G$`/`Md`/`Md$`/`Mds`, "million", "milliard", French "billion" (10^12), spaces before units.
 5. Privacy: no logging of questions or answers, observability off, IP only as a rate-limit hash, KV holding only the Neuron total.
 6. Prompt-injection questions: questions that try to override the rules, reveal the prompt, or make the bot state a figure.
 

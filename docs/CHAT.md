@@ -1,6 +1,6 @@
 # Ask the atlas
 
-Status: built on branch `ask-the-atlas`. It is **not released**. Public release is blocked on three things: the owner's Cloudflare setup, the live evaluation, and the independent audit. See [Release gate](#release-gate).
+Status: built on branch `ask-the-atlas`. It is **not released**. Public release is blocked until every item in the [Release gate](#release-gate) table passes. The open items include the owner's Cloudflare setup, the live evaluation and the independent audit.
 
 Design: [docs/superpowers/specs/2026-12-03-ask-the-atlas-design.md](superpowers/specs/2026-12-03-ask-the-atlas-design.md). Authority: the second owner-approved exception in `CLAUDE.md`.
 
@@ -10,7 +10,7 @@ It can:
 
 - Take a question in English or French, up to 500 characters.
 - Use the region and lens the visitor has selected, so "here" questions work.
-- Give a short answer (at most four sentences) in which each sentence cites an atlas data card, an atlas method note, or an approved policy document.
+- Give a short answer. Every sentence cites a source (an atlas data card, an atlas method note, or an approved policy document), except one short opening sentence (12 words or fewer). The model is told to use at most four sentences; the checker does not count them.
 - Show the matching sources instead, when it has nothing relevant or cannot check an answer.
 
 It cannot:
@@ -28,7 +28,7 @@ The panel appears only when the site is built with `VITE_ASK=1`. The endpoint `/
 `data/processed/chat/corpus.jsonl` holds three kinds of entry. Every figure the bot shows comes from them. The documents themselves contain no statistics of their own, and policy figures are cited as that document's figures, never merged with atlas data.
 
 - **Cards** (`card`): one per region and displayed measure, built from the published bundle in `web/public/data/`. They use the site's own formatting, so they match the map. Layers the site hides are left out. Estimates keep `≈`. N/A stays N/A.
-- **Methods** (`method`): passages from the site guide, "Reading the numbers", and `docs/STAGES.md`, `docs/GRANTS.md` and `docs/PRESERVATION.md`.
+- **Methods** (`method`): passages from the site guide (including "Reading the numbers"), the caveats of displayed layers, and `docs/STAGES.md`, `docs/GRANTS.md` and `docs/PRESERVATION.md`.
 - **Policy** (`policy`): passages from the owner-approved list below. Each keeps its title, date, URL and licence.
 
 ### Policy documents
@@ -72,29 +72,35 @@ To fetch or refresh the policy documents (network):
 
 Only the owner does this, with their own Cloudflare login. It is never run in CI.
 
-First-time setup, all in the owner's account:
+Run everything from `web/`, in this order. All Cloudflare steps are the owner's, in their own account, and none is done yet. Both configs still contain the `PASTE_` tokens.
 
 1. `npx wrangler login`.
-2. Create the D1 database `atlas-ask`, a KV namespace, and the Vectorize index `atlas-ask`.
-3. Apply the remote schema: `npx wrangler d1 execute atlas-ask --remote --file=worker/schema.sql` (from `web/`).
-4. Replace `PASTE_D1_ID` in both `web/worker/wrangler.jsonc` and `web/worker/wrangler.indexer.jsonc`, and `PASTE_KV_ID` in `web/worker/wrangler.jsonc`.
+2. Create the resources and apply the schema:
+   ```powershell
+   npx wrangler d1 create atlas-ask
+   npx wrangler kv namespace create atlas-ask
+   npx wrangler d1 execute atlas-ask -c worker/wrangler.jsonc --remote --file=worker/schema.sql
+   ```
+3. Replace `PASTE_D1_ID` in both `worker/wrangler.jsonc` and `worker/wrangler.indexer.jsonc`, and `PASTE_KV_ID` in `worker/wrangler.jsonc`, with the real ids.
+4. Terminal 1: start the local indexer (it answers localhost only):
+   ```powershell
+   npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788
+   ```
+5. Terminal 2: measure the embedding dimensions. Every indexer route needs the header `X-Atlas-Indexer: 1`.
+   ```powershell
+   Invoke-RestMethod http://127.0.0.1:8788/dims -Headers @{ "X-Atlas-Indexer" = "1" }
+   ```
+6. Create the Vectorize index with the measured value. Dimensions cannot change later.
+   ```powershell
+   npx wrangler vectorize create atlas-ask --dimensions=<measured value> --metric=cosine
+   ```
+7. Stop terminal 1 and start it again, so the Vectorize binding connects.
+8. Terminal 2: embed the corpus.
+   ```powershell
+   npm run chat:index
+   ```
 
-Each step is not done yet. Both configs still contain the `PASTE_` tokens.
-
-Then use two terminals, from `web/`:
-
-```powershell
-# terminal 1: the local indexer (answers localhost only)
-npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788
-# terminal 2: embed new or changed entries
-npm run chat:index
-```
-
-Every indexer route needs the header `X-Atlas-Indexer: 1`. To measure the embedding dimensions (Vectorize needs them when the index is created):
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8788/dims -Headers @{ "X-Atlas-Indexer" = "1" }
-```
+The first load embeds every entry. Keep it under the day's allowance (check the day's spend first; see the evaluation README).
 
 The loader compares hashes, so it embeds only new or changed entries and deletes removed ones.
 
@@ -106,7 +112,7 @@ From `web/`, with the index loaded and real ids in the configs:
 npx wrangler dev -c worker/wrangler.jsonc --port 8787 --var ASK_ENABLED:true
 ```
 
-Build the site with `VITE_ASK=1` so the panel appears. The Worker uses remote bindings, so Workers AI use counts against the free allowance.
+Build the site with `VITE_ASK=1` so the panel appears. All bindings are remote, including KV, so preview and evaluation runs use Workers AI and count against the real day counter and the free allowance.
 
 ## Evaluation
 
@@ -127,7 +133,7 @@ Requirement, not yet verified: the owner must confirm on the Workers AI model pa
 
 ## Allowance
 
-Workers AI's free allowance is 10,000 Neurons a day and resets at 00:00 UTC. The Worker stops generating at an estimated 9,000 Neurons a day (`DAILY_CAP` in `web/worker/src/budget.ts`) and answers with sources only until the reset. Rate limit: 6 requests per 60 seconds per hashed IP.
+Workers AI's free allowance is 10,000 Neurons a day (Cloudflare docs, read 2026-12-02; check again before release) and resets at 00:00 UTC. The Worker stops generating at an estimated 9,000 Neurons a day (`DAILY_CAP` in `web/worker/src/budget.ts`) and answers with sources only until the reset. Rate limit: 6 requests per 60 seconds per hashed IP.
 
 ## Known limits
 

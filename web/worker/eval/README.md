@@ -16,13 +16,15 @@ Done by the owner, in their own Cloudflare account (Task 8):
 
 - `npx wrangler login`.
 - Create the D1 database `atlas-ask`, a KV namespace and the Vectorize index `atlas-ask`.
-- Apply the remote schema: `npx wrangler d1 execute atlas-ask --remote --file=worker/schema.sql`.
+- Apply the remote schema: `npx wrangler d1 execute atlas-ask -c worker/wrangler.jsonc --remote --file=worker/schema.sql`.
 - Measure the embedding dimensions with the indexer's `/dims` route (Vectorize needs them at creation), then load the index with `npm run chat:index`. The indexer answers only requests that carry its header:
   `Invoke-RestMethod http://127.0.0.1:8788/dims -Headers @{ "X-Atlas-Indexer" = "1" }`
 - Replace `PASTE_D1_ID` in both `worker/wrangler.jsonc` and `worker/wrangler.indexer.jsonc`, and `PASTE_KV_ID` in `worker/wrangler.jsonc`, with the real ids.
   Until this is done, `wrangler dev` with remote bindings fails.
 
 ## Spend
+
+The KV binding in `worker/wrangler.jsonc` is remote (`"remote": true`), so a local `wrangler dev` run reads and writes the real day counter. Evaluation and preview spend count against the real allowance.
 
 The Worker stops generating at 9,000 estimated Neurons per day (`DAILY_CAP` in `src/budget.ts`). The free allowance is 10,000 and resets at 00:00 UTC.
 Two runs of about 1,300 Neurons each fit in one day if earlier use leaves room.
