@@ -168,3 +168,9 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-03T04:16:34+00:00 · F · Statistics Canada, 2021 Census Geographic Attribute File (92-151-X)**: owner download rejected: 2021_92-151_X.zip: expected columns missing: ['DBUID_IDIDU', 'DBPOP2021_IDPOP2021', 'DAUID_ADIDU', 'DARPLAMX_ADLAMX', 'DARPLAMY_ADLAMY'] (checker bug: the header is quoted and was split naively; fixed, and the same file was accepted on re-run at 04:17)  
   URL: `https://www12.statcan.gc.ca/census-recensement/2021/geo/aip-pia/attribute-attribs/index2021-eng.cfm?year=2021`
+
+- **2026-12-03T08:37:58+00:00 · policy_docs · NRC IRAP page**: HTTP 403 for automated requests (also FR page and nrc.canada.ca/en root); not bypassed. Replacement: IRAP description from the NRC Grants and Contributions record on open.canada.ca (a828eab4-5449-4ae5-a92f-e33b09da6934, OGL-Canada).  
+  URL: `https://nrc.canada.ca/en/support-technology-innovation/about-nrc-industrial-research-assistance-program`
+
+- **2026-12-03T08:37:58+00:00 · policy_docs · ISED Strategic Innovation Fund FR page**: HTTP 404. The EN URL redirects to the Strategic Response Fund page; its hreflang=fr alternate https://ised-isde.canada.ca/site/isde/fr/programmes-initiatives/fonds-reponse-strategique is used instead.  
+  URL: `https://ised-isde.canada.ca/site/strategic-innovation-fund/fr`
