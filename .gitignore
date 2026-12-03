@@ -26,3 +26,5 @@ web/public/cesium/
 # Ask worker local state
 web/worker/.wrangler/
 web/worker/.dev.vars
+.wrangler/
+.dev.vars

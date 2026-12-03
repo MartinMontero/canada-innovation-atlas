@@ -14,7 +14,7 @@ export async function vidOf(id: string): Promise<string> {
 
 export function isLocal(req: Request): boolean {
   const h = new URL(req.url).hostname;
-  return h === "127.0.0.1" || h === "localhost";
+  return h === "127.0.0.1" || h === "localhost" || h === "[::1]";
 }
 
 const UPSERT = `INSERT INTO entries (id, vid, kind, lang, title, text, url, vintage, region, level, measure, status, licence, hash)
@@ -23,9 +23,32 @@ ON CONFLICT(id) DO UPDATE SET kind=excluded.kind, lang=excluded.lang, title=excl
 url=excluded.url, vintage=excluded.vintage, region=excluded.region, level=excluded.level, measure=excluded.measure,
 status=excluded.status, licence=excluded.licence, hash=excluded.hash`;
 
+/** Local, not cross-site (no Origin, so no browser page sent it), and carrying the loader's custom header. A custom header
+ *  forces a CORS preflight in browsers, and OPTIONS is never answered, so web pages cannot reach the write routes. */
+export function allowed(req: Request): boolean {
+  return isLocal(req) && req.method !== "OPTIONS" && !req.headers.has("Origin") && req.headers.get("X-Atlas-Indexer") === "1";
+}
+
+async function embed(env: IEnv, items: In[]): Promise<number[][]> {
+  const out = (await env.AI.run(EMBED_MODEL, { text: items.map((e) => `${e.title}
+${e.text}`) })) as { data: number[][] };
+  if (!out.data || out.data.length !== items.length) throw new Error(`embedding count ${out.data?.length} for ${items.length} items`);
+  return out.data;
+}
+
 export default {
   async fetch(req: Request, env: IEnv): Promise<Response> {
-    if (!isLocal(req)) return new Response("Not found", { status: 404 });
+    if (!allowed(req)) return new Response("Not found", { status: 404 });
+    try {
+      return await handle(req, env);
+    } catch (e) {
+      return Response.json({ error: String(e) }, { status: 500 });
+    }
+  },
+} satisfies ExportedHandler<IEnv>;
+
+async function handle(req: Request, env: IEnv): Promise<Response> {
+  {
     const path = new URL(req.url).pathname;
     if (path === "/dims") {
       const out = (await env.AI.run(EMBED_MODEL, { text: ["dimension check"] })) as { data: number[][] };
@@ -38,9 +61,9 @@ export default {
     if (path === "/upsert" && req.method === "POST") {
       const items = (await req.json()) as In[];
       if (items.length > 50) return new Response("max 50 per batch", { status: 400 });
-      const out = (await env.AI.run(EMBED_MODEL, { text: items.map((e) => `${e.title}\n${e.text}`) })) as { data: number[][] };
+      const data = await embed(env, items);
       const vids = await Promise.all(items.map((e) => vidOf(e.id)));
-      await env.VEC.upsert(items.map((e, i) => ({ id: vids[i]!, values: out.data[i]!, metadata: { kind: e.kind, lang: e.lang } })));
+      await env.VEC.upsert(items.map((e, i) => ({ id: vids[i]!, values: data[i]!, metadata: { kind: e.kind, lang: e.lang } })));
       await env.DB.batch(items.map((e, i) => env.DB.prepare(UPSERT).bind(e.id, vids[i], e.kind, e.lang, e.title, e.text, e.url,
         e.vintage, e.region, e.level, e.measure, e.status, e.licence, e.hash)));
       return Response.json({ upserted: items.length });
@@ -53,5 +76,5 @@ export default {
       return Response.json({ deleted: ids.length });
     }
     return new Response("Not found", { status: 404 });
-  },
-} satisfies ExportedHandler<IEnv>;
+  }
+}
