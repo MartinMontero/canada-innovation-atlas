@@ -49,6 +49,20 @@ const given = new Map<string, Entry>([
   ["gerd", E("gerd", "Testville (Census metropolitan area, Testland). Gross R&D spending (% of GDP): 1.3 (2023).")],
   ["gerdf", E("gerdf", `Testville (R\u00e9gion m\u00e9tropolitaine de recensement, Testland). D\u00e9penses brutes de R-D (% du PIB)${NB}: 1,3 (2023).`, { lang: "fr" })],
   ["pat", E("pat", "Testville (Census metropolitan area, Testland). Patents per 100k: 5.5 (2017-2021).")],
+  // fix round 4 fixtures: real card text copied from data/processed/chat/corpus.jsonl where a ruling names the shape.
+  ["mtl", E("mtl", "Montréal (Census metropolitan area, Quebec). GDP per person ($): 63,925 (2022). Source: 36-10-0468-01 / 17-10-0148-01. Note: GDP published on 2011-vintage CMA definition; population on 2021 boundaries (2022 population differs by -0.15% between 2016 and 2021 boundaries)", { title: "Montréal (Census metropolitan area, Quebec) — GDP per person ($)" })],
+  ["tor", E("tor", "Toronto (Census metropolitan area, Ontario). GDP per person ($): 79,249 (2022). Source: 36-10-0468-01 / 17-10-0148-01. Note: GDP published on 2011-vintage CMA definition; population on 2021 boundaries (2022 population differs by -1.41% between 2016 and 2021 boundaries)", { title: "Toronto (Census metropolitan area, Ontario) — GDP per person ($)" })],
+  ["mtlf", E("mtlf", `Montréal (Région métropolitaine de recensement, Québec). PIB par habitant ($)${NB}: 63${NB}925 (2022). Source${NB}: 36-10-0468-01 / 17-10-0148-01.`, { lang: "fr", title: "Montréal (Région métropolitaine de recensement, Québec) — PIB par habitant ($)" })],
+  ["torf", E("torf", `Toronto (Région métropolitaine de recensement, Ontario). PIB par habitant ($)${NB}: 79${NB}249 (2022). Source${NB}: 36-10-0468-01 / 17-10-0148-01.`, { lang: "fr", title: "Toronto (Région métropolitaine de recensement, Ontario) — PIB par habitant ($)" })],
+  ["chsj", E("chsj", "St. John's (Census metropolitan area, Newfoundland and Labrador). Innovation chain. Stage percentiles (0–100, median 50): Science: 75; Patents & IP: 23; Startups: 46; Scale-up & capital: 96. Diagnosis: Science ahead of startups.", { measure: "chain", title: "St. John's (Census metropolitan area, Newfoundland and Labrador) — Innovation chain" })],
+  ["chsjf", E("chsjf", `St. John's (Région métropolitaine de recensement, Terre-Neuve-et-Labrador). Chaîne d'innovation. Centiles par étape (0 à 100, médiane 50)${NB}: Science${NB}: 75; Brevets et PI${NB}: 23; Jeunes pousses${NB}: 46; Expansion et capital${NB}: 96. Diagnostic${NB}: La science devance les jeunes pousses.`, { lang: "fr", measure: "chain", title: "St. John's (Région métropolitaine de recensement, Terre-Neuve-et-Labrador) — Chaîne d'innovation" })],
+  ["t10", E("t10", "St. John's (Census metropolitan area, Newfoundland and Labrador). Share in global top 10% cited (%): 18.2 (2021-2025). Source: OpenAlex distinct works (openalex_cma.py). Note: share of distinct works in the global top 10% cited", { title: "St. John's (Census metropolitan area, Newfoundland and Labrador) — Share in global top 10% cited (%)" })],
+  ["stem", E("stem", "St. John's (Census metropolitan area, Newfoundland and Labrador). Workers in STEM occupations (%): 6.8 (2021). Source: 98-10-0454-01. Note: people in STEM occupations (NOC 2021 category A) as a share of all occupations, 2021 Census (25% sample)", { title: "St. John's (Census metropolitan area, Newfoundland and Labrador) — Workers in STEM occupations (%)" })],
+  ["gsj", E("gsj", "St. John's (Census metropolitan area, Newfoundland and Labrador). GDP ($ millions): 14,573 (2022). Source: 36-10-0468-01. Note: GDP published on 2011-vintage CMA definition; population on 2021 boundaries (2022 population differs by 2.55% between 2016 and 2021 boundaries)", { title: "St. John's (Census metropolitan area, Newfoundland and Labrador) — GDP ($ millions)" })],
+  ["sw", E("sw", "St. John's (Census metropolitan area, Newfoundland and Labrador). Research works per 100k (2021–25): 5,732 (2021-2025). Source: OpenAlex distinct works (openalex_cma.py). Note: per 100k mean 2021-2025 population (N6)", { title: "St. John's (Census metropolitan area, Newfoundland and Labrador) — Research works per 100k (2021–25)" })],
+  ["bl", E("bl", "St. John's (Census metropolitan area, Newfoundland and Labrador). Employer business locations per 1,000: 32.5 (2026-06 / pop 2025). Source: 33-10-1176-01 / 17-10-0148-01. Note: employer business LOCATIONS, not firms; population year 2025 (latest)", { title: "St. John's (Census metropolitan area, Newfoundland and Labrador) — Employer business locations per 1,000" })],
+  ["sred", E("sred", "We enhanced and simplified the Scientific Research and Experimental Development (SR&ED) tax incentive program by expanding access to the enhanced credit, restoring support for capital expenditures, and increasing the annual eligible expenditure limit on which the enhanced credit can be earned to $6 million to help businesses innovate and grow.", { kind: "policy", status: null, region: null, level: null, title: "Budget 2026, chapter 1" })],
+  ["pmm", E("pmm", "Rainfall of 5 mm was recorded over the period.", { kind: "method", status: null, region: null, level: null })],
 ]);
 
 const ok = (answer: string, lang: "en" | "fr" = "en") => expect(check(answer, lang, given), answer).toEqual([]);
@@ -431,8 +445,154 @@ describe("fix3 R3-U1/U2/U3/U4: units, denominators, quarters, abbreviations", ()
   it("does not split after St. following a hyphen", () => ok("Saint John-St. Stephen's GDP per person was $64,853 in 2022 [a]."));
 });
 
+describe("fix4 R4-1: comparatives by stem, with direction", () => {
+  const wrong = [
+    "Montréal's GDP per person ($63,925) exceeded Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) outpaced Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) outperforms Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) surpassed Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) beat Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) tops Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) is richer than Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) outstripped Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) overtook Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) dwarfs Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) eclipsed Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) led Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) is bigger than Toronto's ($79,249) [mtl][tor].",
+    "Toronto's GDP per person ($79,249) lagged Montréal's ($63,925) [tor][mtl].",
+    "Toronto's GDP per person ($79,249) trailed Montréal's ($63,925) [tor][mtl].",
+    "Toronto's GDP per person ($79,249) lags behind Montréal's ($63,925) [tor][mtl].",
+    "Toronto's GDP per person ($79,249) is poorer than Montréal's ($63,925) [tor][mtl].",
+  ];
+  for (const a of wrong) it(`fails: ${a.slice(25, 70)}`, () => bad(a, 5));
+  it("fails FR dépassait in the wrong direction", () =>
+    bad("Le PIB par habitant de Montréal (63 925 $) dépassait celui de Toronto (79 249 $) [mtlf][torf].", 5, "fr"));
+  it("fails FR devancent in the wrong direction", () =>
+    bad("Montréal et ses banlieues (63 925 $) devancent Toronto (79 249 $) [mtlf][torf].", 5, "fr"));
+  it("fails FR surpasse in the wrong direction", () => bad("Montréal (63 925 $) surpasse Toronto (79 249 $) [mtlf][torf].", 5, "fr"));
+  it("fails FR excède in the wrong direction", () => bad("Montréal (63 925 $) excède Toronto (79 249 $) [mtlf][torf].", 5, "fr"));
+  it("fails FR est à la traîne in the wrong direction", () => bad("Toronto (79 249 $) est à la traîne de Montréal (63 925 $) [torf][mtlf].", 5, "fr"));
+  it("fails an unknown-direction '-er than' even with the values in order", () =>
+    bad("Toronto's GDP per person ($79,249) is healthier than Montréal's ($63,925) [tor][mtl].", 5));
+  it("fails a comparative stem with one value", () => bad("Toronto's GDP per person ($79,249) outpaced Montréal's [tor][mtl].", 5));
+  const right = [
+    "Toronto's GDP per person ($79,249) exceeded Montréal's ($63,925) [tor][mtl].",
+    "Toronto's GDP per person ($79,249) outpaced Montréal's ($63,925) [tor][mtl].",
+    "Toronto's GDP per person ($79,249) is richer than Montréal's ($63,925) [tor][mtl].",
+    "Montréal's GDP per person ($63,925) trailed Toronto's ($79,249) [mtl][tor].",
+    "Montréal's GDP per person ($63,925) lagged Toronto's ($79,249) [mtl][tor].",
+  ];
+  for (const a of right) it(`passes: ${a.slice(25, 70)}`, () => ok(a));
+  it("passes FR dépassait in the right direction", () =>
+    ok("Le PIB par habitant de Toronto (79 249 $) dépassait celui de Montréal (63 925 $) [torf][mtlf].", "fr"));
+  it("passes FR devance in the right direction", () => ok("Toronto (79 249 $) devance Montréal (63 925 $) [torf][mtlf].", "fr"));
+  it("does not treat 'other than' as a comparison", () => ok("Toronto's GDP per person, other than its population, was $79,249 [tor]."));
+  // Found while probing round 4 (same class as R4-1): out-/over- verbs, passives, and the word order the direction rule
+  // depends on (subject = first number).
+  it("fails 'outranked' in the wrong direction", () => bad("Montréal ($63,925) outranked Toronto ($79,249) [mtl][tor].", 5));
+  it("fails 'overshadows' in the wrong direction", () => bad("Montréal ($63,925) overshadows Toronto ($79,249) [mtl][tor].", 5));
+  it("passes 'outranked' in the right direction", () => ok("Toronto ($79,249) outranked Montréal ($63,925) [tor][mtl]."));
+  it("does not read 'outcome' or 'output' as comparisons", () => ok("The outcome: Toronto's output per person was $79,249 [tor]."));
+  it("fails a passive comparison (direction reversed by 'by')", () => bad("Toronto ($79,249) was outpaced by Montréal ($63,925) [tor][mtl].", 5));
+  it("fails a FR passive comparison", () => bad("Toronto (79 249 $) est devancé par Montréal (63 925 $) [torf][mtlf].", 5, "fr"));
+  it("fails a fronted comparison frame", () => bad("Compared with Toronto ($79,249), Montréal is higher ($63,925) [tor][mtl].", 5));
+  it("fails when both values come after the comparative", () =>
+    bad("Higher than Montréal's ($63,925) is Toronto's ($79,249) [mtl][tor].", 5));
+  it("fails when both values come before the comparative", () =>
+    bad("Toronto ($79,249) and Montréal ($63,925): the first is lower [tor][mtl].", 5));
+});
+
+describe("fix4 R4-2: ratio and trend verbs by stem", () => {
+  it("fails 'fell to'", () => bad("VC fell to $21 million [vc].", 5));
+  it("fails 'grew to'", () => bad("Venture capital grew to $21 million (YTD Q3 2026) [vc].", 5));
+  it("fails 'rose'", () => bad("Testville's GDP per person rose to $64,853 in 2022 [a].", 5));
+  it("fails 'surged'", () => bad("Testville's GDP per person surged to $64,853 in 2022 [a].", 5));
+  it("fails 'declined'", () => bad("Testville's GDP per person declined to $64,853 in 2022 [a].", 5));
+  it("fails 'increased to'", () => bad("Testville's GDP per person increased to $64,853 in 2022 [a].", 5));
+  it("fails FR 'a augmenté'", () => bad("Le PIB par habitant de Testville a augmenté à 64 853 $ en 2022 [f].", 5, "fr"));
+  it("fails FR 'a chuté'", () => bad("Le PIB par habitant de Testville a chuté à 64 853 $ en 2022 [f].", 5, "fr"));
+  it("fails FR 'en baisse'", () => bad("Le PIB par habitant de Testville, en baisse, était de 64 853 $ en 2022 [f].", 5, "fr"));
+  it("fails a trend verb in uncited text", () => bad("Testville's GDP per person was $64,853 in 2022 [a]. It then fell.", 5));
+  it("fails 'after doubling'", () => bad("After doubling, Testville's GDP per person was $64,853 in 2022 [a].", 2));
+  it("fails 'nearly tripling'", () => bad("Testville's GDP per person was $64,853 in 2022, nearly tripling [a].", 2));
+  it("fails 'rose 3-fold' even when the bare digit is in the entry", () => bad("Testville's score of 3 rose 3-fold in 2022 [w].", 2));
+  it("fails 'fourfold'", () => bad("Testville's GDP per person grew fourfold to $64,853 [a].", 2));
+  it("fails FR 'de moitié'", () => bad("Le PIB par habitant de Testville a été réduit de moitié, à 64 853 $ [f].", 2, "fr"));
+  it("passes a policy passage's own 'increasing the ... to $X'", () =>
+    ok("The SR&ED change was increasing the annual eligible expenditure limit on which the enhanced credit can be earned to $6 million [sred]."));
+});
+
+describe("fix4 R4-3: subject-tied exemptions are positional", () => {
+  it("passes 'Science is ahead of startups' on the real card", () => ok("Science is ahead of startups [chsj]."));
+  it("passes 'Science remains ahead of startups'", () => ok("In St. John's, science remains ahead of startups [chsj]."));
+  it("passes FR 'la science devance les jeunes pousses'", () => ok("À St. John's, la science devance les jeunes pousses [chsjf].", "fr"));
+  it("fails a conjunction list before the card phrase", () => bad("Science and Patents & IP are both ahead of startups [chsj].", 5));
+  it("fails 'St. John's is in the global top 10% for research'", () => bad("St. John's is in the global top 10% for research [t10].", 5));
+  it("still passes the card's own subject for top 10%", () => ok("The share in the global top 10% was 18.2% [t10]."));
+});
+
+describe("fix4 R4-4: sentence and list boundaries", () => {
+  it("fails an uncited bullet between cited bullets", () =>
+    bad("- Testville's GDP per person was $64,853 in 2022 [a]\n- St. John's hosts the province's main university\n- Exampleton's was ≈ 51,200 [b]", 1));
+  it("fails an uncited first bullet (a list item is not framing)", () =>
+    bad("- Testville hosts the main university\n- Testville's GDP per person was $64,853 in 2022 [a]", 1));
+  it("fails an uncited sentence followed by one starting with a digit", () =>
+    bad("Testville's GDP per person was $64,853 in 2022 [a]. It hosts a university. 243,478 people lived there in 2025 [u].", 1));
+  it("fails an uncited sentence followed by one starting with $", () =>
+    bad("Testville's GDP per person was $64,853 in 2022 [a]. It hosts a university. $64,853 was its GDP per person [a].", 1));
+  it("fails an uncited line without a full stop", () =>
+    bad("Testville's GDP per person was $64,853 in 2022 [a]\nIt hosts a university\nPopulation: 243,478 (2025) [u]", 1));
+  it("passes a 3-item bulleted answer, each item cited", () =>
+    ok("- GDP per person: $64,853 (2022) [a]\n- Population: 243,478 (2025) [u]\n- Research works per 100k: 1,234.5 (2021-2025) [d]"));
+  it("passes * and • bullets", () => ok("* GDP per person: $64,853 (2022) [a]\n• Population: 243,478 (2025) [u]"));
+  it("passes a numbered list (markers are not figures)", () =>
+    ok("1. Testville's GDP per person was $64,853 in 2022 [a]\n2. Exampleton's was ≈ 51,200 [b]\n3) Testville had 243,478 people in 2025 [u]"));
+  it("passes a framing line before a list", () => ok("Here is what the atlas shows:\n- GDP per person: $64,853 (2022) [a]"));
+});
+
+describe("fix4 R4-5: EN card denominators without a unit are per population", () => {
+  it("passes per 100,000 people on a per-100k card", () => ok("Testville had 5.5 patents per 100,000 people [pat]."));
+  it("passes per 100,000 residents on the real works card", () => ok("St. John's had 5,732 research works per 100,000 residents [sw]."));
+  it("passes per 1,000 people on the real per-1,000 card", () => ok("St. John's had 32.5 employer business locations per 1,000 people [bl]."));
+  it("fails per 100,000 workers", () => bad("St. John's had 5,732 research works per 100,000 workers [sw].", 2));
+  it("fails per 1,000 businesses", () => bad("St. John's had 32.5 employer business locations per 1,000 businesses [bl].", 2));
+});
+
+describe("fix4 R4-6: only the value segment is quotable", () => {
+  it("fails a percent that is only in the note", () => bad("St. John's STEM share was 25% [stem].", 2));
+  it("fails a note figure from a boundary note", () => bad("St. John's GDP grew 2.55% [gsj].", 2));
+  it("fails a note year that is not in the value segment", () => bad("St. John's GDP was $14,573 million on 2016 boundaries [gsj].", 2));
+  it("passes the value", () => ok("St. John's STEM share was 6.8% in 2021 [stem]."));
+  it("still accepts a table id from the source", () => ok("St. John's GDP was $14,573 million in 2022 (table 36-10-0468-01) [gsj]."));
+});
+
+describe("fix4 minors", () => {
+  it("fails a thin space before bn", () => bad("Testville's GDP was $9,719 bn in 2022 [gm].", 2));
+  it("fails two spaces before billion", () => bad("Testville's GDP was $9,719  billion in 2022 [gm].", 2));
+  it("fails a non-breaking hyphen before billion", () => bad("Testville's GDP was a $9,719‑billion figure in 2022 [gm].", 2));
+  it("passes a thin space before million", () => ok("Testville's GDP was $9,719 million in 2022 [gm]."));
+  it("reads a non-breaking hyphen as a minus", () => ok("Testville's growth rate was ‑1.9 in 2022 [k]."));
+  it("passes $21m", () => ok("Venture capital was $21m (YTD Q3 2026) [vc]."));
+  it("passes $21 mln", () => ok("Venture capital was $21 mln (YTD Q3 2026) [vc]."));
+  it("fails $21b", () => bad("Venture capital was $21b (YTD Q3 2026) [vc].", 2));
+  it("reads currency-prefixed b and m as scales", () => {
+    const v = (t: string) => extractNumbers(t, "en", { answer: true })[0]?.value;
+    expect([v("$21m"), v("$21b"), v("$21 bn"), v("$21 mln")]).toEqual([21e6, 21e9, 21e9, 21e6]);
+  });
+  it("fails $-21", () => bad("Venture capital was $-21 million (YTD Q3 2026) [vc].", 2));
+  it("fails négatif de 21", () => bad("Le capital de risque était négatif de 21 millions $ (cumul au T3 2026) [vcf].", 2, "fr"));
+  it("passes 'the third quarter of 2026'", () => ok("Venture capital was $21 million year to date in the third quarter of 2026 [vc]."));
+  it("passes '3rd quarter of 2026'", () => ok("Venture capital was $21 million through the 3rd quarter of 2026 [vc]."));
+  it("passes FR 'troisième trimestre 2026'", () => ok("Le capital de risque était de 21 millions $ au troisième trimestre 2026 [vcf].", "fr"));
+  it("fails 'the second quarter of 2026'", () => bad("Venture capital was $21 million in the second quarter of 2026 [vc].", 2));
+  it("passes '(median 50)' against the chain legend", () => ok("St. John's patents percentile was 23 (median 50) [chsj]."));
+  it("fails '(median 60)'", () => bad("St. John's patents percentile was 23 (median 60) [chsj].", 2));
+  it("matches unknown unit tokens case-sensitively", () => bad("Rainfall was 5 MM [pmm].", 2));
+});
+
 import { existsSync, readFileSync } from "node:fs";
-import { bodyText } from "./lexicon";
+import { bodyText } from "./entry";
 
 describe("fix3 self-quote sweep over the real corpus", () => {
   const path = new URL("../../../data/processed/chat/corpus.jsonl", import.meta.url);

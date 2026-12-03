@@ -17,11 +17,14 @@ const NUM: Record<Lang, string> = {
   en: "(\\d{1,3}(?:,\\d{3}(?!\\d))+|\\d+)(\\.\\d+)?",
   fr: `(\\d{1,3}(?:${SEP}\\d{3}(?!\\d))+|\\d+)(,\\d+)?`,
 };
-// Scale spellings right after a number (R2-C1, R3-C1): one optional space of any kind; words may also be hyphenated
-// ("$1-billion", "1-milliard").
-const CASED = /^\s?(Mds|Md\$?|M\$?|G\$?|T\$|[kKB])(?![\p{L}\p{N}])/u;
-const WORD = /^[\s-]?(mn|bn|tn|thousand|mille|millions?|billions?|milliards?|trillions?)(?![\p{L}\p{N}])/iu;
-const SCALE: Record<string, number> = { k: 1e3, thousand: 1e3, mille: 1e3, m: 1e6, "m$": 1e6, mn: 1e6, million: 1e6, millions: 1e6,
+// Scale spellings right after a number (R2-C1, R3-C1, fix4 minor): any run of spaces on one line (incl. U+00A0, U+202F,
+// U+2009: JavaScript's \s covers them); words may also be hyphenated ("$1-billion", "1-milliard"; U+2011 is read as "-"
+// by mask()). After a currency-prefixed number, lower-case "b" and "m" are scales too ("$21m", "$21b").
+const SP = "[^\\S\\n]*";
+const CASED = new RegExp(`^${SP}(Mds|Md\\$?|M\\$?|G\\$?|T\\$|[kKB])(?![\\p{L}\\p{N}])`, "u");
+const WORD = new RegExp(`^(?:-|${SP})(mn|mln|bn|tn|thousand|mille|millions?|billions?|milliards?|trillions?)(?![\\p{L}\\p{N}])`, "iu");
+const CURRENCY_SCALE = new RegExp(`^${SP}([bm])(?![\\p{L}\\p{N}])`, "u");
+const SCALE: Record<string, number> = { k: 1e3, thousand: 1e3, mille: 1e3, m: 1e6, "m$": 1e6, mn: 1e6, mln: 1e6, million: 1e6, millions: 1e6,
   md: 1e9, mds: 1e9, "md$": 1e9, b: 1e9, g: 1e9, "g$": 1e9, bn: 1e9, billion: 1e9, billions: 1e9, milliard: 1e9, milliards: 1e9,
   "t$": 1e12, tn: 1e12, trillion: 1e12, trillions: 1e12 };
 // French "billion" is 10^12 (R3-C3).
@@ -31,10 +34,10 @@ const scaleOf = (token: string, lang: Lang) => {
 };
 const ORDINAL = /^(?:st|nd|rd|th|er|re|e|[èe]me)(?![\p{L}\p{N}])/u;
 // Unknown short unit tokens (R3-C2): 1-3 capitals (optional "$") or 1-4 letters and a full stop, but not these.
-const SHORT_UNIT = /^\s?(?:([A-Z]{1,3})\$?(?![\p{L}\p{N}])|(\p{L}{1,4}\.)(?!\p{L}))/u;
+const SHORT_UNIT = /^[^\S\n]*(?:([A-Z]{1,3})\$?(?![\p{L}\p{N}])|(\p{L}{1,4}\.)(?!\p{L}))/u;
 const ALLOWED_UNIT = new Set(["hab.", "pop.", "p.", "km."]);
-const PCT = new RegExp(`^${SEP}?(?:%|pour cent|per cent|percent)`, "iu");
-const MINUS_WORD = /(?:minus|negative|n[ée]gati(?:f|ve)s?)\s+$/iu;
+const PCT = new RegExp(`^${SP}(?:%|pour cent|per cent|percent)`, "iu");
+const MINUS_WORD = /(?:minus|negative|n[ée]gati(?:f|ve)s?(?:\s+de)?)\s+$/iu;
 const CURRENCY = "$€£¥";
 const DASHES = "-–—−";
 
@@ -48,6 +51,7 @@ function signStart(text: string, start: number): number {
   if (w) return j - w[0].length;
   const k = j - 1;
   if (k < 0 || !DASHES.includes(text[k]!)) return -1;
+  if (j === start && k > 0 && CURRENCY.includes(text[k - 1]!) && !/\d/.test(text[k - 2] ?? "")) return k - 1;   // "$-21"
   if (k > 0 && !/[\s(:/]/.test(text[k - 1]!)) return -1;
   if (/\d/.test(text.slice(0, k).trimEnd().slice(-1))) return -1;
   return k;
@@ -70,7 +74,8 @@ export function extractNumbers(source: string, lang: Lang, opts: { answer?: bool
     const frac = (m[2] ?? "").replace(",", ".");
     const base = Number(int + frac) * (sIdx >= 0 ? -1 : 1);
     const after = text.slice(m.index + m[0].length);
-    const s = CASED.exec(after) ?? WORD.exec(after);
+    const currency = CURRENCY.includes(text[m.index - 1] ?? "") || /[$€£¥][-–—−]$/.test(text.slice(0, m.index));
+    const s = CASED.exec(after) ?? WORD.exec(after) ?? (currency ? CURRENCY_SCALE.exec(after) : null);
     const scale = s ? scaleOf(s[1]!, lang) : 1;
     const end = m.index + m[0].length + (s ? s[0].length : 0);
     const glued = !s && /^\p{L}/u.test(after) && !ORDINAL.test(after);

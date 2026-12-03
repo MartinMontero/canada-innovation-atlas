@@ -10,6 +10,7 @@ const UNIT_CLASS: Record<string, string> = {
   pop: "hab|habitants?|inhabitants|people|persons|personnes|residents|population|pop|capita",
   work: "workers|employees|employed|travailleu(?:rs|ses)|employ[ée]s",
   active: "actives?|entreprises(?:\\s+actives?)?",
+  biz: "businesses|firms|companies|establishments|locations|employers",
 };
 const UNITS = Object.values(UNIT_CLASS).join("|");
 const classOf = (unit: string | undefined) => {
@@ -22,9 +23,15 @@ export const TABLE_ID = /(?<![\d-])\d{2}-\d{2}-\d{4}-\d{2}(?![\d-])/g;
 const SECTION = /§\s?\d+(?:\.\d+)*/g;
 const PERIOD = /(?<![\d-])(\d{4})(-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)(?![\d-])/g;
 const LEGEND = /\([^()]*(?:median|médiane)[^()]*\)/giu;
+const MEDIAN = /(?:median|médiane)\s*(\d+)/iu;
 // Quarters, optionally "YTD" / "cumul (au)": Q3 and T3 are the same quarter; the year after them stays quotable.
 // Keyed on quarter and year only (R3-U3): "YTD", "year to date", "through", "cumul au" are plain words on either side.
 const QUARTER = /(?<![\p{L}\p{N}])[QT]([1-4])(?![\p{L}\p{N}])(?:\s+(\d{4})(?!\d))?/gu;
+// Quarters in words (fix4 minor): "the third quarter of 2026", "3rd quarter of 2026", "troisième trimestre 2026". The
+// ordinal and "quarter" are blanked (they are not a rank or a number word); the year stays quotable.
+const QWORD: Record<string, number> = { first: 1, "1st": 1, second: 2, "2nd": 2, third: 3, "3rd": 3, fourth: 4, "4th": 4,
+  premier: 1, "1er": 1, deuxième: 2, "2e": 2, troisième: 3, "3e": 3, quatrième: 4, "4e": 4 };
+const QUARTER_WORDS = /(?<![\p{L}\p{N}])(first|1st|second|2nd|third|3rd|fourth|4th|premier|1er|deuxième|2e|troisième|3e|quatrième|4e)\s+(?:quarter|trimestre)(?:\s+(?:of|de))?(?:\s+(\d{4})(?!\d))?/giu;
 // "per 1,000", "pour 1 000 hab.", "per 100k", "/ 100k": a denominator only when the number is a power of ten or is
 // followed by a unit word. "Pour 2025", "for 2026" are years.
 const DEN = new RegExp(`((?<![\\p{L}])(?:per|pour|for)\\s+|/\\s*)(${NUMP})(\\s?[kM](?![\\p{L}\\p{N}]))?` +
@@ -45,11 +52,18 @@ export interface Masked { text: string; literals: Set<string>; }
 
 export function mask(source: string): Masked {
   const literals = new Set<string>();
-  let text = source;
-  text = text.replace(LEGEND, (m) => { literals.add(`legend:${(m.match(/\d+/g) ?? []).join(",")}`); return blank(m); });
+  let text = source.replace(/\u2011/g, "-");   // NON-BREAKING HYPHEN is a hyphen (same length)
+  text = text.replace(LEGEND, (m) => {
+    literals.add(`legend:${(m.match(/\d+/g) ?? []).join(",")}|${MEDIAN.exec(m)?.[1] ?? ""}`);
+    return blank(m);
+  });
   text = text.replace(TABLE_ID, (m) => { literals.add(`tid:${m}`); return blank(m); });
   text = text.replace(SECTION, (m) => { literals.add(`sec:${m.replace(/[§\s]/g, "")}`); return blank(m); });
   text = text.replace(QUARTER, (m, q: string, y: string | undefined) => { literals.add(`qtr:${q}:${y ?? ""}`); return blank(m.slice(0, 2)) + m.slice(2); });
+  text = text.replace(QUARTER_WORDS, (m, w: string, y: string | undefined) => {
+    literals.add(`qtr:${QWORD[w.toLowerCase()]}:${y ?? ""}`);
+    return y ? blank(m.slice(0, m.length - 4)) + y : blank(m);
+  });
   text = text.replace(PERIOD, (_m, y: string, rest: string) => { literals.add(`per:${y}${rest}`); return y + blank(rest); });
   text = text.replace(DEN, (m, prep: string, num: string, suf: string | undefined, unit: string | undefined) => {
     const v = denValue(num, suf);
