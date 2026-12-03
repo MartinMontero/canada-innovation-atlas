@@ -10,19 +10,44 @@ Do not write `qa/ask_eval_*` by hand; they are produced by these steps.
 
 `tsx` is already a dev dependency, so `npx tsx` works from `web/`.
 
+## Before you start
+
+Done by the owner, in their own Cloudflare account (Task 8):
+
+- `npx wrangler login`.
+- Create the D1 database `atlas-ask`, a KV namespace and the Vectorize index `atlas-ask`.
+- Apply the remote schema: `npx wrangler d1 execute atlas-ask --remote --file=worker/schema.sql`.
+- Measure the embedding dimensions with the indexer's `/dims` route (Vectorize needs them at creation), then load the index with `npm run chat:index`.
+- Replace `PASTE_D1_ID` in both `worker/wrangler.jsonc` and `worker/wrangler.indexer.jsonc`, and `PASTE_KV_ID` in `worker/wrangler.jsonc`, with the real ids.
+  Until this is done, `wrangler dev` with remote bindings fails.
+
+## Spend
+
+The Worker stops generating at 9,000 estimated Neurons per day (`DAILY_CAP` in `src/budget.ts`). The free allowance is 10,000 and resets at 00:00 UTC.
+Two runs of about 1,300 Neurons each fit in one day if earlier use leaves room.
+A `got` of `allowance` means the run hit the cap; repeat that run the next UTC day.
+
+Read the day's spend from KV. The key is `neurons:<UTC date>`:
+
+```powershell
+cd web
+npx wrangler kv key get --binding KV --remote -c worker/wrangler.jsonc neurons:2026-12-04   # replace with today's UTC date; empty means 0
+```
+
 ## Procedure
 
 1. Check the day's Neuron spend first. Each model run is about 8 minutes and about 1,300 Neurons; split across days if needed.
 2. Run the first candidate. `MIN_SCORE:0` turns the relevance gate off, so every question reaches the model and records its best score.
+   Terminal 1 runs the dev server, terminal 2 runs the questions. Stop the dev server (Ctrl+C) when the run ends.
 
    ```powershell
    cd web
    npx wrangler dev -c worker/wrangler.jsonc --port 8787 --var ASK_ENABLED:true --var EVAL:true --var GEN_MODEL:@cf/google/gemma-4-26b-a4b-it --var MIN_SCORE:0
-   # in a second terminal, from web/:
+   # terminal 2, from web/:
    npx tsx worker/eval/run.ts gemma-4-26b-a4b-it
    ```
 
-   Set `ASK=http://host:port` if the Worker is not on `http://127.0.0.1:8787`. A non-JSON reply or a 429 is recorded as `http_<status>` and the run continues.
+   Set `ASK=http://host:port` if the Worker is not on `http://127.0.0.1:8787`. A non-JSON reply or a 429 is recorded as `http_<status>`, a failed connection as `network_error`, and the run continues. The results file is rewritten after every question, so a stopped run keeps its partial results.
 3. Repeat with `--var GEN_MODEL:@cf/zai-org/glm-4.7-flash` and `npx tsx worker/eval/run.ts glm-4.7-flash`.
    Output goes to `qa/ask_eval_<model>.json`.
 4. Choose the threshold. From the `best` scores, set `MIN_SCORE` to the midpoint between the highest score among `no_match` questions and the lowest among in-scope `answer` questions.
