@@ -218,3 +218,19 @@ table th, table td { border-bottom-color: var(--line); }
 }
 @media (max-width: 480px) { .brand-mark { display: none; } .topbar { justify-content: space-between; } }
 @media (prefers-reduced-motion: reduce) { .rail, .map-stage .map-zoom { transition: none; } }
+
+/* Ask the atlas (built only with VITE_ASK=1) */
+.ask-open { position: fixed; right: 16px; bottom: 16px; z-index: 30; }
+.ask-panel { position: fixed; right: 12px; top: 72px; bottom: 12px; width: min(420px, calc(100vw - 24px)); z-index: 30;
+  overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px;
+  background: var(--chrome); border: 1px solid var(--edge); border-radius: 10px; color: var(--ink); }
+.ask-panel header { display: flex; justify-content: space-between; align-items: center; }
+.ask-panel h2 { margin: 0; color: var(--accent); font-size: 20px; }
+.ask-panel form { display: flex; gap: 6px; }
+.ask-panel input { flex: 1; min-width: 0; }
+.ask-count { margin: 0; text-align: right; opacity: 0.7; }
+.ask-suggested { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.ask-cite { font-size: 0.8em; vertical-align: super; margin-left: 1px; padding: 0 2px; background: none; border: 0; color: var(--accent); cursor: pointer; text-decoration: underline; }
+.ask-sources { padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.ask-label { font-size: 0.8em; opacity: 0.8; }
+.ask-map { margin-left: 6px; font-size: 0.8em; }

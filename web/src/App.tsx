@@ -29,6 +29,9 @@ const WELCOME_KEY = "atlas-welcome-v1";
 // The 3D globe (Cesium, ~4 MB) loads only when someone opens it.
 const GlobeView = lazy(() => import("./components/GlobeView"));
 type View = "map" | "globe";
+// Ask the atlas is a separate chunk that exists only in builds made with VITE_ASK=1.
+const ASK_ON = import.meta.env.VITE_ASK === "1";
+const AskPanel = ASK_ON ? lazy(() => import("./components/AskPanel").then((m) => ({ default: m.AskPanel }))) : null;
 const initialView = (): View => (new URLSearchParams(window.location.search).get("view") === "globe" ? "globe" : "map");
 
 function initialLang(): Lang {
@@ -64,6 +67,7 @@ export function App() {
     try { return localStorage.getItem(WELCOME_KEY) !== "1"; } catch { return true; }
   });
   const [explorerOpen, setExplorerOpen] = useState(false);
+  const [askOpen, setAskOpen] = useState(false);
   const [railOpen, setRailOpen] = useState(false);
   // Phones open on the map; the About card waits behind its chip.
   const [aboutOpen, setAboutOpen] = useState(() => window.innerWidth >= 900);
@@ -250,6 +254,15 @@ export function App() {
                          onExample={() => openGuide("chain", "Patents leaking abroad")} />
             : <button type="button" className="about-chip" onClick={() => setAboutOpen(true)}>{ABOUT.title[lang]}</button>}
       </div>
+
+      {ASK_ON && !askOpen && (
+        <button type="button" className="ask-open" onClick={() => setAskOpen(true)}>{lang === "fr" ? "Interroger l'atlas" : "Ask the atlas"}</button>
+      )}
+      {AskPanel && askOpen && (
+        <Suspense fallback={null}>
+          <AskPanel lang={lang} selection={selection} lens={lens} onSelect={selectAndFit} onClose={() => setAskOpen(false)} />
+        </Suspense>
+      )}
 
       <Modal open={explorerOpen} onClose={() => setExplorerOpen(false)} labelledBy="explorer-title" className="explorer-modal">
         <header className="modal-head">
