@@ -100,10 +100,55 @@ describe("handleAsk", () => {
     await handleAsk(body, "k", deps({ addSpend: async (n) => { spend += n; } }));
     expect(spend).toBeGreaterThan(0);
   });
-  it("does not record spend when generation throws", async () => {
+  it("records spend when generation throws a non-quota error (I2)", async () => {
     let spend = 0;
     await handleAsk(body, "k", deps({ addSpend: async (n) => { spend += n; }, generate: async () => { throw new Error("boom"); } }));
+    expect(spend).toBeGreaterThan(0);
+  });
+  it("records nothing for generation when the error is an allowance rejection (I2)", async () => {
+    const calls: number[] = [];
+    await handleAsk(body, "k", deps({ addSpend: async (n) => { calls.push(n); }, generate: async () => { throw new Error("4006: daily free allocation exhausted"); } }));
+    expect(calls).toHaveLength(1);   // the embedding only
+  });
+  it("records the embedding estimate even when the question ends as no_match (I2)", async () => {
+    let spend = 0;
+    await handleAsk(body, "k", deps({ addSpend: async (n) => { spend += n; }, vectorSearch: async () => [{ vid: "v1", score: 0.1 }] }));
+    expect(spend).toBeGreaterThan(0);
+  });
+  it("records the embedding estimate when embed throws a non-quota error, not for a quota error (I2)", async () => {
+    let spend = 0;
+    await handleAsk(body, "k", deps({ addSpend: async (n) => { spend += n; }, embed: async () => { throw new Error("boom"); } }));
+    expect(spend).toBeGreaterThan(0);
+    spend = 0;
+    await handleAsk(body, "k", deps({ addSpend: async (n) => { spend += n; }, embed: async () => { throw new Error("3036: account limited"); } }));
     expect(spend).toBe(0);
+  });
+  it("still returns the checked answer when addSpend rejects (I1)", async () => {
+    const r = await handleAsk(body, "k", deps({ addSpend: async () => { throw new Error("429 Too many requests"); } }));
+    expect(r.status).toBe(200);
+    expect(r.body.mode).toBe("answer");
+  });
+  it("does not classify a failing spend write as busy when generation fails otherwise (I1)", async () => {
+    const r = await handleAsk(body, "k", deps({ addSpend: async () => { throw new Error("429 Too many requests"); }, generate: async () => { throw new Error("boom"); } }));
+    expect(r.body).toMatchObject({ mode: "sources", reason: "error" });
+  });
+  it("treats a NO_ANSWER near-miss as no_match (M2)", async () => {
+    for (const a of ["NO_ANSWER.", "  NO_ANSWER\nThe entries say nothing", "NO_ANSWER: nothing [card:cma:999:gdp_per_capita:en]"]) {
+      const r = await handleAsk(body, "k", deps({ generate: async () => a }));
+      expect(r.body).toMatchObject({ mode: "sources", reason: "no_match" });
+    }
+  });
+  it("re-checks the allowance with the real prompt size before generating (M3)", async () => {
+    let generated = false;
+    const big: Entry = { ...card, text: `${card.text} ${"x".repeat(40000)}` };
+    const r = await handleAsk(body, "k", deps({ spent: async () => 8900, entriesByVid: async () => [big], generate: async () => { generated = true; return "x"; } }));
+    expect(generated).toBe(false);
+    expect(r.body).toMatchObject({ mode: "sources", reason: "allowance" });
+  });
+  it("returns the error response when the rate limiter throws (M4)", async () => {
+    const r = await handleAsk(body, "k", deps({ limit: async () => { throw new Error("limiter down"); } }));
+    expect(r.status).toBe(200);
+    expect(r.body).toMatchObject({ mode: "sources", reason: "error", sources: [] });
   });
 });
 
@@ -117,6 +162,38 @@ describe("Worker entry", () => {
   });
   it("passes other paths to assets", async () => {
     expect(await (await worker.fetch(post("/"), env())).text()).toBe("asset");
+  });
+  const on = (over: Partial<Env> = {}) => env({ ASK_ENABLED: "true", GEN_MODEL: "@cf/google/gemma-4-26b-a4b-it", MIN_SCORE: "0.45", ...over });
+  it("returns the JSON error shape when the Worker's dependencies cannot be built (M4)", async () => {
+    const r = await worker.fetch(post(), on({ GEN_MODEL: "nope" }));
+    expect(r.status).toBe(500);
+    expect(await r.json()).toEqual({ mode: "sources", reason: "error", sources: [] });
+  });
+  const valid = JSON.stringify({ question: "ok", lang: "en", region: null, lens: null, pad: "x".repeat(5000) });
+  it("rejects an oversized body before reading it, by Content-Length (M4)", async () => {
+    const req = new Request("https://x.test/api/ask", { method: "POST", headers: { "Content-Length": "5000" }, body: valid });
+    const r = await worker.fetch(req, on());
+    expect(r.status).toBe(400);
+    expect(await r.json()).toEqual({ mode: "sources", reason: "error", sources: [] });
+  });
+  it("rejects an oversized body with no Content-Length (M4)", async () => {
+    const r = await worker.fetch(new Request("https://x.test/api/ask", { method: "POST", body: valid }), on());
+    expect(r.status).toBe(400);
+  });
+  it("orders the selected region's cards deterministically (M5)", async () => {
+    const sqls: string[] = [];
+    const stmt = { bind: () => ({ first: async () => ({}), all: async () => ({ results: [] }) }) };
+    const req = new Request("https://x.test/api/ask", { method: "POST",
+      body: JSON.stringify({ question: "tell me about this place", lang: "en", region: "999", lens: null }) });
+    await worker.fetch(req, on({
+      DB: { prepare: (sql: string) => { sqls.push(sql); return stmt; } } as unknown as Env["DB"],
+      ASK_LIMITER: { limit: async () => ({ success: true }) } as unknown as Env["ASK_LIMITER"],
+      KV: { get: async () => null, put: async () => undefined } as unknown as Env["KV"],
+      AI: { run: async () => ({ data: [[0.1]] }) } as unknown as Env["AI"],
+      VEC: { query: async () => ({ matches: [] }) } as unknown as Env["VEC"],
+    }));
+    const sql = sqls.find((x) => x.includes("kind = 'card'"));
+    expect(sql).toMatch(/ORDER BY id\s*$/);
   });
   it("rejects non-POST when enabled", async () => {
     const r = await worker.fetch(new Request("https://x.test/api/ask"), env({ ASK_ENABLED: "true" }));
@@ -153,6 +230,12 @@ describe("models and generation", () => {
     expect(extractText({ response: "a" })).toBe("a");
     expect(extractText({ choices: [{ message: { content: "<think>x</think>b" } }] })).toBe("b");
     expect(extractText(null)).toBe("");
+  });
+  it("strips reasoning up to the last </think> and drops an unclosed <think> (M1)", () => {
+    expect(extractText({ response: "reasoning</think>answer" })).toBe("answer");
+    expect(extractText({ response: "<think>a</think>b<think>c</think>answer" })).toBe("answer");
+    expect(extractText({ response: "<think>cut off" })).toBe("");
+    expect(extractText({ response: "ok text <think>cut off" })).toBe("ok text");
   });
   const has = (s: string, ...re: RegExp[]) => re.forEach((r) => expect(s).toMatch(r));
   it("puts the answering rules in the English prompt", () => {

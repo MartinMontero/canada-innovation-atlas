@@ -17,3 +17,9 @@ export function estimateNeurons(model: ModelInfo, inputChars: number, outputToke
   const inTok = Math.ceil(inputChars / 4);
   return Math.ceil((inTok * model.inPerM + outputTokens * model.outPerM) / 1e6 + (inTok * EMBED_PER_M) / 1e6);
 }
+
+/** Embedding cost alone (one query embedding). */
+export const estimateEmbedNeurons = (inputChars: number): number => Math.ceil((Math.ceil(inputChars / 4) * EMBED_PER_M) / 1e6);
+/** Generation cost alone: the prompt plus the output cap, assuming the model used the whole cap. */
+export const estimateGenNeurons = (model: ModelInfo, inputChars: number, outputTokens: number): number =>
+  Math.ceil((Math.ceil(inputChars / 4) * model.inPerM + outputTokens * model.outPerM) / 1e6);

@@ -36,5 +36,11 @@ export function extractText(out: unknown): string {
   const o = out as { response?: unknown; choices?: { message?: { content?: unknown } }[] } | null;
   const content = o?.choices?.[0]?.message?.content;
   const raw = typeof o?.response === "string" ? o.response : typeof content === "string" ? content : "";
-  return raw.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+  // Drop reasoning: everything up to the last </think>; an unclosed <think> drops to the end.
+  let t = raw;
+  const close = t.lastIndexOf("</think>");
+  if (close >= 0) t = t.slice(close + "</think>".length);
+  const open = t.indexOf("<think>");
+  if (open >= 0) t = t.slice(0, open);
+  return t.trim();
 }

@@ -1,8 +1,8 @@
 import { LENS_MEASURES } from "../../src/shown";
 import { DAILY_CAP } from "./budget";
 import { check } from "./check";
-import { NO_ANSWER, buildMessages } from "./generate";
-import { MAX_OUTPUT_TOKENS, estimateNeurons, type ModelInfo } from "./models";
+import { buildMessages } from "./generate";
+import { MAX_OUTPUT_TOKENS, estimateEmbedNeurons, estimateGenNeurons, estimateNeurons, type ModelInfo } from "./models";
 import { ftsQuery, rrf } from "./retrieve";
 import type { AskRequest, AskResponse, Entry, Lang, Source, SourcesReason } from "./types";
 import { validate } from "./validate";
@@ -22,6 +22,7 @@ export interface Deps {
   minScore: number;
 }
 
+const NO_ANSWER_RE = /^\s*NO_ANSWER\b/;   // the NO_ANSWER sentinel, tolerating trailing text (M2)
 const TOP_K = 20;
 const CONTEXT = 8;
 const REGION_CARDS = 4;
@@ -34,6 +35,8 @@ const sourcesOnly = (reason: SourcesReason, entries: Entry[]): AskResponse =>
 const bad = (): { status: number; body: AskResponse } => ({ status: 400, body: { mode: "sources", reason: "error", sources: [] } });
 // Workers AI: 3036 account limited, 4006 daily free allocation used, 5035/3040 capacity. Matched on the message text only.
 const isQuota = (err: unknown) => /\b(3036|4006|5035)\b|neurons|daily|quota|allocation/i.test(String(err));
+/** Spend is recorded best-effort: a failing KV write never changes the response and is never classified as a model error. */
+const recorder = (deps: Deps) => async (n: number) => { try { await deps.addSpend(n); } catch { /* ignored */ } };
 const isBusy = (err: unknown) => /\b3040\b|capacity|overloaded|\bbusy\b|too many requests|\b429\b|\b503\b/i.test(String(err));
 
 function ordered(vids: string[], entries: Entry[]): Entry[] {
@@ -44,8 +47,16 @@ function ordered(vids: string[], entries: Entry[]): Entry[] {
 export async function handleAsk(body: unknown, clientKey: string, deps: Deps): Promise<{ status: number; body: AskResponse }> {
   const q: AskRequest | null = validate(body);
   if (!q) return bad();
-  if (!(await deps.limit(clientKey))) return { status: 429, body: { mode: "sources", reason: "rate_limited", sources: [] } };
+  let allowed: boolean;
+  try { allowed = await deps.limit(clientKey); } catch { return { status: 200, body: { mode: "sources", reason: "error", sources: [] } }; }
+  if (!allowed) return { status: 429, body: { mode: "sources", reason: "rate_limited", sources: [] } };
 
+  const record = recorder(deps);
+  /** Run a model call; record its estimate once it was attempted, unless the error is an allowance rejection. */
+  const attempt = async <T>(call: () => Promise<T>, cost: number): Promise<T> => {
+    try { const out = await call(); await record(cost); return out; }
+    catch (err) { if (!isQuota(err)) await record(cost); throw err; }
+  };
   let textVids: string[] = [];
   let regionCards: Entry[] = [];
   try {
@@ -58,7 +69,7 @@ export async function handleAsk(body: unknown, clientKey: string, deps: Deps): P
     if ((await deps.spent()) + est > DAILY_CAP) {
       return { status: 200, body: sourcesOnly("allowance", [...regionCards, ...(await deps.entriesByVid(textVids.slice(0, CONTEXT)))]) };
     }
-    const vec = await deps.vectorSearch(await deps.embed(q.question), TOP_K);
+    const vec = await deps.vectorSearch(await attempt(() => deps.embed(q.question), estimateEmbedNeurons(q.question.length)), TOP_K);
     const best = vec[0]?.score ?? 0;
     const fused = rrf([vec.map((m) => m.vid), textVids]).slice(0, CONTEXT);
     const retrieved = ordered(fused, await deps.entriesByVid(fused));
@@ -68,9 +79,12 @@ export async function handleAsk(body: unknown, clientKey: string, deps: Deps): P
     if (!context.length) return { status: 200, body: sourcesOnly("no_match", []) };
 
     const messages = buildMessages(q, context);
-    const answer = await deps.generate(messages);
-    await deps.addSpend(estimateNeurons(deps.model, messages.reduce((n, m) => n + m.content.length, 0), MAX_OUTPUT_TOKENS));
-    if (answer.trim() === NO_ANSWER) return { status: 200, body: sourcesOnly("no_match", context) };
+    const promptChars = messages.reduce((n, m) => n + m.content.length, 0);
+    if ((await deps.spent()) + estimateNeurons(deps.model, promptChars, MAX_OUTPUT_TOKENS) > DAILY_CAP) {
+      return { status: 200, body: sourcesOnly("allowance", context) };
+    }
+    const answer = await attempt(() => deps.generate(messages), estimateGenNeurons(deps.model, promptChars, MAX_OUTPUT_TOKENS));
+    if (NO_ANSWER_RE.test(answer)) return { status: 200, body: sourcesOnly("no_match", context) };
     const given = new Map(context.map((e) => [e.id, e]));
     if (check(answer, q.lang, given).length) return { status: 200, body: sourcesOnly("unchecked", context) };
 
