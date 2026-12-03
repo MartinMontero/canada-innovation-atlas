@@ -1,3 +1,5 @@
+/// <reference types="node" />
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { METRIC_LABELS } from "./i18n";
 import { CMA_SECTIONS, ER_SECTIONS, LENS_MEASURES, METRIC_LAYER, PR_SECTIONS, metricShown, shownKeys } from "./shown";
@@ -20,7 +22,13 @@ describe("shown metrics", () => {
     expect(metricShown(layers, "patents_per_100k")).toBe(false);
     expect(metricShown(layers, "population")).toBe(true);
   });
-  it("every lens measure is gated by a known layer or none", () => {
-    for (const keys of Object.values(LENS_MEASURES)) for (const k of keys) expect(typeof (METRIC_LAYER[k] ?? "")).toBe("string");
+  it("every METRIC_LAYER value is a layer in the published layers.json", () => {
+    const layers = JSON.parse(readFileSync(new URL("../public/data/layers.json", import.meta.url), "utf8")) as Layers;
+    for (const [k, layer] of Object.entries(METRIC_LAYER)) expect(layers[layer], `${k} -> ${layer}`).toBeDefined();
+  });
+  it("every lens measure is a shown metric or has a layer gate", () => {
+    const shown = new Set([...shownKeys("cma"), ...shownKeys("er"), ...shownKeys("pr")]);
+    for (const [lens, keys] of Object.entries(LENS_MEASURES))
+      for (const k of keys.filter((x) => x !== "chain")) expect(k in METRIC_LAYER || shown.has(k), `${lens}: ${k}`).toBe(true);
   });
 });
