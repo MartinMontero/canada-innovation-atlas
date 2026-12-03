@@ -22,3 +22,7 @@ web/.cloudflare/
 
 # Cesium static files, copied from node_modules by web/scripts/copy-cesium-assets.mjs
 web/public/cesium/
+
+# Ask worker local state
+web/worker/.wrangler/
+web/worker/.dev.vars
