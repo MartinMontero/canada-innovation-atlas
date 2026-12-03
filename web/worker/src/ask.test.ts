@@ -35,6 +35,31 @@ describe("handleAsk", () => {
       expect(r.body.citations[0]).toMatchObject({ n: 1, id: card.id, label: "Atlas data", region: "999", level: "cma" });
     }
   });
+  it("adds no debug key unless the flag is set", async () => {
+    for (const flag of [undefined, false]) {
+      const r = await handleAsk(body, "k", deps(), flag);
+      expect(r.body.mode).toBe("answer");
+      expect("debug" in r.body).toBe(false);
+    }
+    const low = await handleAsk(body, "k", deps({ vectorSearch: async () => [{ vid: "v1", score: 0.1 }] }), false);
+    expect("debug" in low.body).toBe(false);
+  });
+  it("returns debug.best when the flag is set, on every response made after retrieval", async () => {
+    const ok = await handleAsk(body, "k", deps(), true);
+    expect(ok.body).toMatchObject({ mode: "answer", debug: { best: 0.8 } });
+    const low = await handleAsk(body, "k", deps({ vectorSearch: async () => [{ vid: "v1", score: 0.1 }] }), true);
+    expect(low.body).toMatchObject({ mode: "sources", reason: "no_match", debug: { best: 0.1 } });
+    const unchecked = await handleAsk(body, "k", deps({ generate: async () => "It was $1 [card:cma:999:gdp_per_capita:en]." }), true);
+    expect(unchecked.body).toMatchObject({ mode: "sources", reason: "unchecked", debug: { best: 0.8 } });
+  });
+  it("adds no debug on responses where no score was computed, even with the flag set", async () => {
+    const bad = await handleAsk({ question: "" }, "k", deps(), true);
+    expect("debug" in bad.body).toBe(false);
+    const limited = await handleAsk(body, "k", deps({ limit: async () => false }), true);
+    expect("debug" in limited.body).toBe(false);
+    const boom = await handleAsk(body, "k", deps({ embed: async () => { throw new Error("x"); } }), true);
+    expect("debug" in boom.body).toBe(false);
+  });
   it("rejects a bad body with 400 and no sources", async () => {
     const r = await handleAsk({ question: "" }, "k", deps());
     expect(r.status).toBe(400);
@@ -194,6 +219,17 @@ describe("Worker entry", () => {
     }));
     const sql = sqls.find((x) => x.includes("kind = 'card'"));
     expect(sql).toMatch(/ORDER BY id\s*$/);
+  });
+  it("returns debug.best only when EVAL is exactly \"true\"", async () => {
+    const mk = (evalFlag?: string) => on({ ...(evalFlag === undefined ? {} : { EVAL: evalFlag }),
+      DB: { prepare: () => ({ bind: () => ({ first: async () => ({}), all: async () => ({ results: [] }) }) }) } as unknown as Env["DB"],
+      ASK_LIMITER: { limit: async () => ({ success: true }) } as unknown as Env["ASK_LIMITER"],
+      KV: { get: async () => null, put: async () => undefined } as unknown as Env["KV"],
+      AI: { run: async () => ({ data: [[0.1]] }) } as unknown as Env["AI"],
+      VEC: { query: async () => ({ matches: [{ id: "v1", score: 0.3 }] }) } as unknown as Env["VEC"] });
+    const ask = () => new Request("https://x.test/api/ask", { method: "POST", body: JSON.stringify({ question: "hello", lang: "en", region: null, lens: null }) });
+    expect(await (await worker.fetch(ask(), mk("true"))).json()).toMatchObject({ debug: { best: 0.3 } });
+    for (const v of [undefined, "false", "TRUE"]) expect("debug" in ((await (await worker.fetch(ask(), mk(v))).json()) as object)).toBe(false);
   });
   it("rejects non-POST when enabled", async () => {
     const r = await worker.fetch(new Request("https://x.test/api/ask"), env({ ASK_ENABLED: "true" }));

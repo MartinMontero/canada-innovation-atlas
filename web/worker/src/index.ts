@@ -56,7 +56,7 @@ export default {
     let body: unknown = null;
     try { body = JSON.parse(text); } catch { /* validate rejects null */ }
     let r: Awaited<ReturnType<typeof handleAsk>>;
-    try { r = await handleAsk(body, await clientKey(req), deps(env)); } catch { return fail(500); }
+    try { r = await handleAsk(body, await clientKey(req), deps(env), env.EVAL === "true"); } catch { return fail(500); }
     return Response.json(r.body, { status: r.status, headers: { "Cache-Control": "no-store" } });
   },
 } satisfies ExportedHandler<Env>;
