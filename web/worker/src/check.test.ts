@@ -63,6 +63,16 @@ const given = new Map<string, Entry>([
   ["bl", E("bl", "St. John's (Census metropolitan area, Newfoundland and Labrador). Employer business locations per 1,000: 32.5 (2026-06 / pop 2025). Source: 33-10-1176-01 / 17-10-0148-01. Note: employer business LOCATIONS, not firms; population year 2025 (latest)", { title: "St. John's (Census metropolitan area, Newfoundland and Labrador) — Employer business locations per 1,000" })],
   ["sred", E("sred", "We enhanced and simplified the Scientific Research and Experimental Development (SR&ED) tax incentive program by expanding access to the enhanced credit, restoring support for capital expenditures, and increasing the annual eligible expenditure limit on which the enhanced credit can be earned to $6 million to help businesses innovate and grow.", { kind: "policy", status: null, region: null, level: null, title: "Budget 2026, chapter 1" })],
   ["pmm", E("pmm", "Rainfall of 5 mm was recorded over the period.", { kind: "method", status: null, region: null, level: null })],
+  // fix round 5 fixtures (real text from data/processed/chat/corpus.jsonl)
+  ["nl", E("nl", "Newfoundland and Labrador. Venture capital ($ millions): 21 (YTD Q3 2026). Source: CVCA heat map.", { level: "pr", title: "Newfoundland and Labrador — Venture capital ($ millions)" })],
+  ["nlf", E("nlf", `Terre-Neuve-et-Labrador. Capital de risque (millions $)${NB}: 21 (cumul au T3 2026). Source${NB}: CVCA heat map.`, { lang: "fr", level: "pr", title: "Terre-Neuve-et-Labrador — Capital de risque (millions $)" })],
+  ["nld", E("nld", "Newfoundland and Labrador. Venture capital deals: 3 (YTD Q3 2026). Source: CVCA heat map.", { level: "pr", title: "Newfoundland and Labrador — Venture capital deals" })],
+  ["hch", E("hch", "Halifax (Census metropolitan area, Nova Scotia). Innovation chain. Stage percentiles (0–100, median 50): Science: 79; Patents & IP: 52; Startups: 55; Scale-up & capital: 70. Diagnosis: Science ahead of startups.", { measure: "chain", title: "Halifax (Census metropolitan area, Nova Scotia) — Innovation chain" })],
+  ["tch", E("tch", "Toronto (Census metropolitan area, Ontario). Innovation chain. Stage percentiles (0–100, median 50): Science: 47; Patents & IP: 70; Startups: 94; Scale-up & capital: 87. Diagnosis: Growth ahead of research.", { measure: "chain", title: "Toronto (Census metropolitan area, Ontario) — Innovation chain" })],
+  ["hpat", E("hpat", "Halifax (Census metropolitan area, Nova Scotia). Patents per 100k: 8.4 (2017-2021). Source: CIPO patent data 2024-10-11. Note: CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean; per 100k, population 2021", { title: "Halifax (Census metropolitan area, Nova Scotia) — Patents per 100k" })],
+  ["hxp", E("hxp", "Halifax (Census metropolitan area, Nova Scotia). Population: 544,834 (2025). Source: 17-10-0148-01.", { title: "Halifax (Census metropolitan area, Nova Scotia) — Population" })],
+  ["mchain", E("mchain", "Each stage gets a 0–100 score: its place among peers (the census metropolitan areas, or the economic regions). 50 is the middle. Strong: above 60. Break: a drop of 20 or more after a stage above 50.", { kind: "method", status: null, region: null, level: null, title: "Field guide › 1 · The chain" })],
+  ["pol1", E("pol1", "Canada's Early and Growth Stage Investment Strategy, first announced in Budget 2025, addresses persistent financing gaps facing Canada's most promising firms. Through up to $750 million in investments, offered on a cash basis, the Strategy will mobilise domestic private capital and help Canadian companies grow and scale right here in Canada.", { kind: "policy", status: null, region: null, level: null, vintage: "2026-11-05", title: "Chapter 1: Canada's Investment Supercycle › Helping Canadian innovators scale at home … Boosting innovation and commercialisation" })],
 ]);
 
 const ok = (answer: string, lang: "en" | "fr" = "en") => expect(check(answer, lang, given), answer).toEqual([]);
@@ -332,7 +342,8 @@ describe("fix2 R2-I5: card-stated phrases only", () => {
   it("fails 'top city'", () => bad("Testville is the top city for science [x].", 5));
   it("fails 'first for'", () => bad("Testville was first for business openings [or].", 5));
   it("passes 'top 10%' with the % label", () => ok("The share in the global top 10% was 18.2% [x]."));
-  it("passes 'first-time entrants' from the note", () => ok("Testville's first-time entrants are not published for CMAs [or]."));
+  // Changed by fix5 R5-4: in the card the phrase follows "(" (an empty subject), which never exempts.
+  it("fails 'first-time entrants' from the note (empty subject)", () => bad("Testville's first-time entrants are not published for CMAs [or].", 5));
   it("passes the real opening rate", () => ok("Testville had 50.6 business openings per 100 active (12 months) [or]."));
 });
 
@@ -562,7 +573,9 @@ describe("fix4 R4-5: EN card denominators without a unit are per population", ()
 describe("fix4 R4-6: only the value segment is quotable", () => {
   it("fails a percent that is only in the note", () => bad("St. John's STEM share was 25% [stem].", 2));
   it("fails a note figure from a boundary note", () => bad("St. John's GDP grew 2.55% [gsj].", 2));
-  it("fails a note year that is not in the value segment", () => bad("St. John's GDP was $14,573 million on 2016 boundaries [gsj].", 2));
+  // Changed by fix5 R5-6: plain years anywhere in the entry are quotable as years; a year in no field still fails.
+  it("passes a note year quoted as a year", () => ok("St. John's GDP was $14,573 million on 2016 boundaries [gsj]."));
+  it("fails a year in no field of the entry", () => bad("St. John's GDP was $14,573 million on 2015 boundaries [gsj].", 2));
   it("passes the value", () => ok("St. John's STEM share was 6.8% in 2021 [stem]."));
   it("still accepts a table id from the source", () => ok("St. John's GDP was $14,573 million in 2022 (table 36-10-0468-01) [gsj]."));
 });
@@ -589,6 +602,108 @@ describe("fix4 minors", () => {
   it("passes '(median 50)' against the chain legend", () => ok("St. John's patents percentile was 23 (median 50) [chsj]."));
   it("fails '(median 60)'", () => bad("St. John's patents percentile was 23 (median 60) [chsj].", 2));
   it("matches unknown unit tokens case-sensitively", () => bad("Rainfall was 5 MM [pmm].", 2));
+});
+
+describe("fix5 R5-1: superlatives by shape", () => {
+  it("fails an -est framing sentence", () => bad("Toronto is Canada's wealthiest major city. Its GDP per person was $79,249 in 2022 [tor].", 5));
+  it("fails an -est word in the cited sentence", () => bad("Toronto is Canada's wealthiest major city, with GDP per person of $79,249 in 2022 [tor].", 5));
+  it("fails 'biggest city'", () => bad("Halifax's population of 544,834 makes it Atlantic Canada's biggest city [hxp].", 5));
+  it("fails 'richest economy'", () => bad("Toronto has the richest economy in Canada, at $79,249 per person [tor].", 5));
+  it("fails 'strongest economy'", () => bad("Toronto, the country's strongest economy, posted GDP per person of $79,249 [tor].", 5));
+  it("fails 'fastest-growing'", () => bad("Halifax is the region's fastest-growing city, with 544,834 people in 2025 [hxp].", 5));
+  it("fails G-C6a framing", () => bad("Testville is the richest city in Canada. GDP per person was $64,853 [a].", 5));
+  it("fails FR 'la ville la plus riche'", () => bad("Toronto, la ville la plus riche du pays, affichait un PIB par habitant de 79 249 $ [torf].", 5, "fr"));
+  it("fails FR 'le plus riche'", () => bad("Toronto affiche le PIB par habitant le plus riche, soit 79 249 $ [torf].", 5, "fr"));
+  it("fails 'number one' and 'No. 1'", () => {
+    bad("Toronto is number one for GDP per person, at $79,249 [tor].", 5);
+    bad("Toronto is No. 1 for GDP per person, at $79,249 [tor].", 5);
+  });
+  it("does not flag 'interest', 'invest' or 'west'", () => ok("Investors with an interest in the west may invest; Toronto's GDP per person was $79,249 [tor]."));
+});
+
+describe("fix5 R5-2: comparatives closed", () => {
+  const wrongEn = ["leapfrogged", "edges out", "out-earns", "bests", "edges", "trumps", "is better off than", "is superior to",
+    "towers over", "overshoots", "betters", "precedes", "is well over", "is on par with", "is close to"];
+  for (const w of wrongEn) it(`fails '${w}'`, () => bad(`Montréal's GDP per person ($63,925) ${w} Toronto's ($79,249) [mtl][tor].`, 5));
+  it("fails 'worse than'", () => bad("Toronto's GDP per person ($79,249) is worse than Montréal's ($63,925) [mtl][tor].", 5));
+  it("fails an -er adjective without than", () => bad("Montréal ($63,925) is the wealthier city; Toronto is at $79,249 [mtl][tor].", 5));
+  it("fails 'more <adjective>' without than", () => bad("Montréal ($63,925) is more prosperous, and Toronto is at $79,249 [mtl][tor].", 5));
+  it("fails a negated comparison", () => bad("Toronto's GDP per person ($79,249) is not higher than Montréal's ($63,925) [mtl][tor].", 5));
+  it("fails 'no lower than'", () => bad("Montréal's GDP per person ($63,925) is no lower than Toronto's ($79,249) [mtl][tor].", 5));
+  it("fails 'similar'", () => bad("Montréal ($63,925) and Toronto ($79,249) have similar GDP per person [mtl][tor].", 5));
+  const wrongFr = ["devançait", "devançons", "domine", "l'emporte sur", "bat", "se classe devant", "précède", "devant"];
+  for (const w of wrongFr)
+    it(`fails FR '${w}'`, () => bad(`Le PIB par habitant de Montréal (63 925 $) ${w} celui de Toronto (79 249 $) [mtlf][torf].`, 5, "fr"));
+  it("fails FR 'devançant'", () => bad("Montréal (63 925 $), devançant Toronto (79 249 $), mène le pays [mtlf][torf].", 5, "fr"));
+  it("fails FR 'fait mieux que'", () => bad("Montréal (63 925 $) fait mieux que Toronto (79 249 $) [mtlf][torf].", 5, "fr"));
+  it("fails FR 'plus riche' without que", () => bad("Montréal (63 925 $) est plus riche, Toronto affichant 79 249 $ [mtlf][torf].", 5, "fr"));
+  it("still passes the right-direction than/que forms", () => {
+    ok("Toronto's GDP per person ($79,249) is higher than Montréal's ($63,925) [tor][mtl].");
+    ok("Toronto's GDP per person ($79,249) is richer than Montréal's ($63,925) [tor][mtl].");
+    ok("Le PIB par habitant de Toronto (79 249 $) est plus élevé que celui de Montréal (63 925 $) [torf][mtlf].", "fr");
+    ok("Toronto (79 249 $) devance Montréal (63 925 $) [torf][mtlf].", "fr");
+  });
+  it("passes two cited values with no comparison", () =>
+    ok("Newfoundland and Labrador attracted $21 million in venture capital across 3 deals (YTD Q3 2026) [nl][nld]."));
+});
+
+describe("fix5 R5-3: trends closed structurally", () => {
+  const verbs = ["edged up to", "slipped to", "dipped to", "rebounded to", "recovered to", "tumbled to", "ticked up to", "has grown to",
+    "went up to", "went down to", "slumped to", "spiked to", "ballooned to", "is up to", "was down to", "softened to", "accelerated to",
+    "slowed to", "retreated to", "improved to", "weakened to", "strengthened to", "gained to", "reached a record", "hit a new low of",
+    "bounced back to"];
+  for (const v of verbs)
+    it(`fails '${v}'`, () => bad(`Newfoundland and Labrador venture capital ${v} $21 million (YTD Q3 2026) [nl].`, 5));
+  it("fails 'is growing'", () => bad("Newfoundland and Labrador venture capital is growing: $21 million (YTD Q3 2026) [nl].", 5));
+  it("fails ', down sharply'", () => bad("Newfoundland and Labrador venture capital was $21 million (YTD Q3 2026), down sharply [nl].", 5));
+  it("fails 'from N to N'", () => bad("Venture capital went from 3 to 21 (YTD Q3 2026) [nl][nld].", 5));
+  const fr = ["s'est accru à", "a bondi à", "a fléchi à", "s'est replié à", "a glissé à", "a atteint un sommet de", "est passé à"];
+  for (const v of fr)
+    it(`fails FR '${v}'`, () => bad(`Le capital de risque de Terre-Neuve-et-Labrador ${v} 21 millions $ (cumul au T3 2026) [nlf].`, 5, "fr"));
+  it("fails FR 'en croissance'", () => bad("Le capital de risque de Terre-Neuve-et-Labrador, en croissance, atteignait 21 millions $ (cumul au T3 2026) [nlf].", 5, "fr"));
+  it("passes the SR&ED policy quote", () =>
+    ok("The SR&ED change was increasing the annual eligible expenditure limit on which the enhanced credit can be earned to $6 million [sred]."));
+  it("passes 'in'/'for' + year statements", () => {
+    ok("Halifax's population was 544,834 in 2025 [hxp].");
+    ok("For 2025, Halifax had 544,834 people [hxp].");
+  });
+  it("does not trigger on located, based, published, per 100,000, or a period", () =>
+    ok("Halifax, located in Nova Scotia and based on data published in 2024-10-11, had 8.4 patents per 100,000 people (2017-2021) [hpat]."));
+  it("passes FR 'a été de'", () => ok("Le capital de risque de Terre-Neuve-et-Labrador a été de 21 millions $ (cumul au T3 2026) [nlf].", "fr"));
+  it("passes 'from 2021 to 2025' (a period)", () => ok("St. John's had 5,732 research works per 100k from 2021 to 2025 [sw]."));
+});
+
+describe("fix5 R5-4: exemption hygiene", () => {
+  it("fails a method phrase with an empty subject", () => bad("Toronto's Science stage scores above 60 [tch][mchain].", 5));
+  it("fails a method phrase after a colon", () => bad("Toronto's science stage is strong: above 60 [tch][mchain].", 5));
+});
+
+describe("fix5 R5-5: per person and per capita", () => {
+  it("fails per person on a per-100k card", () => bad("Halifax had 8.4 patents per person [hpat].", 2));
+  it("fails per capita on a per-100k card", () => bad("Halifax had 8.4 patents per capita [hpat].", 2));
+  it("passes per person on a per-person card", () => ok("Toronto's GDP per person was $79,249 in 2022 [tor]."));
+  it("passes par habitant on a par-habitant card", () => ok("Le PIB par habitant de Toronto était de 79 249 $ en 2022 [torf].", "fr"));
+  it("passes per capita on a per-person card", () => ok("Toronto's GDP per capita was $79,249 in 2022 [tor]."));
+});
+
+describe("fix5 R5-6: costly false fails", () => {
+  it("passes note years quoted as years", () =>
+    ok("Halifax had 8.4 patents per 100k (2017-2021), from CIPO patent data 2024-10-11 [hpat]."));
+  it("passes the GDP caveat years", () =>
+    ok("Toronto's GDP per person was $79,249 in 2022 [tor]. GDP is published on the 2011-vintage CMA definition, while population uses 2021 boundaries [tor]."));
+  it("passes a policy's own year from its vintage", () =>
+    ok("Budget 2026 describes up to $750 million in investments [pol1]."));
+  it("passes the Nth percentile the card states", () => ok("Halifax's innovation chain puts Science at the 79th percentile [hch]."));
+  it("fails a percentile the card does not state", () => bad("Halifax's innovation chain puts Science at the 80th percentile [hch].", 2));
+  it("fails a legend that is not exact", () => bad("Halifax's Startups percentile is 55 (Science 100, median 50) [hch].", 2));
+  it("still passes '(median 50)' and the exact legend", () => {
+    ok("Halifax's Startups percentile is 55 (median 50) [hch].");
+    ok("Stage percentiles (0–100, median 50): Startups: 55 [hch].");
+  });
+  it("passes 'the first three quarters of 2026' as Q3 2026", () =>
+    ok("Newfoundland and Labrador attracted $21 million in venture capital across 3 deals in the first three quarters of 2026 [nl][nld]."));
+  it("fails 'the first two quarters of 2026'", () =>
+    bad("Newfoundland and Labrador attracted $21 million in venture capital in the first two quarters of 2026 [nl].", 2));
 });
 
 import { existsSync, readFileSync } from "node:fs";

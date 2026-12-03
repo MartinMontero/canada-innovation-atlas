@@ -1,56 +1,13 @@
-// Word stems and phrase tests used by the checker (spec §4 rules 3-5; fix1 C4/C5/I1-I3, fix4 R4-1..R4-3). No I/O.
-// Round-4 principle: stems that close a class of inflections, not lists of surface forms.
+// Word lists and phrase tests used by the checker (spec §4 rules 3-4; fix1 C4/C5/I1-I3), and the card-stated
+// exemptions (R2-I5, R3-E1, R4-3, R5-4). Rank, comparison and trend vocabulary lives in claims.ts. No I/O.
+import { B0, B1, W } from "./claims";
 import { bodyText, esc } from "./entry";
 import { norm } from "./tokens";
 import type { Entry, Lang } from "./types";
 
-// JavaScript's \b is ASCII-only even with the u flag ("élevé," has no \b after é), so word edges use Unicode lookarounds.
-const B0 = "(?<![\\p{L}\\p{N}])";
-const B1 = "(?![\\p{L}\\p{N}])";
-const W = (alt: string) => new RegExp(`${B0}(?:${alt})${B1}`, "iu");
-const L = "\\p{L}*";   // the rest of a stem's word
-
 export const EXACT = W("measured|exact(?:ly)?|precise(?:ly)?|official(?:ly)?|actual(?:ly)?|confirmed|observed|" +
   "mesur[ée]e?s?|exacte?s?|exactement|précisément|officiel(?:le)?s?|r[ée]el(?:le)?s?|confirm[ée]e?s?|observ[ée]e?s?");
 export const ZERO = new RegExp(`${B0}(?:pas d['’]|(?:zero|none|nothing|nil|no|z[ée]ro|aucune?|nulle?|rien|néant|pas de)${B1})`, "iu");
-// Ranks: superlatives and ordinals (R2-I4). FR "le/la/les plus <adj>" is a superlative; "plus <adj> que" is a comparative.
-export const SUPERLATIVE = W("highest|lowest|most|least|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|" +
-  "twelfth|\\d+(?:st|nd|rd|th)|last|top|leading|largest|smallest|best|worst|ranks?|ranked|" +
-  "(?:le|la|les|l['’])\\s+plus\\s+(?:élevée?s?|faibles?|bas(?:se)?s?|grande?s?|petite?s?)|" +
-  "premi(?:er|ère)s?|seconde?s?|(?:deux|trois|quatr|cinqu|six|sept|huit|neuv|dix)i[èe]mes?|\\d+(?:er|re|e|[èe]me)|" +
-  "derni(?:er|ère)s?|meilleure?s?|pire|classée?s?|rang");
-
-// Comparatives by stem, with direction (R4-1). Gapped forms ("more research than", "plus ... que") are caught.
-// "out-" verbs (outpace, outrank, outshine, outgrow ...) are one class: any "out" word except the common nouns and
-// adjectives that start the same way.
-const OUT_VERB = "out(?!come|put|side|look|line|reach|lier|standing|let|break|door|fit|sourc|law|rage|right|set|skirt|" +
-  "post|patient|bound|cast|dated|going|spoken|ward|er|most|age|flow|ta|cry|landish)\\p{L}{3,}";
-export const GREATER = W(`${OUT_VERB}|exceed${L}|surpass${L}|overtak${L}|overtook|overshadow${L}|dominat${L}|beat(?:s|ing)?|` +
-  `leads?|led|top(?:s|ped|ping)|dwarf${L}|eclips${L}|ahead of|above|higher|greater|larger|bigger|richer|stronger|faster|` +
-  "more[^.]{0,40}?than|" +
-  `devanc${L}|dépass${L}|exc[èé]d${L}|distanc${L}|en tête|supérieur${L}|au-dessus|` +
-  "plus(?!\\s+(?:bas|basse|bass?es|faibles?|petite?s?))[^.]{0,40}?que");
-export const LESSER = W(`trail${L}|lag${L}|underperform${L}|short of|behind|below|lower|smaller|poorer|weaker|slower|(?:less|fewer)[^.]{0,40}?than|` +
-  `inférieur${L}|en dessous|derrière|à la traîne|moins[^.]{0,40}?que|plus\\s+(?:bas(?:se)?s?|faibles?|petite?s?)\\s+que`);
-/** Any other "<word>er than" is a comparison of unknown direction (R4-1); "other than", "rather than" are not. */
-export const UNKNOWN_CMP = W("(?!(?:oth|rath|high|great|larg|bigg|rich|strong|fast|low|small|poor|weak|slow|few)er\\s)\\p{L}+er\\s+than");
-export const RATIO = W("twice|double|half|moitié");
-/** Words that put the compared item before the subject ("Compared with A, B is higher"): the subject-first direction rule
- *  cannot be applied, so a comparison with one of these fails (found in round-4 probing). */
-export const COMPARE_FRAME = W(`compar${L}|relative to|versus|vs\\.?|unlike|against|whereas|while|par rapport|` +
-  "contrairement|face à|alors que|tandis que");
-
-/** Ratio verbs are computed claims (R3-C5, R4-2): rule 2 unless the exact phrase (hit + next word) is in a cited entry.
- *  "\d+-fold" is never exempt through its bare digit. */
-export const RATIO_VERB = W(`doubl${L}|tripl${L}|quadrupl${L}|halv${L}|\\p{L}*fold|\\d+-fold|d[ée]cupl${L}|` +
-  `multipli${L}\\s+(?:par|by)|de moitié`);
-/** Trend verbs (R4-2): a change over time, which no card states (cards show one period). Rule 5 unless the exact phrase
- *  is in a cited entry (policy passages may describe increases). */
-export const TREND = W(`grew|grow(?:s|ing|th)?\\s+to|rose|ris(?:e|es|en|ing)|fell|fall(?:s|en|ing)?|declin${L}|increas${L}|` +
-  `decreas${L}|jump${L}|dropp${L}|drops?|climb${L}|surg${L}|soar${L}|plung${L}|shrank|shrunk|shrink${L}|expand${L}\\s+to|` +
-  `contract${L}\\s+to|augment${L}|diminu${L}|baiss${L}|hauss${L}|progress${L}|recul${L}|croissance\\s+de|a\\s+crû|` +
-  `chut${L}|grimp${L}`);
-
 /** Time phrases the cards themselves use ("most recent", "first nine months"); allowed everywhere. */
 const TIME = W("most recent|latest available|last updated|first\\s+\\p{L}+\\s+months|plus\\s+récente?s?|" +
   "dernière mise à jour|premiers\\s+\\p{L}+\\s+mois");
@@ -98,27 +55,42 @@ function subject(before: string, stopAtPunct: boolean): string[] {
   return w;
 }
 
-/** Is this hit stated by a cited entry, tied to the same subject (R2-I5, R3-E1, R4-3)? The phrase must be in an entry
- *  body (not heading or title), and the words the entry puts before it (its subject) must be the words directly before
- *  the hit in the answer, allowing one copula between ("Science is ahead of startups"). `sentence` is the answer text the
- *  hit's index refers to. */
-export function stated(h: Hit, entries: Entry[], sentence: string): boolean {
-  if (!h.hasNext) return false;
-  const want = esc(norm(h.phrase));
-  const mine = subject(norm(sentence.slice(0, h.index)), false);
-  for (const e of entries) {
+/** The subjects (see subject()) each cited entry body puts before this hit's phrase. Phrases with an EMPTY subject
+ *  (at the start, or right after punctuation, e.g. "Strong: above 60.") never count (R5-4). When the sentence cites a
+ *  card, method and policy passages do not count either: they describe the method, not this place (R5-4). */
+function subjectsOf(h: Hit, entries: Entry[]): string[][] {
+  // A hit followed by punctuation or the end (no next word) is exempt only where the entry's phrase also ends there and
+  // at least two subject words tie it ("dans le 10 % le plus cité (%)"); "was first." stays unexempt (R3-E1).
+  const end = h.hasNext ? B1 : "(?=\\s*(?:$|[^\\s\\p{L}\\p{N}%]))";
+  const minSubject = h.hasNext ? 1 : 2;
+  const want = new RegExp(`${B0}${esc(norm(h.phrase))}${end}`, "giu");
+  const pool = entries.some((e) => e.kind === "card") ? entries.filter((e) => e.kind === "card") : entries;
+  const out: string[][] = [];
+  for (const e of pool) {
     const t = norm(bodyText(e));
-    for (const m of t.matchAll(new RegExp(`${B0}${want}${B1}`, "giu"))) {
+    for (const m of t.matchAll(want)) {
       const theirs = subject(t.slice(0, m.index), true).slice(-SUBJECT_WORDS);
-      const tail = mine.slice(mine.length - theirs.length);
-      if (theirs.length <= mine.length && theirs.every((x, i) => x === tail[i])) return true;
+      if (theirs.length >= minSubject) out.push(theirs);
     }
   }
-  return false;
+  return out;
 }
 
-/** Is the exact phrase (hit + next word) in a cited entry body? For ratio and trend verbs (R4-2). */
-export const statedPhrase = (h: Hit, entries: Entry[]): boolean => h.hasNext && appearsIn(h.phrase, entries.map(bodyText));
+/** Is this hit stated by a cited entry, tied to the same subject (R2-I5, R3-E1, R4-3, R5-4)? The phrase must be in an
+ *  entry body (not heading or title), and the words the entry puts before it (its subject) must be the words directly
+ *  before the hit in the answer, allowing one copula between ("Science is ahead of startups"). `sentence` is the answer
+ *  text the hit's index refers to. */
+export function stated(h: Hit, entries: Entry[], sentence: string): boolean {
+  const mine = subject(norm(sentence.slice(0, h.index)), false);
+  return subjectsOf(h, entries).some((theirs) => {
+    const tail = mine.slice(mine.length - theirs.length);
+    return theirs.length <= mine.length && theirs.every((x, i) => x === tail[i]);
+  });
+}
+
+/** Is the exact phrase (hit + next word) in a cited entry body, with a non-empty subject there? For ratio and trend
+ *  verbs (R4-2, R5-4): the subject need not match, since policy passages describe planned changes in their own words. */
+export const statedPhrase = (h: Hit, entries: Entry[]): boolean => subjectsOf(h, entries).length > 0;
 
 /** True when the phrase appears (case, separators normalised, whole words) in any of the texts. */
 export const appearsIn = (phrase: string, texts: string[]): boolean => {

@@ -31,6 +31,11 @@ const QUARTER = /(?<![\p{L}\p{N}])[QT]([1-4])(?![\p{L}\p{N}])(?:\s+(\d{4})(?!\d)
 // ordinal and "quarter" are blanked (they are not a rank or a number word); the year stays quotable.
 const QWORD: Record<string, number> = { first: 1, "1st": 1, second: 2, "2nd": 2, third: 3, "3rd": 3, fourth: 4, "4th": 4,
   premier: 1, "1er": 1, deuxième: 2, "2e": 2, troisième: 3, "3e": 3, quatrième: 4, "4e": 4 };
+// "the first three quarters of 2026" / "les trois premiers trimestres de 2026" is year to date through that quarter.
+const QCOUNT: Record<string, number> = { two: 2, three: 3, four: 4, deux: 2, trois: 3, quatre: 4, "2": 2, "3": 3, "4": 4 };
+const FIRST_QUARTERS = /(?<![\p{L}\p{N}])(?:first\s+(two|three|four|[234])\s+quarters|(deux|trois|quatre|[234])\s+premiers\s+trimestres)(?:\s+(?:of|de))?(?:\s+(\d{4})(?!\d))?/giu;
+// "per person", "per capita", "par habitant", "par personne" are a denominator of one person (R5-5).
+const PER_PERSON = /(?<![\p{L}])(?:per\s+(?:person|capita|head)|par\s+(?:habitant|personne))(?![\p{L}])/giu;
 const QUARTER_WORDS = /(?<![\p{L}\p{N}])(first|1st|second|2nd|third|3rd|fourth|4th|premier|1er|deuxième|2e|troisième|3e|quatrième|4e)\s+(?:quarter|trimestre)(?:\s+(?:of|de))?(?:\s+(\d{4})(?!\d))?/giu;
 // "per 1,000", "pour 1 000 hab.", "per 100k", "/ 100k": a denominator only when the number is a power of ten or is
 // followed by a unit word. "Pour 2025", "for 2026" are years.
@@ -60,6 +65,11 @@ export function mask(source: string): Masked {
   text = text.replace(TABLE_ID, (m) => { literals.add(`tid:${m}`); return blank(m); });
   text = text.replace(SECTION, (m) => { literals.add(`sec:${m.replace(/[§\s]/g, "")}`); return blank(m); });
   text = text.replace(QUARTER, (m, q: string, y: string | undefined) => { literals.add(`qtr:${q}:${y ?? ""}`); return blank(m.slice(0, 2)) + m.slice(2); });
+  text = text.replace(FIRST_QUARTERS, (m, en: string | undefined, fr: string | undefined, y: string | undefined) => {
+    literals.add(`qtr:${QCOUNT[(en ?? fr)!.toLowerCase()]}:${y ?? ""}`);
+    return y ? blank(m.slice(0, m.length - 4)) + y : blank(m);
+  });
+  for (const _ of text.matchAll(PER_PERSON)) literals.add("den:1:pop");
   text = text.replace(QUARTER_WORDS, (m, w: string, y: string | undefined) => {
     literals.add(`qtr:${QWORD[w.toLowerCase()]}:${y ?? ""}`);
     return y ? blank(m.slice(0, m.length - 4)) + y : blank(m);
