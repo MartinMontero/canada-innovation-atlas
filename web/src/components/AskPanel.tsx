@@ -2,7 +2,7 @@
 // checked it against the cited sources. Answer text is rendered as text nodes, never as HTML, and
 // nothing typed or returned is stored (no localStorage, no analytics).
 import { useEffect, useRef, useState } from "react";
-import { ASK_MAX, ASK_OFF, ask, askBody, answerParts, type AskResult, type AskSource } from "../ask";
+import { ASK_MAX, ASK_OFF, ask, askBody, answerParts, followAction, sourceByN, type AskResult, type AskSource } from "../ask";
 import type { Lang, LensId, Selection } from "../types";
 
 const T = {
@@ -34,8 +34,9 @@ const SUGGESTED = {
   fr: ["Que mesure cet atlas?", "Pourquoi certaines valeurs sont-elles S.O.?", "À quoi sert le Fonds de réponse stratégique?", "Où la chaîne d'innovation se brise-t-elle ici?"],
 };
 
-export function AskPanel({ lang, selection, lens, onSelect, onClose }: {
-  lang: Lang; selection: Selection; lens: LensId; onSelect: (s: Selection) => void; onClose: () => void;
+// Stays mounted once opened (hidden when closed) so the last answer survives a close on phones.
+export function AskPanel({ lang, selection, lens, open, onSelect, onClose }: {
+  lang: Lang; selection: Selection; lens: LensId; open: boolean; onSelect: (s: Selection) => void; onClose: () => void;
 }) {
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
@@ -44,7 +45,18 @@ export function AskPanel({ lang, selection, lens, onSelect, onClose }: {
   const input = useRef<HTMLInputElement>(null);
   // Drop answers that arrive after a newer question or after the panel closed.
   const seq = useRef(0);
-  useEffect(() => { input.current?.focus(); return () => { seq.current++; }; }, []);
+  useEffect(() => () => { seq.current++; }, []);
+  // Focus moves to the input on open. Esc closes from anywhere unless a modal dialog is showing.
+  useEffect(() => {
+    if (!open) return;
+    input.current?.focus();
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog[open]")) return;
+      onClose();
+    };
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, [open, onClose]);
 
   const submit = async (question: string) => {
     if (!question.trim() || busy) return;
@@ -59,12 +71,13 @@ export function AskPanel({ lang, selection, lens, onSelect, onClose }: {
   };
 
   const follow = (s: AskSource) => {
-    if (s.region && s.level) onSelect({ level: s.level, id: s.region });
-    else window.open(s.url, "_blank", "noopener,noreferrer");
+    const a = followAction(s);
+    if (a.kind === "map") onSelect(a.selection);
+    else window.open(a.url, "_blank", "noopener,noreferrer");
   };
 
   const sourceItem = (s: AskSource) => (
-    <li key={s.id} id={`ask-src-${s.n}`}>
+    <li key={s.id}>
       <span className="ask-n">{s.n}</span> <span className="ask-label">{T.label[s.label][lang]}</span>{" "}
       <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>{s.vintage ? ` (${s.vintage})` : ""}
       {s.region && s.level && (
@@ -73,12 +86,10 @@ export function AskPanel({ lang, selection, lens, onSelect, onClose }: {
     </li>
   );
 
-  const byN = new Map<number, AskSource>();
-  if (res) for (const s of [...res.sources, ...(res.mode === "answer" ? res.citations : [])]) byN.set(s.n, s);
+  const lists = res ? [res.mode === "answer" ? res.citations : [], res.sources] : [];
 
   return (
-    <aside className="ask-panel" role="dialog" aria-modal="false" aria-labelledby="ask-title"
-           onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } }}>
+    <aside className="ask-panel" role="dialog" aria-modal="false" aria-labelledby="ask-title" hidden={!open}>
       <header>
         <h2 id="ask-title">{T.title[lang]}</h2>
         <button type="button" className="round-btn" onClick={onClose} aria-label={T.close[lang]}>×</button>
@@ -103,7 +114,7 @@ export function AskPanel({ lang, selection, lens, onSelect, onClose }: {
             {res.mode === "answer"
               ? <p className="ask-answer">{answerParts(res.text).map((p, i) => {
                   if (p.kind === "text") return <span key={i}>{p.text}</span>;
-                  const s = byN.get(p.n);
+                  const s = sourceByN(lists, p.n);
                   if (!s) return <span key={i}>[{p.n}]</span>;
                   const toMap = Boolean(s.region && s.level);
                   return (

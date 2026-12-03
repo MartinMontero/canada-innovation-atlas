@@ -219,11 +219,13 @@ table th, table td { border-bottom-color: var(--line); }
 @media (max-width: 480px) { .brand-mark { display: none; } .topbar { justify-content: space-between; } }
 @media (prefers-reduced-motion: reduce) { .rail, .map-stage .map-zoom { transition: none; } }
 
-/* Ask the atlas (built only with VITE_ASK=1) */
-.ask-open { position: fixed; right: 16px; bottom: 16px; z-index: 30; }
-.ask-panel { position: fixed; right: 12px; top: 72px; bottom: 12px; width: min(420px, calc(100vw - 24px)); z-index: 30;
+/* Ask the atlas (built only with VITE_ASK=1). Desktop: docked on the left beside the lens rail
+   (rail is 10px + 196px wide), so the Inspector/About pane on the right stays visible. Phones: full width. */
+.ask-panel { position: fixed; left: 216px; top: 78px; bottom: 10px; width: clamp(260px, calc(100vw - 626px), 380px); z-index: 30;
   overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px;
   background: var(--chrome); border: 1px solid var(--edge); border-radius: 10px; color: var(--ink); }
+.ask-panel[hidden] { display: none; }
+@media (max-width: 900px) { .ask-panel { left: 6px; right: 6px; top: 64px; bottom: 6px; width: auto; } }
 .ask-panel header { display: flex; justify-content: space-between; align-items: center; }
 .ask-panel h2 { margin: 0; color: var(--accent); font-size: 20px; }
 .ask-panel form { display: flex; gap: 6px; }

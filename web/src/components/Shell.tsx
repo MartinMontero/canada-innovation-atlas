@@ -1,7 +1,7 @@
 // App shell in the style of a strategy map: top bar (modes, headline counts, search, actions), a grouped
 // lens rail, a floating legend card and a welcome card that opens once. Every number shown here is
 // counted from the bundle; labels and explanations are words only.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { ABOUT } from "../guide";
 import { RAMP } from "../colors";
 import { LAYER_REASON_FR, LENSES, METRIC_LABELS, colon, num, period, t } from "../i18n";
@@ -105,10 +105,12 @@ const LENS_WHAT: Record<string, L> = {
   innovation_chain: { en: "Where each city's chain from lab to scale-up breaks, from its four stage ranks.", fr: "Où se brise la chaîne de chaque ville, du labo à l'expansion, selon ses rangs aux quatre étapes." },
 };
 
-export function TopBar({ bundle, lang, onFind, onStories, onExplorer, onGuide, onLang, lens, onMenu, view, onView }: {
+export function TopBar({ bundle, lang, onFind, onStories, onExplorer, onGuide, onLang, lens, onMenu, view, onView, onAsk, askRef }: {
   bundle: Bundle; lang: Lang; lens: LensId;
   onFind: (id: string) => void; onStories: () => void; onExplorer: () => void; onGuide: () => void; onLang: () => void; onMenu: () => void;
   view: "map" | "globe"; onView: (v: "map" | "globe") => void;
+  /** Ask the atlas button; omitted (nothing rendered) unless the site is built with VITE_ASK=1. */
+  onAsk?: () => void; askRef?: Ref<HTMLButtonElement>;
 }) {
   const nCma = bundle.regions.cma.filter((c) => c.cmatype === "B").length;
   const nCities = bundle.features.cities.length;
@@ -149,6 +151,7 @@ export function TopBar({ bundle, lang, onFind, onStories, onExplorer, onGuide, o
         <button type="button" onClick={onStories}><Icon name="compass" size={18} /><span>{tx(SHELL.stories, lang)}</span></button>
         <button type="button" onClick={onExplorer}><Icon name="chart" size={18} /><span>{tx(SHELL.explorer, lang)}</span></button>
         <button type="button" onClick={onGuide}><Icon name="info" size={18} /><span>{tx(SHELL.guide, lang)}</span></button>
+        {onAsk && <button type="button" ref={askRef} onClick={onAsk} aria-label={lang === "fr" ? "Interroger l'atlas" : "Ask the atlas"}><Icon name="spark" size={18} /><span>{lang === "fr" ? "Interroger l'atlas" : "Ask the atlas"}</span></button>}
         <button type="button" lang={lang === "en" ? "fr" : "en"} aria-label={t("languageLabel", lang)} onClick={onLang}>{lang === "en" ? "FR" : "EN"}</button>
       </div>
     </header>

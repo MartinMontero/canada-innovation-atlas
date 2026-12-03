@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Explorer } from "./components/Explorer";
 import { Findings } from "./components/Findings";
 import { HexMap, gridBounds, type Bounds, type PresetId } from "./components/HexMap";
@@ -68,6 +68,10 @@ export function App() {
   });
   const [explorerOpen, setExplorerOpen] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
+  const [askMounted, setAskMounted] = useState(false);
+  const askBtn = useRef<HTMLButtonElement>(null);
+  const openAsk = () => { setAskMounted(true); setAskOpen(true); };
+  const closeAsk = useCallback(() => { setAskOpen(false); askBtn.current?.focus(); }, []);
   const [railOpen, setRailOpen] = useState(false);
   // Phones open on the map; the About card waits behind its chip.
   const [aboutOpen, setAboutOpen] = useState(() => window.innerWidth >= 900);
@@ -223,7 +227,8 @@ export function App() {
 
       <TopBar bundle={bundle} lang={lang} lens={lens} onFind={findCity} onStories={() => setWelcome(true)}
               onExplorer={() => setExplorerOpen(true)} onGuide={() => openGuide()} onMenu={() => setRailOpen(!railOpen)}
-              onLang={() => setLang(lang === "en" ? "fr" : "en")} view={view} onView={switchView} />
+              onLang={() => setLang(lang === "en" ? "fr" : "en")} view={view} onView={switchView}
+              onAsk={ASK_ON ? openAsk : undefined} askRef={askBtn} />
       {globeNotice && <p className="globe-fallback" role="status">{SHELL.globeUnavailable[lang]}</p>}
 
       <LensRail bundle={bundle} lang={lang} lens={lens} open={railOpen} onClose={() => setRailOpen(false)}
@@ -255,12 +260,10 @@ export function App() {
             : <button type="button" className="about-chip" onClick={() => setAboutOpen(true)}>{ABOUT.title[lang]}</button>}
       </div>
 
-      {ASK_ON && !askOpen && (
-        <button type="button" className="ask-open" onClick={() => setAskOpen(true)}>{lang === "fr" ? "Interroger l'atlas" : "Ask the atlas"}</button>
-      )}
-      {AskPanel && askOpen && (
+      {AskPanel && askMounted && (
         <Suspense fallback={null}>
-          <AskPanel lang={lang} selection={selection} lens={lens} onSelect={selectAndFit} onClose={() => setAskOpen(false)} />
+          <AskPanel lang={lang} selection={selection} lens={lens} open={askOpen}
+                    onSelect={(s) => { selectAndFit(s); if (vw < 900) closeAsk(); }} onClose={closeAsk} />
         </Suspense>
       )}
 

@@ -35,11 +35,15 @@ export function askBody(question: string, lang: Lang, selection: Selection, lens
 const REASONS: readonly string[] = ["no_match", "unchecked", "allowance", "busy", "error", "rate_limited"];
 const LABELS: readonly string[] = ["Atlas data", "Atlas method", "Policy document"];
 
+const isHttp = (u: string): boolean => {
+  try { const p = new URL(u).protocol; return p === "http:" || p === "https:"; } catch { return false; }
+};
+
 const isSource = (s: unknown): s is AskSource => {
   if (typeof s !== "object" || s === null) return false;
   const o = s as Record<string, unknown>;
   return typeof o.n === "number" && typeof o.id === "string" && typeof o.label === "string" && LABELS.includes(o.label)
-    && typeof o.title === "string" && typeof o.url === "string" && typeof o.vintage === "string"
+    && typeof o.title === "string" && typeof o.url === "string" && isHttp(o.url) && typeof o.vintage === "string"
     && (o.region === null || typeof o.region === "string")
     && (o.level === null || o.level === "cma" || o.level === "er" || o.level === "pr");
 };
@@ -75,4 +79,17 @@ export async function ask(body: ReturnType<typeof askBody>, fetchImpl: typeof fe
   let parsed: AskResult | null = null;
   try { parsed = normalizeResult(await r.json()); } catch { /* non-JSON body */ }
   return parsed ?? fail(r.status === 429 ? "rate_limited" : "error");
+}
+
+/** The source with number n, searching the lists in order; undefined when no list has it. */
+export function sourceByN(lists: AskSource[][], n: number): AskSource | undefined {
+  for (const l of lists) { const s = l.find((x) => x.n === n); if (s) return s; }
+  return undefined;
+}
+
+export type FollowAction = { kind: "map"; selection: { level: "cma" | "er" | "pr"; id: string } } | { kind: "open"; url: string };
+
+/** What a citation click does: select its region on the map when it has one, else open its url. */
+export function followAction(s: AskSource): FollowAction {
+  return s.region && s.level ? { kind: "map", selection: { level: s.level, id: s.region } } : { kind: "open", url: s.url };
 }
