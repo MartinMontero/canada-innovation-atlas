@@ -11,17 +11,17 @@
   "small_base": 40
  },
  "indicators_ranked": {
-  "ki_business_locations_per_1k": 0,
-  "science_top10_share_pct": 42,
-  "ip_retention_pct": 0,
-  "research_chairs_per_100k": 39,
-  "tricouncil_grants_per_capita": 59,
   "business_opening_rate": 0,
   "federal_reach": 0,
-  "science_works_per_100k": 74,
-  "vc_per_capita": 0,
+  "ip_retention_pct": 0,
+  "ki_business_locations_per_1k": 0,
   "large_employer_locations_per_10k": 0,
-  "patents_per_100k": 0
+  "patents_per_100k": 0,
+  "research_chairs_per_100k": 39,
+  "science_top10_share_pct": 42,
+  "science_works_per_100k": 74,
+  "tricouncil_grants_per_capita": 59,
+  "vc_per_capita": 0
  },
  "regions": [
   {

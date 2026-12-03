@@ -144,7 +144,7 @@ def business_openings():
     months = sorted({m for s in series.values() for m in s})
     last12 = months[-12:]
     out = {}
-    for uid in {u for u, _ in series}:
+    for uid in sorted({u for u, _ in series}):  # sorted: set order varies per run (hash seed)
         op, act = series.get((uid, "Opening businesses"), {}), series.get((uid, "Active businesses"), {})
         if all(m in op and m in act for m in last12):
             opened = sum(op[m] for m in last12)

@@ -123,3 +123,27 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-01T08:23:37+00:00 · F · ArcGIS dissemination blocks PRUID 48**: HTTPError: HTTP Error 504: Gateway Time-out  
   URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T02:59:07+00:00 · F · ArcGIS dissemination blocks PRUID 10**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T03:04:49+00:00 · F · ArcGIS dissemination blocks PRUID 11**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T03:10:30+00:00 · F · ArcGIS dissemination blocks PRUID 12**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T03:16:12+00:00 · F · ArcGIS dissemination blocks PRUID 13**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T03:21:53+00:00 · F · ArcGIS dissemination blocks PRUID 24**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T03:27:35+00:00 · F · ArcGIS dissemination blocks PRUID 35**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T03:33:16+00:00 · F · ArcGIS dissemination blocks PRUID 46**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T03:33:50+00:00 · F · ArcGIS dissemination blocks PRUID 10**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`

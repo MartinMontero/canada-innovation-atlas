@@ -74,7 +74,7 @@ def indicator_percentiles(regions):
     peers = [r for r in regions if r.get("peer_set")]
     names = {k for _, inds in STAGES for k in inds} | {"ip_retention_pct", "federal_reach"}
     out = {}
-    for ind in names:
+    for ind in sorted(names):  # sorted: set order varies per run (hash seed), which made rebuilds differ
         vals = {r["id"]: r["metrics"][ind]["value"] for r in peers
                 if ind in r["metrics"] and r["metrics"][ind]["status"] == "ok"}
         out[ind] = percentiles(vals) if len(vals) >= 3 else {}
