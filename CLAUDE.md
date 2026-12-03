@@ -34,6 +34,7 @@ Full specification: [docs/SPEC.md](docs/SPEC.md). Read it before any pipeline or
 - Builders read only `data/raw/` and `data/processed/`. They never read from the network.
 - Frontend (Phase 4+): Vite + React + TypeScript, reading precompiled JSON from `web/public/data/`. No backend, no runtime API keys.
   One owner-approved exception: the Cesium ion token for the 3D globe view (read-only scope, restricted to the site URLs, kept in git-ignored `web/.env.local`, loaded only by the lazy globe chunk; never commit or print it). See [docs/CESIUM.md](docs/CESIUM.md).
+  Second owner-approved exception (2026-12-03): an "Ask the atlas" chat backend as a Cloudflare Worker, retrieval-augmented over the atlas's own published data and docs, modelled on AbandonaBA's production path. Cloudflare bindings only (Workers AI, Vectorize, D1, KV, rate limiter), no third-party API keys. It must not invent figures: every number in an answer has to come from a retrieved source and is checked before display; when retrieval or the check fails it shows sources only. No logging of questions or answers.
 - Bilingual names: keep official French names (Montréal, Capitale-Nationale, Montérégie) unchanged in the data.
 
 ## Commands
