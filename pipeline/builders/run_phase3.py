@@ -1,7 +1,7 @@
 """Run every Phase 3 builder in order (no network).
 
     normalize_boundaries -> hexgrid -> grants -> stage_inputs -> fsa_weights -> patents -> federal_funding
-    -> metrics -> score_pipeline -> findings -> emit (+ validator) -> preservation
+    -> metrics -> score_pipeline -> findings -> emit (+ validator) -> preservation -> chat_corpus
 
 fsa_weights needs dissemination-block populations and points: the Geographic Attribute File and the block
 boundary file registered by pipeline.sources.census_files, or else pipeline.sources.population_points
@@ -15,7 +15,7 @@ the network and an API key; run it separately when its inputs change.
 import os
 import sys
 
-from pipeline.builders import (emit, federal_funding, findings, fsa_weights, grants, hexgrid, metrics, patents,
+from pipeline.builders import (chat_corpus, emit, federal_funding, findings, fsa_weights, grants, hexgrid, metrics, patents,
                                preservation, score_pipeline, stage_inputs)
 from pipeline.sources import normalize_boundaries
 
@@ -31,7 +31,8 @@ STEPS = [("normalize_boundaries", normalize_boundaries.main, None), ("hexgrid", 
          ("patents", patents.main, block_points_present),
          ("federal_funding", federal_funding.main, block_points_present),
          ("metrics", metrics.main, None), ("score_pipeline", score_pipeline.main, None),
-         ("findings", findings.main, None), ("emit", emit.main, None), ("preservation", preservation.main, None)]
+         ("findings", findings.main, None), ("emit", emit.main, None), ("preservation", preservation.main, None),
+         ("chat_corpus", chat_corpus.main, None)]
 
 
 def main() -> int:
