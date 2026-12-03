@@ -1,7 +1,7 @@
 # "Ask the atlas" chatbot: design
 
-Status: design approved section by section by the owner on 2026-12-03. Not implemented. Implementation plan to follow
-(writing-plans).
+Status: design approved section by section by the owner on 2026-12-03. Implemented on branch `ask-the-atlas`; public
+release is gated on the owner's Cloudflare setup, the live evaluation and the independent audit (see `docs/CHAT.md`).
 
 Authority: the second owner-approved exception to the no-backend rule, recorded in `CLAUDE.md` (Code conventions).
 Everything here stays inside that exception: Cloudflare bindings only, no third-party API keys, no invented figures,

@@ -48,6 +48,10 @@ python -m venv .venv; .venv\Scripts\python -m pip install -r requirements-dev.tx
 .venv\Scripts\python -m pipeline.sources.cipo_patents        # CIPO patent tables, snapshot 2024-10-11 (network)
 .venv\Scripts\python -m pipeline.builders.run_phase3    # Phase 3: repaired boundaries, hex grids, metrics, scores, web bundle (no network)
 .venv\Scripts\python -m pipeline.builders.preservation --check   # re-verify fixity of data/raw and the published bundle (docs/PRESERVATION.md)
+.venv\Scripts\python -m pipeline.sources.policy_docs          # Ask: fetch approved policy documents (network)
+.venv\Scripts\python -m pipeline.builders.chat_corpus         # Ask: policy passages + corpus (no network; runs in run_phase3)
+cd web; npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788   # Ask: local indexer (owner's Cloudflare login; routes need header X-Atlas-Indexer: 1)
+cd web; npm run chat:index                                     # Ask: embed changed corpus entries
 .venv\Scripts\python -m pytest pipeline/verify -q     # Phase 0+ gate, part 1
 cd web; npm ci; npm run build           # Phase 4+ gate, part 2 (required once docs/PHASE.txt >= 4)
 cd web; npm run preview                  # serve the built site at http://localhost:4173
