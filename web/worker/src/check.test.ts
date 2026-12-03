@@ -28,7 +28,17 @@ const given = new Map<string, Entry>([
   ["k", E("k", "Testville (Census metropolitan area, Testland). Growth rate (%): -1.9 (2022).")],
   ["k2", E("k2", "Exampleton (Census agglomeration, Testland). Growth rate (%): −2.4 (2022).")],
   ["w", E("w", "Testville (Census metropolitan area, Testland). Score: 3 (2022).")],
-  ["x", E("x", "Testville (Census metropolitan area, Testland). Share of works in the global top 10%: 18.2 (2022).")],
+  // Real card shape (fix2 R2-I5): the "(%)" label carries the unit, "top 10%" is the card's own phrase.
+  ["x", E("x", "Testville (Census metropolitan area, Testland). Share in global top 10% cited (%): 18.2 (2021-2025). Source: OpenAlex distinct works (openalex_cma.py). Note: share of distinct works in the global top 10% cited")],
+  // fix round 2 fixtures, real card shapes with fictional places
+  ["pf", E("pf", `Testville (Région métropolitaine de recensement, Testland). Population${NB}: 243${NB}478 (2025). Source${NB}: 17-10-0148-01.`, { lang: "fr" })],
+  ["vc", E("vc", "Testland. Venture capital investment ($ millions): 21 (YTD Q3 2026). Source: CVCA heat map.")],
+  ["vcf", E("vcf", `Testland. Capital de risque (millions $)${NB}: 21 (cumul au T3 2026). Source${NB}: CVCA heat map.`, { lang: "fr" })],
+  ["or", E("or", "Testville (Census metropolitan area, Testland). Business openings per 100 active (12 months): 50.6 (2025-09 to 2026-08). Source: 33-10-0270-01. Note: experimental, seasonally adjusted: openings in 12 months per 100 active businesses (first-time entrants are not published for CMAs)")],
+  ["lm", E("lm", "Lower Mainland-Southwest (Economic region, Testland). Research works per 100k: 12.2 (2021-2025).", { level: "er" })],
+  ["sj", E("sj", "Testville (Census metropolitan area, Testland). Research works per 100k: 5.5 (2021-2025).")],
+  ["chn", E("chn", "Testville (Economic region, Testland). Innovation chain. Stage percentiles (0–100, median 50): Science: 80; Patents & IP: 89; Startups: Not available. Diagnosis: Not computable: missing Startups.", { measure: "chain", status: "na", level: "er" })],
+  ["pol", E("pol", "Fund of $5 million over three years for 2 projects.", { kind: "policy", status: null, region: null, level: null })],
   ["v", E("v", "Testville (Census metropolitan area, Testland). Venture capital per 100k: Not available.", { status: "na" })],
   ["sec", E("sec", "The programme is described in §5.6 of the budget.", { kind: "policy", status: null, region: null, level: null })],
   ["pm", E("pm", "The fund provides $1,200,000 over two years.", { kind: "policy", status: null, region: null, level: null })],
@@ -236,4 +246,104 @@ describe("fix1 M1: no added precision", () => {
   it("fails 3.0 against 3", () => bad("Testville's score was 3.0 in 2022 [w].", 2));
   it("fails 64,853.00 against 64,853", () => bad("Testville's GDP per person was $64,853.00 in 2022 [a].", 2));
   it("passes 3", () => ok("Testville's score was 3 in 2022 [w]."));
+});
+
+describe("fix2 R2-C1: scale tokens", () => {
+  it("fails trillions against millions", () => bad("Testville's GDP was $9,719 trillion in 2022 [gm].", 2));
+  it("fails bn glued", () => bad("Testville's GDP was $9,719bn in 2022 [gm].", 2));
+  it("fails bn spaced", () => bad("Testville's GDP was $9,719 bn in 2022 [gm].", 2));
+  it("fails FR Md$", () => bad("Le PIB de Testville était de 9 719 Md$ en 2022 [gm].", 2, "fr"));
+  it("fails a glued unknown letter run", () => bad("Testville's GDP was $9,719xyz in 2022 [gm].", 2));
+  it("passes M", () => ok("Testville's GDP was $9,719M in 2022 [gm]."));
+  it("passes mn", () => ok("Testville's GDP was $9,719 mn in 2022 [gm]."));
+  it("reads every spelling", () => {
+    const v = (t: string) => extractNumbers(t, "en", { answer: true })[0]?.value;
+    expect([v("1 k"), v("1K"), v("1 mille"), v("1M$"), v("1 mn"), v("1 Md"), v("1 Mds"), v("1 Md$"), v("1 G$"), v("1 bn"), v("1B"), v("1 trillion"), v("1 tn"), v("1 T$")])
+      .toEqual([1e3, 1e3, 1e3, 1e6, 1e6, 1e9, 1e9, 1e9, 1e9, 1e9, 1e9, 1e12, 1e12, 1e12]);
+  });
+});
+
+describe("fix2 R2-C2: signs", () => {
+  it("fails an en dash minus", () => bad("Testville's score was –3 in 2022 [w].", 2));
+  it("fails a spaced hyphen minus", () => bad("Testville's score was - 3 in 2022 [w].", 2));
+  it("fails 'minus 3'", () => bad("Testville's score was minus 3 in 2022 [w].", 2));
+  it("fails 'negative 3'", () => bad("Testville's score was negative 3 in 2022 [w].", 2));
+  it("passes an en dash for a true minus", () => ok("Exampleton's growth rate was –2.4 in 2022 [k2]."));
+  it("keeps ranges", () => {
+    expect(extractNumbers("10–12 and 2021 - 2025 and 2021-2025", "en", { answer: true }).map((n) => n.base)).toEqual([10, 12, 2021, 2025, 2021, 2025]);
+  });
+  it("does not read French moins as a sign", () => expect(extractNumbers("moins de 5", "fr", { answer: true })[0]?.base).toBe(5));
+});
+
+describe("fix2 R2-C3: other numerals", () => {
+  it("fails a vulgar fraction", () => bad("Testville's score was ½ in 2022 [w].", 2));
+  it("fails a circled digit", () => bad("Testville's score was ③ in 2022 [w].", 2));
+  it("fails a Roman numeral character", () => bad("Testville's score was Ⅲ in 2022 [w].", 2));
+  it("fails a superscript", () => bad("Testville's score was 3³ in 2022 [w].", 2));
+});
+
+describe("fix2 R2-I1: years are not denominators", () => {
+  it("passes a French sentence opening with Pour 2025", () => ok(`Pour 2025, la population de Testville était de 243${NB}478 [pf].`, "fr"));
+  it("passes 'for 2025'", () => ok("For 2025, Testville had 243,478 people [u]."));
+  it("still masks a power-of-ten denominator", () => bad("Testville has 1,000 employer establishments [s].", 2));
+});
+
+describe("fix2 R2-I2: chain cards give their stage values even when N/A", () => {
+  it("passes a stage value next to an unavailable stage", () => ok("Testville: Science 80; startups are not available [chn]."));
+  it("fails an invented stage value", () => bad("Testville: Startups 55 [chn].", 2));
+});
+
+describe("fix2 R2-I3: framing is one sentence", () => {
+  it("fails a second uncited sentence", () =>
+    bad("Testville hosts the national space agency. It also has a major university. GDP was $64,853 [a].", 1));
+});
+
+describe("fix2 R2-I4: ordinals are ranks", () => {
+  it("fails 'fourth'", () => bad("Testville is fourth in Canada [a].", 5));
+  it("fails FR 'quatrième'", () => bad("Testville est quatrième au Canada [f].", 5, "fr"));
+  it("fails '2nd'", () => bad("Testville is 2nd in Canada [a].", 5));
+});
+
+describe("fix2 R2-I5: card-stated phrases only", () => {
+  it("fails 'lower' that only appears in a place name", () =>
+    bad("Lower Mainland-Southwest has 12.2 works per 100k, which is lower than Testville's 5.5 [lm][sj].", 5));
+  it("fails 'top city'", () => bad("Testville is the top city for science [x].", 5));
+  it("fails 'first for'", () => bad("Testville was first for business openings [or].", 5));
+  it("passes 'top 10%' with the % label", () => ok("The share in the global top 10% was 18.2% [x]."));
+  it("passes 'first-time entrants' from the note", () => ok("Testville's first-time entrants are not published for CMAs [or]."));
+  it("passes the real opening rate", () => ok("Testville had 50.6 business openings per 100 active (12 months) [or]."));
+});
+
+describe("fix2 R2-I6: French comparatives", () => {
+  it("passes plus élevé que", () =>
+    ok("Le PIB par habitant de Testville (64 853 $) est plus élevé que celui d'Exampleton (≈ 51 200 $) [f][b].", "fr"));
+  it("passes plus bas que", () =>
+    ok("Le PIB par habitant d'Exampleton (≈ 51 200 $) est plus bas que celui de Testville (64 853 $) [b][f].", "fr"));
+  it("fails the wrong direction", () =>
+    bad("Le PIB par habitant de Testville (64 853 $) est plus bas que celui d'Exampleton (≈ 51 200 $) [f][b].", 5, "fr"));
+  it("keeps the article form as a superlative", () => bad("Testville a le PIB le plus élevé, 64 853 $ [f].", 5, "fr"));
+});
+
+describe("fix2 R2-I7: quarters and FR grouping", () => {
+  it("passes EN YTD Q3", () => ok("Venture capital was $21 million (YTD Q3 2026) [vc]."));
+  it("passes FR cumul au T3", () => ok("Le capital de risque était de 21 millions $ (cumul au T3 2026) [vc].", "fr"));
+  it("fails another quarter", () => bad("Venture capital was $21 million (YTD Q4 2026) [vc].", 2));
+  it("does not join a group with a year", () => {
+    expect(extractNumbers("21 2026 et 243 478 2025", "fr", { answer: true }).map((n) => n.base)).toEqual([21, 2026, 243478, 2025]);
+  });
+});
+
+describe("fix2 R2-I8: years in comparisons", () => {
+  it("passes a year beside two compared values", () =>
+    ok("In 2022, Testville's $64,853 was higher than Exampleton's ≈ 51,200 [a][b]."));
+  it("fails a year as a compared value", () =>
+    bad("Exampleton's ≈ 51,200 was higher than Testville's 2022 figure [a][b].", 5));
+});
+
+describe("fix2 minors", () => {
+  it("R2-M2 accepts aucune donnée", () => ok("Aucune donnée n'est disponible pour Testville [c].", "fr"));
+  it("R2-M2 reads pour cent as percent", () => ok("La part de Testville était de 18,2 pour cent [x].", "fr"));
+  it("R2-M3 fails % on a value that has no % unit", () => bad("Testville's score was 3% in 2022 [w].", 2));
+  it("R2-M4 fails a scale word that is not the number's own in a policy", () => bad("The fund is $2 million [pol].", 2));
+  it("R2-M4 passes the number's own scale", () => ok("The fund is $5 million over three years [pol]."));
 });

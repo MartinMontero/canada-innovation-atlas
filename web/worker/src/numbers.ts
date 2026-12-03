@@ -3,55 +3,91 @@ import type { Lang } from "./types";
 
 export interface Num {
   value: number; base: number; scale: number; approx: boolean; raw: string; index: number;
-  end: number;   // index just past the number and its scale word
-  dec: number;   // decimal places as written
+  end: number;      // index just past the number and its scale word
+  dec: number;      // decimal places as written
+  glued: boolean;   // an unknown letter run is glued to the number ("9,719xyz")
+  pct: boolean;     // followed by "%" or "pour cent"
 }
 
 // FR group separators: regular space, NO-BREAK SPACE (U+00A0, what Intl fr-CA emits) and NARROW NO-BREAK SPACE (U+202F),
-// written as escapes in strings (see tokens.ts SEP). A leading "-" or U+2212 is a sign when it starts the number.
-const SIGN = "(?:(?<![\\p{L}\\p{N}.,])([-\\u2212]))?";
+// written as escapes in strings (see tokens.ts SEP). A separator joins a group only when exactly three digits follow and
+// then a non-digit, so "21 2026" is two numbers.
 const NUM: Record<Lang, string> = {
-  en: `${SIGN}(\\d{1,3}(?:,\\d{3})+|\\d+)(\\.\\d+)?`,
-  fr: `${SIGN}(\\d{1,3}(?:${SEP}\\d{3})+|\\d+)(,\\d+)?`,
+  en: "(\\d{1,3}(?:,\\d{3}(?!\\d))+|\\d+)(\\.\\d+)?",
+  fr: `(\\d{1,3}(?:${SEP}\\d{3}(?!\\d))+|\\d+)(,\\d+)?`,
 };
-const SUFFIX = /^\s?(?:(k|M|B|G)\b|(thousand|millions?|billions?|milliards?)\b)/;
-const SCALE: Record<string, number> = { k: 1e3, M: 1e6, B: 1e9, G: 1e9, thousand: 1e3, million: 1e6, millions: 1e6,
-  billion: 1e9, billions: 1e9, milliard: 1e9, milliards: 1e9 };
+// Scale spellings right after a number, with or without one space (R2-C1).
+const CASED = /^( ?)(Mds|Md\$?|M\$?|G\$?|T\$|[kKB])(?![\p{L}\p{N}])/u;
+const WORD = /^( ?)(mn|bn|tn|thousand|mille|millions?|billions?|milliards?|trillions?)(?![\p{L}\p{N}])/iu;
+const SCALE: Record<string, number> = { k: 1e3, thousand: 1e3, mille: 1e3, m: 1e6, "m$": 1e6, mn: 1e6, million: 1e6, millions: 1e6,
+  md: 1e9, mds: 1e9, "md$": 1e9, b: 1e9, g: 1e9, "g$": 1e9, bn: 1e9, billion: 1e9, billions: 1e9, milliard: 1e9, milliards: 1e9,
+  "t$": 1e12, tn: 1e12, trillion: 1e12, trillions: 1e12 };
+const ORDINAL = /^(?:st|nd|rd|th|er|re|e|[èe]me)(?![\p{L}\p{N}])/u;
+const PCT = new RegExp(`^${SEP}?(?:%|pour cent|per cent|percent)`, "iu");
+const MINUS_WORD = /(?:minus|negative|n[ée]gati(?:f|ve)s?)\s+$/iu;
 
-/** Quotable numbers in text. Structured fragments (table ids, periods, section refs, denominators, legends) are
+/** Where a sign or sign word before position `start` begins, or -1. A dash is a minus unless a digit precedes it
+ *  (ignoring spaces), which makes it a range separator, or a letter touches it (a hyphenated word). The answer side may
+ *  put one space between the dash and the number; entries must not ("Statistics - 2021"). French "moins" is not a sign. */
+function signStart(text: string, start: number, answer: boolean): number {
+  const w = MINUS_WORD.exec(text.slice(Math.max(0, start - 20), start));
+  if (w) return start - w[0].length;
+  let j = start;
+  if (answer && text[j - 1] === " ") j--;
+  const k = j - 1;
+  if (k < 0 || !"-–—−".includes(text[k]!)) return -1;
+  if (/\d/.test(text.slice(0, k).trimEnd().slice(-1))) return -1;
+  if (k > 0 && /\p{L}/u.test(text[k - 1]!)) return -1;
+  return k;
+}
+
+/** Quotable numbers in text. Structured fragments (table ids, periods, quarters, section refs, denominators, legends) are
  *  masked first (tokens.ts). Entry text skips digits glued to a letter, "_" or ":" (ids); the answer side
  *  ({answer:true}) does not, so "CAD99,999" and "GDP:99,999" are checked. */
 export function extractNumbers(source: string, lang: Lang, opts: { answer?: boolean } = {}): Num[] {
   const text = mask(source).text;
   const out: Num[] = [];
+  const answer = !!opts.answer;
   const re = new RegExp(NUM[lang], "gu");
   for (let m = re.exec(text); m; m = re.exec(text)) {
-    const prev = text[m.index - 1] ?? "";
-    if (!opts.answer && /[\p{L}_:]/u.test(prev)) continue;
-    const int = m[2]!.replace(new RegExp(SEP + "|,", "g"), "");
-    const frac = (m[3] ?? "").replace(",", ".");
-    const base = Number(int + frac) * (m[1] ? -1 : 1);
-    const s = SUFFIX.exec(text.slice(m.index + m[0].length));
-    const scale = s ? SCALE[s[1] ?? s[2] ?? ""] ?? 1 : 1;
-    const approx = /≈\s*\$?\s*$/.test(text.slice(Math.max(0, m.index - 4), m.index));
-    out.push({ value: base * scale, base, scale, approx, raw: m[0], index: m.index,
-      end: m.index + m[0].length + (s ? s[0].length : 0), dec: frac ? frac.length - 1 : 0 });
+    const sIdx = signStart(text, m.index, answer);
+    const start = sIdx >= 0 ? sIdx : m.index;
+    const prev = text[start - 1] ?? "";
+    if (!answer && /[\p{L}_:]/u.test(prev)) continue;
+    const int = m[1]!.replace(new RegExp(SEP + "|,", "g"), "");
+    const frac = (m[2] ?? "").replace(",", ".");
+    const base = Number(int + frac) * (sIdx >= 0 ? -1 : 1);
+    const after = text.slice(m.index + m[0].length);
+    const s = CASED.exec(after) ?? WORD.exec(after);
+    const scale = s ? SCALE[s[2]!.toLowerCase()] ?? 1 : 1;
+    const end = m.index + m[0].length + (s ? s[0].length : 0);
+    const rest = text.slice(end);
+    const glued = !s && /^\p{L}/u.test(after) && !ORDINAL.test(after);
+    const approx = /≈\s*\$?\s*$/.test(text.slice(Math.max(0, start - 4), start));
+    out.push({ value: base * scale, base, scale, approx, raw: text.slice(start, end).trim(), index: start, end, glued,
+      dec: frac ? frac.length - 1 : 0, pct: PCT.test(rest) });
   }
   return out;
 }
+
+export const isYear = (n: Num) => n.scale === 1 && n.dec === 0 && /^\d{4}$/.test(n.raw) && n.base >= 1900 && n.base <= 2100;
 
 const SCALE_WORD: Record<number, RegExp> = {
   1e3: /(?<![\p{L}\p{N}])(?:thousands?|milliers?|mille)(?![\p{L}\p{N}])/iu,
   1e6: /(?<![\p{L}\p{N}])millions?(?![\p{L}\p{N}])/iu,
   1e9: /(?<![\p{L}\p{N}])(?:billions?|milliards?)(?![\p{L}\p{N}])/iu,
+  1e12: /(?<![\p{L}\p{N}])trillions?(?![\p{L}\p{N}])/iu,
 };
+const PCT_LABEL = /\(\s*%\s*\)|\(\s*pour cent\s*\)/i;
 
 /** Is answer number `a` the entry number `b`? Same signed digits and same decimal places (no added precision).
  *  Scale words must agree (fix1 C2): an answer scale s matches an entry number of scale s, or an unscaled entry number
- *  when the entry text carries that scale word ("GDP ($ millions): 9,719"); the answer may omit the entry's scale.
+ *  when `entryText` (given for cards only) carries that scale word ("GDP ($ millions): 9,719"); the answer may omit the
+ *  entry's scale. An answer "%" needs the entry number to carry "%" itself or through a "(%)" label (R2-M3).
  *  Unit conversion is deliberately NOT supported: "1.2 million" never matches "1,200,000" (spec §4 rule 2). */
 export function sameNumber(a: Num, b: Num, entryText?: string): boolean {
   if (a.base !== b.base || a.dec !== b.dec) return false;
+  if (a.pct && !b.pct && !(entryText !== undefined && PCT_LABEL.test(entryText))) return false;
   if (a.scale === 1 || a.scale === b.scale) return true;
   return b.scale === 1 && entryText !== undefined && (SCALE_WORD[a.scale]?.test(entryText) ?? false);
 }
