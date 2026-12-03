@@ -75,13 +75,16 @@ Only the owner does this, with their own Cloudflare login. It is never run in CI
 Run everything from `web/`, in this order. All Cloudflare steps are the owner's, in their own account, and none is done yet. Both configs still contain the `PASTE_` tokens.
 
 1. `npx wrangler login`.
-2. Create the resources and apply the schema:
+2. Create the resources:
    ```powershell
    npx wrangler d1 create atlas-ask
    npx wrangler kv namespace create atlas-ask
-   npx wrangler d1 execute atlas-ask -c worker/wrangler.jsonc --remote --file=worker/schema.sql
    ```
 3. Replace `PASTE_D1_ID` in both `worker/wrangler.jsonc` and `worker/wrangler.indexer.jsonc`, and `PASTE_KV_ID` in `worker/wrangler.jsonc`, with the real ids.
+   Then apply the schema:
+   ```powershell
+   npx wrangler d1 execute atlas-ask -c worker/wrangler.jsonc --remote --file=worker/schema.sql
+   ```
 4. Terminal 1: start the local indexer (it answers localhost only):
    ```powershell
    npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788
