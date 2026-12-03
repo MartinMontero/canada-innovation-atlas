@@ -5,17 +5,29 @@
 
 export const SEP = "[\\u00a0\\u202f ]";
 const NUMP = `\\d{1,3}(?:[,\\u00a0\\u202f ]\\d{3}(?!\\d))+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?`;
-const UNITS = "hab|habitants?|inhabitants|people|residents|workers|actives?|persons|pop|population|capita";
+// Denominator unit classes (R3-U2): an answer's explicit class must match the entry's.
+const UNIT_CLASS: Record<string, string> = {
+  pop: "hab|habitants?|inhabitants|people|persons|personnes|residents|population|pop|capita",
+  work: "workers|employees|employed|travailleu(?:rs|ses)|employ[ée]s",
+  active: "actives?|entreprises(?:\\s+actives?)?",
+};
+const UNITS = Object.values(UNIT_CLASS).join("|");
+const classOf = (unit: string | undefined) => {
+  const u = unit?.trim();
+  if (!u) return "";
+  return Object.keys(UNIT_CLASS).find((k) => new RegExp(`^(?:${UNIT_CLASS[k]})$`, "iu").test(u)) ?? "";
+};
 
 export const TABLE_ID = /(?<![\d-])\d{2}-\d{2}-\d{4}-\d{2}(?![\d-])/g;
 const SECTION = /§\s?\d+(?:\.\d+)*/g;
 const PERIOD = /(?<![\d-])(\d{4})(-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)(?![\d-])/g;
 const LEGEND = /\([^()]*(?:median|médiane)[^()]*\)/giu;
 // Quarters, optionally "YTD" / "cumul (au)": Q3 and T3 are the same quarter; the year after them stays quotable.
-const QUARTER = /(?<![\p{L}\p{N}])((?:YTD|ytd|cumul(?: au)?)\s+)?[QT]([1-4])(?![\p{L}\p{N}])/gu;
+// Keyed on quarter and year only (R3-U3): "YTD", "year to date", "through", "cumul au" are plain words on either side.
+const QUARTER = /(?<![\p{L}\p{N}])[QT]([1-4])(?![\p{L}\p{N}])(?:\s+(\d{4})(?!\d))?/gu;
 // "per 1,000", "pour 1 000 hab.", "per 100k", "/ 100k": a denominator only when the number is a power of ten or is
 // followed by a unit word. "Pour 2025", "for 2026" are years.
-const DEN = new RegExp(`((?<![\\p{L}])(?:per|pour|for)\\s+|/\\s+)(${NUMP})(\\s?[kM](?![\\p{L}\\p{N}]))?` +
+const DEN = new RegExp(`((?<![\\p{L}])(?:per|pour|for)\\s+|/\\s*)(${NUMP})(\\s?[kM](?![\\p{L}\\p{N}]))?` +
   `(?=(\\s+(?:${UNITS})(?![\\p{L}\\p{N}]))?)`, "giu");
 
 export const blank = (s: string) => " ".repeat(s.length);
@@ -37,12 +49,12 @@ export function mask(source: string): Masked {
   text = text.replace(LEGEND, (m) => { literals.add(`legend:${(m.match(/\d+/g) ?? []).join(",")}`); return blank(m); });
   text = text.replace(TABLE_ID, (m) => { literals.add(`tid:${m}`); return blank(m); });
   text = text.replace(SECTION, (m) => { literals.add(`sec:${m.replace(/[§\s]/g, "")}`); return blank(m); });
-  text = text.replace(QUARTER, (m, pre: string | undefined, q: string) => { literals.add(`qtr:${q}${pre ? ":ytd" : ""}`); return blank(m); });
+  text = text.replace(QUARTER, (m, q: string, y: string | undefined) => { literals.add(`qtr:${q}:${y ?? ""}`); return blank(m.slice(0, 2)) + m.slice(2); });
   text = text.replace(PERIOD, (_m, y: string, rest: string) => { literals.add(`per:${y}${rest}`); return y + blank(rest); });
   text = text.replace(DEN, (m, prep: string, num: string, suf: string | undefined, unit: string | undefined) => {
     const v = denValue(num, suf);
     if (!unit && !/^10+$/.test(String(v))) return m;
-    literals.add(`den:${v}`);
+    literals.add(`den:${v}:${classOf(unit)}`);
     return prep + blank(num) + blank(suf ?? "");
   });
   return { text, literals };

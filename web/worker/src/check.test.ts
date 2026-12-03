@@ -42,7 +42,13 @@ const given = new Map<string, Entry>([
   ["v", E("v", "Testville (Census metropolitan area, Testland). Venture capital per 100k: Not available.", { status: "na" })],
   ["sec", E("sec", "The programme is described in §5.6 of the budget.", { kind: "policy", status: null, region: null, level: null })],
   ["pm", E("pm", "The fund provides $1,200,000 over two years.", { kind: "policy", status: null, region: null, level: null })],
-  ["ch", E("ch", "Testville (Census metropolitan area, Testland). Innovation chain. Stage percentiles (0–100, median 50): Research 62; Patents 41. Outcome: ahead of the median in research.", { measure: "chain" })],
+  ["ch", E("ch", "Testville (Census metropolitan area, Testland). Innovation chain. Stage percentiles (0–100, median 50): Research 62; Patents 41. Outcome: science ahead of startups.", { measure: "chain" })],
+  // fix round 3 fixtures
+  ["gmf", E("gmf", `Testland. PIB (millions $)${NB}: 9${NB}719 (2022).`, { lang: "fr" })],
+  ["lm3", E("lm3", "Lower Mainland-Southwest (Economic region, Testland). Research works per 100k: 3,130 (2021-2025).", { level: "er" })],
+  ["gerd", E("gerd", "Testville (Census metropolitan area, Testland). Gross R&D spending (% of GDP): 1.3 (2023).")],
+  ["gerdf", E("gerdf", `Testville (R\u00e9gion m\u00e9tropolitaine de recensement, Testland). D\u00e9penses brutes de R-D (% du PIB)${NB}: 1,3 (2023).`, { lang: "fr" })],
+  ["pat", E("pat", "Testville (Census metropolitan area, Testland). Patents per 100k: 5.5 (2017-2021).")],
 ]);
 
 const ok = (answer: string, lang: "en" | "fr" = "en") => expect(check(answer, lang, given), answer).toEqual([]);
@@ -223,7 +229,8 @@ describe("fix1 C6: uncited text", () => {
 describe("fix1 I1: what the cited card itself states", () => {
   it("passes 'top 10%' when the card says it", () => ok("The share in the global top 10% was 18.2 [x]."));
   it("fails 'top' when the card does not say it", () => bad("Testville has the top GDP per person, $64,853 [a].", 5));
-  it("passes a chain diagnosis present in the card", () => ok("Testville is ahead of the median in research [ch]."));
+  // Changed by fix3 R3-E2: the card's subject word ("science") must be in the answer sentence.
+  it("passes a chain diagnosis present in the card", () => ok("Science is ahead of startups [ch]."));
   it("passes 'most recent'", () => ok("The most recent data (2025) show 243,478 people [u]."));
   it("passes 'first nine months' style phrases", () => ok("In the first nine months of 2025, Testville had 243,478 people [u]."));
 });
@@ -265,7 +272,8 @@ describe("fix2 R2-C1: scale tokens", () => {
 
 describe("fix2 R2-C2: signs", () => {
   it("fails an en dash minus", () => bad("Testville's score was –3 in 2022 [w].", 2));
-  it("fails a spaced hyphen minus", () => bad("Testville's score was - 3 in 2022 [w].", 2));
+  // Changed by fix3 R3-C4: a dash followed by a space is never a sign.
+  it("does not read a spaced hyphen as a minus", () => ok("Testville's score was - 3 in 2022 [w]."));
   it("fails 'minus 3'", () => bad("Testville's score was minus 3 in 2022 [w].", 2));
   it("fails 'negative 3'", () => bad("Testville's score was negative 3 in 2022 [w].", 2));
   it("passes an en dash for a true minus", () => ok("Exampleton's growth rate was –2.4 in 2022 [k2]."));
@@ -346,4 +354,98 @@ describe("fix2 minors", () => {
   it("R2-M3 fails % on a value that has no % unit", () => bad("Testville's score was 3% in 2022 [w].", 2));
   it("R2-M4 fails a scale word that is not the number's own in a policy", () => bad("The fund is $2 million [pol].", 2));
   it("R2-M4 passes the number's own scale", () => ok("The fund is $5 million over three years [pol]."));
+});
+
+describe("fix3 R3-S1/S2: uncited text", () => {
+  it("fails a trailing 'It doubled.'", () => bad("Testville's GDP per person was $64,853 in 2022 [a]. It doubled.", 1));
+  it("fails a trailing FR 'Il a doublé.'", () => bad("Le PIB par habitant de Testville était de 64 853 $ en 2022 [f]. Il a doublé.", 1, "fr"));
+  it("fails a trailing 'It is higher.'", () => bad("Testville's GDP per person was $64,853 in 2022 [a]. It is higher.", 1));
+  it("fails a trailing 'Growth was strong.'", () => bad("Testville's GDP per person was $64,853 in 2022 [a]. Growth was strong.", 1));
+  it("fails a comparative in the framing sentence", () =>
+    bad("Testville's economy is larger than Exampleton's. Its GDP per person was $64,853 [a].", 5));
+  it("fails a ratio word in the framing sentence", () =>
+    bad("Testville has twice the economy of Exampleton. Its GDP per person was $64,853 [a].", 5));
+});
+
+describe("fix3 R3-S3: place names are not claims", () => {
+  it("passes a place name containing 'Lower'", () => ok("Lower Mainland-Southwest had 3,130 research works per 100k (2021-2025) [lm3]."));
+  it("still fails the wrong direction", () =>
+    bad("Lower Mainland-Southwest has 12.2 works per 100k, which is lower than Testville's 5.5 [lm][sj].", 5));
+});
+
+describe("fix3 R3-C1/C2/C3: scale and unit tokens", () => {
+  it("fails NBSP before bn", () => bad(`Testville's GDP was $9,719${NB}bn in 2022 [gm].`, 2));
+  it("fails narrow NBSP before Md$", () => bad(`Le PIB de Testville était de 9${NN}719${NN}Md$ en 2022 [gm].`, 2, "fr"));
+  it("fails B", () => bad("Testville's GDP was $9,719 B in 2022 [gm].", 2));
+  it("fails G$", () => bad("Le PIB de Testville était de 9 719 G$ en 2022 [gm].", 2, "fr"));
+  it("fails a hyphenated billion", () => bad("Testville's GDP was a $9,719-billion figure in 2022 [gm].", 2));
+  it("passes a hyphenated million", () => ok("Testville's GDP was a $9,719-million figure in 2022 [gm]."));
+  it("fails an unknown T", () => bad("Testville's GDP was $9,719 T in 2022 [gm].", 2));
+  it("fails an unknown 'bil.'", () => bad("Testville's GDP was $9,719 bil. in 2022 [gm].", 2));
+  it("fails an unknown MM", () => bad("Testville's GDP per person was $64,853 MM in 2022 [a].", 2));
+  it("passes hab.", () => ok("Testville compte 32,5 établissements pour 1 000 hab. [r].", "fr"));
+  it("fails 'a trillion'", () => bad("Testville has nearly a trillion dollars in GDP per person [gm].", 2));
+  it("fails FR 'un billion'", () => bad("Testville a un billion de dollars [gmf].", 2, "fr"));
+  it("reads FR billions as 10^12", () => {
+    expect(extractNumbers("9 719 billions", "fr", { answer: true })[0]?.value).toBe(9719e12);
+    expect(extractNumbers("9,719 billion", "en", { answer: true })[0]?.value).toBe(9719e9);
+  });
+});
+
+describe("fix3 R3-C4: dashes", () => {
+  it("fails a true minus before a currency symbol", () => bad("Venture capital was −$21 million [vc].", 2));
+  it("fails a hyphen minus before a currency symbol", () => bad("Venture capital was -$21 million [vc].", 2));
+  it("fails 'negative $21 million'", () => bad("Venture capital was negative $21 million [vc].", 2));
+  it("passes em-dash asides", () => ok("Testville — 243,478 in 2025 — is the population [u]."));
+  it("passes a Markdown bullet", () => ok("- 2025: 243,478 [u]."));
+  it("passes a spaced hyphen after a place", () => ok("Testville - 243,478 in 2025 [u]."));
+});
+
+describe("fix3 R3-C5: ratio verbs are computed claims", () => {
+  it("fails 'doubled'", () => bad("Testville's GDP per person doubled to $64,853 [a].", 2));
+  it("fails FR 'a doublé'", () => bad("Le PIB par habitant de Testville a doublé pour atteindre 64 853 $ [f].", 2, "fr"));
+  it("fails 'tenfold'", () => bad("Testville's GDP per person rose tenfold to $64,853 [a].", 2));
+  it("fails 'multiplied by'", () => bad("Testville's GDP per person was multiplied by 3 to $64,853 [a].", 2));
+});
+
+describe("fix3 R3-E1/E2: exemptions", () => {
+  it("fails 'first' with no next word", () => bad("In business openings, Testville was first [or].", 5));
+  it("fails 'first,' with a comma", () => bad("Testville was first, with 50.6 openings per 100 active [or].", 5));
+  it("fails 'on top'", () => bad("Testville came out on top [x].", 5));
+  it("fails a card phrase without its subject", () => bad("Patents & IP (23) are ahead of startups (46) [ch].", 5));
+  it("fails 'top 10%' without 'global'", () => bad("Testville is in the top 10% of Canadian cities [x].", 5));
+  it("passes the global top 10%", () => ok("The share in the global top 10% was 18.2% [x]."));
+});
+
+describe("fix3 R3-U1/U2/U3/U4: units, denominators, quarters, abbreviations", () => {
+  it("passes % of GDP", () => ok("Testville's R&D spending was 1.3% of GDP in 2023 [gerd]."));
+  it("passes FR % du PIB", () => ok(`Les dépenses de Testville étaient de 1,3${NB}% du PIB en 2023 [gerdf].`, "fr"));
+  it("fails another denominator unit", () => bad("Testville had 50.6 openings per 100 people [or].", 2));
+  it("fails workers on a no-unit denominator", () => bad("Testville had 5.5 patents per 100,000 workers [pat].", 2));
+  it("passes the same unit class", () => ok("Testville had 50.6 openings per 100 active (12 months) [or]."));
+  it("passes a slash denominator without spaces", () => ok("Testville has 32.5/1,000 employer establishments [s]."));
+  it("passes 'year to date (Q3 2026)'", () => ok("Venture capital was $21 million year to date (Q3 2026) [vc]."));
+  it("passes 'through Q3 2026'", () => ok("Venture capital was $21 million through Q3 2026 [vc]."));
+  it("fails Q2 2026", () => bad("Venture capital was $21 million (Q2 2026) [vc].", 2));
+  it("fails Q3 2025", () => bad("Venture capital was $21 million (Q3 2025) [vc].", 2));
+  it("does not split after St. following a hyphen", () => ok("Saint John-St. Stephen's GDP per person was $64,853 in 2022 [a]."));
+});
+
+import { existsSync, readFileSync } from "node:fs";
+import { bodyText } from "./lexicon";
+
+describe("fix3 self-quote sweep over the real corpus", () => {
+  const path = new URL("../../../data/processed/chat/corpus.jsonl", import.meta.url);
+  it.skipIf(!existsSync(path))("every non-chain value card passes when quoted as its own value segment", () => {
+    const rows: Entry[] = readFileSync(path, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Entry);
+    const cards = rows.filter((e) => e.kind === "card" && e.measure !== "chain" && (e.status === "ok" || e.status === "estimated"));
+    const failures: string[] = [];
+    for (const e of cards) {
+      const seg = bodyText(e).split(/\.\s+(?:Source|Note|Remarque)\b/)[0]!.trim();
+      const r = check(`${seg} [${e.id}]`, e.lang, new Map([[e.id, e]]));
+      if (r.length) failures.push(`${e.id} :: ${seg.slice(0, 90)} :: ${r.map((x) => x.rule + ":" + x.detail).join(" | ").slice(0, 120)}`);
+    }
+    console.log(`SWEEP ${cards.length - failures.length}/${cards.length} pass`);
+    expect(failures.slice(0, 15)).toEqual([]);
+  });
 });
