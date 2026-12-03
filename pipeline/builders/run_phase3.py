@@ -3,8 +3,10 @@
     normalize_boundaries -> hexgrid -> grants -> stage_inputs -> fsa_weights -> patents -> federal_funding
     -> metrics -> score_pipeline -> findings -> emit (+ validator) -> preservation
 
-fsa_weights needs the dissemination-block points from pipeline.sources.population_points (network). Until
-they are downloaded, fsa_weights, patents and federal_funding are skipped and their metrics stay "blocked".
+fsa_weights needs dissemination-block populations and points: the Geographic Attribute File and the block
+boundary file registered by pipeline.sources.census_files, or else pipeline.sources.population_points
+(ArcGIS, network). Without either, fsa_weights, patents and federal_funding are skipped and their metrics
+stay "blocked".
 
 Usage:  .venv\\Scripts\\python -m pipeline.builders.run_phase3
 The OpenAlex CMA/ER distinct-works source (pipeline.sources.openalex_cma) needs
@@ -19,8 +21,7 @@ from pipeline.sources import normalize_boundaries
 
 
 def block_points_present() -> bool:
-    return all(os.path.exists(os.path.join(fsa_weights.RAW, "population", f"db_points_{pr}.json"))
-               for pr in fsa_weights.PROVINCES)
+    return fsa_weights.gaf_present() or fsa_weights.arcgis_present()
 
 
 # (name, function, runs only when) - None means always.

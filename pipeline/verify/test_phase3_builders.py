@@ -148,9 +148,18 @@ def test_ottawa_gatineau_gdp_is_the_sum_of_its_published_parts(cma):
 
 
 def test_blocked_metrics_are_never_zero(cma):
+    """City-level VC is always blocked (B4). The F10 metrics are blocked until F10 closes; after that a
+    region without a value still has no number (N/A), never a zero-fill."""
+    f10 = emit.f10_closed()
     for r in cma.values():
-        for k in ("patents_per_100k", "ip_retention_pct", "vc_per_capita", "federal_reach"):
-            assert r["metrics"][k]["status"] == "blocked" and r["metrics"][k]["value"] is None
+        vc = r["metrics"]["vc_per_capita"]
+        assert vc["status"] == "blocked" and vc["value"] is None
+        for k in ("patents_per_100k", "ip_retention_pct", "federal_reach"):
+            m = r["metrics"][k]
+            if not f10:
+                assert m["status"] == "blocked", (r.get("id"), k)
+            if m["status"] != "ok":
+                assert m["value"] is None, (r.get("id"), k)
 
 
 def test_cas_without_institutions_are_na_not_zero(cma):
@@ -221,6 +230,7 @@ def test_er_science_source_exists_for_most_ers():
 
 # ---------------------------------------------------------------- scoring rules (synthetic fixtures)
 
+from pipeline.builders import emit  # noqa: E402
 from pipeline.builders.score_pipeline import percentiles, track1, track2  # noqa: E402
 
 
@@ -275,8 +285,12 @@ def test_bundle_validates_and_fits_payload_budget():
 
 def test_layer_gating_follows_spec():
     layers = json.load(open(need(os.path.join(WEB, "layers.json")), encoding="utf-8"))
-    for hidden in ("innovation_chain", "federal_reach", "patents_ip"):
-        assert layers[hidden]["display"] is False and layers[hidden]["reason"], hidden
+    f10 = emit.f10_closed()  # these three wait only on F10 (test_stage_inputs checks the gate itself)
+    for gated in ("innovation_chain", "federal_reach", "patents_ip"):
+        assert layers[gated]["display"] is f10, gated
+        if not f10:
+            assert layers[gated]["reason"], gated
+    assert layers["ai_talent"]["display"] is False and layers["ai_talent"]["reason"]
     for shown in ("economy_gdp", "business_density", "terrain", "cluster_beacons"):
         assert layers[shown]["display"] is True
 

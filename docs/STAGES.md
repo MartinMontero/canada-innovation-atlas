@@ -40,18 +40,29 @@ The bold indicators are new in this build.
 
 ## F10: population-weighted postal areas
 
-`pipeline/sources/population_points.py` downloads a representative point for each 2021 dissemination block
-from StatCan's ArcGIS service. `pipeline/builders/fsa_weights.py` then splits each postal area (FSA) across
-CMA/CAs and ERs by where people live. Dissemination-area populations come from 98-10-0015-01, and each area's
-population is divided equally among its blocks. The result is checked against the FSA totals in
-98-10-0019-01 and against Yellowknife's X1A.
+`pipeline/builders/fsa_weights.py` splits each postal area (FSA) across CMA/CAs and ERs by where people live.
+It places every 2021 dissemination block's population at that block's representative point, then looks up
+the FSA, CMA/CA and ER polygons the point falls in.
 
-**Status:** on 2026-11-30 the ArcGIS service returned HTTP 504 on every layer (see data/ISSUES.md). As soon
-as `population_points` completes, run `run_phase3`; nothing else needs to change.
+- **Populations:** the 2021 Geographic Attribute File (92-151-X), one row per block. Blank counts
+  (incompletely enumerated Indian reserves and settlements) stay N/A, as in every 2021 census total.
+- **Points:** the attribute table of the 2021 dissemination block cartographic boundary file
+  (92-163-X2021001). It omits blocks entirely in coastal waters; those use their dissemination area's
+  population-weighted point from the GAF.
+- Statistics Canada's sites refuse automated clients, so the owner downloads both ZIPs in a browser and
+  registers them with `python -m pipeline.sources.census_files <zip> <zip>`, which checks each file and
+  records its hash in the manifest.
+- Fallback: `pipeline/sources/population_points.py` (StatCan ArcGIS, which returned HTTP 504 from
+  2026-11-30 to 12-02), with dissemination-area populations from 98-10-0015-01 split equally over blocks.
 
-- The patents, federal reach, technology funding and chain-diagnosis layers switch on by themselves when
-  `fsa_audit.json` shows at least 99% of the population placed.
-- Until then their metrics read "Not available", never zero.
+**Checks (2026-12-03 build):**
+- Block populations sum to 36,991,981, the 98-10-0015-01 total.
+- 99.88% of people are placed in an FSA.
+- 1.1% of people fall in a different FSA than 98-10-0019-01, mostly between neighbouring FSAs.
+- Yellowknife's X1A is 97.8% in the CA.
+
+The patents, federal reach, technology funding and chain-diagnosis layers switch on when `fsa_audit.json`
+shows at least 99% of the population placed. Below that, their metrics read "Not available", never zero.
 
 ## Display
 

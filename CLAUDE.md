@@ -42,7 +42,8 @@ Full specification: [docs/SPEC.md](docs/SPEC.md). Read it before any pipeline or
 python -m venv .venv; .venv\Scripts\python -m pip install -r requirements-dev.txt   # one-time setup
 .venv\Scripts\python -m pipeline.sources.run_phase1   # Phase 1: all four workers in parallel (add --skip-openalex without a key)
 .venv\Scripts\python -m pipeline.sources.openalex_cma   # OpenAlex distinct works per CMA/CA and ER (network + key)
-.venv\Scripts\python -m pipeline.sources.population_points   # F10: 2021 dissemination-block points, StatCan ArcGIS (network)
+.venv\Scripts\python -m pipeline.sources.census_files <zip> <zip>   # F10: register owner-downloaded 92-151-X and 92-163-X2021001 ZIPs (no network)
+.venv\Scripts\python -m pipeline.sources.population_points   # F10 fallback: 2021 dissemination-block points, StatCan ArcGIS (network)
 .venv\Scripts\python -m pipeline.sources.cipo_patents        # CIPO patent tables, snapshot 2024-10-11 (network)
 .venv\Scripts\python -m pipeline.builders.run_phase3    # Phase 3: repaired boundaries, hex grids, metrics, scores, web bundle (no network)
 .venv\Scripts\python -m pipeline.builders.preservation --check   # re-verify fixity of data/raw and the published bundle (docs/PRESERVATION.md)

@@ -17,7 +17,7 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 | CIPO host TLS chain | **Resolved** | `opic-cipo.ca` omits an intermediate certificate; `fetch.py` now verifies against the OS trust store via `truststore` (verification stays on). |
 | City-level venture capital (B4) | **Deferred by owner** (2026-11-30) | VC stays at province level (CVCA). No open CMA-level source exists; the owner is contacting VCs directly. |
 | Canada Research Chairs open dataset | **Resolved** (2026-11-30) | No roster dataset, but the NSERC, SSHRC and CIHR award files list every chair payment: 2,279 CRC + CERC in 2024-25 (`stage_inputs.py`, docs/STAGES.md) |
-| StatCan ArcGIS dissemination-block layer (F10) | **Open: retry** (2026-11-30) | HTTP 504 on every layer of `geo.statcan.gc.ca/geo_wa` (service-wide). Run `python -m pipeline.sources.population_points`, then `run_phase3`; patents, federal reach, technology funding and the chain diagnosis switch on when F10 passes |
+| StatCan ArcGIS dissemination-block layer (F10) | **Resolved via official files** (2026-12-03) | ArcGIS returned HTTP 504 on every request 2026-11-30 to 12-02. Replaced by two official StatCan files the owner downloaded in a browser and `pipeline.sources.census_files` registered (hashes in the manifest): the 2021 Geographic Attribute File 92-151-X (block populations) and the block cartographic boundary file 92-163-X2021001 (block representative points). Block populations sum to 36,991,981, equal to 98-10-0015-01; 99.88% placed in an FSA; 847 suppressed blocks stay N/A; 2 blocks (10 people) missing from the boundary file use their DA point. 1.1% of people fall in a different FSA than 98-10-0019-01, mostly between neighbouring FSAs. `population_points` stays as the fallback |
 | BIGS beneficiaries, high-growth enterprises | **Canada only** | 33-10-0219/0221-01 and 33-10-0143-01 (ends 2013) have no regional rows; startup and scale-up stages use 33-10-0270-01 openings and 33-10-1176-01 locations with 100+ employees (docs/STAGES.md) |
 | AI compute (Atlas of AI) | **Resolved, BC only** (2026-11-30) | 13 "Compute & Infrastructure" records from the BC AI Ecosystem Compass open dataset (bc-aicompass.ca/ecosystem.json, CC BY 4.0, credited on the map), each with source URL and check date. Shown as BC site markers, never as a national metric. |
 | AI talent: Canada CIFAR AI Chairs | **Open: needs owner** | cifar.ca refuses automated clients (HTTP 403). Not worked around. Save the roster from a browser as `data/raw/cifar/chairs_p1.html` (https://cifar.ca/ai/canada-cifar-ai-chairs/) and `chairs_p2.html` (same URL with `?fwp_paged=2`), then run `pipeline.sources.atlas_of_ai`. 148 chairs expected. |
@@ -147,3 +147,24 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-03T03:33:50+00:00 · F · ArcGIS dissemination blocks PRUID 10**: HTTPError: HTTP Error 504: Gateway Time-out  
   URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T03:38:58+00:00 · F · ArcGIS dissemination blocks PRUID 47**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T03:44:39+00:00 · F · ArcGIS dissemination blocks PRUID 48**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T03:50:21+00:00 · F · ArcGIS dissemination blocks PRUID 59**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T03:56:03+00:00 · F · ArcGIS dissemination blocks PRUID 60**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T04:00:44+00:00 · F · ArcGIS dissemination blocks PRUID 61**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T04:06:26+00:00 · F · ArcGIS dissemination blocks PRUID 62**: HTTPError: HTTP Error 504: Gateway Time-out  
+  URL: `https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13/query`
+
+- **2026-12-03T04:16:34+00:00 · F · Statistics Canada, 2021 Census Geographic Attribute File (92-151-X)**: owner download rejected: 2021_92-151_X.zip: expected columns missing: ['DBUID_IDIDU', 'DBPOP2021_IDPOP2021', 'DAUID_ADIDU', 'DARPLAMX_ADLAMX', 'DARPLAMY_ADLAMY'] (checker bug: the header is quoted and was split naively; fixed, and the same file was accepted on re-run at 04:17)  
+  URL: `https://www12.statcan.gc.ca/census-recensement/2021/geo/aip-pia/attribute-attribs/index2021-eng.cfm?year=2021`

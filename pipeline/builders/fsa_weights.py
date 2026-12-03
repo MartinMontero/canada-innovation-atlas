@@ -4,12 +4,16 @@ A postal code is known only to its FSA (first three characters), and an FSA can 
 Yellowknife's X1A is 273,151 km² of which 0.05% lies in the CA, yet most of its people live there. So
 each FSA is split by where its people live, not by area:
 
-  1. 2021 population of every dissemination area (DA): 98-10-0015-01 (WDS).
-  2. Representative point of every dissemination block (DB) in that DA: StatCan ArcGIS layer 13
-     (pipeline.sources.population_points). DB populations are not open, so a DA's population is split
-     equally among its blocks; a DA is 400-700 people, so this only matters for the few DAs that straddle
-     an FSA line.
+  1. 2021 population of every dissemination block (DB): Geographic Attribute File 92-151-X
+     (pipeline.sources.census_files, owner-downloaded). Blank counts (incompletely enumerated Indian reserves
+     and settlements) stay N/A: they are excluded, as they are from every 2021 census total.
+  2. Representative point of every block: the attribute table of the DB cartographic boundary file
+     92-163-X2021001 (DBRPLAMX/DBRPLAMY). Blocks that file omits (entirely in coastal waters) use their
+     dissemination area's population-weighted point from the GAF.
   3. Each block point is placed in its FSA, CMA/CA and ER polygon (data/processed/boundaries, F9).
+
+  Fallback when those two files are absent: DA populations from 98-10-0015-01 split equally over the block
+  points served by StatCan ArcGIS layer 13 (pipeline.sources.population_points).
 
 Output data/processed/fsa/fsa_weights.json:
   {fsa: {"pop": n, "cma": {cmauid: share}, "er": {eruid: share}, "outside_cma": share}}
@@ -21,6 +25,7 @@ import csv
 import io
 import json
 import os
+import struct
 import sys
 import zipfile
 from collections import defaultdict
@@ -64,6 +69,76 @@ def locator(name, key):
     return find
 
 
+GAF_ZIP = os.path.join(RAW, "population", "2021_92-151_X.zip")
+DB_ZIP = os.path.join(RAW, "population", "ldb_000b21a_e.zip")
+
+
+def gaf_present() -> bool:
+    return os.path.exists(GAF_ZIP) and os.path.exists(DB_ZIP)
+
+
+def arcgis_present() -> bool:
+    return all(os.path.exists(os.path.join(RAW, "population", f"db_points_{pr}.json")) for pr in PROVINCES)
+
+
+def db_representative_points():
+    """{DBUID: (x, y)} from the attribute table (.dbf) of the DB cartographic boundary file, EPSG:3347."""
+    with zipfile.ZipFile(DB_ZIP) as z, z.open("ldb_000b21a_e.dbf") as fh:
+        head = fh.read(32)
+        n, header_len, rec_len = struct.unpack("<IHH", head[4:12])
+        desc = fh.read(header_len - 32)
+        fields, pos = {}, 1  # byte 0 of each record is the deletion flag
+        for i in range(0, len(desc) - 1, 32):
+            name, size = desc[i:i + 11].split(b"\0")[0].decode("ascii"), desc[i + 16]
+            fields[name] = (pos, pos + size)
+            pos += size
+        (a, b), (xa, xb), (ya, yb) = fields["DBUID"], fields["DBRPLAMX"], fields["DBRPLAMY"]
+        out = {}
+        for _ in range(n):
+            rec = fh.read(rec_len)
+            if rec[:1] == b"*":
+                continue
+            out[rec[a:b].decode("ascii").strip()] = (float(rec[xa:xb]), float(rec[ya:yb]))
+    return out
+
+
+def gaf_blocks(stats):
+    """Yield (x, y, population) per populated block; counts blocks by how they were placed in stats."""
+    pts = db_representative_points()
+    with zipfile.ZipFile(GAF_ZIP) as z, z.open("2021_92-151_X.csv") as raw:
+        for r in csv.DictReader(io.TextIOWrapper(raw, encoding="latin-1")):
+            pop = r["DBPOP2021_IDPOP2021"].strip()
+            if pop == "":
+                stats["blocks_suppressed"] += 1  # N/A, never zero (92-151-G, attribute accuracy)
+                continue
+            pop = float(pop)
+            stats["population"] += pop
+            if pop <= 0:
+                continue
+            xy = pts.get(r["DBUID_IDIDU"])
+            if xy is None:
+                stats["blocks_at_da_point"] += 1
+                stats["population_at_da_point"] += pop
+                xy = (float(r["DARPLAMX_ADLAMX"]), float(r["DARPLAMY_ADLAMY"]))
+            yield xy[0], xy[1], pop
+
+
+def arcgis_blocks(stats):
+    """Fallback: DA populations split equally over ArcGIS block points."""
+    da_pop = da_population()
+    blocks = defaultdict(list)
+    for dbuid, x, y in block_points():
+        blocks[dbuid[:8]].append((x, y))
+    for dauid, pop in da_pop.items():
+        stats["population"] += pop
+        pts = blocks.get(dauid)
+        if not pts:
+            stats["da_without_blocks"] += pop
+            continue
+        for x, y in pts:
+            yield x, y, pop / len(pts)
+
+
 def block_points():
     for pr in PROVINCES:
         path = os.path.join(RAW, "population", f"db_points_{pr}.json")
@@ -76,37 +151,34 @@ def build():
     from pyproj import Transformer
     from shapely.geometry import Point
     to_ll = Transformer.from_crs("EPSG:3347", "EPSG:4326", always_xy=True)
-    da_pop = da_population()
-    blocks = defaultdict(list)
-    for dbuid, x, y in block_points():
-        blocks[dbuid[:8]].append((x, y))
+    stats = defaultdict(float)
+    if gaf_present():
+        source = "92-151-X block populations at 92-163-X2021001 block points"
+        blocks = gaf_blocks(stats)
+    else:
+        source = "98-10-0015-01 DA populations split over ArcGIS layer 13 block points"
+        blocks = arcgis_blocks(stats)
     fsa_of, cma_of, er_of = (locator("fsa_2021.geojson", "CFSAUID"), locator("cma_ca_2021.geojson", "CMAUID"),
                              locator("er_2021.geojson", "ERUID"))
     acc = defaultdict(lambda: {"pop": 0.0, "cma": defaultdict(float), "er": defaultdict(float), "outside_cma": 0.0})
-    no_blocks, no_fsa = 0.0, 0.0
-    for dauid, pop in da_pop.items():
-        pts = blocks.get(dauid)
-        if not pts:
-            no_blocks += pop
+    no_fsa = 0.0
+    for x, y, share in blocks:
+        lon, lat = to_ll.transform(x, y)
+        pt = Point(lon, lat)
+        fsa = fsa_of(pt)
+        if fsa is None:
+            no_fsa += share
             continue
-        share = pop / len(pts)
-        for x, y in pts:
-            lon, lat = to_ll.transform(x, y)
-            pt = Point(lon, lat)
-            fsa = fsa_of(pt)
-            if fsa is None:
-                no_fsa += share
-                continue
-            a = acc[fsa]
-            a["pop"] += share
-            cma = cma_of(pt)
-            if cma:
-                a["cma"][cma] += share
-            else:
-                a["outside_cma"] += share
-            er = er_of(pt)
-            if er:
-                a["er"][er] += share
+        a = acc[fsa]
+        a["pop"] += share
+        cma = cma_of(pt)
+        if cma:
+            a["cma"][cma] += share
+        else:
+            a["outside_cma"] += share
+        er = er_of(pt)
+        if er:
+            a["er"][er] += share
     weights = {}
     for fsa, a in sorted(acc.items()):
         p = a["pop"]
@@ -118,8 +190,14 @@ def build():
     official = fsa_population()
     diffs = sorted(((abs(weights.get(f, {}).get("pop", 0) - v), f, v, weights.get(f, {}).get("pop", 0))
                     for f, v in official.items()), reverse=True)
-    audit = {"da_population": round(sum(da_pop.values())), "placed": round(sum(a["pop"] for a in acc.values())),
-             "da_without_blocks": round(no_blocks), "blocks_outside_every_fsa": round(no_fsa),
+    # "da_population" keeps its name for emit.f10_closed(): it is the 2021 population the source covers.
+    audit = {"source": source, "da_population": round(stats["population"]),
+             "placed": round(sum(a["pop"] for a in acc.values())),
+             "da_without_blocks": round(stats["da_without_blocks"]), "blocks_outside_every_fsa": round(no_fsa),
+             "blocks_suppressed": int(stats["blocks_suppressed"]),
+             "blocks_at_da_point": int(stats["blocks_at_da_point"]),
+             "population_at_da_point": round(stats["population_at_da_point"]),
+             "official_population_98_10_0015": round(sum(da_population().values())),
              "fsas": len(weights), "fsas_official": len(official),
              "largest_differences_vs_98_10_0019": [{"fsa": f, "official": v, "weighted": w} for _, f, v, w in diffs[:20]],
              "X1A": weights.get("X1A")}
