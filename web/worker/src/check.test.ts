@@ -23,6 +23,16 @@ const given = new Map<string, Entry>([
   ["s", E("s", "Testville (Census metropolitan area, Testland). Employer establishments per 1,000 pop.: 32.5 (2026-06 / pop. 2025). Source: 33-10-1176-01 / 17-10-0148-01.")],
   ["t", E("t", `Testville (Région métropolitaine de recensement, Testland). Population${NB}: 1${NN}234${NN}567 (2025). Source${NB}: 17-10-0148-01.`, { lang: "fr" })],
   ["u", E("u", "Testville (Census metropolitan area, Testland). Population: 243,478 (2025). Source: 17-10-0148-01.")],
+  // fix round 1 fixtures
+  ["gm", E("gm", "Testville (Census metropolitan area, Testland). GDP ($ millions): 9,719 (2022).")],
+  ["k", E("k", "Testville (Census metropolitan area, Testland). Growth rate (%): -1.9 (2022).")],
+  ["k2", E("k2", "Exampleton (Census agglomeration, Testland). Growth rate (%): −2.4 (2022).")],
+  ["w", E("w", "Testville (Census metropolitan area, Testland). Score: 3 (2022).")],
+  ["x", E("x", "Testville (Census metropolitan area, Testland). Share of works in the global top 10%: 18.2 (2022).")],
+  ["v", E("v", "Testville (Census metropolitan area, Testland). Venture capital per 100k: Not available.", { status: "na" })],
+  ["sec", E("sec", "The programme is described in §5.6 of the budget.", { kind: "policy", status: null, region: null, level: null })],
+  ["pm", E("pm", "The fund provides $1,200,000 over two years.", { kind: "policy", status: null, region: null, level: null })],
+  ["ch", E("ch", "Testville (Census metropolitan area, Testland). Innovation chain. Stage percentiles (0–100, median 50): Research 62; Patents 41. Outcome: ahead of the median in research.", { measure: "chain" })],
 ]);
 
 const ok = (answer: string, lang: "en" | "fr" = "en") => expect(check(answer, lang, given), answer).toEqual([]);
@@ -38,9 +48,20 @@ describe("numbers", () => {
     expect(extractNumbers("$3.4M", "en")[0]?.value).toBe(3.4e6);
   });
   it("flags ≈", () => expect(extractNumbers("≈ 51,200", "en")[0]?.approx).toBe(true));
-  it("matches base with and without scale words", () => {
+  // Changed by fix1 C2: a scale word on the answer side needs the entry to carry that scale word.
+  it("matches a scale word only when the entry text carries it", () => {
     const [x] = extractNumbers("64,853 million", "en"); const [y] = extractNumbers("64,853", "en");
-    expect(sameNumber(x!, y!)).toBe(true);
+    expect(sameNumber(x!, y!)).toBe(false);
+    expect(sameNumber(x!, y!, "GDP ($ millions): 64,853")).toBe(true);
+    expect(sameNumber(y!, x!)).toBe(true);
+  });
+  it("keeps signs and decimal places", () => {
+    expect(extractNumbers("-1.9 and −2.4 and 2021-2025", "en").map((n) => n.base)).toEqual([-1.9, -2.4, 2021, 2025]);
+    const [a] = extractNumbers("3.0", "en"); const [b] = extractNumbers("3", "en");
+    expect(sameNumber(a!, b!)).toBe(false);
+  });
+  it("masks periods, denominators, sections and legends but keeps the year", () => {
+    expect(extractNumbers("32.5 (2026-06-15) per 1,000 pop., pour 1 000 hab., / 100k, §5.6", "en").map((n) => n.base)).toEqual([32.5, 2026]);
   });
   it("parses NBSP and narrow NBSP group separators", () => {
     expect(extractNumbers(`1${NB}000 et 1${NN}234${NN}567,5`, "fr").map((n) => n.value)).toEqual([1000, 1234567.5]);
@@ -123,4 +144,96 @@ describe("real card formats", () => {
   it("passes an exact population", () => ok("Testville had 243,478 people in 2025 [u]."));
   it("fails a year not in the period", () => bad("Testville had 243,478 people in 2024 [u].", 2));
   it("fails a month not in the period", () => bad("Testville has 32.5 establishments per 1,000 pop. as of 2026-07 [s].", 2));
+});
+
+describe("fix1 C1: structured fragments are literal tokens", () => {
+  it("fails a month read as a value", () => bad("Testville has 6 employer establishments per 1,000 [s].", 2));
+  it("fails a denominator read as a value", () => bad("Testville has 1,000 employer establishments [s].", 2));
+  it("fails a section number read as a figure", () => bad("GDP grew 5.6% [sec].", 2));
+  it("fails the chain legend median read as a score", () => bad("Testville's patents score is 50 [ch].", 2));
+  it("passes the real score", () => ok("Testville's patents score is 41 [ch]."));
+  it("passes the legend quoted as written", () => ok("Stage percentiles (0–100, median 50): Patents 41 [ch]."));
+  it("passes a denominator and period quoted as written", () =>
+    ok("Testville has 32.5 employer establishments per 1,000 pop. in 2026-06 [s]."));
+  it("fails a denominator not in the entry", () => bad("Testville has 32.5 employer establishments per 100 pop. [s].", 2));
+  it("passes the FR denominator", () => ok("Testville compte 32,5 établissements pour 1 000 habitants [r].", "fr"));
+});
+
+describe("fix1 C2: scale words must agree", () => {
+  it("fails billions against millions", () => bad("Testville's GDP was $9,719 billion in 2022 [gm].", 2));
+  it("fails a scale the entry does not carry", () => bad("Testville's GDP per person was $64,853 million in 2022 [a].", 2));
+  it("passes the entry's own scale", () => ok("Testville's GDP was $9,719 million in 2022 [gm]."));
+  it("passes the bare number", () => ok("Testville's GDP was 9,719 in 2022 [gm]."));
+  it("keeps conversions rejected", () => bad("The fund provides $1.2 million [pm].", 2));
+});
+
+describe("fix1 C3: signs count", () => {
+  it("fails dropping a minus", () => bad("Testville's growth rate was 1.9 in 2022 [k].", 2));
+  it("fails dropping a true minus sign", () => bad("Exampleton's growth rate was 2.4 in 2022 [k2].", 2));
+  it("passes the signed value", () => ok("Testville's growth rate was -1.9 in 2022 [k]."));
+  it("passes the true minus sign", () => ok("Exampleton's growth rate was −2.4 in 2022 [k2]."));
+});
+
+describe("fix1 C4: every numeral is checked", () => {
+  it("fails 'two thousand'", () => bad("Testville has two thousand research works per 100k [d].", 2));
+  it("fails 'a quarter'", () => bad("A quarter of Testville's research works per 100k [d].", 2));
+  it("fails 'half'", () => bad("Testville has half the research works per 100k [d].", 2));
+  it("fails 'twice'", () => bad("Testville has twice as many research works per 100k [d].", 2));
+  it("fails full-width digits", () => bad("Testville's GDP per person was $９９９ [a].", 2));
+  it("fails Arabic-Indic digits", () => bad("Testville's GDP per person was ٩٩٩ [a].", 2));
+  it("fails a Roman numeral year", () => bad("Testville's GDP per person was $64,853 in MMXXII [a].", 2));
+  it("fails digits glued to letters", () => bad("Testville's GDP per person was CAD99,999 [a].", 2));
+  it("fails digits glued to a colon", () => bad("Testville's GDP per person: GDP:99,999 [a].", 2));
+  it("fails Q3", () => bad("Testville's GDP per person in Q3 2022 was $64,853 [a].", 2));
+  it("fails FR number words", () => bad("Testville compte deux universités [r].", 2, "fr"));
+  it("passes a number word the entry itself uses", () => ok("The fund provides $1.2 billion over five years starting in 2028-29 [p]."));
+});
+
+describe("fix1 C5: N/A is never a value", () => {
+  it("fails 'no' on an N/A card", () => bad("Testville recorded no venture capital [v].", 4));
+  it("fails FR 'pas de'", () => bad("Testville n'a pas de capital de risque [v].", 4, "fr"));
+  it("fails a number on an N/A card", () => bad("Testville had 100 venture capital deals per 100k [v].", 2));
+  it("fails 0 on an N/A card co-cited with a valued card", () => bad("Testville had 0 venture capital per 100k [v][d].", 2));
+  it("passes saying it is not available", () => ok("Venture capital data are not available for Testville [v]."));
+  it("passes 'no data'", () => ok("No data are available for Testville [v]."));
+});
+
+describe("fix1 C6: uncited text", () => {
+  it("fails an uncited claim", () => bad("Testville is the richest city in Canada.", 1));
+  it("fails an uncited superlative after the citation", () =>
+    bad("Testville's GDP per person was $64,853 in 2022 [a]. That is the highest in Canada.", 1));
+  it("fails an uncited count", () => bad("Testville has two universities.", 1));
+  it("fails a long uncited sentence between citations", () =>
+    bad("Testville's GDP per person was $64,853 in 2022 [a]. It is also very notable overall. Exampleton's was ≈ 51,200 [b].", 1));
+  it("passes a short connective between citations", () =>
+    ok("Testville's GDP per person was $64,853 in 2022 [a]. Also, Exampleton's was ≈ 51,200 [b]."));
+  it("runs rule 5 on framing", () => bad("This is the best place. Testville's GDP per person was $64,853 [a].", 5));
+});
+
+describe("fix1 I1: what the cited card itself states", () => {
+  it("passes 'top 10%' when the card says it", () => ok("The share in the global top 10% was 18.2 [x]."));
+  it("fails 'top' when the card does not say it", () => bad("Testville has the top GDP per person, $64,853 [a].", 5));
+  it("passes a chain diagnosis present in the card", () => ok("Testville is ahead of the median in research [ch]."));
+  it("passes 'most recent'", () => ok("The most recent data (2025) show 243,478 people [u]."));
+  it("passes 'first nine months' style phrases", () => ok("In the first nine months of 2025, Testville had 243,478 people [u]."));
+});
+
+describe("fix1 I2: comparatives", () => {
+  it("fails the wrong direction", () => bad("Testville's 1,234.5 works per 100k is lower than Exampleton's 980.2 [d][g].", 5));
+  it("fails a comparison with no values", () => bad("Testville exceeds Exampleton [d][g].", 5));
+  it("fails a ratio word", () => bad("Testville has twice the 1,234.5 of Exampleton's 980.2 [d][g].", 5));
+  it("passes the right direction", () => ok("Testville's 1,234.5 works per 100k is higher than Exampleton's 980.2 [d][g]."));
+  it("passes a lesser word with the right direction", () => ok("Exampleton's 980.2 works per 100k is lower than Testville's 1,234.5 [d][g]."));
+  it("fails two values from one entry", () => bad("Testville's 1,234.5 is higher than its 1,234.5 [d].", 5));
+});
+
+describe("fix1 I3: estimates", () => {
+  it("fails 'official'", () => bad("Exampleton's official GDP per person was ≈ 51,200 [b].", 3));
+  it("fails FR 'réel'", () => bad("Le PIB réel d'Exampleton était ≈ 51 200 [b].", 3, "fr"));
+});
+
+describe("fix1 M1: no added precision", () => {
+  it("fails 3.0 against 3", () => bad("Testville's score was 3.0 in 2022 [w].", 2));
+  it("fails 64,853.00 against 64,853", () => bad("Testville's GDP per person was $64,853.00 in 2022 [a].", 2));
+  it("passes 3", () => ok("Testville's score was 3 in 2022 [w]."));
 });
