@@ -18,8 +18,31 @@ from html.parser import HTMLParser
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "raw", "policy")
 OUT = os.path.join(ROOT, "data", "processed", "chat", "policy.jsonl")
-BUDGET_KEEP = {"en": re.compile(r"innovat|science|research|industr|productiv|growth|technolog", re.I),
-               "fr": re.compile(r"innovat|science|recherche|industri|productiv|croissance|technolog", re.I)}
+# Budget 2026 scope (spec 5.3): only sections about innovation, science, research, commercialisation or SR&ED.
+# Chapter titles are thematic, so scope is an explicit allowlist of section headings (EN and FR), compared after
+# normalising apostrophes. Anything not listed is out of scope.
+BUDGET_ALLOW = {
+    "Rewarding innovation by helping Canadian ideas and talent succeed",
+    "Helping Canadian innovators scale at home",
+    "Boosting innovation and commercialisation",
+    "Scientific Research and Experimental Development Tax Incentive Program",
+    "Récompenser l'innovation au Canada en conduisant les idées et les talents au succès",
+    "Aider les innovateurs canadiens à prendre de l'expansion au pays",
+    "Favoriser l'innovation et la commercialisation",
+    "Programme d'encouragements fiscaux pour la recherche scientifique et le développement expérimental",
+}
+# Page furniture, not policy content (EN + FR): headings dropped with their section, paragraphs dropped alone.
+CHROME_HEADING = re.compile(
+    r"^(did you find what you were looking for|avez-vous trouvé ce que vous cherchiez|on this page|sur cette page|"
+    r"related links|liens connexes|related information|information connexe|related documents|documents connexes|"
+    r"date modified|date de modification|report a problem.*|signaler un problème.*|share this page|partager cette page|"
+    r"page details|détails de la page|rétroaction de la page|page feedback|latest news|dernières nouvelles|"
+    r"services and information|services et information|.*powered by innovation canada|.*alimentées? par innovation canada|"
+    r"un programme d'innovation canada)\s*[?:]?$", re.I)
+CHROME_PARA = re.compile(
+    r"^((from|de)\s*:|date modified\s*:|date de modification\s*:|watch all videos$|regarder toutes les vidéos$|"
+    r"regardez les vidéos$|share this page|partager cette page)", re.I)
+CHROME_ATTR = ("gc-pagedetails", "pagedetails", "feedback")
 LICENCE = {"ckan": "Open Government Licence - Canada", "statcan": "Statistics Canada Open Licence",
            "web": "Government of Canada terms and conditions (non-commercial reproduction with attribution)"}
 SKIP = {"nav", "header", "footer", "script", "style", "aside"}   # not "form": ASP.NET pages wrap all content in one
@@ -36,9 +59,21 @@ class _Main(HTMLParser):
         self.tag = None
         self.table = None           # list of cells, caption first
         self.has_main = False
+        self.cut_tag = None         # element being skipped by role/class (nav, complementary, page details, feedback)
+        self.cut_depth = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if self.cut_tag:
+            if tag == self.cut_tag:
+                self.cut_depth += 1
+            return
+        marker = f"{a.get('class') or ''} {a.get('id') or ''}".lower()
+        if self.in_main and tag not in ("br", "img", "input", "hr", "meta", "link") and (
+                a.get("role") in ("navigation", "complementary") or any(m in marker for m in CHROME_ATTR)):
+            self._flush()
+            self.cut_tag, self.cut_depth = tag, 1
+            return
         if tag == self.root_tag:
             self.in_main += 1
             self.has_main = True
@@ -57,6 +92,12 @@ class _Main(HTMLParser):
             self._flush()
 
     def handle_endtag(self, tag):
+        if self.cut_tag:
+            if tag == self.cut_tag:
+                self.cut_depth -= 1
+                if self.cut_depth == 0:
+                    self.cut_tag = None
+            return
         if tag in SKIP and self.skip:
             self.skip -= 1
         if tag == self.root_tag and self.in_main:
@@ -81,7 +122,7 @@ class _Main(HTMLParser):
             self.table = None
 
     def handle_data(self, data):
-        if self.in_main and not self.skip:
+        if self.in_main and not self.skip and not self.cut_tag:
             self.buf.append(data)
 
     def _flush(self):
@@ -97,7 +138,18 @@ def html_sections(html):
     if not p.has_main:                       # no <main>: treat <body> as the content root
         p = _Main("body")
         p.feed(html)
-    return [(h, a, paras) for h, a, paras in p.sections if h or paras]
+    out = []
+    for h, a, paras in p.sections:
+        if CHROME_HEADING.match(_norm(h)):
+            continue
+        paras = [x for x in paras if not CHROME_PARA.match(x.strip())]
+        if h or paras:
+            out.append((h, a, paras))
+    return out
+
+
+def _norm(text):
+    return " ".join(text.replace("\u2019", "'").split())
 
 
 def modified_date(html):
@@ -134,11 +186,69 @@ def chunk(paragraphs, min_words=200, max_words=400):
             cur, n = [], 0
     if cur:
         out.append(" ".join(cur))
+    if len(out) > 1 and len(out[-1].split()) < 20:          # a tiny tail joins the previous passage or is dropped
+        tail = out.pop()
+        if len(out[-1].split()) + len(tail.split()) <= max_words:
+            out[-1] += " " + tail
+    return out
+
+
+def page_passages(sections, min_words=200, max_words=400):
+    """Greedy-merge consecutive sections of one page into 200-400 word passages.
+
+    Returns dicts (heading, anchor, last_heading, text) where heading/anchor belong to the first section in the
+    passage; later section headings stay in the text. Tables are single paragraphs and are not split unless they
+    exceed max_words. A tail under min_words joins the previous passage if the result fits; a tail under
+    20 words that cannot join is dropped.
+    """
+    units = []                                   # (heading, anchor, text, words, starts_section)
+    for heading, anchor, paras in sections:
+        first = True
+        for para in paras:
+            words = para.split()
+            while words:
+                piece, words = words[:max_words - 1], words[max_words - 1:]
+                units.append((heading, anchor, " ".join(piece), len(piece), first))
+                first = False
+    out, buf, n = [], [], 0
+
+    def flush():
+        nonlocal buf, n
+        if not buf:
+            return
+        lines = []
+        for i, (h, _a, text, _w, starts) in enumerate(buf):
+            if starts and i > 0 and h:
+                lines.append(h)
+            lines.append(text)
+        out.append({"heading": buf[0][0], "anchor": buf[0][1], "last_heading": buf[-1][0],
+                    "text": "\n".join(lines), "words": n})
+        buf, n = [], 0
+
+    for u in units:
+        cost = u[3] + (len(u[0].split()) if u[4] and buf and u[0] else 0)
+        if buf and (n + cost > max_words or (u[4] and n >= min_words)):
+            flush()
+            cost = u[3]
+        buf.append(u)
+        n += cost
+    flush()
+    if len(out) > 1 and out[-1]["words"] < min_words:
+        last, prev = out[-1], out[-2]
+        head = last["heading"] if last["heading"] else ""
+        extra = last["words"] + len(head.split())
+        if prev["words"] + extra <= max_words:
+            prev["text"] += "\n" + (head + "\n" if head and head != prev["last_heading"] else "") + last["text"]
+            prev["words"] += extra
+            prev["last_heading"] = last["last_heading"]
+            out.pop()
+    if out and out[-1]["words"] < 20 and len(out) > 1:
+        out.pop()
     return out
 
 
 def keep_budget_chapter(title, lang):
-    return bool(BUDGET_KEEP[lang].search(title))
+    return _norm(title) in {_norm(x) for x in BUDGET_ALLOW}
 
 
 def _entry(id_, lang, title, text, url, vintage, licence):
@@ -193,16 +303,26 @@ def build():
                     continue
                 url = urls.get(path, "")
                 vintage = modified_date(html)
-                for n, (heading, anchor, paras) in enumerate(secs):
-                    # Budget chapters are titled by theme, not topic, so scope is applied per section heading.
-                    if doc_id == "budget2026" and not keep_budget_chapter(heading, lang):
-                        continue
-                    if heading in ("", "PLACE TITLE HERE"):
-                        heading = title
-                    for i, text in enumerate(chunk(paras)):
-                        out.append(_entry(f"policy:{doc_id}:{name[:-5]}:{n}:{i}", lang,
-                                          f"{title} — {heading}" if heading != title else title,
-                                          text, f"{url}#{anchor}" if anchor else url, vintage, LICENCE["web"]))
+                runs, run = [], []
+                for sec in secs:
+                    # Budget scope is an allowlist of section headings; an excluded section breaks the run so
+                    # passages never span content that is out of scope.
+                    if doc_id == "budget2026" and not keep_budget_chapter(sec[0], lang):
+                        runs.append(run)
+                        run = []
+                    else:
+                        run.append(sec)
+                runs.append(run)
+                ordinal = 0
+                for run in runs:
+                    for p in page_passages([(h or title, a, paras) for h, a, paras in run]):
+                        heading = p["heading"]
+                        full = title if heading == title else f"{title} › {heading}"
+                        if p["last_heading"] not in (heading, title):
+                            full += f" … {p['last_heading']}"
+                        out.append(_entry(f"policy:{doc_id}:{name[:-5]}:{ordinal}", lang, full, p["text"],
+                                          f"{url}#{p['anchor']}" if p["anchor"] else url, vintage, LICENCE["web"]))
+                        ordinal += 1
     return out
 
 

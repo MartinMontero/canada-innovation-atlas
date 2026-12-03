@@ -31,9 +31,13 @@ def test_chunk_limits():
 
 
 def test_budget_chapter_filter():
-    assert pp.keep_budget_chapter("Chapter 3: Science and innovation", "en")
-    assert not pp.keep_budget_chapter("Chapter 9: Defence", "en")
-    assert pp.keep_budget_chapter("Chapitre 3 : Science et innovation", "fr")
+    # explicit allowlist of innovation / science / research sections (spec 5.3), not a keyword match
+    assert pp.keep_budget_chapter("Boosting innovation and commercialisation", "en")
+    assert pp.keep_budget_chapter("Favoriser l’innovation et la commercialisation", "fr")
+    assert pp.keep_budget_chapter("Scientific Research and Experimental Development Tax Incentive Program", "en")
+    assert not pp.keep_budget_chapter("Strengthening Canada's defence industrial base", "en")
+    assert not pp.keep_budget_chapter("Canada Growth Incentive – Capital Gains Exemption", "en")
+    assert not pp.keep_budget_chapter("Unlocking infrastructure investment and economic growth", "en")
 
 
 def test_modified_date_from_page_footer_and_body_fallback():
@@ -41,3 +45,46 @@ def test_modified_date_from_page_footer_and_body_fallback():
     assert pp.modified_date(html) == "2026-11-05"
     assert pp.html_sections(html)[0][0:1] == ("A",)
     assert pp.page_title(html) == "T"
+
+
+CHROME = """<html><body><nav>Menu</nav><main><h1 id="a">Fund</h1><p>From: Innovation, Science and Economic Development Canada</p>
+<p>Real content about the fund.</p><h2>On this page</h2><ul><li>Key priorities</li></ul>
+<h2 id="k">Key priorities</h2><p>Priority text.</p>
+<div class="gc-pagedetails"><p>Page details noise</p></div>
+<h2>Learn more</h2><p>Watch all videos</p><p>Date modified: 2026-11-05</p>
+<h2>Related links</h2><p>Link text</p><h2>Latest news</h2><p>News item</p>
+<h2>Did you find what you were looking for?</h2><p>YesNo If not, tell us why</p>
+<h2>Avez-vous trouvé ce que vous cherchiez?</h2><p>OuiNon</p>
+<h2>Sur cette page :</h2><p>Priorités</p><h2>Liens connexes</h2><p>Lien</p>
+<aside><p>Aside noise</p></aside><div role="complementary"><p>Complementary noise</p></div>
+</main></body></html>"""
+
+
+def test_page_chrome_is_removed_in_english_and_french():
+    secs = pp.html_sections(CHROME)
+    text = " ".join(" ".join(s[2]) for s in secs)
+    heads = [s[0] for s in secs]
+    assert "Key priorities" in heads and "Fund" in heads
+    for noise in ("From:", "Watch all videos", "Date modified", "YesNo", "OuiNon", "Link text", "News item",
+                  "Page details noise", "Aside noise", "Complementary noise", "Priorités", "Lien"):
+        assert noise not in text, noise
+    assert "Real content about the fund." in text and "Priority text." in text
+    assert not any(h in heads for h in ("On this page", "Related links", "Latest news", "Sur cette page :"))
+
+
+def test_short_sections_merge_until_two_hundred_words():
+    secs = [("Intro", "i", ["a " * 80]), ("Second", "s", ["b " * 80]), ("Third", "t", ["c " * 80]),
+            ("Fourth", "f", ["d " * 300])]
+    out = pp.page_passages(secs)
+    sizes = [len(o["text"].split()) for o in out]
+    assert all(n <= 400 for n in sizes)
+    assert out[0]["anchor"] == "i" and out[0]["heading"] == "Intro" and out[0]["last_heading"] == "Third"
+    assert sizes[0] >= 200
+    assert "Second" in out[0]["text"]          # later headings stay in the text; the first is the title
+
+
+def test_tiny_tail_merges_back_or_is_dropped():
+    out = pp.page_passages([("A", "a", ["w " * 396]), ("B", "b", ["x " * 5])])
+    assert [len(o["text"].split()) for o in out] == [396]            # 396 + heading + 5 would exceed 400: tail dropped
+    out = pp.page_passages([("A", "a", ["w " * 100]), ("B", "b", ["x " * 5])])
+    assert len(out) == 1 and "x" in out[0]["text"]
