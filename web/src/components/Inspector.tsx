@@ -1,4 +1,5 @@
 import { LAYER_REASON_FR, METRIC_LABELS, OUTCOMES, STAGES, colon, formatMetric, num, period, provinceName, regionName, t } from "../i18n";
+import { CMA_SECTIONS, ER_SECTIONS, PR_SECTIONS } from "../shown";
 import type { Bundle, ComputeSite, Lang, MetricRecord, ScienceRegionContext, ScoredRegion, Selection, Wonder } from "../types";
 
 interface Props {
@@ -144,17 +145,11 @@ export function Inspector({ bundle, selection, lang, wondersByCma, onClose }: Pr
     body = (
       <>
         <Section title={t("economy", lang)}>
-          <MetricRow k="population" m={m.population} lang={lang} />
-          <MetricRow k="gdp_musd" m={m.gdp_musd} lang={lang} />
-          <MetricRow k="gdp_per_capita" m={m.gdp_per_capita} lang={lang} />
+          {CMA_SECTIONS.economy.map((k) => <MetricRow key={k} k={k} m={m[k]} lang={lang} />)}
           {m.gdp_boundary_flag?.value === true && <p className="caveat">{t("boundaryFlag", lang)}</p>}
         </Section>
         <Section title={t("business", lang)}>
-          <MetricRow k="business_locations_per_1k" m={m.business_locations_per_1k} lang={lang} />
-          <MetricRow k="ki_business_locations_per_1k" m={m.ki_business_locations_per_1k} lang={lang} />
-          <MetricRow k="business_opening_rate" m={m.business_opening_rate} lang={lang} />
-          <MetricRow k="large_employer_locations_per_10k" m={m.large_employer_locations_per_10k} lang={lang} />
-          <MetricRow k="stem_share_pct" m={m.stem_share_pct} lang={lang} />
+          {CMA_SECTIONS.business.map((k) => <MetricRow key={k} k={k} m={m[k]} lang={lang} />)}
           {bundle.layers.cluster_beacons?.display && bundle.features.beacons.items.filter((b) => b.cma === c.id).map((b) => (
             <p key={b.name} className="small">
               <span className="beacon-dot" aria-hidden="true">◆</span> {t("beacons", lang)}: <strong>{b.name}</strong>{" "}
@@ -165,11 +160,7 @@ export function Inspector({ bundle, selection, lang, wondersByCma, onClose }: Pr
         <Section title={t("science", lang)}>
           {scienceShown ? (
             <>
-              <MetricRow k="science_works_per_100k" m={m.science_works_per_100k} lang={lang} />
-              <MetricRow k="science_top10_share_pct" m={m.science_top10_share_pct} lang={lang} />
-              <MetricRow k="tricouncil_grants_per_capita" m={m.tricouncil_grants_per_capita} lang={lang} />
-              <MetricRow k="research_chairs" m={m.research_chairs} lang={lang} />
-              <MetricRow k="research_chairs_per_100k" m={m.research_chairs_per_100k} lang={lang} />
+              {CMA_SECTIONS.science.map((k) => <MetricRow key={k} k={k} m={m[k]} lang={lang} />)}
               <ScienceNotes ctx={bundle.science.by_cma[c.id]} lang={lang} />
             </>
           ) : (
@@ -189,12 +180,10 @@ export function Inspector({ bundle, selection, lang, wondersByCma, onClose }: Pr
         <ComputeSites bundle={bundle} lang={lang} match={(s) => s.cma === c.id} />
         {c.cmatype === "B" && <Chain s={score} bundle={bundle} lang={lang} />}
         <Section title={t("patentsFunding", lang)}>
-          {(["patents_per_100k", "ip_retention_pct", "federal_reach", "tech_funding_per_capita"] as const).map((k) => (
-            <MetricRow key={k} k={k} m={m[k]} lang={lang} />
-          ))}
+          {CMA_SECTIONS.patentsFunding.map((k) => <MetricRow key={k} k={k} m={m[k]} lang={lang} />)}
         </Section>
         <Section title={t("unavailableData", lang)}>
-          <MetricRow k="vc_per_capita" m={m.vc_per_capita} lang={lang} />
+          {CMA_SECTIONS.unavailableData.map((k) => <MetricRow key={k} k={k} m={m[k]} lang={lang} />)}
         </Section>
       </>
     );
@@ -211,15 +200,12 @@ export function Inspector({ bundle, selection, lang, wondersByCma, onClose }: Pr
     body = (
       <>
         <Section title={t("economy", lang)}>
-          <MetricRow k="population" m={e.metrics.population} lang={lang} />
+          {ER_SECTIONS.economy.map((k) => <MetricRow key={k} k={k} m={e.metrics[k]} lang={lang} />)}
         </Section>
         <Section title={t("science", lang)}>
           {scienceShown ? (
             <>
-              <MetricRow k="science_works_per_100k" m={e.metrics.science_works_per_100k} lang={lang} />
-              <MetricRow k="science_top10_share_pct" m={e.metrics.science_top10_share_pct} lang={lang} />
-              <MetricRow k="tricouncil_grants_per_capita" m={e.metrics.tricouncil_grants_per_capita} lang={lang} />
-              <MetricRow k="research_chairs_per_100k" m={e.metrics.research_chairs_per_100k} lang={lang} />
+              {ER_SECTIONS.science.map((k) => <MetricRow key={k} k={k} m={e.metrics[k]} lang={lang} />)}
               <ScienceNotes ctx={bundle.science.by_er[e.id]} lang={lang} region />
             </>
           ) : (
@@ -227,9 +213,7 @@ export function Inspector({ bundle, selection, lang, wondersByCma, onClose }: Pr
           )}
         </Section>
         <Section title={t("patentsFunding", lang)}>
-          {(["patents_per_100k", "ip_retention_pct", "federal_reach", "tech_funding_per_capita"] as const).map((k) => (
-            <MetricRow key={k} k={k} m={e.metrics[k]} lang={lang} />
-          ))}
+          {ER_SECTIONS.patentsFunding.map((k) => <MetricRow key={k} k={k} m={e.metrics[k]} lang={lang} />)}
         </Section>
         <ComputeSites bundle={bundle} lang={lang} match={(s) => s.er === e.id} />
         <Chain s={score} bundle={bundle} lang={lang} />
@@ -247,10 +231,10 @@ export function Inspector({ bundle, selection, lang, wondersByCma, onClose }: Pr
     body = (
       <>
         <Section title={t("economy", lang)}>
-          {(["population", "gdp_musd", "gerd_pct_gdp"] as const).map((k) => <MetricRow key={k} k={k} m={p.metrics[k]} lang={lang} />)}
+          {PR_SECTIONS.economy.map((k) => <MetricRow key={k} k={k} m={p.metrics[k]} lang={lang} />)}
         </Section>
         <Section title={t("capital", lang)}>
-          {(["vc_musd", "vc_deals", "vc_per_capita"] as const).map((k) => <MetricRow key={k} k={k} m={p.metrics[k]} lang={lang} />)}
+          {PR_SECTIONS.capital.map((k) => <MetricRow key={k} k={k} m={p.metrics[k]} lang={lang} />)}
         </Section>
       </>
     );
