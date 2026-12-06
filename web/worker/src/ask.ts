@@ -39,6 +39,16 @@ const isQuota = (err: unknown) => /\b(3036|4006|5035)\b|neurons|daily|quota|allo
 const recorder = (deps: Deps) => async (n: number) => { try { await deps.addSpend(n); } catch { /* ignored */ } };
 const isBusy = (err: unknown) => /\b3040\b|capacity|overloaded|\bbusy\b|too many requests|\b429\b|\b503\b/i.test(String(err));
 
+/** Region cards shown first when no lens narrows them (final review M4): the chain summary, then population and GDP. */
+const SUMMARY = ["chain", "population", "gdp_per_capita", "gdp_musd"];
+const summaryFirst = (cards: Entry[]): Entry[] => {
+  const rank = (e: Entry) => { const i = SUMMARY.indexOf(e.measure ?? ""); return i < 0 ? SUMMARY.length : i; };
+  return [...cards].sort((a, b) => rank(a) - rank(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+};
+/** Stable: entries in the question's language first, each group in fused order (final review I3). */
+const sameLanguageFirst = (entries: Entry[], lang: Lang): Entry[] =>
+  [...entries.filter((e) => e.lang === lang), ...entries.filter((e) => e.lang !== lang)];
+
 function ordered(vids: string[], entries: Entry[]): Entry[] {
   const by = new Map(entries.map((e) => [e.vid, e]));
   return vids.map((v) => by.get(v)).filter((e): e is Entry => !!e);
@@ -52,19 +62,28 @@ export async function handleAsk(body: unknown, clientKey: string, deps: Deps, de
   try { allowed = await deps.limit(clientKey); } catch { return { status: 200, body: { mode: "sources", reason: "error", sources: [] } }; }
   if (!allowed) return { status: 429, body: { mode: "sources", reason: "rate_limited", sources: [] } };
 
-  const record = recorder(deps);
-  /** Run a model call; record its estimate once it was attempted, unless the error is an allowance rejection. */
-  const attempt = async <T>(call: () => Promise<T>, cost: number): Promise<T> => {
-    try { const out = await call(); await record(cost); return out; }
-    catch (err) { if (!isQuota(err)) await record(cost); throw err; }
+  // Spend is summed over the request's model calls and written once, after the request settles (final review I1: one KV
+  // write per request). A call's estimate counts once it was attempted, unless the error is an allowance rejection.
+  let cost = 0;
+  const attempt = async <T>(call: () => Promise<T>, estimate: number): Promise<T> => {
+    try { const out = await call(); cost += estimate; return out; }
+    catch (err) { if (!isQuota(err)) cost += estimate; throw err; }
   };
+  try { return await respond(q, deps, debug, attempt); }
+  finally { if (cost > 0) await recorder(deps)(cost); }
+}
+
+type Attempt = <T>(call: () => Promise<T>, estimate: number) => Promise<T>;
+
+async function respond(q: AskRequest, deps: Deps, debug: boolean, attempt: Attempt): Promise<{ status: number; body: AskResponse }> {
   let textVids: string[] = [];
   let regionCards: Entry[] = [];
   try {
     if (q.region && !(await deps.regionExists(q.region))) return bad();
     const fts = ftsQuery(q.question);
     const measures = q.lens ? LENS_MEASURES[q.lens as keyof typeof LENS_MEASURES] ?? null : null;
-    regionCards = q.region ? (await deps.regionCards(q.region, q.lang, measures)).slice(0, REGION_CARDS) : [];
+    const mine = q.region ? await deps.regionCards(q.region, q.lang, measures) : [];
+    regionCards = (measures ? mine : summaryFirst(mine)).slice(0, REGION_CARDS);
     textVids = fts ? await deps.textSearch(fts, TOP_K) : [];
     const est = estimateNeurons(deps.model, 4000, MAX_OUTPUT_TOKENS);
     if ((await deps.spent()) + est > DAILY_CAP) {
@@ -73,8 +92,9 @@ export async function handleAsk(body: unknown, clientKey: string, deps: Deps, de
     const vec = await deps.vectorSearch(await attempt(() => deps.embed(q.question), estimateEmbedNeurons(q.question.length)), TOP_K);
     const best = vec[0]?.score ?? 0;
     const done = (b: AskResponse): { status: number; body: AskResponse } => ({ status: 200, body: debug ? { ...b, debug: { best } } : b });
-    const fused = rrf([vec.map((m) => m.vid), textVids]).slice(0, CONTEXT);
-    const retrieved = ordered(fused, await deps.entriesByVid(fused));
+    // Same-language entries go first after fusion and before the context cut (final review I3).
+    const fused = rrf([vec.map((m) => m.vid), textVids]).slice(0, TOP_K);
+    const retrieved = sameLanguageFirst(ordered(fused, await deps.entriesByVid(fused)), q.lang).slice(0, CONTEXT);
     const seen = new Set<string>();
     const context = [...regionCards, ...retrieved].filter((e) => (seen.has(e.id) ? false : (seen.add(e.id), true))).slice(0, CONTEXT + REGION_CARDS);
     if (best < deps.minScore && regionCards.length === 0) return done(sourcesOnly("no_match", retrieved));

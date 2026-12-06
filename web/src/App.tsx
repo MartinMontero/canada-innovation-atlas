@@ -263,7 +263,7 @@ export function App() {
       {AskPanel && askMounted && (
         <Suspense fallback={null}>
           <AskPanel lang={lang} selection={selection} lens={lens} open={askOpen}
-                    onSelect={(s) => { selectAndFit(s); if (vw < 900) closeAsk(); }} onClose={closeAsk} />
+                    onSelect={(s) => { selectAndFit(s); if (vw <= 900) closeAsk(); }} onClose={closeAsk} />
         </Suspense>
       )}
 

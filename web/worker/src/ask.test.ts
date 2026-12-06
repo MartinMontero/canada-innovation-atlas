@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { handleAsk, type Deps } from "./ask";
 import { buildMessages, extractText } from "./generate";
 import worker from "./index";
-import { MODELS, estimateNeurons } from "./models";
+import { MAX_OUTPUT_TOKENS, MODELS, estimateEmbedNeurons, estimateGenNeurons, estimateNeurons } from "./models";
 import { ftsQuery, rrf } from "./retrieve";
 import type { Entry, Env } from "./types";
 import { validate } from "./validate";
@@ -156,6 +156,47 @@ describe("handleAsk", () => {
   it("does not classify a failing spend write as busy when generation fails otherwise (I1)", async () => {
     const r = await handleAsk(body, "k", deps({ addSpend: async () => { throw new Error("429 Too many requests"); }, generate: async () => { throw new Error("boom"); } }));
     expect(r.body).toMatchObject({ mode: "sources", reason: "error" });
+  });
+  it("writes spend once per request: the embedding and generation estimates summed (final review I1)", async () => {
+    const calls: number[] = [];
+    await handleAsk(body, "k", deps({ addSpend: async (n) => { calls.push(n); } }));
+    const prompt = buildMessages({ question: body.question, lang: "en", region: null, lens: null }, [card])
+      .reduce((n, m) => n + m.content.length, 0);
+    expect(calls).toEqual([estimateEmbedNeurons(body.question.length) + estimateGenNeurons(MODELS["@cf/google/gemma-4-26b-a4b-it"]!, prompt, MAX_OUTPUT_TOKENS)]);
+  });
+  it("writes spend once when generation fails with a non-quota error (final review I1)", async () => {
+    const calls: number[] = [];
+    await handleAsk(body, "k", deps({ addSpend: async (n) => { calls.push(n); }, generate: async () => { throw new Error("boom"); } }));
+    expect(calls).toHaveLength(1);
+  });
+  it("writes no spend when nothing was attempted (final review I1)", async () => {
+    const calls: number[] = [];
+    await handleAsk(body, "k", deps({ addSpend: async (n) => { calls.push(n); }, spent: async () => 1e9 }));
+    expect(calls).toEqual([]);
+  });
+  it("puts same-language entries first before the context cut (final review I3)", async () => {
+    const mk = (i: number, lang: "en" | "fr"): Entry => ({ ...card, id: `method:x:${i}:${lang}`, vid: `w${i}`, kind: "method", lang,
+      region: null, level: null, measure: null, status: null, text: `Passage ${i}.` });
+    const all = [...Array.from({ length: 10 }, (_, i) => mk(i, "fr")), mk(10, "en"), mk(11, "en")];
+    let seen: string[] = [];
+    await handleAsk(body, "k", deps({
+      vectorSearch: async () => all.map((e, i) => ({ vid: e.vid, score: 0.9 - i * 0.01 })), textSearch: async () => [],
+      entriesByVid: async (vids) => all.filter((e) => vids.includes(e.vid)),
+      generate: async (m) => { seen = [...m[1]!.content.matchAll(/\[(method:x:\d+:(?:en|fr))\]/g)].map((x) => x[1]!); return "NO_ANSWER"; },
+    }));
+    expect(seen.slice(0, 2)).toEqual(["method:x:10:en", "method:x:11:en"]);
+    expect(seen).toHaveLength(8);
+    expect(seen.slice(2)).toEqual(["method:x:0:fr", "method:x:1:fr", "method:x:2:fr", "method:x:3:fr", "method:x:4:fr", "method:x:5:fr"]);
+  });
+  it("puts the region's summary cards first when no lens is set (final review M4)", async () => {
+    const rc = (m: string): Entry => ({ ...card, id: `card:cma:999:${m}:en`, vid: m, measure: m });
+    const cards = ["ai", "business_locations_per_1k", "chain", "gdp_musd", "gdp_per_capita", "patents_per_100k", "population"].map(rc);
+    let order: string[] = [];
+    await handleAsk({ ...body, region: "999" }, "k", deps({
+      regionCards: async () => cards, vectorSearch: async () => [], textSearch: async () => [], entriesByVid: async () => [],
+      generate: async (m) => { order = [...m[1]!.content.matchAll(/\[card:cma:999:(\w+):en\]/g)].map((x) => x[1]!); return "NO_ANSWER"; },
+    }));
+    expect(order).toEqual(["chain", "population", "gdp_per_capita", "gdp_musd"]);
   });
   it("treats a NO_ANSWER near-miss as no_match (M2)", async () => {
     for (const a of ["NO_ANSWER.", "  NO_ANSWER\nThe entries say nothing", "NO_ANSWER: nothing [card:cma:999:gdp_per_capita:en]"]) {
