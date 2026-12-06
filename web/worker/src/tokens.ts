@@ -34,8 +34,9 @@ const QWORD: Record<string, number> = { first: 1, "1st": 1, second: 2, "2nd": 2,
 // "the first three quarters of 2026" / "les trois premiers trimestres de 2026" is year to date through that quarter.
 const QCOUNT: Record<string, number> = { two: 2, three: 3, four: 4, deux: 2, trois: 3, quatre: 4, "2": 2, "3": 3, "4": 4 };
 const FIRST_QUARTERS = /(?<![\p{L}\p{N}])(?:first\s+(two|three|four|[234])\s+quarters|(deux|trois|quatre|[234])\s+premiers\s+trimestres)(?:\s+(?:of|de))?(?:\s+(\d{4})(?!\d))?/giu;
-// "per person", "per capita", "par habitant", "par personne" are a denominator of one person (R5-5).
-const PER_PERSON = /(?<![\p{L}])(?:per\s+(?:person|capita|head)|par\s+(?:habitant|personne))(?![\p{L}])/giu;
+// "per person", "per capita", "par habitant", "par personne" are a denominator of one person (R5-5); so are "per
+// resident/inhabitant", "for every resident" and their FR forms (final review A2).
+const PER_PERSON = /(?<![\p{L}])(?:per\s+(?:person|capita|head|resident|inhabitant)|for\s+every\s+(?:person|resident|inhabitant)|par\s+(?:habitant|personne|résident)|pour\s+chaque\s+(?:habitant|personne|résident))(?![\p{L}])/giu;
 const QUARTER_WORDS = /(?<![\p{L}\p{N}])(first|1st|second|2nd|third|3rd|fourth|4th|premier|1er|deuxième|2e|troisième|3e|quatrième|4e)\s+(?:quarter|trimestre)(?:\s+(?:of|de))?(?:\s+(\d{4})(?!\d))?/giu;
 // "per 1,000", "pour 1 000 hab.", "per 100k", "/ 100k": a denominator only when the number is a power of ten or is
 // followed by a unit word. "Pour 2025", "for 2026" are years.

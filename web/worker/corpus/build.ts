@@ -1,17 +1,21 @@
 // Assembles the Ask corpus: fact cards + method passages + policy passages -> data/processed/chat/corpus.jsonl.
-// Reads only the published bundle, docs/ and data/processed/chat/policy.jsonl. No network.
+// Reads only the published bundle, docs/ and data/processed/chat/policy.jsonl. No network. Also writes the checker's
+// gazetteer of region and measure names (web/worker/src/gazetteer.json).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Layers, Regions, Scores } from "../../src/types";
 import { buildCards } from "./cards";
 import { type CorpusEntry, hashEntry } from "./entry";
+import { buildGazetteer } from "./gazetteer";
 import { buildMethods } from "./methods";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const DATA = join(ROOT, "web", "public", "data");
 const OUT = join(ROOT, "data", "processed", "chat", "corpus.jsonl");
 const POLICY = join(ROOT, "data", "processed", "chat", "policy.jsonl");
+// Region and measure names for the checker (C2), generated from the same cards so the two never drift apart.
+const GAZETTEER = join(ROOT, "web", "worker", "src", "gazetteer.json");
 const DOCS = ["docs/STAGES.md", "docs/GRANTS.md", "docs/PRESERVATION.md"];
 const MAX_WORDS = 450;
 
@@ -37,6 +41,7 @@ function main(): number {
   }
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, all.map((e) => JSON.stringify(e)).join("\n") + "\n", "utf-8");
+  writeFileSync(GAZETTEER, JSON.stringify(buildGazetteer(all), null, 1) + "\n", "utf-8");
   const n = (k: string) => all.filter((e) => e.kind === k).length;
   console.log(`corpus: ${all.length} entries (cards ${n("card")}, methods ${n("method")}, policy ${n("policy")})`);
   return 0;

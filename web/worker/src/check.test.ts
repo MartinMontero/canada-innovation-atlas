@@ -20,7 +20,7 @@ const given = new Map<string, Entry>([
   ["m", E("m", "Missing values are shown as N/A and are never counted as zero.", { kind: "method", status: null, region: null, level: null })],
   // Real card shapes (fictional place): FR with NBSP before colons and as group separator, table ids, period "2026-06".
   ["r", E("r", `Testville (Région métropolitaine de recensement, Testland). Établissements employeurs pour 1${NB}000 hab.${NB}: 32,5 (2026-06 / pop. 2025). Source${NB}: 33-10-1176-01 / 17-10-0148-01.`, { lang: "fr" })],
-  ["s", E("s", "Testville (Census metropolitan area, Testland). Employer establishments per 1,000 pop.: 32.5 (2026-06 / pop. 2025). Source: 33-10-1176-01 / 17-10-0148-01.")],
+  ["s", E("s", "Testville (Census metropolitan area, Testland). Employer business locations per 1,000 pop.: 32.5 (2026-06 / pop. 2025). Source: 33-10-1176-01 / 17-10-0148-01.")],
   ["t", E("t", `Testville (Région métropolitaine de recensement, Testland). Population${NB}: 1${NN}234${NN}567 (2025). Source${NB}: 17-10-0148-01.`, { lang: "fr" })],
   ["u", E("u", "Testville (Census metropolitan area, Testland). Population: 243,478 (2025). Source: 17-10-0148-01.")],
   // fix round 1 fixtures
@@ -62,6 +62,7 @@ const given = new Map<string, Entry>([
   ["sw", E("sw", "St. John's (Census metropolitan area, Newfoundland and Labrador). Research works per 100k (2021–25): 5,732 (2021-2025). Source: OpenAlex distinct works (openalex_cma.py). Note: per 100k mean 2021-2025 population (N6)", { title: "St. John's (Census metropolitan area, Newfoundland and Labrador) — Research works per 100k (2021–25)" })],
   ["bl", E("bl", "St. John's (Census metropolitan area, Newfoundland and Labrador). Employer business locations per 1,000: 32.5 (2026-06 / pop 2025). Source: 33-10-1176-01 / 17-10-0148-01. Note: employer business LOCATIONS, not firms; population year 2025 (latest)", { title: "St. John's (Census metropolitan area, Newfoundland and Labrador) — Employer business locations per 1,000" })],
   ["sred", E("sred", "We enhanced and simplified the Scientific Research and Experimental Development (SR&ED) tax incentive program by expanding access to the enhanced credit, restoring support for capital expenditures, and increasing the annual eligible expenditure limit on which the enhanced credit can be earned to $6 million to help businesses innovate and grow.", { kind: "policy", status: null, region: null, level: null, title: "Budget 2026, chapter 1" })],
+  ["sjs", E("sjs", "Saint John-St. Stephen (Economic region, Testland). GDP per person ($): 64,853 (2022).", { level: "er" })],
   ["pmm", E("pmm", "Rainfall of 5 mm was recorded over the period.", { kind: "method", status: null, region: null, level: null })],
   // fix round 5 fixtures (real text from data/processed/chat/corpus.jsonl)
   ["nl", E("nl", "Newfoundland and Labrador. Venture capital ($ millions): 21 (YTD Q3 2026). Source: CVCA heat map.", { level: "pr", title: "Newfoundland and Labrador — Venture capital ($ millions)" })],
@@ -73,6 +74,15 @@ const given = new Map<string, Entry>([
   ["hxp", E("hxp", "Halifax (Census metropolitan area, Nova Scotia). Population: 544,834 (2025). Source: 17-10-0148-01.", { title: "Halifax (Census metropolitan area, Nova Scotia) — Population" })],
   ["mchain", E("mchain", "Each stage gets a 0–100 score: its place among peers (the census metropolitan areas, or the economic regions). 50 is the middle. Strong: above 60. Break: a drop of 20 or more after a stage above 50.", { kind: "method", status: null, region: null, level: null, title: "Field guide › 1 · The chain" })],
   ["pol1", E("pol1", "Canada's Early and Growth Stage Investment Strategy, first announced in Budget 2025, addresses persistent financing gaps facing Canada's most promising firms. Through up to $750 million in investments, offered on a cash basis, the Strategy will mobilise domestic private capital and help Canadian companies grow and scale right here in Canada.", { kind: "policy", status: null, region: null, level: null, vintage: "2026-11-05", title: "Chapter 1: Canada's Investment Supercycle › Helping Canadian innovators scale at home … Boosting innovation and commercialisation" })],
+  // final fix fixtures (real text from data/processed/chat/corpus.jsonl): a = St. John's, b = Grand Falls-Windsor patents.
+  ["pa", E("pa", `St. John's (Census metropolitan area, Newfoundland and Labrador). Patents per 100k: 5.5 (2017-2021). Source: CIPO patent data 2024-10-11. Note: CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean; per 100k, population 2021`, { title: `St. John's (Census metropolitan area, Newfoundland and Labrador) — Patents per 100k`, vintage: "2017-2021", measure: "patents_per_100k" })],
+  ["pb", E("pb", `Grand Falls-Windsor (Census agglomeration, Newfoundland and Labrador). Patents per 100k: 3.0 (2017-2021). Source: CIPO patent data 2024-10-11. Note: CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean; per 100k, population 2021`, { title: `Grand Falls-Windsor (Census agglomeration, Newfoundland and Labrador) — Patents per 100k`, vintage: "2017-2021", measure: "patents_per_100k" })],
+  ["fpa", E("fpa", `St. John's (Région métropolitaine de recensement, Terre-Neuve-et-Labrador). Brevets pour 100 000 hab.${NB}: 5,5 (2017-2021). Source${NB}: CIPO patent data 2024-10-11. Note (en anglais)${NB}: CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean; per 100k, population 2021`, { lang: "fr", title: `St. John's (Région métropolitaine de recensement, Terre-Neuve-et-Labrador) — Brevets pour 100 000 hab.`, vintage: "2017-2021", measure: "patents_per_100k" })],
+  ["fpb", E("fpb", `Grand Falls-Windsor (Agglomération de recensement, Terre-Neuve-et-Labrador). Brevets pour 100 000 hab.${NB}: 3,0 (2017-2021). Source${NB}: CIPO patent data 2024-10-11. Note (en anglais)${NB}: CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean; per 100k, population 2021`, { lang: "fr", title: `Grand Falls-Windsor (Agglomération de recensement, Terre-Neuve-et-Labrador) — Brevets pour 100 000 hab.`, vintage: "2017-2021", measure: "patents_per_100k" })],
+  ["fed", E("fed", `St. John's (Census metropolitan area, Newfoundland and Labrador). Federal innovation funding per person ($/yr): 47 (fiscal 2021-22 to 2024-25). Source: Proactive Disclosure G&C (commitments). Note: NRC-IRAP + Strategic Innovation Fund + Global Innovation Clusters; committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025`, { title: `St. John's (Census metropolitan area, Newfoundland and Labrador) — Federal innovation funding per person ($/yr)`, vintage: "fiscal 2021-22 to 2024-25", measure: "federal_reach" })],
+  ["gdp", E("gdp", `St. John's (Census metropolitan area, Newfoundland and Labrador). GDP per person ($): 64,853 (2022). Source: 36-10-0468-01 / 17-10-0148-01. Note: GDP published on 2011-vintage CMA definition; population on 2021 boundaries (2022 population differs by 2.55% between 2016 and 2021 boundaries)`, { title: `St. John's (Census metropolitan area, Newfoundland and Labrador) — GDP per person ($)`, vintage: "2022", measure: "gdp_per_capita" })],
+  ["blf", E("blf", `St. John's (Région métropolitaine de recensement, Terre-Neuve-et-Labrador). Établissements employeurs pour 1 000 hab.${NB}: 32,5 (2026-06 / pop. 2025). Source${NB}: 33-10-1176-01 / 17-10-0148-01. Note (en anglais)${NB}: employer business LOCATIONS, not firms; population year 2025 (latest)`, { lang: "fr", title: `St. John's (Région métropolitaine de recensement, Terre-Neuve-et-Labrador) — Établissements employeurs pour 1 000 hab.`, vintage: "2026-06 / pop 2025", measure: "business_locations_per_1k" })],
+  ["rch", E("rch", `St. John's (Census metropolitan area, Newfoundland and Labrador). Research chairs per 100k: 7.8 (2024-25). Source: NSERC / SSHRC / CIHR award files. Note: Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution; per 100k, population 2025`, { title: `St. John's (Census metropolitan area, Newfoundland and Labrador) — Research chairs per 100k`, vintage: "2024-25", measure: "research_chairs_per_100k" })],
 ]);
 
 const ok = (answer: string, lang: "en" | "fr" = "en") => expect(check(answer, lang, given), answer).toEqual([]);
@@ -246,7 +256,8 @@ describe("fix1 C6: uncited text", () => {
   it("fails a long uncited sentence between citations", () =>
     bad("Testville's GDP per person was $64,853 in 2022 [a]. It is also very notable overall. Exampleton's was ≈ 51,200 [b].", 1));
   it("passes a short connective between citations", () =>
-    ok("Testville's GDP per person was $64,853 in 2022 [a]. Also, Exampleton's was ≈ 51,200 [b]."));
+    // Changed by final review A2: the second figure keeps its denominator ("per person").
+    ok("Testville's GDP per person was $64,853 in 2022 [a]. Also, Exampleton's GDP per person was ≈ 51,200 [b]."));
   it("runs rule 5 on framing", () => bad("This is the best place. Testville's GDP per person was $64,853 [a].", 5));
 });
 
@@ -368,7 +379,8 @@ describe("fix2 R2-I7: quarters and FR grouping", () => {
 
 describe("fix2 R2-I8: years in comparisons", () => {
   it("passes a year beside two compared values", () =>
-    ok("In 2022, Testville's $64,853 was higher than Exampleton's ≈ 51,200 [a][b]."));
+    // Changed by final review A2: the compared figures keep their denominator.
+    ok("In 2022, Testville's GDP per person ($64,853) was higher than Exampleton's (≈ 51,200) [a][b]."));
   it("fails a year as a compared value", () =>
     bad("Exampleton's ≈ 51,200 was higher than Testville's 2022 figure [a][b].", 5));
 });
@@ -453,7 +465,8 @@ describe("fix3 R3-U1/U2/U3/U4: units, denominators, quarters, abbreviations", ()
   it("passes 'through Q3 2026'", () => ok("Venture capital was $21 million through Q3 2026 [vc]."));
   it("fails Q2 2026", () => bad("Venture capital was $21 million (Q2 2026) [vc].", 2));
   it("fails Q3 2025", () => bad("Venture capital was $21 million (Q3 2025) [vc].", 2));
-  it("does not split after St. following a hyphen", () => ok("Saint John-St. Stephen's GDP per person was $64,853 in 2022 [a]."));
+  // Changed by final review C2: the place named must be the cited card's place, so the fixture is that place.
+  it("does not split after St. following a hyphen", () => ok("Saint John-St. Stephen's GDP per person was $64,853 in 2022 [sjs]."));
 });
 
 describe("fix4 R4-1: comparatives by stem, with direction", () => {
@@ -497,13 +510,15 @@ describe("fix4 R4-1: comparatives by stem, with direction", () => {
   for (const a of right) it(`passes: ${a.slice(25, 70)}`, () => ok(a));
   it("passes FR dépassait in the right direction", () =>
     ok("Le PIB par habitant de Toronto (79 249 $) dépassait celui de Montréal (63 925 $) [torf][mtlf].", "fr"));
-  it("passes FR devance in the right direction", () => ok("Toronto (79 249 $) devance Montréal (63 925 $) [torf][mtlf].", "fr"));
+  // Changed by final review A2: "par habitant" stays with the figures.
+  it("passes FR devance in the right direction", () => ok("Le PIB par habitant de Toronto (79 249 $) devance celui de Montréal (63 925 $) [torf][mtlf].", "fr"));
   it("does not treat 'other than' as a comparison", () => ok("Toronto's GDP per person, other than its population, was $79,249 [tor]."));
   // Found while probing round 4 (same class as R4-1): out-/over- verbs, passives, and the word order the direction rule
   // depends on (subject = first number).
   it("fails 'outranked' in the wrong direction", () => bad("Montréal ($63,925) outranked Toronto ($79,249) [mtl][tor].", 5));
   it("fails 'overshadows' in the wrong direction", () => bad("Montréal ($63,925) overshadows Toronto ($79,249) [mtl][tor].", 5));
-  it("passes 'outranked' in the right direction", () => ok("Toronto ($79,249) outranked Montréal ($63,925) [tor][mtl]."));
+  // Changed by final review A2: "per person" stays with the figures.
+  it("passes 'outranked' in the right direction", () => ok("Toronto's GDP per person ($79,249) outranked Montréal's ($63,925) [tor][mtl]."));
   it("does not read 'outcome' or 'output' as comparisons", () => ok("The outcome: Toronto's output per person was $79,249 [tor]."));
   it("fails a passive comparison (direction reversed by 'by')", () => bad("Toronto ($79,249) was outpaced by Montréal ($63,925) [tor][mtl].", 5));
   it("fails a FR passive comparison", () => bad("Toronto (79 249 $) est devancé par Montréal (63 925 $) [torf][mtlf].", 5, "fr"));
@@ -558,7 +573,7 @@ describe("fix4 R4-4: sentence and list boundaries", () => {
     ok("- GDP per person: $64,853 (2022) [a]\n- Population: 243,478 (2025) [u]\n- Research works per 100k: 1,234.5 (2021-2025) [d]"));
   it("passes * and • bullets", () => ok("* GDP per person: $64,853 (2022) [a]\n• Population: 243,478 (2025) [u]"));
   it("passes a numbered list (markers are not figures)", () =>
-    ok("1. Testville's GDP per person was $64,853 in 2022 [a]\n2. Exampleton's was ≈ 51,200 [b]\n3) Testville had 243,478 people in 2025 [u]"));
+    ok("1. Testville's GDP per person was $64,853 in 2022 [a]\n2. Exampleton's GDP per person was ≈ 51,200 [b]\n3) Testville had 243,478 people in 2025 [u]"));
   it("passes a framing line before a list", () => ok("Here is what the atlas shows:\n- GDP per person: $64,853 (2022) [a]"));
 });
 
@@ -574,7 +589,9 @@ describe("fix4 R4-6: only the value segment is quotable", () => {
   it("fails a percent that is only in the note", () => bad("St. John's STEM share was 25% [stem].", 2));
   it("fails a note figure from a boundary note", () => bad("St. John's GDP grew 2.55% [gsj].", 2));
   // Changed by fix5 R5-6: plain years anywhere in the entry are quotable as years; a year in no field still fails.
-  it("passes a note year quoted as a year", () => ok("St. John's GDP was $14,573 million on 2016 boundaries [gsj]."));
+  // Changed by final review A3: a note-only year may not stand next to a value; without a value it still passes.
+  it("fails a note year beside a value", () => bad("St. John's GDP was $14,573 million on 2016 boundaries [gsj].", 2));
+  it("passes a note year quoted with no value", () => ok("St. John's GDP compares 2016 and 2021 boundaries [gsj]."));
   it("fails a year in no field of the entry", () => bad("St. John's GDP was $14,573 million on 2015 boundaries [gsj].", 2));
   it("passes the value", () => ok("St. John's STEM share was 6.8% in 2021 [stem]."));
   it("still accepts a table id from the source", () => ok("St. John's GDP was $14,573 million in 2022 (table 36-10-0468-01) [gsj]."));
@@ -641,7 +658,7 @@ describe("fix5 R5-2: comparatives closed", () => {
     ok("Toronto's GDP per person ($79,249) is higher than Montréal's ($63,925) [tor][mtl].");
     ok("Toronto's GDP per person ($79,249) is richer than Montréal's ($63,925) [tor][mtl].");
     ok("Le PIB par habitant de Toronto (79 249 $) est plus élevé que celui de Montréal (63 925 $) [torf][mtlf].", "fr");
-    ok("Toronto (79 249 $) devance Montréal (63 925 $) [torf][mtlf].", "fr");
+    ok("Le PIB par habitant de Toronto (79 249 $) devance celui de Montréal (63 925 $) [torf][mtlf].", "fr");   // A2: denominator kept
   });
   it("passes two cited values with no comparison", () =>
     ok("Newfoundland and Labrador attracted $21 million in venture capital across 3 deals (YTD Q3 2026) [nl][nld]."));
@@ -704,6 +721,68 @@ describe("fix5 R5-6: costly false fails", () => {
     ok("Newfoundland and Labrador attracted $21 million in venture capital across 3 deals in the first three quarters of 2026 [nl][nld]."));
   it("fails 'the first two quarters of 2026'", () =>
     bad("Newfoundland and Labrador attracted $21 million in venture capital in the first two quarters of 2026 [nl].", 2));
+});
+
+describe("final A1: comparative shapes in every claim sentence", () => {
+  const wrong = ["St. John's is more inventive [pa][pb].", "Halifax is more inventive [pa][pb].", "St. John's is ahead [pa][pb].",
+    "St. John's is busier [pa][pb].", "St. John's is busier [pa].", "St. John's comes out on top [pa][pb].", "St. John's is in front [pa][pb]."];
+  for (const a of wrong) it(`fails '${a}'`, () => bad(a, 5));
+  it("fails FR 'est plus innovante' without values", () => bad("Grand Falls-Windsor est plus innovante [fpa][fpb].", 5, "fr"));
+  it("fails FR 'en avance'", () => bad("St. John's est en avance [fpa][fpb].", 5, "fr"));
+  it("fails a shape in the uncited framing sentence", () => bad("St. John's is busier. It has 5.5 patents per 100k [pa].", 5));
+  it("passes two values with no comparison", () =>
+    ok("St. John's has 5.5 patents per 100k and Grand Falls-Windsor has 3.0 patents per 100k [pa][pb]."));
+  it("passes the right-direction 'higher than' with two values", () =>
+    ok("St. John's has 5.5 patents per 100k, higher than Grand Falls-Windsor's 3.0 [pa][pb]."));
+  it("passes 'delivers'", () => ok("St. John's delivers 5.5 patents per 100k [pa]."));
+  it("does not flag deliver, consider, cover, discover, gather, enter, encounter, remember", () =>
+    ok("Remember that the figures cover, enter, deliver, gather, encounter, discover and consider the measure: St. John's has 5.5 patents per 100k [pa]."));
+});
+
+describe("final A2: dropped or changed denominators", () => {
+  const wrong = ["St. John's has 5.5 patents [pa].", "St. John's has 5.5 patents per resident [pa].",
+    "St. John's has 5.5 patents per inhabitant [pa].", "St. John's has 5.5 patents for every resident [pa].",
+    "St. John's received $47 in federal innovation funding [fed]."];
+  for (const a of wrong) it(`fails '${a}'`, () => bad(a, 2));
+  it("fails FR without its denominator", () =>
+    bad(`Établissements employeurs${NB}: St. John's en compte 32,5 [blf].`, 2, "fr"));
+  it("fails FR 'par résident' and 'pour chaque habitant' on a per-1,000 card", () => {
+    bad("St. John's compte 32,5 établissements employeurs par résident [blf].", 2, "fr");
+    bad("St. John's compte 32,5 établissements employeurs pour chaque habitant [blf].", 2, "fr");
+  });
+  it("passes per 100,000 people", () => ok("St. John's has 5.5 patents per 100,000 people [pa]."));
+  it("passes per 100k", () => ok("St. John's has 5.5 patents per 100k [pa]."));
+  it("passes $47 per person a year", () => ok("St. John's received $47 per person a year in federal innovation funding [fed]."));
+  it("passes FR pour 1 000 habitants", () => ok("St. John's compte 32,5 établissements employeurs pour 1 000 habitants [blf].", "fr"));
+  it("passes a card whose value has no denominator", () => ok("Halifax's population was 544,834 in 2025 [hxp]."));
+});
+
+describe("final A3: note and source years next to a value", () => {
+  it("fails a note-only year beside a value", () => bad("St. John's GDP per person was $64,853 in 2011 [gdp].", 2));
+  it("fails a note-only year beside a per-person value", () => bad("St. John's received $47 per person in 2025 [fed].", 2));
+  it("passes the value's own year", () => ok("St. John's GDP per person was $64,853 in 2022 [gdp]."));
+  it("passes a note year with no value number", () => ok("St. John's GDP is published on the 2011-vintage CMA definition [gdp]."));
+  it("passes 'on 2021 boundaries' with no value number", () => ok("St. John's population is counted on 2021 boundaries [gdp]."));
+  it("passes a source date quoted whole beside a value", () =>
+    ok("St. John's has 5.5 patents per 100k (2017-2021), from CIPO patent data 2024-10-11 [pa]."));
+});
+
+describe("final C2: misattributed figures", () => {
+  it("fails a co-cited value given to the other place", () => bad("St. John's has 3.0 patents per 100k [pa][pb].", 2));
+  it("fails the value given to the other cited place", () => bad("Grand Falls-Windsor has 5.5 patents per 100k [pa][pb].", 2));
+  it("fails a place that is not cited", () => bad("Toronto has 5.5 patents per 100k [pa].", 2));
+  it("fails a value given to its province", () => bad("Newfoundland and Labrador has 5.5 patents per 100k [pa].", 2));
+  it("fails another measure's label", () => bad("St. John's has 5.5 research chairs per 100k [pa].", 2));
+  it("fails a non-cited region named in the sentence", () =>
+    bad("St. John's has 5.5 patents per 100k, unlike Halifax [pa].", 2));
+  it("passes the right places", () => {
+    ok("St. John's has 5.5 patents per 100k and Grand Falls-Windsor has 3.0 patents per 100k [pa][pb].");
+    ok("St. John's, Newfoundland and Labrador, has 5.5 patents per 100k [pa].");
+    ok("St. John's has 5.5 patents per 100k and 7.8 research chairs per 100k [pa][rch].");
+    ok("Grand Falls-Windsor compte 3,0 brevets pour 100 000 hab. et St. John's 5,5 [fpa][fpb].", "fr");
+  });
+  it("matches places without accents and with other dashes", () =>
+    ok("Montreal's GDP per person was $63,925 in 2022 [mtl]."));
 });
 
 import { existsSync, readFileSync } from "node:fs";

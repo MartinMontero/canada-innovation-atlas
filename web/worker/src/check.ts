@@ -9,13 +9,17 @@
 //    placed between a card's subject and its phrase ("science (75) is ahead of startups") breaks the positional
 //    exemption; correct passive, fronted, equal or "-er" comparisons without "than" ("A was outpaced by B", "Compared
 //    with A, B ...", "the wealthier city") fail; "latest" outside "latest available" is a superlative (R5-1);
-//  - the first sentence may still be uncited framing (<= 12 words, no digit, no vocabulary hit), unless it is a list item.
-import { B0, B1, COMPARE_FRAME, EQUAL, ER_WORD, GREATER, LESSER, MORE_WORD, NEGATION, PERCENTILE_ORDINAL, RATIO, RATIO_VERB,
+//  - the first sentence may still be uncited framing (<= 12 words, no digit, no vocabulary hit), unless it is a list item;
+//  - (final review, safe false fails) a card figure must carry its denominator in its own sentence, so "Montréal's was
+//    $63,925" after a sentence that gave "GDP per person" fails (A2); a note-only year beside a value fails (A3); a
+//    place named after its figure is read against the place before it (C2, see places.ts for what C2 does not cover).
+import { B0, B1, BARE_LEAD, COMPARE_FRAME, EQUAL, ER_WORD, GREATER, LESSER, MORE_WORD, NEGATION, PERCENTILE_ORDINAL, RATIO, RATIO_VERB,
   SUPERLATIVE, THAN_AFTER, TREND, UNKNOWN_CMP } from "./claims";
 import { esc, stripPlaces, valueSegment } from "./entry";
 import { appearsIn, EXACT, hasOddNumeral, numberWords, phrases, statesUnavailable, stated, statedPhrase, stripTime,
   ZERO } from "./lexicon";
 import { extractNumbers, isYear, sameNumber, type Num } from "./numbers";
+import { misattributed } from "./places";
 import { mask, norm } from "./tokens";
 import type { Entry, Lang } from "./types";
 
@@ -66,9 +70,11 @@ function lexical(sentence: string, lang: Lang, entries: Entry[], f: Failure[], c
   if (entries.some(isNa) && ZERO.test(s) && !statesUnavailable(s)) f.push({ rule: 4, detail: "N/A value stated as zero or none" });
   for (const h of phrases(SUPERLATIVE, s))
     if (!stated(h, entries, sentence) && !percentile(h.index, s, entries) && !titleWord(h.phrase, entries)) f.push({ rule: 5, detail: `rank or superlative not stated by the cards: ${h.phrase}` });
-  if (!claim)
+  if (!claim) {
     for (const h of [GREATER, LESSER, UNKNOWN_CMP, RATIO].flatMap((re) => phrases(re, s)))
       if (!stated(h, entries, sentence)) f.push({ rule: 5, detail: `comparison not stated by the cards: ${h.phrase}` });
+    for (const w of shapes(s, lang, entries)) f.push({ rule: 5, detail: `comparative without two cited values: ${w}` });
+  }
   // Ratio verbs are computed values (rule 2); trend verbs claim a change no card shows (rule 5). Exempt only when the
   // exact phrase (hit + next word) is in a cited entry (R4-2).
   for (const h of phrases(RATIO_VERB, s))
@@ -98,14 +104,17 @@ const titleWord = (phrase: string, entries: Entry[]) => {
 /** Shape-level comparatives (R5-2): "-er" words (EN) and "more/less/plus/moins <word>" without a following than/que,
  *  skipping words a cited entry itself uses. Judged only when two cited entries supply values. */
 function shapes(s: string, lang: Lang, entries: Entry[]): string[] {
-  const texts = entries.map((e) => norm(e.text));
+  // When a card is cited, only card text exempts a word: method and policy prose never vouches for a place (R5-4).
+  const own = entries.some((e) => e.kind === "card") ? entries.filter((e) => e.kind === "card") : entries;
+  const texts = own.map((e) => norm(e.text));
   const used = (w: string) => texts.some((t) => new RegExp(`${B0}${esc(w.toLowerCase())}${B1}`, "u").test(t));
   const out: string[] = [];
   if (lang === "en")
     for (const m of s.matchAll(new RegExp(ER_WORD.source, "giu")))
       if (!used(m[0]) && !THAN_AFTER.test(s.slice(m.index + m[0].length))) out.push(m[0]);
   for (const m of s.matchAll(new RegExp(MORE_WORD.source, "giu")))
-    if (!THAN_AFTER.test(s.slice(m.index))) out.push(m[0]);
+    if (!THAN_AFTER.test(s.slice(m.index)) && !used(m[0])) out.push(m[0]);
+  for (const m of s.matchAll(new RegExp(BARE_LEAD.source, "giu"))) out.push(m[0]);
   return out;
 }
 
@@ -120,14 +129,18 @@ function comparison(claim: string, lang: Lang, entries: Entry[], pool: Pooled[],
   const sources = nums.map(src);
   // Values from two different cited entries in one sentence: any comparative shape or equality is a comparison (R5-2).
   const multi = sources.some((a, i) => sources.slice(i + 1).some((b) => [...a].some((x) => [...b].some((y) => x !== y))));
-  const sh = multi ? shapes(s, lang, entries) : [];
+  // Shapes are judged in every claim sentence (final review A1): with fewer than two cited values there is nothing the
+  // comparison could be checked against.
+  const sh = shapes(s, lang, entries);
+  const valued = sources.filter((x) => x.size).length;
   const eq = multi && EQUAL.test(s);
   if (!g.length && !l.length && !u.length && !r.length && !sh.length && !eq) return;
   const fail = (why: string) => f.push({ rule: 5, detail: `comparison not stated by the cards: ${why}` });
   if (r.length) return fail(`ratio or share word "${r[0]!.phrase}"`);
   if (u.length) return fail(`comparison of unknown direction "${u[0]!.phrase}"`);
   if (eq) return fail("equality between two cited values");
-  if (sh.length) return fail(`comparison of unknown direction "${sh[0]}"`);
+  if (sh.length) return valued < 2 ? fail(`comparative without two cited values "${sh[0]}"`)
+    : fail(`comparison of unknown direction "${sh[0]}"`);
   if (NEGATION.test(s)) return fail("negated comparison");
   if (g.length && l.length) return fail("mixed directions");
   // Direction is read as "first value <word> second value". A hit followed by "by"/"par" is a passive or a margin, a
@@ -156,10 +169,24 @@ function literalOk(lit: string, have: Set<string>): boolean {
 /** A card denominator with no unit word is per population (R4-5: atlas per-N measures without a unit are per person). */
 const entryLiterals = (e: Entry) =>
   [...mask(e.text).literals].map((k) => (e.kind === "card" && /^den:[\d.]+:$/.test(k) ? `${k}pop` : k));
-/** Plain years anywhere in an entry (text outside table ids, title, vintage) are quotable as years, never as compared
- *  values (R5-6): "the 2011-vintage CMA definition", "Budget 2026" from the policy's vintage. */
-const yearsOf = (e: Entry) => new Set([mask(e.text).text, e.title, e.vintage ?? ""]
-  .flatMap((t) => [...t.matchAll(/(?<!\d)(?:19|20)\d\d(?!\d)/g)].map((m) => Number(m[0]))));
+/** Plain years in an entry are quotable as years, never as compared values (R5-6). Years of a card's value segment,
+ *  title and vintage may stand next to a value; years found only in its source or note ("2011-vintage CMA definition",
+ *  "population 2025") may not, since they would read as the value's year (final review A3). Other entries: whole text. */
+const YEAR = /(?<!\d)(?:19|20)\d\d(?!\d)/g;
+const yearSet = (texts: string[]) => new Set(texts.flatMap((t) => [...t.matchAll(YEAR)].map((m) => Number(m[0]))));
+const valueYears = (e: Entry) => yearSet([mask(e.kind === "card" ? valueSegment(e) : e.text).text, e.title, e.vintage ?? ""]);
+const noteYears = (e: Entry) => yearSet(e.kind === "card" ? [mask(e.text.slice(valueSegment(e).length)).text] : []);
+/** "2024-10-11": the year of a period literal, which literalOk checks whole against the entry. */
+const PERIOD_REST = /^-(?:0[1-9]|1[0-2])(?![\d])/;
+
+/** Denominator keys ("den:100000:pop") of a card's value segment; a card denominator with no unit is per population. */
+const cardDens = (e: Entry) => [...mask(valueSegment(e)).literals].filter((k) => k.startsWith("den:"))
+  .map((k) => (/^den:[\d.]+:$/.test(k) ? `${k}pop` : k));
+/** Does the sentence state one of these denominators: same N, and the same class unless the sentence gives none? */
+const statesDen = (sentenceKeys: string[], want: string[]) => want.some((w) => {
+  const [, wn, wc] = w.split(":");
+  return sentenceKeys.some((k) => { const [, n, c] = k.split(":"); return n === wn && (c === "" || c === wc); });
+});
 /** An unknown unit token must be a word of a cited entry, case-sensitively ("MM" is not "mm"). */
 const hasToken = (tok: string, text: string) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(tok)}(?![\\p{L}\\p{N}])`, "u").test(text);
 
@@ -203,19 +230,37 @@ export function check(answer: string, lang: Lang, given: Map<string, Entry>): Fa
       return extractNumbers(seg, e.lang).map((n) => ({ n, entry: e, label: e.kind === "card" ? seg : undefined }));
     });
     const have = new Set(entries.flatMap(entryLiterals));
-    for (const lit of mask(claim).literals) if (!literalOk(lit, have)) f.push({ rule: 2, detail: `${lit} not in cited entries` });
-    for (const n of extractNumbers(claim, lang, { answer: true })) {
+    const lits = mask(claim).literals;
+    for (const lit of lits) if (!literalOk(lit, have)) f.push({ rule: 2, detail: `${lit} not in cited entries` });
+    const dens = [...lits].filter((k) => k.startsWith("den:"));
+    const claimNums = extractNumbers(claim, lang, { answer: true });
+    const hasValue = claimNums.some((n) => !isYear(n));
+    const figures: { raw: string; index: number; cards: Entry[] }[] = [];
+    const dropped = new Set<string>();
+    for (const n of claimNums) {
       if (n.glued) { f.push({ rule: 2, detail: `unknown unit glued to ${n.raw}` }); continue; }
       if (n.unit && !entries.some((e) => hasToken(n.unit!, e.text))) { f.push({ rule: 2, detail: `unknown unit "${n.unit}" after ${n.raw}` }); continue; }
       // The label-scale and percent-label allowances are for cards only; a policy number must carry its own (R2-M4).
       const hits = pool.filter((p) => sameNumber(n, p.n, p.label));
       // Prefer the hit whose ≈ matches the answer's, so identical digits with and without ≈ resolve fairly.
       const hit = hits.find((p) => p.n.approx === n.approx) ?? hits[0];
-      if (!hit && isYear(n) && entries.some((e) => yearsOf(e).has(n.base))) continue;
+      if (!hit && isYear(n)) {
+        if (entries.some((e) => valueYears(e).has(n.base)) || PERIOD_REST.test(claim.slice(n.end))) continue;
+        if (!hasValue && entries.some((e) => noteYears(e).has(n.base))) continue;
+      }
       if (!hit) { f.push({ rule: 2, detail: `number ${n.raw} not in cited entries` }); continue; }
+      const cards = hits.filter((p) => p.entry.kind === "card").map((p) => p.entry);
+      if (!isYear(n) && cards.length) {
+        figures.push({ raw: n.raw, index: n.index, cards });
+        // A card value with a denominator keeps it: same N and class (final review A2).
+        const need = cards.map(cardDens);
+        if (need.every((d) => d.length && !statesDen(dens, d))) dropped.add(cards[0]!.id);
+      }
       // ≈ is judged per number from the entry text (formatMetric puts it on the estimated value only).
       if (hit.n.approx && !n.approx) f.push({ rule: 3, detail: `≈ dropped on ${n.raw}` });
     }
+    for (const id of dropped) f.push({ rule: 2, detail: `denominator dropped or changed for ${id}` });
+    for (const d of misattributed(claim, entries, figures)) f.push({ rule: 2, detail: d });
     lexical(claim, lang, entries, f, true);
     comparison(claim, lang, entries, pool, f);
   });

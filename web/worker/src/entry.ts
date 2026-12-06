@@ -1,4 +1,5 @@
 // The parts of a retrieved entry the checker reads: place-name heading, body, and (cards) the value segment. No I/O.
+import { titlePlace } from "./names";
 import type { Entry } from "./types";
 
 const ABBREV = /(?:^|[\s-])(?:St|Ste|Mt|Dr|No|Inc|Ltd|Co|Mme)$/;
@@ -37,3 +38,13 @@ export function stripPlaces(s: string, entries: Entry[]): string {
   return out;
 }
 export const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** A card's place and province: from its title when the title has the "<place> — <label>" form, else from the text
+ *  up to the first sentence end that is not an abbreviation. */
+export function cardPlace(e: Entry): { place: string; parent: string } {
+  if (e.title.includes(" — ")) return titlePlace(e.title);
+  const re = /\.\s/g;
+  for (let m = re.exec(e.text); m; m = re.exec(e.text))
+    if (!ABBREV.test(e.text.slice(0, m.index))) return titlePlace(e.text.slice(0, m.index));
+  return { place: "", parent: "" };
+}

@@ -54,9 +54,13 @@ export const EQUAL = W("on par|similar|comparable|close to|equal to|the same as|
 const NOT_ER = "other|rather|number|under|after|over|never|ever|however|whether|either|neither|together|quarter|order|" +
   "member|partner|paper|water|border|center|register|minister|cluster|customer|manager|employer|owner|worker|researcher|" +
   "matter|letter|power|offer|consumer|provider|producer|leader|computer|cancer|summer|winter|september|october|november|" +
-  "december|chapter|officer|transfer|master|corner|answer|founder|investor|lender|frontier|premier|per";
+  "december|chapter|officer|transfer|master|corner|answer|founder|investor|lender|frontier|premier|per|" +
+  "deliver|consider|cover|discover|gather|enter|encounter|remember";   // final review A1
 export const ER_WORD = W(`(?!(?:${NOT_ER})${B1})\\p{L}{3,}er`);
 export const MORE_WORD = W("(?:more|less|plus|moins)\\s+\\p{L}+");
+/** Bare position words with no "of"/"sur" after them ("St. John's is ahead", "comes out on top", "en avance"): a
+ *  comparison whose other side is unstated (final review A1). */
+export const BARE_LEAD = W("ahead(?!\\s+of)|in\\s+front(?!\\s+of)|on\\s+top(?!\\s+of)|en\\s+avance(?!\\s+sur)");
 export const THAN_AFTER = /^[^.;]{0,60}?(?<![\p{L}])(?:than|que)(?![\p{L}])/iu;
 
 // ---- Ratios: computed values (R3-C5, R4-2) ----
