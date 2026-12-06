@@ -2,8 +2,7 @@
 
 HTML pages are split by h1-h3 heading inside <main>; tables are kept whole with their caption, one line per
 table. open.canada.ca package records give their EN/FR descriptions; StatCan WDS metadata gives each
-table's title and footnotes. Budget sections are kept only when their heading is about innovation, science,
-research or industry (owner-approved scope; applied to section headings because chapter titles are thematic). Writes data/processed/chat/policy.jsonl ("hash" is filled by
+table's title and footnotes. Every Budget 2026 chapter and section is kept. Writes data/processed/chat/policy.jsonl ("hash" is filled by
 the TypeScript corpus build).
 
 Usage:  .venv\\Scripts\\python -m pipeline.builders.policy_passages
@@ -18,19 +17,8 @@ from html.parser import HTMLParser
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "raw", "policy")
 OUT = os.path.join(ROOT, "data", "processed", "chat", "policy.jsonl")
-# Budget 2026 scope (spec 5.3): only sections about innovation, science, research, commercialisation or SR&ED.
-# Chapter titles are thematic, so scope is an explicit allowlist of section headings (EN and FR), compared after
-# normalising apostrophes. Anything not listed is out of scope.
-BUDGET_ALLOW = {
-    "Rewarding innovation by helping Canadian ideas and talent succeed",
-    "Helping Canadian innovators scale at home",
-    "Boosting innovation and commercialisation",
-    "Scientific Research and Experimental Development Tax Incentive Program",
-    "Récompenser l'innovation au Canada en conduisant les idées et les talents au succès",
-    "Aider les innovateurs canadiens à prendre de l'expansion au pays",
-    "Favoriser l'innovation et la commercialisation",
-    "Programme d'encouragements fiscaux pour la recherche scientifique et le développement expérimental",
-}
+# Budget 2026: every fetched chapter and section is kept (owner ruling 2026-12-06: nothing is excluded from the
+# corpus; the earlier heading allowlist was removed).
 # Page furniture, not policy content (EN + FR): headings dropped with their section, paragraphs dropped alone.
 CHROME_HEADING = re.compile(
     r"^(did you find what you were looking for|avez-vous trouvé ce que vous cherchiez|on this page|sur cette page|"
@@ -247,10 +235,6 @@ def page_passages(sections, min_words=200, max_words=400):
     return out
 
 
-def keep_budget_chapter(title, lang):
-    return _norm(title) in {_norm(x) for x in BUDGET_ALLOW}
-
-
 def _entry(id_, lang, title, text, url, vintage, licence):
     return {"id": id_, "kind": "policy", "lang": lang, "title": title, "text": text, "url": url, "vintage": vintage,
             "region": None, "level": None, "measure": None, "layer": None, "status": None, "value": None,
@@ -303,18 +287,8 @@ def build():
                     continue
                 url = urls.get(path, "")
                 vintage = modified_date(html)
-                runs, run = [], []
-                for sec in secs:
-                    # Budget scope is an allowlist of section headings; an excluded section breaks the run so
-                    # passages never span content that is out of scope.
-                    if doc_id == "budget2026" and not keep_budget_chapter(sec[0], lang):
-                        runs.append(run)
-                        run = []
-                    else:
-                        run.append(sec)
-                runs.append(run)
                 ordinal = 0
-                for run in runs:
+                for run in [secs]:
                     for p in page_passages([(h or title, a, paras) for h, a, paras in run]):
                         heading = p["heading"]
                         full = title if heading == title else f"{title} › {heading}"

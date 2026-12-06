@@ -30,14 +30,20 @@ def test_chunk_limits():
     assert [len(c.split()) for c in pp.chunk(paras)] == [300, 150]
 
 
-def test_budget_chapter_filter():
-    # explicit allowlist of innovation / science / research sections (spec 5.3), not a keyword match
-    assert pp.keep_budget_chapter("Boosting innovation and commercialisation", "en")
-    assert pp.keep_budget_chapter("Favoriser l’innovation et la commercialisation", "fr")
-    assert pp.keep_budget_chapter("Scientific Research and Experimental Development Tax Incentive Program", "en")
-    assert not pp.keep_budget_chapter("Strengthening Canada's defence industrial base", "en")
-    assert not pp.keep_budget_chapter("Canada Growth Incentive – Capital Gains Exemption", "en")
-    assert not pp.keep_budget_chapter("Unlocking infrastructure investment and economic growth", "en")
+def test_budget_keeps_every_section(tmp_path, monkeypatch):
+    # owner ruling 2026-12-06: no Budget 2026 section is excluded from the corpus
+    d = tmp_path / "budget2026"
+    d.mkdir()
+    words = " ".join(["word"] * 250)
+    (d / "en-chap9-en.html").write_text(
+        f"<html><title>Chapter 9 | Budget</title><body><main><h2 id='d'>Strengthening Canada's defence industrial base</h2>"
+        f"<p>{words}</p><h2 id='a'>Delivering the benefits of AI for all Canadians</h2><p>{words}</p></main></body></html>",
+        encoding="utf-8")
+    monkeypatch.setattr(pp, "RAW", str(tmp_path))
+    monkeypatch.setattr(pp, "_manifest_urls", lambda: {})
+    titles = [e["title"] for e in pp.build()]
+    assert any("defence industrial base" in t for t in titles)
+    assert any("benefits of AI" in t for t in titles)
 
 
 def test_modified_date_from_page_footer_and_body_fallback():
