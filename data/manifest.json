@@ -1444,6 +1444,20 @@
       "notes": "lang=fr; licence=Government of Canada terms and conditions (non-commercial reproduction with attribution)"
     },
     {
+      "local_path": "data/raw/policy/irap/en-about-nrc-industrial-research-assistance-program.html",
+      "source": "NRC: Industrial Research Assistance Program (owner-assisted browser capture)",
+      "source_url": "https://nrc.canada.ca/en/support-technology-innovation/about-nrc-industrial-research-assistance-program",
+      "table_id": "irap",
+      "data_year": null,
+      "fetched_at": "2026-12-06T22:39:03+00:00",
+      "http_status": 200,
+      "is_estimated": false,
+      "worker": "policy_docs",
+      "notes": "lang=en; licence=Government of Canada terms and conditions (non-commercial reproduction with attribution); captured 2026-12-06 in the app's browser after the owner passed the site's human check; file holds the rendered page's <title>, dcterms meta tags and <main> element, indentation whitespace trimmed; page date modified 2023-12-20",
+      "sha256": "f40e14a8d21944028818825da03b6f2fe8b589509ee8c7f7a2146fe70be27d6d",
+      "bytes": 7378
+    },
+    {
       "local_path": "data/raw/policy/irap/package.json",
       "source": "open.canada.ca CKAN",
       "source_url": "https://open.canada.ca/data/api/action/package_show?id=a828eab4-5449-4ae5-a92f-e33b09da6934",
