@@ -35,19 +35,35 @@ export function askBody(question: string, lang: Lang, selection: Selection, lens
 const REASONS: readonly string[] = ["no_match", "unchecked", "allowance", "busy", "error", "rate_limited"];
 const LABELS: readonly string[] = ["Atlas data", "Atlas method", "Policy document"];
 
-const isHttp = (u: string): boolean => {
-  try { const p = new URL(u).protocol; return p === "http:" || p === "https:"; } catch { return false; }
-};
+/** The page the panel runs on; in tests (no document) a localhost base. */
+const pageBase = (): string =>
+  (globalThis as { document?: { baseURI?: string } }).document?.baseURI ?? globalThis.location?.href ?? "http://localhost/";
 
-const isSource = (s: unknown): s is AskSource => {
-  if (typeof s !== "object" || s === null) return false;
+/** A source url as the panel uses it (final review C1): "" stays "" (a source without a link); a relative url such as
+ *  the corpus's "data/regions.json" or "./" resolves against the page; the result must be http(s). Protocol-relative
+ *  urls ("//host", "\\host") and every other scheme (javascript:, data:) give null. */
+export function resolveUrl(u: string, base: string = pageBase()): string | null {
+  if (u === "") return "";
+  if (/^\s|^[\\/]{2}/.test(u)) return null;
+  try {
+    const x = new URL(u, base);
+    return x.protocol === "http:" || x.protocol === "https:" ? x.href : null;
+  } catch { return null; }
+}
+
+/** A valid source with its url resolved, or null. */
+function toSource(s: unknown): AskSource | null {
+  if (typeof s !== "object" || s === null) return null;
   const o = s as Record<string, unknown>;
-  return typeof o.n === "number" && typeof o.id === "string" && typeof o.label === "string" && LABELS.includes(o.label)
-    && typeof o.title === "string" && typeof o.url === "string" && isHttp(o.url) && typeof o.vintage === "string"
+  const ok = typeof o.n === "number" && typeof o.id === "string" && typeof o.label === "string" && LABELS.includes(o.label)
+    && typeof o.title === "string" && typeof o.url === "string" && typeof o.vintage === "string"
     && (o.region === null || typeof o.region === "string")
     && (o.level === null || o.level === "cma" || o.level === "er" || o.level === "pr");
-};
-const sourceList = (v: unknown): AskSource[] | null => (Array.isArray(v) ? v.filter(isSource) : null);
+  const url = ok ? resolveUrl(o.url as string) : null;
+  return ok && url !== null ? { ...(o as unknown as AskSource), url } : null;
+}
+const sourceList = (v: unknown): AskSource[] | null =>
+  (Array.isArray(v) ? v.map(toSource).filter((x): x is AskSource => x !== null) : null);
 
 /** Validate an untrusted response body; null when it is not a recognised AskResult. */
 export function normalizeResult(v: unknown): AskResult | null {
@@ -87,9 +103,12 @@ export function sourceByN(lists: AskSource[][], n: number): AskSource | undefine
   return undefined;
 }
 
-export type FollowAction = { kind: "map"; selection: { level: "cma" | "er" | "pr"; id: string } } | { kind: "open"; url: string };
+export type FollowAction = { kind: "map"; selection: { level: "cma" | "er" | "pr"; id: string } } | { kind: "open"; url: string }
+  | { kind: "none" };
 
-/** What a citation click does: select its region on the map when it has one, else open its url. */
+/** What a citation click does: select its region on the map when it has one, else open its url; a source without a
+ *  url (a document the site does not serve) does nothing. */
 export function followAction(s: AskSource): FollowAction {
-  return s.region && s.level ? { kind: "map", selection: { level: s.level, id: s.region } } : { kind: "open", url: s.url };
+  if (s.region && s.level) return { kind: "map", selection: { level: s.level, id: s.region } };
+  return s.url ? { kind: "open", url: s.url } : { kind: "none" };
 }

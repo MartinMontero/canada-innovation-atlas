@@ -8,6 +8,11 @@ import { ATLAS_LICENCE, type CorpusEntry, hashEntry } from "./entry";
 
 // The site has no route or anchor for the guide or the layers, so passages link to the site root.
 const SITE_URL = "./";
+// The site does not serve docs/*.md (final review C1), so doc passages link to the file in the public repository, as
+// recorded in docs/HANDOFF_KIMI_3D.md ("Public repo: https://github.com/MartinMontero/canada-innovation-atlas", branch main).
+const REPO_BLOB = "https://github.com/MartinMontero/canada-innovation-atlas/blob/main/";
+/** GitHub's heading anchor: lower case, punctuation other than "-" and "_" dropped, each space a "-". */
+const ghAnchor = (heading: string) => heading.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, "").replace(/ /g, "-");
 const SEP = " › ";
 type Lang = "en" | "fr";
 type T = { en: string; fr: string };
@@ -88,7 +93,7 @@ export function buildMethods(opts: { layers: Layers; docs: { path: string; markd
       const isIntro = base === "intro" && n === 1 && heading === "";
       chunkWords(paras).forEach((text, i) =>
         out.push(entry(`method:${doc.path}:${anchor}:${i}:en`, "en", isIntro ? doc.path : `${doc.path}${SEP}${heading || anchor}`, text,
-          isIntro ? doc.path : `${doc.path}#${slug(heading) || anchor}`)));
+          isIntro ? `${REPO_BLOB}${doc.path}` : `${REPO_BLOB}${doc.path}#${ghAnchor(heading) || anchor}`)));
     }
   }
   return out;

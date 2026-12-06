@@ -45,7 +45,14 @@ describe("buildMethods", () => {
   });
   it("splits docs by heading with anchors", () => {
     const e = out.find((x) => x.id.startsWith("method:docs/STAGES.md:choices-and-substitutions"));
-    expect(e?.url).toBe("docs/STAGES.md#choices-and-substitutions");
+    // Changed by final review C1: the site does not serve docs/, so doc passages link to the public repository.
+    expect(e?.url).toBe("https://github.com/MartinMontero/canada-innovation-atlas/blob/main/docs/STAGES.md#choices-and-substitutions");
+  });
+  it("links a doc's intro to the file and uses GitHub's heading anchors", () => {
+    const md2 = "# T\n\nIntro words.\n\n## F10: population-weighted postal areas\n\nWords.\n\n## Result (build of 2026-11-30, $ millions)\n\nMore.\n";
+    const o = buildMethods({ layers: {} as never, docs: [{ path: "docs/X.md", markdown: md2 }] }).filter((x) => x.id.startsWith("method:docs/X.md"));
+    const base = "https://github.com/MartinMontero/canada-innovation-atlas/blob/main/docs/X.md";
+    expect(o.map((x) => x.url)).toEqual([base, `${base}#f10-population-weighted-postal-areas`, `${base}#result-build-of-2026-11-30--millions`]);
   });
   it("includes displayed layer caveats", () => {
     expect(out.some((e) => e.id.startsWith("method:caveat:science"))).toBe(true);

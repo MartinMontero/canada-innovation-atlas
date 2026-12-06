@@ -73,13 +73,14 @@ export function AskPanel({ lang, selection, lens, open, onSelect, onClose }: {
   const follow = (s: AskSource) => {
     const a = followAction(s);
     if (a.kind === "map") onSelect(a.selection);
-    else window.open(a.url, "_blank", "noopener,noreferrer");
+    else if (a.kind === "open") window.open(a.url, "_blank", "noopener,noreferrer");
   };
 
   const sourceItem = (s: AskSource) => (
     <li key={s.id}>
       <span className="ask-n">{s.n}</span> <span className="ask-label">{T.label[s.label][lang]}</span>{" "}
-      <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>{s.vintage ? ` (${s.vintage})` : ""}
+      {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> : <span>{s.title}</span>}
+      {s.vintage ? ` (${s.vintage})` : ""}
       {s.region && s.level && (
         <button type="button" className="ask-map" onClick={() => follow(s)}>{T.showOnMap[lang]}</button>
       )}
