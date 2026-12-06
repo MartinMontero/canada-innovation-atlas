@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { batches } from "./batches";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const BASE = process.env.INDEXER ?? "http://127.0.0.1:8788";
@@ -21,10 +22,11 @@ async function main() {
   const removed = Object.keys(have).filter((id) => !ids.has(id));
   const tokens = changed.reduce((n, e) => n + Math.ceil((e.title.length + e.text.length) / 4), 0);
   console.log(`corpus ${corpus.length}, changed ${changed.length}, removed ${removed.length}, ≈${Math.ceil(tokens * 1075 / 1e6)} Neurons to embed`);
-  for (let i = 0; i < changed.length; i += BATCH) {
+  const groups = batches(changed);
+  for (const [i, group] of groups.entries()) {
     const r = await fetch(`${BASE}/upsert`, { method: "POST", headers: { ...HEADERS, "Content-Type": "application/json" },
-      body: JSON.stringify(changed.slice(i, i + BATCH)) });
-    if (!r.ok) throw new Error(`upsert batch ${i / BATCH}: HTTP ${r.status} ${await r.text()}`);
+      body: JSON.stringify(group) });
+    if (!r.ok) throw new Error(`upsert batch ${i} of ${groups.length}: HTTP ${r.status} ${await r.text()}`);
   }
   for (let i = 0; i < removed.length; i += BATCH) {
     const r = await fetch(`${BASE}/delete`, { method: "POST", headers: { ...HEADERS, "Content-Type": "application/json" },

@@ -7,8 +7,8 @@
   "assets": { "directory": "../dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "ai": { "binding": "AI", "remote": true },
   "vectorize": [{ "binding": "VEC", "index_name": "atlas-ask", "remote": true }],
-  "d1_databases": [{ "binding": "DB", "database_name": "atlas-ask", "database_id": "PASTE_D1_ID", "remote": true }],
-  "kv_namespaces": [{ "binding": "KV", "id": "PASTE_KV_ID", "remote": true }],
+  "d1_databases": [{ "binding": "DB", "database_name": "atlas-ask", "database_id": "8f1f818e-5d26-4967-a858-465aa390e958", "remote": true }],
+  "kv_namespaces": [{ "binding": "KV", "id": "254fbfd5526149459d2e1f57b337793d", "remote": true }],
   "ratelimits": [{ "name": "ASK_LIMITER", "namespace_id": "4201", "simple": { "limit": 6, "period": 60 } }],
   "vars": { "ASK_ENABLED": "false", "GEN_MODEL": "@cf/google/gemma-4-26b-a4b-it", "MIN_SCORE": "0.45" }
 }
