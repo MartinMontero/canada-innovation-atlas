@@ -4,7 +4,7 @@
 `run.ts` sends them to a local Worker and records, for each, what came back and the best retrieval score (`debug.best`).
 `debug.best` is a similarity score, not a statistic. It is returned only when the Worker runs with `EVAL=true`, and the site never shows it.
 
-The offline parts are done and tested: the debug flag, the question set (every question passes `validateRequest`, region ids `001` St. John's and `462` Montréal match `regions.json`) and the runner.
+The offline parts are done and tested: the debug flag, the question set (every question passes `validate`, region ids `001` St. John's and `462` Montréal match `regions.json`) and the runner.
 The live runs below need the owner's Cloudflare resources (Workers AI, Vectorize, D1, KV) and have not been run. No results exist yet.
 Do not write `qa/ask_eval_*` by hand; they are produced by these steps.
 
@@ -14,7 +14,7 @@ Do not write `qa/ask_eval_*` by hand; they are produced by these steps.
 
 Done by the owner, in their own Cloudflare account (Task 8):
 
-- Follow the numbered steps in `docs/CHAT.md`, section "Index the corpus", in that order: login, create D1 and KV, replace the `PASTE_` ids, apply the schema, start the indexer, measure `/dims` (with the `X-Atlas-Indexer: 1` header), create the Vectorize index, restart the indexer, then `npm run chat:index`.
+- Follow the numbered steps in `docs/CHAT.md`, section "Index the corpus", in that order: login, create D1 and KV, replace the `PASTE_` ids, apply the schema, create the Vectorize index (1,024 dimensions), start the indexer with `--ip 127.0.0.1`, confirm `/dims` (with the `X-Atlas-Indexer: 1` header), then `npm run chat:index`.
   Until the ids are replaced, `wrangler dev` with remote bindings fails.
 
 ## Spend
@@ -56,6 +56,7 @@ npx wrangler kv key get --binding KV --remote -c worker/wrangler.jsonc neurons:2
    - checker failure rate (`unchecked` divided by attempts);
    - French quality notes;
    - Neurons per answer (KV day total divided by answers);
-   - a "wrong figure" column.
+   - a "wrong figure" column;
+   - language of the sources: for each answer and sources-only result, how many listed sources are in the question's language. Retrieval moves same-language entries ahead of the context cut (final review I3, no Vectorize metadata index); this column measures whether that is enough.
 6. Reading rule: a person compares every figure in every shown answer, one by one, with the source it cites. The count of wrong figures must be zero. A model with any wrong figure is not chosen, whatever its other scores.
 7. Choose the model with zero wrong figures, then better French, then fewer Neurons per answer. Set `GEN_MODEL` and `MIN_SCORE` in `worker/wrangler.jsonc`, and commit the results with the change.

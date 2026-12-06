@@ -900,6 +900,10 @@ Status: **not released, and blocked.** The panel is built behind `VITE_ASK=1` an
 | Wrong-figure count | **Unknown.** No answers have been read against their sources |
 | `GEN_MODEL` and `MIN_SCORE` chosen by evaluation | Not done. `gemma-4-26b-a4b-it` and `0.45` are the plan's defaults |
 | Independent audit of the Ask feature | **Not run yet** |
+| Account plan confirmed (Workers Free vs Paid) | Not done |
+| Budget counter limits accepted or counter moved to D1 (limits in `docs/CHAT.md`) | Not done |
+| Corpus rebuilt against the deployed bundle and `npm run chat:index` run before deploy (no index drift) | Not done |
+| Panel–Worker contract test (`web/src/ask.test.ts`: card, method and policy sources survive `normalizeResult`; a card with region and level maps) | Passes at this branch head |
 
 Check for leftover placeholders (no output means clean):
 
@@ -911,7 +915,7 @@ Select-String -Path web\worker\wrangler*.jsonc -Pattern PASTE_
 
 A reviewer with fresh context should cover:
 
-1. Checker bypasses: wording that carries a trend, ranking or equality claim, or a number, past the lexical checker.
+1. Checker bypasses: wording that carries a trend, ranking or equality claim, or a number, past the lexical checker; and misattribution, a correct figure given to the wrong place or measure (the C2 checks in `web/worker/src/places.ts` and what they do not cover).
 2. Corpus fidelity: every card against the published bundle, and every method and policy passage against its source.
 3. Hidden-layer leakage: no card, method passage or answer for a layer the site hides.
 4. French number formats: separators, `%`, `$`, `M`/`G`/`G$`/`Md`/`Md$`/`Mds`, "million", "milliard", French "billion" (10^12), spaces before units.

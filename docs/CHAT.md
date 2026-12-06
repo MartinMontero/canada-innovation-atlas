@@ -25,10 +25,10 @@ The panel appears only when the site is built with `VITE_ASK=1`. The endpoint `/
 
 ## Corpus
 
-`data/processed/chat/corpus.jsonl` holds three kinds of entry. Every figure the bot shows comes from them. The documents themselves contain no statistics of their own, and policy figures are cited as that document's figures, never merged with atlas data.
+`data/processed/chat/corpus.jsonl` holds three kinds of entry. Every figure the bot shows comes from them. Policy passages do carry figures (for example dollar amounts); figures from policy documents are cited as that document's figures, never merged with atlas data.
 
 - **Cards** (`card`): one per region and displayed measure, built from the published bundle in `web/public/data/`. They use the site's own formatting, so they match the map. Layers the site hides are left out. Estimates keep `≈`. N/A stays N/A.
-- **Methods** (`method`): passages from the site guide (including "Reading the numbers"), the caveats of displayed layers, and `docs/STAGES.md`, `docs/GRANTS.md` and `docs/PRESERVATION.md`.
+- **Methods** (`method`): passages from the site guide (including "Reading the numbers"), the caveats of displayed layers, and `docs/STAGES.md`, `docs/GRANTS.md` and `docs/PRESERVATION.md`. Guide and caveat passages link to the site; the site does not serve `docs/`, so doc passages link to the file in the public repository (recorded in `docs/HANDOFF_KIMI_3D.md`).
 - **Policy** (`policy`): passages from the owner-approved list below. Each keeps its title, date, URL and licence.
 
 ### Policy documents
@@ -56,7 +56,7 @@ What fell back or was excluded (details in `data/ISSUES.md`):
 
 ## Rebuild the corpus
 
-No network is needed. `run_phase3` runs it. To run it alone:
+No network is needed. `run_phase3` runs it. It also writes the checker's gazetteer of region and measure names, `web/worker/src/gazetteer.json`, from the same cards. To run it alone:
 
 ```powershell
 .venv\Scripts\python -m pipeline.builders.chat_corpus
@@ -85,20 +85,22 @@ Run everything from `web/`, in this order. All Cloudflare steps are the owner's,
    ```powershell
    npx wrangler d1 execute atlas-ask -c worker/wrangler.jsonc --remote --file=worker/schema.sql
    ```
-4. Terminal 1: start the local indexer (it answers localhost only):
+4. Create the Vectorize index:
    ```powershell
-   npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788
+   npx wrangler vectorize create atlas-ask --dimensions=1024 --metric=cosine
    ```
-5. Terminal 2: measure the embedding dimensions. Every indexer route needs the header `X-Atlas-Indexer: 1`.
+   1,024 is the documented output size of `@cf/baai/bge-m3`. Dimensions cannot change later. Starting the indexer before the index exists has not been verified, so create the index first.
+5. Terminal 1: start the local indexer, bound to the loopback address:
+   ```powershell
+   npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788 --ip 127.0.0.1
+   ```
+   The indexer's own guard (`isLocal`) only checks the request's hostname (`127.0.0.1`, `localhost`, `[::1]`); `--ip 127.0.0.1` is what keeps other machines from reaching it.
+6. Terminal 2: confirm the embedding dimensions. Every indexer route needs the header `X-Atlas-Indexer: 1`.
    ```powershell
    Invoke-RestMethod http://127.0.0.1:8788/dims -Headers @{ "X-Atlas-Indexer" = "1" }
    ```
-6. Create the Vectorize index with the measured value. Dimensions cannot change later.
-   ```powershell
-   npx wrangler vectorize create atlas-ask --dimensions=<measured value> --metric=cosine
-   ```
-7. Stop terminal 1 and start it again, so the Vectorize binding connects.
-8. Terminal 2: embed the corpus.
+   If it does not report 1024, stop terminal 1, delete the (still empty) index with `npx wrangler vectorize delete atlas-ask`, create it again with the reported value, and start terminal 1 again.
+7. Terminal 2: embed the corpus.
    ```powershell
    npm run chat:index
    ```
@@ -129,7 +131,7 @@ What the code and configs show:
 
 - The Worker has no `console` logging, and observability is disabled in both Wrangler configs. Questions and answers are not logged or stored.
 - The client IP is used only as a one-way hash that keys the rate limiter. The hash is not stored.
-- KV holds only the day's Neuron estimate, under the key `neurons:<UTC date>`. It expires after two days.
+- KV holds only the day's Neuron estimate, under the key `neurons:<UTC date>`. It expires after two days. See [Allowance](#allowance) for the counter's limits.
 - D1 and Vectorize hold the corpus only.
 
 Requirement, not yet verified: the owner must confirm on the Workers AI model pages that each model in use (`@cf/baai/bge-m3`, and the chosen generation model) shows zero data retention. A model that does not show it must not be used. Do this before release.
@@ -138,9 +140,23 @@ Requirement, not yet verified: the owner must confirm on the Workers AI model pa
 
 Workers AI's free allowance is 10,000 Neurons a day (Cloudflare docs, read 2026-12-02; check again before release) and resets at 00:00 UTC. The Worker stops generating at an estimated 9,000 Neurons a day (`DAILY_CAP` in `web/worker/src/budget.ts`) and answers with sources only until the reset. Rate limit: 6 requests per 60 seconds per hashed IP.
 
+### Limits of the budget counter
+
+The day counter is a KV key, kept for this branch (spec §6). Accept these limits before release, or move the counter to D1:
+
+- KV allows about one write per second to the same key. The Worker writes once per request (the embedding and generation estimates summed, after the request settles), so bursts above that rate lose updates.
+- Workers Free has a daily KV write quota. Every request that reaches a model spends one write.
+- KV reads are cached at the edge, so a fresh total can take time to be seen. The counter can run behind under load.
+- A failing write is swallowed on purpose: it never changes the answer. The total then undercounts.
+- Local `wrangler dev` runs use the same remote KV and spend the same writes and Neurons.
+
+On Workers Free the real backstop is Workers AI itself: once the free allocation is used, its quota error is mapped to the `allowance` reason and the panel shows sources only. The counter only stops earlier, with a margin.
+
 ## Known limits
 
 - The checker is lexical. Idiomatic wording for trends, superlatives or equality can slip through. The prompt, the live evaluation and the independent audit are the backstops.
+- The checker reads a figure against the nearest place named before it, and region and measure names from the generated gazetteer. Nicknames, a place named only after its figure, and a measure swap between two co-cited cards in one sentence are not caught (see `web/worker/src/places.ts`).
+- A card figure must keep its denominator in its own sentence ("Montréal's was $63,925" after a sentence that said "GDP per person" is sent to sources only). This is a safe false fail.
 - Answers are only as good as the retrieved entries. When retrieval finds nothing relevant, the panel says so.
 - The panel shows only in builds made with `VITE_ASK=1`.
 
@@ -156,6 +172,10 @@ The panel stays off the public site until every check below passes.
 | Live evaluation run, results in `qa/ask_eval_*`, wrong-figure count zero | Not run; count unknown |
 | `GEN_MODEL` and `MIN_SCORE` chosen by the evaluation | Not done; plan defaults in use |
 | Independent audit recorded in `qa/VERIFICATION_REPORT.md` | Not run |
+| Account plan confirmed (Workers Free or Paid) | Not done |
+| Budget counter limits accepted, or counter moved to D1 (see [Limits of the budget counter](#limits-of-the-budget-counter)) | Not done |
+| Corpus rebuilt against the bundle being deployed and `npm run chat:index` run (index matches that corpus) | Not done |
+| Panel–Worker contract test passes (`web/src/ask.test.ts`, real corpus row shapes keep their sources) | Passes at this commit |
 | `pytest pipeline/verify -q` and `cd web; npm run build` pass | Passes at this commit |
 
 Check for leftover placeholders (no output means clean):
@@ -165,6 +185,15 @@ Select-String -Path web\worker\wrangler*.jsonc -Pattern PASTE_
 ```
 
 ## Release (only after the gate passes and the owner says so)
+
+Required first: rebuild the corpus against the bundle being deployed, then embed it, so the index and the checker's gazetteer match the published site. The index is not tied to the site build; a stale index answers from old figures.
+
+```powershell
+.venv\Scripts\python -m pipeline.builders.chat_corpus
+cd web; npm run chat:index; cd ..
+```
+
+Then:
 
 ```powershell
 cd web; $env:VITE_ASK="1"; npm run build:workers; Remove-Item Env:VITE_ASK

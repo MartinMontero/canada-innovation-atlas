@@ -50,7 +50,7 @@ python -m venv .venv; .venv\Scripts\python -m pip install -r requirements-dev.tx
 .venv\Scripts\python -m pipeline.builders.preservation --check   # re-verify fixity of data/raw and the published bundle (docs/PRESERVATION.md)
 .venv\Scripts\python -m pipeline.sources.policy_docs          # Ask: fetch approved policy documents (network)
 .venv\Scripts\python -m pipeline.builders.chat_corpus         # Ask: policy passages + corpus (no network; runs in run_phase3)
-cd web; npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788   # Ask: local indexer (owner's Cloudflare login; routes need header X-Atlas-Indexer: 1)
+cd web; npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788 --ip 127.0.0.1   # Ask: local indexer (owner's Cloudflare login; routes need header X-Atlas-Indexer: 1; isLocal is a hostname check only)
 cd web; npm run chat:index                                     # Ask: embed changed corpus entries
 .venv\Scripts\python -m pytest pipeline/verify -q     # Phase 0+ gate, part 1
 cd web; npm ci; npm run build           # Phase 4+ gate, part 2 (required once docs/PHASE.txt >= 4)

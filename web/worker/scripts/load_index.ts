@@ -1,5 +1,5 @@
 // Diffs data/processed/chat/corpus.jsonl against D1 and drives the local indexer.
-// Start the indexer first:  cd web; npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788
+// Start the indexer first:  cd web; npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788 --ip 127.0.0.1
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
