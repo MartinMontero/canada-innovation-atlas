@@ -174,3 +174,9 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-03T08:37:58+00:00 · policy_docs · ISED Strategic Innovation Fund FR page**: HTTP 404. The EN URL redirects to the Strategic Response Fund page; its hreflang=fr alternate https://ised-isde.canada.ca/site/isde/fr/programmes-initiatives/fonds-reponse-strategique is used instead.  
   URL: `https://ised-isde.canada.ca/site/strategic-innovation-fund/fr`
+
+- **2026-12-06T13:40:00+00:00 · policy_docs · NRC IRAP page (EN, FR)**: built-in browser reached a Cloudflare "Verify you are human" checkbox; Claude may not complete a CAPTCHA, so nothing was saved. Owner action listed in docs/FOLLOW_UP_SOURCES.md rows 1-2.  
+  URL: `https://nrc.canada.ca/en/support-technology-innovation/about-nrc-industrial-research-assistance-program`
+
+- **2026-12-06T13:45:00+00:00 · policy_docs · ISED Strategic Innovation Fund FR page**: `https://ised-isde.canada.ca/site/fonds-strategique-innovation/fr` HTTP 503 (site maintenance page); `.../strategic-innovation-fund/fr` still 404; EN still redirects to the Strategic Response Fund page. Retry later.  
+  URL: `https://ised-isde.canada.ca/site/fonds-strategique-innovation/fr`
