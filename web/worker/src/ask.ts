@@ -91,7 +91,8 @@ async function respond(q: AskRequest, deps: Deps, debug: boolean, attempt: Attem
     }
     const vec = await deps.vectorSearch(await attempt(() => deps.embed(q.question), estimateEmbedNeurons(q.question.length)), TOP_K);
     const best = vec[0]?.score ?? 0;
-    const done = (b: AskResponse): { status: number; body: AskResponse } => ({ status: 200, body: debug ? { ...b, debug: { best } } : b });
+    const done = (b: AskResponse, extra: { draft?: string; failures?: { rule: number; detail: string }[] } = {}):
+      { status: number; body: AskResponse } => ({ status: 200, body: debug ? { ...b, debug: { best, ...extra } } : b });
     // Same-language entries go first after fusion and before the context cut (final review I3).
     const fused = rrf([vec.map((m) => m.vid), textVids]).slice(0, TOP_K);
     const retrieved = sameLanguageFirst(ordered(fused, await deps.entriesByVid(fused)), q.lang).slice(0, CONTEXT);
@@ -108,7 +109,8 @@ async function respond(q: AskRequest, deps: Deps, debug: boolean, attempt: Attem
     const answer = await attempt(() => deps.generate(messages), estimateGenNeurons(deps.model, promptChars, MAX_OUTPUT_TOKENS));
     if (NO_ANSWER_RE.test(answer)) return done(sourcesOnly("no_match", context));
     const given = new Map(context.map((e) => [e.id, e]));
-    if (check(answer, q.lang, given).length) return done(sourcesOnly("unchecked", context));
+    const failures = check(answer, q.lang, given);
+    if (failures.length) return done(sourcesOnly("unchecked", context), { draft: answer, failures });
 
     const order: string[] = [];
     for (const m of answer.matchAll(/\[([^\[\]\s]+)\]/g)) if (!order.includes(m[1]!)) order.push(m[1]!);

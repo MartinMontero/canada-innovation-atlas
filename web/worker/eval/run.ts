@@ -9,7 +9,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const BASE = process.env.ASK ?? "http://127.0.0.1:8787";
 const MODEL = process.argv[2] ?? "unknown-model";
 type Q = { q: string; lang: "en" | "fr"; region: string | null; expect: "answer" | "sources" | "no_match" };
-type Body = { mode?: string; reason?: string; text?: string; debug?: { best: number }; sources?: unknown[] };
+type Body = { mode?: string; reason?: string; text?: string; debug?: { best: number; draft?: string; failures?: { rule: number; detail: string }[] }; sources?: unknown[] };
 
 async function main() {
   const qs = JSON.parse(readFileSync(join(ROOT, "web", "worker", "eval", "questions.json"), "utf-8")) as Q[];
@@ -33,7 +33,8 @@ async function main() {
       : status === 429 || (mode !== "answer" && mode !== "sources") ? `http_${status}`
       : mode === "answer" ? "answer" : (body?.reason ?? "unknown");
     const pass = q.expect === "sources" ? mode === "sources" : q.expect === got;
-    rows.push({ ...q, got, pass, best: body?.debug?.best ?? null, text: body?.text ?? null, sources: body?.sources?.length ?? 0, ms: Date.now() - t0 });
+    rows.push({ ...q, got, pass, best: body?.debug?.best ?? null, text: body?.text ?? null,
+      draft: body?.debug?.draft ?? null, failures: body?.debug?.failures ?? null, sources: body?.sources?.length ?? 0, ms: Date.now() - t0 });
     writeFileSync(out, JSON.stringify(rows, null, 1));   // partial results survive an interrupted run
     await new Promise((res) => setTimeout(res, 11000));   // stay under the 6-per-minute rate limit
   }

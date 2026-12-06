@@ -3,7 +3,11 @@ export interface ModelInfo { id: string; inPerM: number; outPerM: number; extra:
 export const EMBED_MODEL = "@cf/baai/bge-m3";
 export const EMBED_PER_M = 1075;
 export const MODELS: Record<string, ModelInfo> = {
-  "@cf/google/gemma-4-26b-a4b-it": { id: "@cf/google/gemma-4-26b-a4b-it", inPerM: 9091, outPerM: 27273, extra: {} },
+  // Gemma 4 has a built-in thinking mode. Left on, its reasoning used the whole 400-token cap and every answer came back
+  // empty (live evaluation 2026-12-06: 39 of 40 "unchecked", draft ""). Cloudflare's own example turns it off with
+  // this key: https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/
+  "@cf/google/gemma-4-26b-a4b-it": { id: "@cf/google/gemma-4-26b-a4b-it", inPerM: 9091, outPerM: 27273,
+    extra: { chat_template_kwargs: { enable_thinking: false } } },
   // GLM-4.7-Flash is a reasoning model. https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/ lists
   // `chat_template_kwargs` (object, keys undocumented) and no reasoning_effort/thinking parameter. `enable_thinking: false`
   // is the key the GLM chat template reads; unverified on Workers AI, so extractText also strips <think> blocks and the

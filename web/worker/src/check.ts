@@ -190,6 +190,13 @@ const statesDen = (sentenceKeys: string[], want: string[]) => want.some((w) => {
 /** An unknown unit token must be a word of a cited entry, case-sensitively ("MM" is not "mm"). */
 const hasToken = (tok: string, text: string) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(tok)}(?![\\p{L}\\p{N}])`, "u").test(text);
 
+/** True when position `i` of a policy text sits on a table line (cells joined by " | ", one line per table). */
+function inTableRow(text: string, i: number): boolean {
+  const start = text.lastIndexOf("\n", i - 1) + 1;
+  const end = text.indexOf("\n", i);
+  return text.slice(start, end < 0 ? text.length : end).includes(" | ");
+}
+
 export function check(answer: string, lang: Lang, given: Map<string, Entry>): Failure[] {
   const f: Failure[] = [];
   const raw = answer.trim();
@@ -249,6 +256,13 @@ export function check(answer: string, lang: Lang, given: Map<string, Entry>): Fa
         if (!hasValue && entries.some((e) => noteYears(e).has(n.base))) continue;
       }
       if (!hit) { f.push({ rule: 2, detail: `number ${n.raw} not in cited entries` }); continue; }
+      // A policy table is one " | " line with no column headings or units beside each cell, so a cell value cannot be
+      // quoted with its meaning (live evaluation 2026-12-06: "65, 107, 126 et 298" gave a five-year total as a fourth
+      // yearly amount, without "millions of dollars"). A number found only in table cells sends the answer to sources.
+      if (!isYear(n) && hits.every((p) => p.entry.kind === "policy" && inTableRow(p.entry.text, p.n.index))) {
+        f.push({ rule: 2, detail: `number ${n.raw} only in a table row of the cited policy text` });
+        continue;
+      }
       const cards = hits.filter((p) => p.entry.kind === "card").map((p) => p.entry);
       if (!isYear(n) && cards.length) {
         figures.push({ raw: n.raw, index: n.index, cards });

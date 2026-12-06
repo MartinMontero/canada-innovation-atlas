@@ -7,7 +7,8 @@ export interface Source { n: number; id: string; label: "Atlas data" | "Atlas me
   url: string; vintage: string; region: string | null; level: "cma" | "er" | "pr" | null; }
 export type SourcesReason = "no_match" | "unchecked" | "allowance" | "busy" | "error" | "rate_limited";
 /** Present only when the Worker runs with EVAL=true (evaluation); never shown in the UI. */
-export interface AskDebug { debug?: { best: number } }
+/** Evaluation only (EVAL=true, never deployed): retrieval score; for `unchecked`, the rejected draft and the checker's reasons. */
+export interface AskDebug { debug?: { best: number; draft?: string; failures?: { rule: number; detail: string }[] } }
 export type AskResponse = ({ mode: "answer"; text: string; citations: Source[]; sources: Source[] }
   | { mode: "sources"; reason: SourcesReason; sources: Source[] }) & AskDebug;
 

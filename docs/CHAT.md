@@ -52,7 +52,7 @@ What fell back or was excluded (details in `data/ISSUES.md`):
 
 - **IRAP.** The NRC page answers every automated request with HTTP 403. It was not bypassed. The IRAP description comes from the NRC Grants and Contributions record on open.canada.ca (OGL-Canada).
 - **SIF.** The approved English URL redirects to the page now titled Strategic Response Fund. The approved French URL returned 404, so the French page is the `hreflang` alternate that the English page advertises.
-- **Budget 2026.** Only sections on an explicit allowlist of headings are kept (innovation and commercialisation, helping innovators scale, rewarding innovation, and the SR&ED tax incentive). Anything else is excluded when unsure. This leaves out, for example, the AI section and the entrepreneurs section ("Backing Canada's next generation of entrepreneurs"). The allowlist is `BUDGET_ALLOW` in `pipeline/builders/policy_passages.py`.
+- **Budget 2026.** Every fetched chapter, annex and section is in the corpus, in English and French (owner ruling 2026-12-06: nothing is excluded). There is no heading allowlist.
 
 ## Rebuild the corpus
 
@@ -72,7 +72,7 @@ To fetch or refresh the policy documents (network):
 
 Only the owner does this, with their own Cloudflare login. It is never run in CI.
 
-Run everything from `web/`, in this order. All Cloudflare steps are the owner's, in their own account, and none is done yet. Both configs still contain the `PASTE_` tokens.
+Run everything from `web/`, in this order. Steps 1–7 were done on 2026-12-06 in the owner's account, with the owner's authorisation and existing wrangler login: D1 `atlas-ask` (`8f1f818e-5d26-4967-a858-465aa390e958`), KV `atlas-ask` (`254fbfd5526149459d2e1f57b337793d`) and Vectorize `atlas-ask` (1,024 dimensions, cosine). The ids are now in both configs. Repeat only step 7 after the corpus changes.
 
 1. `npx wrangler login`.
 2. Create the resources:
@@ -123,7 +123,7 @@ Build the site with `VITE_ASK=1` so the panel appears. All bindings are remote, 
 
 `web/worker/eval/` holds 40 questions (20 English, 20 French) and a runner. The procedure, spend rules and reading rule are in [web/worker/eval/README.md](../web/worker/eval/README.md). In short: run each candidate model, record best retrieval scores, choose `MIN_SCORE`, then read every answer and compare each figure with its cited source. A model with any wrong figure is not chosen.
 
-**Not run yet.** `GEN_MODEL` (`@cf/google/gemma-4-26b-a4b-it`) and `MIN_SCORE` (`0.45`) in `web/worker/wrangler.jsonc` are the plan's defaults. Evaluation has not chosen them. No `qa/ask_eval_*` files exist.
+**First live run 2026-12-06** ([qa/ask_eval_2026-12.md](../qa/ask_eval_2026-12.md)): Gemma 32/40 and GLM 33/40 matched expectation, all off-topic questions refused, one wrong figure per model (a Budget table row; the checker now rejects table-row numbers). `GEN_MODEL` (`@cf/google/gemma-4-26b-a4b-it`) and `MIN_SCORE` (`0.45`) remain the defaults until a re-run shows zero wrong figures and a person signs off.
 
 ## Privacy
 
@@ -134,7 +134,7 @@ What the code and configs show:
 - KV holds only the day's Neuron estimate, under the key `neurons:<UTC date>`. It expires after two days. See [Allowance](#allowance) for the counter's limits.
 - D1 and Vectorize hold the corpus only.
 
-Requirement, not yet verified: the owner must confirm on the Workers AI model pages that each model in use (`@cf/baai/bge-m3`, and the chosen generation model) shows zero data retention. A model that does not show it must not be used. Do this before release.
+Verified 2026-12-06: Cloudflare's [Workers AI data usage](https://developers.cloudflare.com/workers-ai/platform/data-usage/) page (last updated 2026-10-16) states zero data retention for standard inference requests and no training on customer content. This covers the Workers AI models used here. It does not cover AI Gateway or logging, which this Worker does not use.
 
 ## Allowance
 
@@ -155,6 +155,7 @@ On Workers Free the real backstop is Workers AI itself: once the free allocation
 ## Known limits
 
 - The checker is lexical. Idiomatic wording for trends, superlatives or equality can slip through. The prompt, the live evaluation and the independent audit are the backstops.
+- A card's unit label is not required in the answer: the live run had "5,6 (2021)" for a percentage card, without "%". Numbers found only in a policy table row are rejected (table cells lose their column headings and units).
 - The checker reads a figure against the nearest place named before it, and region and measure names from the generated gazetteer. Known false passes, left open for the independent audit (found by the final re-review):
   - A figure with no place before it is not checked, so "Patents per 100k: 5.5 in Grand Falls-Windsor and 3.0 in St. John's" with the two places swapped passes.
   - A measure swap between two co-cited cards in one sentence passes, because measures are checked per sentence, not per figure.
@@ -172,11 +173,11 @@ The panel stays off the public site until every check below passes.
 
 | Check | State |
 | --- | --- |
-| Owner's Cloudflare setup done (login, D1, KV, Vectorize, remote schema, index loaded) | Not done |
-| No `PASTE_` token remains in `web/worker/wrangler*.jsonc` | Fails: tokens remain |
-| Zero data retention confirmed on the model pages | Not checked |
-| Live evaluation run, results in `qa/ask_eval_*`, wrong-figure count zero | Not run; count unknown |
-| `GEN_MODEL` and `MIN_SCORE` chosen by the evaluation | Not done; plan defaults in use |
+| Owner's Cloudflare setup done (login, D1, KV, Vectorize, remote schema, index loaded) | Passes (2026-12-06; 8,588 vectors) |
+| No `PASTE_` token remains in `web/worker/wrangler*.jsonc` | Passes (2026-12-06) |
+| Zero data retention confirmed | Passes (2026-12-06, Workers AI data-usage page) |
+| Live evaluation run, results in `qa/ask_eval_*`, wrong-figure count zero | Fails: run 2026-12-06, 1 wrong figure per model (table row; checker fixed since), re-run needed. See `qa/ask_eval_2026-12.md` |
+| `GEN_MODEL` and `MIN_SCORE` chosen by the evaluation | Not done; defaults kept until a re-run has zero wrong figures |
 | Independent audit recorded in `qa/VERIFICATION_REPORT.md` | Not run |
 | Account plan confirmed (Workers Free or Paid) | Not done |
 | Budget counter limits accepted, or counter moved to D1 (see [Limits of the budget counter](#limits-of-the-budget-counter)) | Not done |

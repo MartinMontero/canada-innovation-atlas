@@ -39,6 +39,7 @@ const given = new Map<string, Entry>([
   ["sj", E("sj", "Testville (Census metropolitan area, Testland). Research works per 100k: 5.5 (2021-2025).")],
   ["chn", E("chn", "Testville (Economic region, Testland). Innovation chain. Stage percentiles (0–100, median 50): Science: 80; Patents & IP: 89; Startups: Not available. Diagnosis: Not computable: missing Startups.", { measure: "chain", status: "na", level: "er" })],
   ["pol", E("pol", "Fund of $5 million over three years for 2 projects.", { kind: "policy", status: null, region: null, level: null })],
+  ["tab", E("tab", "Renewal of NRC IRAP support for clean technology.\nRenouvellement du soutien du PARI du CNRC | … | 65 | 107 | 126 | – | 298 | Financement proposé au CNRC\nThe initiative received 40 projects in its first round.", { kind: "policy", lang: "fr", status: null, region: null, level: null })],
   ["v", E("v", "Testville (Census metropolitan area, Testland). Venture capital per 100k: Not available.", { status: "na" })],
   ["sec", E("sec", "The programme is described in §5.6 of the budget.", { kind: "policy", status: null, region: null, level: null })],
   ["pm", E("pm", "The fund provides $1,200,000 over two years.", { kind: "policy", status: null, region: null, level: null })],
@@ -391,6 +392,9 @@ describe("fix2 minors", () => {
   it("R2-M3 fails % on a value that has no % unit", () => bad("Testville's score was 3% in 2022 [w].", 2));
   it("R2-M4 fails a scale word that is not the number's own in a policy", () => bad("The fund is $2 million [pol].", 2));
   it("R2-M4 passes the number's own scale", () => ok("The fund is $5 million over three years [pol]."));
+  // live evaluation 2026-12-06: a Budget table row quoted without its column headings or units
+  it("fails numbers found only in a policy table row", () => bad("Le Budget prévoit au CNRC 65, 107, 126 et 298 pour cette initiative [tab].", 2));
+  it("passes a number from the prose of the same policy entry", () => ok("The initiative received 40 projects in its first round [tab]."));
 });
 
 describe("fix3 R3-S1/S2: uncited text", () => {

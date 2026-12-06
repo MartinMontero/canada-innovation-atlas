@@ -51,6 +51,13 @@ describe("handleAsk", () => {
     expect(low.body).toMatchObject({ mode: "sources", reason: "no_match", debug: { best: 0.1 } });
     const unchecked = await handleAsk(body, "k", deps({ generate: async () => "It was $1 [card:cma:999:gdp_per_capita:en]." }), true);
     expect(unchecked.body).toMatchObject({ mode: "sources", reason: "unchecked", debug: { best: 0.8 } });
+    // evaluation only: the rejected draft and the checker's reasons, so a person can read why it failed
+    const dbg = (unchecked.body as { debug: { draft: string; failures: unknown[] } }).debug;
+    expect(dbg.draft).toBe("It was $1 [card:cma:999:gdp_per_capita:en].");
+    expect(dbg.failures.length).toBeGreaterThan(0);
+    const plain = await handleAsk(body, "k", deps({ generate: async () => "It was $1 [card:cma:999:gdp_per_capita:en]." }), false);
+    expect("debug" in plain.body).toBe(false);
+    expect(JSON.stringify(plain.body)).not.toContain("It was $1");
   });
   it("adds no debug on responses where no score was computed, even with the flag set", async () => {
     const bad = await handleAsk({ question: "" }, "k", deps(), true);

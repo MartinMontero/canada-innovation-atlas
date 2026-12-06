@@ -5,7 +5,7 @@
 `debug.best` is a similarity score, not a statistic. It is returned only when the Worker runs with `EVAL=true`, and the site never shows it.
 
 The offline parts are done and tested: the debug flag, the question set (every question passes `validate`, region ids `001` St. John's and `462` Montréal match `regions.json`) and the runner.
-The live runs below need the owner's Cloudflare resources (Workers AI, Vectorize, D1, KV) and have not been run. No results exist yet.
+The Cloudflare resources exist (created 2026-12-06; see `docs/CHAT.md`). Live runs were started on 2026-12-06; results are in `qa/ask_eval_*`.
 Do not write `qa/ask_eval_*` by hand; they are produced by these steps.
 
 `tsx` is already a dev dependency, so `npx tsx` works from `web/`.
@@ -38,8 +38,11 @@ npx wrangler kv key get --binding KV --remote -c worker/wrangler.jsonc neurons:2
 2. Run the first candidate. `MIN_SCORE:0` turns the relevance gate off, so every question reaches the model and records its best score.
    Terminal 1 runs the dev server, terminal 2 runs the questions. Stop the dev server (Ctrl+C) when the run ends.
 
+   Build `dist/` with `npm run build:workers` first. A plain `npm run build` leaves the 37.7 MiB `godot/index.wasm` in `dist/`, and `wrangler dev` refuses to start (Workers assets are limited to 25 MiB a file).
+
    ```powershell
    cd web
+   npm run build:workers
    npx wrangler dev -c worker/wrangler.jsonc --port 8787 --var ASK_ENABLED:true --var EVAL:true --var GEN_MODEL:@cf/google/gemma-4-26b-a4b-it --var MIN_SCORE:0
    # terminal 2, from web/:
    npx tsx worker/eval/run.ts gemma-4-26b-a4b-it
