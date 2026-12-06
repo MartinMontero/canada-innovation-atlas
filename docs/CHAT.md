@@ -25,7 +25,7 @@ The panel appears only when the site is built with `VITE_ASK=1`. The endpoint `/
 
 ## Corpus
 
-`data/processed/chat/corpus.jsonl` holds three kinds of entry. Every figure the bot shows comes from them. Policy passages do carry figures (for example dollar amounts); figures from policy documents are cited as that document's figures, never merged with atlas data.
+`data/processed/chat/corpus.jsonl` holds three kinds of entry. Every figure the bot shows comes from them. Policy passages do carry figures (for example dollar amounts); the model is told to cite policy figures as that document's figures. The checker does not tie a policy figure to a place.
 
 - **Cards** (`card`): one per region and displayed measure, built from the published bundle in `web/public/data/`. They use the site's own formatting, so they match the map. Layers the site hides are left out. Estimates keep `≈`. N/A stays N/A.
 - **Methods** (`method`): passages from the site guide (including "Reading the numbers"), the caveats of displayed layers, and `docs/STAGES.md`, `docs/GRANTS.md` and `docs/PRESERVATION.md`. Guide and caveat passages link to the site; the site does not serve `docs/`, so doc passages link to the file in the public repository (recorded in `docs/HANDOFF_KIMI_3D.md`).
@@ -155,7 +155,13 @@ On Workers Free the real backstop is Workers AI itself: once the free allocation
 ## Known limits
 
 - The checker is lexical. Idiomatic wording for trends, superlatives or equality can slip through. The prompt, the live evaluation and the independent audit are the backstops.
-- The checker reads a figure against the nearest place named before it, and region and measure names from the generated gazetteer. Nicknames, a place named only after its figure, and a measure swap between two co-cited cards in one sentence are not caught (see `web/worker/src/places.ts`).
+- The checker reads a figure against the nearest place named before it, and region and measure names from the generated gazetteer. Known false passes, left open for the independent audit (found by the final re-review):
+  - A figure with no place before it is not checked, so "Patents per 100k: 5.5 in Grand Falls-Windsor and 3.0 in St. John's" with the two places swapped passes.
+  - A measure swap between two co-cited cards in one sentence passes, because measures are checked per sentence, not per figure.
+  - A denominator added to a card that has none ("19 research chairs per 100k"), and a denominator word the checker does not know ("per 100,000 households"), pass.
+  - A policy figure named with a place ("St. John's will receive $750 million") passes.
+  - A vintage year beside a value passes even when it is not that value's year.
+  - Nicknames for places are not recognised.
 - A card figure must keep its denominator in its own sentence ("Montréal's was $63,925" after a sentence that said "GDP per person" is sent to sources only). This is a safe false fail.
 - Answers are only as good as the retrieved entries. When retrieval finds nothing relevant, the panel says so.
 - The panel shows only in builds made with `VITE_ASK=1`.

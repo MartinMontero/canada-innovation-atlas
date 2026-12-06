@@ -915,7 +915,7 @@ Select-String -Path web\worker\wrangler*.jsonc -Pattern PASTE_
 
 A reviewer with fresh context should cover:
 
-1. Checker bypasses: wording that carries a trend, ranking or equality claim, or a number, past the lexical checker; and misattribution, a correct figure given to the wrong place or measure (the C2 checks in `web/worker/src/places.ts` and what they do not cover).
+1. Checker bypasses: wording that carries a trend, ranking or equality claim, or a number, past the lexical checker; and misattribution, a correct figure given to the wrong place or measure (the C2 checks in `web/worker/src/places.ts` and what they do not cover). Open items from the final re-review, all wrong-figure false passes: (a) a figure with no place before it is never checked (swapped places pass); (b) measure swaps between co-cited cards pass; (c) a denominator added to a card that has none, or an unknown denominator word, passes; (d) a policy figure named with a place passes; (e) a vintage year beside a value passes even when it is not that value's year. The auditor should try each and say whether a fix is needed before release.
 2. Corpus fidelity: every card against the published bundle, and every method and policy passage against its source.
 3. Hidden-layer leakage: no card, method passage or answer for a layer the site hides.
 4. French number formats: separators, `%`, `$`, `M`/`G`/`G$`/`Md`/`Md$`/`Mds`, "million", "milliard", French "billion" (10^12), spaces before units.
