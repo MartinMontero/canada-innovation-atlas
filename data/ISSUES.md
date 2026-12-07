@@ -198,3 +198,6 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-07T02:27:06+00:00 · owner · CAIN directory permission**: CAIN's Terms of Service (v1.0, effective 2026-08-28, read again 2026-12-06) forbid automated bulk extraction, redistribution and AI training or fine-tuning without written permission (section 3), and require it for republishing substantial portions (section 5). The atlas has not read or copied the directory. Draft permission e-mail in docs/CAIN_PERMISSION_REQUEST.md; the owner sends it to hello@cainetwork.ca.  
   URL: `https://cainetwork.ca/terms`
+
+- **2026-12-07T02:32:16+00:00 · owner · Planning Google Doc — resolved**: read through the Google Drive connector. The doc holds the text of the atlasofinnovation.eu launch post; last modified 2026-11-30T02:38:13Z. CUSTOM_SPEC.md matches it; one wording error fixed in its item 3 (EIC Accelerator programme companies, not accelerator companies).  
+  URL: `https://docs.google.com/document/d/1MyR0fYidaXRnD_JoqjvJcKesxj7R5hvO_tCGXzAFHQI`
