@@ -55,7 +55,8 @@ const NOT_ER = "other|rather|number|under|after|over|never|ever|however|whether|
   "member|partner|paper|water|border|center|register|minister|cluster|customer|manager|employer|owner|worker|researcher|" +
   "matter|letter|power|offer|consumer|provider|producer|leader|computer|cancer|summer|winter|september|october|november|" +
   "december|chapter|officer|transfer|master|corner|answer|founder|investor|lender|frontier|premier|per|" +
-  "deliver|consider|cover|discover|gather|enter|encounter|remember";   // final review A1
+  "deliver|consider|cover|discover|gather|enter|encounter|remember|" +   // final review A1
+  "layer|marker|filter|header|user";   // live test 2026-12-07: "the International patents layer"
 export const ER_WORD = W(`(?!(?:${NOT_ER})${B1})\\p{L}{3,}er`);
 export const MORE_WORD = W("(?:more|less|plus|moins)\\s+\\p{L}+");
 /** Bare position words with no "of"/"sur" after them ("St. John's is ahead", "comes out on top", "en avance"): a

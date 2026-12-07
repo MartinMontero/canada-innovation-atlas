@@ -206,7 +206,8 @@ describe("handleAsk", () => {
     expect(order).toEqual(["chain", "population", "gdp_per_capita", "gdp_musd"]);
   });
   it("treats a NO_ANSWER near-miss as no_match (M2)", async () => {
-    for (const a of ["NO_ANSWER.", "  NO_ANSWER\nThe entries say nothing", "NO_ANSWER: nothing [card:cma:999:gdp_per_capita:en]"]) {
+    for (const a of ["NO_ANSWER.", "  NO_ANSWER\nThe entries say nothing", "NO_ANSWER: nothing [card:cma:999:gdp_per_capita:en]",
+                     "The provided entries do not state why city-level venture capital is not shown. [NO_ANSWER]"]) {
       const r = await handleAsk(body, "k", deps({ generate: async () => a }));
       expect(r.body).toMatchObject({ mode: "sources", reason: "no_match" });
     }

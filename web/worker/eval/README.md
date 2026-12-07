@@ -5,7 +5,7 @@
 `debug.best` is a similarity score, not a statistic. It is returned only when the Worker runs with `EVAL=true`, and the site never shows it.
 
 The offline parts are done and tested: the debug flag, the question set (every question passes `validate`, region ids `001` St. John's and `462` Montréal match `regions.json`) and the runner.
-The Cloudflare resources exist (created 2026-12-06; see `docs/CHAT.md`). Live runs: 2026-12-06 and two re-runs on 2026-12-07 (UTC); results are in `qa/ask_eval_*`.
+The Cloudflare resources exist (created 2026-12-06; see `docs/CHAT.md`). Live runs: 2026-12-06 and three runs on 2026-12-07 (UTC), the third stopped at question 23 by the account's Workers AI allowance; results are in `qa/ask_eval_*`. The free allowance is per account, so the Worker's KV counter can read under its cap while Workers AI already refuses (see the third run in `qa/ask_eval_2026-12.md`).
 Do not write `qa/ask_eval_*` by hand; they are produced by these steps.
 
 `tsx` is already a dev dependency, so `npx tsx` works from `web/`.
