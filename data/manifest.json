@@ -1458,6 +1458,20 @@
       "bytes": 7378
     },
     {
+      "local_path": "data/raw/policy/irap/fr-propos-programme-daide-recherche-industrielle-cnrc.html",
+      "source": "NRC: Industrial Research Assistance Program (owner-assisted browser capture)",
+      "source_url": "https://nrc.canada.ca/fr/soutien-linnovation-technologique/propos-programme-daide-recherche-industrielle-cnrc",
+      "table_id": "irap",
+      "data_year": null,
+      "fetched_at": "2026-12-07T00:50:53+00:00",
+      "http_status": 200,
+      "is_estimated": false,
+      "worker": "policy_docs",
+      "notes": "lang=fr; licence=Government of Canada terms and conditions (non-commercial reproduction with attribution); captured 2026-12-06 in the app's browser after the owner passed the site's human check; file holds the rendered page's <title>, dcterms meta tags and <main> element, indentation whitespace trimmed; page date modified 2023-12-20",
+      "sha256": "65092f87cc54dbc688b321d0b0f339cdea2166b7b2ffc09783e3950276972bc9",
+      "bytes": 8234
+    },
+    {
       "local_path": "data/raw/policy/irap/package.json",
       "source": "open.canada.ca CKAN",
       "source_url": "https://open.canada.ca/data/api/action/package_show?id=a828eab4-5449-4ae5-a92f-e33b09da6934",

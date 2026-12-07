@@ -49,7 +49,8 @@ be shown as sources only. A re-run is needed to confirm a zero count.
   Halifax and Trois-Rivières, Science percentiles St. John's and Montréal, Strategic Response Fund 1 milliard sur six
   ans) matches its cited card or passage with its period.
 - Two answers say "The provided entries do not state …" with citations instead of NO_ANSWER (NRC IRAP in English,
-  city-level VC). They contain no figures. The English IRAP page is not in the corpus (docs/FOLLOW_UP_SOURCES.md row 1).
+  city-level VC). They contain no figures. The English IRAP page was not in the corpus at the time of these runs; both IRAP pages were added after them
+  (docs/FOLLOW_UP_SOURCES.md rows 1-2).
 
 ### Checker rejections (all safe; no wrong figure among them)
 

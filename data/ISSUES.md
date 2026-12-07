@@ -180,3 +180,6 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-06T13:45:00+00:00 · policy_docs · ISED Strategic Innovation Fund FR page**: `https://ised-isde.canada.ca/site/fonds-strategique-innovation/fr` HTTP 503 (site maintenance page); `.../strategic-innovation-fund/fr` still 404; EN still redirects to the Strategic Response Fund page. Retry later.  
   URL: `https://ised-isde.canada.ca/site/fonds-strategique-innovation/fr`
+
+- **2026-12-06T23:30:00+00:00 · policy_docs · NRC IRAP page (EN, FR) — resolved**: the owner ticked the Cloudflare check in the app's browser; Claude then saved each rendered page's title, dcterms meta tags and `<main>` element. Files `data/raw/policy/irap/en-about-nrc-industrial-research-assistance-program.html` and `fr-propos-programme-daide-recherche-industrielle-cnrc.html`, both registered in data/manifest.json and in the corpus. The open.canada.ca description stays in the corpus as well.  
+  URL: `https://nrc.canada.ca/fr/soutien-linnovation-technologique/propos-programme-daide-recherche-industrielle-cnrc`
