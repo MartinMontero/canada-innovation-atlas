@@ -195,3 +195,6 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-07T02:16:40+00:00 · owner · StatCan custom business-dynamics table**: `https://www.statcan.gc.ca/en/services/custom` still returns HTTP 503 ("technical difficulties"). The current route loads: Customized products and services → Statistical Information Services (custom tables), contacted through the general enquiries form `https://www.statcan.gc.ca/en/reference/refcentre/form` or infostats@statcan.gc.ca. No price or turnaround is published. Draft request in docs/STATCAN_CUSTOM_REQUEST.md; the owner sends it. Innovation Chain stays hidden until the table arrives.  
   URL: `https://www.statcan.gc.ca/en/customized-products-services/statistical-information-services`
+
+- **2026-12-07T02:27:06+00:00 · owner · CAIN directory permission**: CAIN's Terms of Service (v1.0, effective 2026-08-28, read again 2026-12-06) forbid automated bulk extraction, redistribution and AI training or fine-tuning without written permission (section 3), and require it for republishing substantial portions (section 5). The atlas has not read or copied the directory. Draft permission e-mail in docs/CAIN_PERMISSION_REQUEST.md; the owner sends it to hello@cainetwork.ca.  
+  URL: `https://cainetwork.ca/terms`
