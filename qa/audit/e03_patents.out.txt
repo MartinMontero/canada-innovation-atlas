@@ -1,0 +1,29 @@
+Canadian-inventor fractions 21,190.5; located F10 only 19,295.9 (91.06%); with fallback 19,838.9 (93.62%); by fallback 543.0
+applications with a Canadian inventor 22,630; with a Canadian applicant 20,292; Canadian applicant now no Canadian owner 381 (1.88%)
+patents_audit.json: {'fractions_located': 19838.9, 'fractions_located_by_fallback': 543.0, 'located_share': 0.9362, 'transferred_abroad_after_filing': 381.0, 'transferred_share_of_canadian_applicant': 0.0188}
+fractions placed by fallback, largest: [('M5K', 410.3), ('H4T', 61.9), ('M5X', 38.2), ('M5L', 6.3), ('L4V', 5.8), ('V7X', 3.6), ('S7G', 3.4), ('S7O', 2.0), ('H5E', 1.8), ('H4Z', 1.5)]
+fractions placed in FSAs with lettering Canada Post never uses: 6.1; P2C (Sudbury placed outside its CMA) 0.00; B7E ('Richmond', placed in Cape Breton) 0.33
+every unit vs patents.json: max |patents_total| diff 0.0005; |retained_share| 0.00005; |transferred_share| 0.00005
+
+## per 100k per year, Canadian-owned share, transferred abroad (mine / bundle)
+  cma 535 Toronto: per100k mine 12.86 (F10 only 11.43) / bundle 12.86; owned mine 92.3 / 92.3; transferred mine 2.1 / 2.1 [ok]
+  cma 462 Montréal: per100k mine 14.02 (F10 only 13.72) / bundle 14.02; owned mine 92.9 / 93.0; transferred mine 1.3 / 1.3 [ok]
+  cma 505 Ottawa - Gatineau: per100k mine 12.83 (F10 only 12.83) / bundle 12.83; owned mine 88.5 / 88.4; transferred mine 2.7 / 2.7 [ok]
+  cma 933 Vancouver: per100k mine 12.9 (F10 only 12.87) / bundle 12.9; owned mine 92.8 / 92.8; transferred mine 2.8 / 2.8 [ok]
+  cma 825 Calgary: per100k mine 22.76 (F10 only 22.75) / bundle 22.76; owned mine 94.6 / 94.6; transferred mine 2.2 / 2.2 [ok]
+  cma 835 Edmonton: per100k mine 11.88 (F10 only 11.88) / bundle 11.88; owned mine 93.4 / 93.4; transferred mine 0.9 / 0.9 [ok]
+  cma 602 Winnipeg: per100k mine 7.96 (F10 only 7.95) / bundle 7.96; owned mine 95.8 / 95.8; transferred mine 1.3 / 1.3 [ok]
+  cma 541 Kitchener - Cambridge - Waterl: per100k mine 20.73 (F10 only 20.72) / bundle 20.73; owned mine 95.4 / 95.4; transferred mine 1.8 / 1.8 [ok]
+  cma 421 Québec: per100k mine 10.06 (F10 only 10.05) / bundle 10.06; owned mine 92.6 / 92.6; transferred mine 1.0 / 0.9 [ok]
+  cma 550 Guelph: per100k mine 12.69 (F10 only 12.69) / bundle 12.69; owned mine 91.5 / 91.5; transferred mine 2.3 / 2.3 [ok]
+  cma 580 Greater Sudbury: per100k mine 5.16 (F10 only 5.16) / bundle 5.16; owned mine 97.4 / 97.5; transferred mine 0.0 / 0.0 [ok]
+  cma 995 Yellowknife: per100k mine 0.89 (F10 only 0.89) / bundle 0.89; owned mine NA / None; transferred mine NA / None [na]
+  er 3530 Toronto: per100k mine 12.48 (F10 only 11.12) / bundle 12.48; owned mine 92.5 / 92.5; transferred mine 2.1 / 2.1 [ok]
+  er 2440 Montréal: per100k mine 17.36 (F10 only 16.71) / bundle 17.36; owned mine 91.6 / 91.6; transferred mine 1.8 / 1.8 [ok]
+  er 5920 Lower Mainland-Southwest: per100k mine 12.22 (F10 only 12.19) / bundle 12.22; owned mine 93.1 / 93.1; transferred mine 2.6 / 2.6 [ok]
+  er 4830 Calgary: per100k mine 21.91 (F10 only 21.89) / bundle 21.91; owned mine 94.7 / 94.7; transferred mine 2.2 / 2.2 [ok]
+  er 6110 Northwest Territories: per100k mine 2.24 (F10 only 2.24) / bundle 2.24; owned mine NA / None; transferred mine NA / None [na]
+  er 3550 Hamilton-Niagara Peninsula: per100k mine 7.36 (F10 only 7.36) / bundle 7.36; owned mine 90.2 / 90.2; transferred mine 1.8 / 1.8 [ok]
+Toronto rank among peer CMAs on patents_per_100k (bundle): 8 of 41 ; neighbours [('Vancouver', 12.9), ('Toronto', 12.86), ('Ottawa - Gat', 12.83), ('Guelph', 12.69), ('Victoria', 12.67), ('Edmonton', 11.88)]
+ip_transferred_abroad_pct statuses: {'na': 129, 'ok': 99} ; range among ok: 0.0 - 30.4
+smallest CMA/CA bases (5-yr fractional total, name, per100k, status) [m4]: [(0, 'Brooks', None, 'na'), (0, 'Elliot Lake', None, 'na'), (0, 'Portage la Prairie', None, 'na'), (0, 'Thompson', None, 'na')]

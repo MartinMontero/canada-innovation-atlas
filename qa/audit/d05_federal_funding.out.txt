@@ -1,0 +1,146 @@
+rows 1,383,379; distinct (owner_org, ref_number) 1,245,223
+keys with tied max amendment rows 0 (with differing values 0); keys whose rows name >1 (agreement_number, recipient) 4,914
+keys where the highest amendment number is not the latest amendment_date: 108
+audit recomputed: {'agreements_tagged': 14650.0, 'dollars_tagged': 4436766105.1, 'dollars_not_placed': 257775805.8, 'dollars_placed': 4178990299.3}; placed share 0.9419; negative-value agreements 0
+unplaced dollars by reason: {'no/invalid postal': '$5.7M', 'foreign': '$58.1M', 'FSA not in weights': '$194.0M'}
+unplaced FSAs (top, $M): [('H4T', 174.8), ('L4V', 6.5), ('V7X', 4.3), ('L5P', 2.6), ('H4Z', 1.5), ('V7Y', 1.2), ('M5X', 1.1), ('M7A', 0.7), ('M5L', 0.6), ('J5N', 0.5)]
+reach programmes matched ($M, all placed+unplaced): [((('irap',), 'Industrial Research Assistance Program – Contributions to Firms'), 1500.8), ((('gic',), 'Global Innovation Clusters'), 265.4), ((('irap',), 'Industrial Research Assistance Program'), 153.5), ((('irap',), 'Industrial Research Assistance Program – Youth Employment Program'), 133.3), ((('irap',), 'Industrial Research Assistance Program – Contributions to Organization'), 113.7), ((('irap',), 'Industrial Research Assistance Program – Clean Technology'), 64.6), ((('irap',), 'Industrial Research Assistance Program – AI Assist'), 10.6), ((('irap',), 'Industrial Research Assistance Program – Contributions to Firms '), 0.1)]
+programme names my broader EN/FR regex adds ($M): []
+all units vs federal_funding.json: max abs difference 0.000 (dollars per year / agreements)
+
+## 15 largest tagged agreements in window (latest amendment)
+  $240.0M SIF Stream2- Growth | Cohere Inc. | FSA M5T -> cma {'535': 1.0} | tags ['ai'] reach []
+  $210.0M SIF Stream3- Attraction | IBM Canada Limited - IBM Canada Ltée | FSA L6G -> cma {'535': 1.0} | tags ['semiconductors'] reach []
+  $173.0M SIF Stream 1- R&D | CAE Inc. | FSA H4T -> cma None | tags ['ai'] reach []
+  $169.4M SIF Stream 2 - Growth | Linamar Corporation | FSA N1K -> cma {'550': 1.0} | tags ['ai'] reach []
+  $160.2M Canadian Institute for Advanced Research | Canadian Institute For Advanced Research | FSA M5G -> cma {'535': 1.0} | tags ['ai'] reach []
+  $105.9M Global Innovation Clusters | SCALE AI - Canadian Artificial Intelligence S | FSA H2S -> cma {'462': 1.0} | tags ['ai'] reach ['gic']
+  $79.1M SIF Stream3- Attraction | Ericsson Canada Inc. | FSA L4W -> cma {'535': 1.0} | tags ['ai', 'quantum'] reach []
+  $49.4M Global Innovation Clusters | Next Generation Manufacturing Canada | FSA L8P -> cma {'537': 1.0} | tags ['ai'] reach ['gic']
+  $49.0M Stream 5 National Innovation Ecosystems | Conscience Medicines Network | FSA M5G -> cma {'535': 1.0} | tags ['ai'] reach []
+  $47.0M International Development Assistance Program | UNITED NATIONS CHILDREN'S FUND  UNICEF HOUSE | FSA  -> cma None | tags ['ai'] reach []
+  $40.0M Global Innovation Clusters | 10793574 Canada Association | FSA V6Z -> cma {'933': 0.99494} | tags ['ai'] reach ['gic']
+  $40.0M SIF Stream 1- R&D | Xanadu Quantum Technologies Inc. | FSA M5G -> cma {'535': 1.0} | tags ['quantum'] reach []
+  $40.0M SIF Stream3- Attraction | Nokia Canada Inc. | FSA K2K -> cma {'505': 1.0} | tags ['ai'] reach []
+  $39.0M National AI  Institutes - PCAIS | Digital Research Alliance of Canada | FSA K1R -> cma {'505': 1.0} | tags ['ai'] reach []
+  $37.3M Mitacs Inc. | Mitacs Inc. | FSA V6T -> cma {'933': 1.0} | tags ['quantum'] reach []
+
+## Sample of 40 tech-tagged agreements (tag, acronym-only?, title / text start)
+  ['ai', 'quantum'] acr=False | SIF Stream3- Attraction |  Research & development for Advanced Mobile Networks, Artificial Intelligence and Quantum || SIF Stream3- Attraction FIS Volet3- Attraction  Research & development for Advanced Mobile Networks, Artificial Intellig
+  ['ai'] acr=True | Research in Priority Areas | Fellowship - Priority Announcement: Aging || Research in Priority Areas Recherche priorisée Fellowship - Priority Announcement: Aging Bourse de recherche - Annonce d
+  ['ai'] acr=False | Industrial Research Assistance Program – | GlobalStars Singapore – IRIDAS 16874: Integrated Runway Incursion Detection and Alerting S || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['quantum'] acr=False | Collaborative Science, Technology and In | Nanoscale sensing of molecular processes in structured light || Collaborative Science, Technology and Innovation Program - Collaborative R&D Initiatives Programme de collaboration en s
+  ['semiconductors'] acr=False | Collaborative Science, Technology and In | Novel organic/2D material hybrid inks for low-cost, flexible, printed, near infrared detec || Collaborative Science, Technology and Innovation Program – Ideation Fund Programme de collaboration en science, en techn
+  ['ai'] acr=False | Collaborative Science, Technology and In | An AI-enabled testbed for satellite mega-constellations: From simulator to networks innova || Collaborative Science, Technology and Innovation Program - Collaborative R&D Initiatives Programme de collaboration en s
+  ['ai'] acr=True |  |  ||     Enhancement of Weather Ensembles with a Mix of AI and Numerical Weather Forecasts Amélioration des ensembles météoro
+  ['ai'] acr=True | Collaborative Science, Technology and In | Motion Synthesis for Human Interaction Modeling  || Collaborative Science, Technology and Innovation Program - Collaborative R&D Initiatives Programme de collaboration en s
+  ['ai'] acr=True | Industrial Research Assistance Program – | AI Powered Healthcare Supply Chain Made Simple || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=True | Indigenous Intellectual Property Program | 515450 || Indigenous Intellectual Property Program Grant - Domestic Subvention du programme sur la propriété intellectuelle auto 5
+  ['quantum'] acr=False | Regional Quantum Initiative (RQI) | 1003634 || Regional Quantum Initiative (RQI) Initiative quantique régionale (IQR) 1003634 1003634 To leverage quantum-classical hyb
+  ['ai'] acr=True | Outreach and Engagement | IEA AI Observatory || Outreach and Engagement La sensibilisation et l'engagement IEA AI Observatory IEA AI Observatory This grant is to suppor
+  ['ai'] acr=True | Industrial Research Assistance Program – | Leveraging Generative AI for Predictive Bird Strike Risk Assessment on Airfields || Industrial Research Assistance Program – AI Assist Programme d’aide à la recherche industrielle – Assistance AI Leveragi
+  ['ai'] acr=True | Industrial Research Assistance Program – | Develop tumor segmentation model for PET images || Industrial Research Assistance Program – Youth Employment Program Programme d’aide à la recherche industrielle – Program
+  ['ai'] acr=True | Industrial Research Assistance Program – | Germany-ZIM - MS Patient Gait Monitoring - AI Classifiers and Real World Gait Sensors for  || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=False | Industrial Research Assistance Program – | AI Governance: Education and Evaluation for SMEs || Industrial Research Assistance Program – Contributions to Organizations Programme d’aide à la recherche industrielle – C
+  ['ai'] acr=False | Industrial Research Assistance Program – | Youth Artificial Intelligence Enhanced Cybersecurity Platform || Industrial Research Assistance Program – Youth Employment Program Programme d’aide à la recherche industrielle – Program
+  ['quantum'] acr=False | Collaborative Science, Technology and In |  Designing the hardware of the quantum internet: on-satellite quantum
+memories and novel  || Collaborative Science, Technology and Innovation Program - Collaborative R&D Initiatives Programme de collaboration en s
+  ['ai'] acr=True | Industrial Research Assistance Program – | AI Assist: ARP AI Data Project for Student Success Prediction || Industrial Research Assistance Program – AI Assist Programme d’aide à la recherche industrielle – Assistance AI AI Assis
+  ['ai'] acr=False | Collaborative Science, Technology and In | Early detection of cognitive decline using epigenetic biomarkers in peripheral blood || Collaborative Science, Technology and Innovation Program - Collaborative R&D Initiatives Programme de collaboration en s
+  ['ai'] acr=False | Industrial Research Assistance Program – | Initial ML Model for Severity Prediction || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=True | Industrial Research Assistance Program – | AI Assist: ARP AI Pilot Project for Construction Workers Safety Hazard Detection & Product || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=False | National AI Institutes - PCAIS | 514400 || National AI Institutes - PCAIS Institut d'IA nationaux - SPIA 514400 514400 Increase the capacity of businesses, not-for
+  ['quantum'] acr=False | Regional Economic Growth through Innovat | 000023389 || Regional Economic Growth through Innovation Croissance économique régionale par l'innovation 000023389 000023389 Increas
+  ['ai'] acr=True | Industrial Research Assistance Program – | Development of Local AI prototype || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=True | Research in Priority Areas | Project Grant - Priority Announcement: Aging || Research in Priority Areas Recherche priorisée Project Grant - Priority Announcement: Aging Subvention Projet - Annonce 
+  ['ai'] acr=True | Industrial Research Assistance Program – | AI-assisted Enterprise product support advisor || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=False | Industrial Research Assistance Program – | AI assistance : ARP - Fyri Model || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=True | Industrial Research Assistance Program – | Empowering Soft Skills: AI-Enhanced Avatar Training In Mixed Reality || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=True | Research in Priority Areas | Operating Grant: Aging in Place Challenge || Research in Priority Areas Recherche priorisée Operating Grant: Aging in Place Challenge Subvention de fonctionnement : 
+  ['ai'] acr=False | Industrial Research Assistance Program – | Youth AI Project: 3D Reconstruction from 2D Ultrasound via Advanced Deep Learning Techniqu || Industrial Research Assistance Program – Youth Employment Program Programme d’aide à la recherche industrielle – Program
+  ['ai'] acr=False | AgriScience Program - Project Component | AI-powered benchtop milk sampling system for cow's health status detection || AgriScience Program - Project Component Programme Agri-science -Volet projets AI-powered benchtop milk sampling system f
+  ['ai'] acr=False | Industrial Research Assistance Program – | AI Assist - ARP Qualification and planning of AI for an intelligent chatbot to anticipate  || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=True | Industrial Research Assistance Program – | Safety Intelligence 3.0 || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=False | Industrial Research Assistance Program – | Data Acquisition Platform and Dashboard Build-out || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=False | Industrial Research Assistance Program – | Automation of patient experience data interpretation || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=False | Industrial Research Assistance Program – | Leveraging artificial intelligence and machine learning based algorithms for oil and gas c || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['ai'] acr=False | Industrial Research Assistance Program – | AI Assist - scoping project for partnering consultants || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+  ['quantum'] acr=False | Collaborative Science, Technology and In | Phase-shifted fibre Bragg grating ring resonator for ultrasensitive temperature and strain || Collaborative Science, Technology and Innovation Program - Collaborative R&D Initiatives Programme de collaboration en s
+  ['ai'] acr=False | Industrial Research Assistance Program – | ICAP 2022 – International Co-Innovation Action Program || Industrial Research Assistance Program – Contributions to Firms Programme d’aide à la recherche industrielle – Contribut
+
+acronym-only AI tags: 1150 agreements, $624.6M; sample 15:
+  Industrial Research Assistance Program – | Interior design visualization AI platform
+  Industrial Research Assistance Program – | Multi stream sorting (3 way) - project Marvel
+  Industrial Research Assistance Program – | ITPD-RoW – Greenhouse Energy AI – Demonstrating IoT Energy Monitoring and Training AI Energy CoPilot
+  Regional Economic Growth through Innovat | 513601
+  Industrial Research Assistance Program – | Development of an aerial drone inspection solution for long-range flight operations
+  Industrial Research Assistance Program – | AI Assist for regional manufacturers
+  Industrial Research Assistance Program – | Tiamat: Unified kinase model for rapid next-generation inhibitor development - PHASE 1a
+  Industrial Research Assistance Program – | Extend QOE analytics engine into mobile environment
+  Industrial Research Assistance Program – | Advancing HIPAAtizer:  Platform Feature Development
+  Innovation for Defence Excellence and Se | Ecopia AI GEOINT
+  Industrial Research Assistance Program – | Youth - AI Team
+  Industrial Research Assistance Program – | KILO 1.0 – AI-Enabled Processing of Digital Motion Imagery
+  Industrial Research Assistance Program – | AI TimberLog Manager: Advanced Measurement and Management Platform
+  Industrial Research Assistance Program – | Advancement of the Neovation Knowledge Suite
+  Industrial Research Assistance Program – | AI Assist - Scoping Project for Scaled AI Pig Feed Application
+
+## Sample of 40 untagged in-window agreements that mention a near-miss technology word (830 such agreements, $4,310.4M)
+  Smart Renewables and Electrification Pat | KIYAM SOLAR PROJECT
+  REGI - Business Scale-up and Productivit | 217843
+  The Regional Economic Growth Through Inn | 400058431
+  Smart Renewables and Electrification Pat | COALDALE SOLAR/BATTERY STORAGE
+  AgriAssurance Program : Small and Medium | Private Label Customers in the United States
+  Smart Renewables and Electrification Pat | Buffalo Atlee Wind Farm 1
+  Collaborative Science, Technology and In | Gait risk identification with information technologies systems (GRIIT)
+  Research in Priority Areas | HostSeq Fellowship
+  The Regional Economic Growth Through Inn | 400054591
+  Smart Renewables and Electrification Pat | GRID CAPACITY COAL CLOSURE PROJECT AT WHITE ROCK
+  Agricultural Clean Technology | Willms Farms Ltd. Solar Project
+  Youth - Canada Summer Jobs | CSJ 2023 - Wiz Robotics (Richmond Hill)
+  Outreach and Engagement | Canada's Global Leadership in Mine Safety - Africa Region Workshop
+  Collaborative Science, Technology and In | Clinical determination and usability testing for contactless monitoring and remote care for older adults
+  Smart Renewables and Electrification Pat | Tsleil-Waututh Nation Community Energy Plan
+  Women's Program | Women in Music Canada Organization Capacity Building
+  Class Grant and Contribution Program to  | Mission on the Moon: An Educational Program for Canadian Youth
+  Youth - Canada Summer Jobs | CSJ 2023- WAFFLES Community Robotics (Kingston and the Islands)
+  Collaborative Science, Technology and In | Reinforcement learning for predictive wavefront-sensorless optical satellite communication adaptive optics
+  Collaborative Science, Technology and In | Generative models for integrated photonic components – design and implementation of a new generator-discrimina
+  Smart Renewables and Electrification Pat | Buffalo Atlee Wind Farm 3
+  Smart Renewables and Electrification Pat | ISKOTEW SOLAR PROJECT
+  Green and Inclusive Community Buildings  | Nanonetwork of Maison Eurêka, ressource d’hébergement en dépendance
+  Smart Renewables and Electrification Pat | AWASIS SOLAR PROJECT
+  Smart Renewables and Electrification Pat | SADEE SOLAR POWER PROJECT
+  Smart Renewables and Electrification Pat | Community Geothermal Resource - Capacity Assessment and Training program (GeoCAT)
+  International Development Assistance Pro | Promoting Climate Smart Agriculture and Agricultural Biodiversity in Upper and Lower Egypt
+  Smart Renewables and Electrification Pat | Strengthening community energy capacity in Lac La Ronge Indian Band
+  Youth - Canada Summer Jobs | EEC 53 - CHIP
+  Youth - Canada Summer Jobs | CSJ 2021 - Olde Yorke Fish and Chips (Don Valley West)
+  AgriScience Program - Project Component | Regenerative agriculture for a resilient future: mitigating climate change and improving soil health
+  Smart Renewables and Electrification Pat | Project VERITAS - A holistic approach to demand management
+  Canada Community Revitalization Fund (CC | Canada Games Centre Playground Upgrades
+  Smart Renewables and Electrification Pat | WILD ROSE 2 WIND LP
+  Contributions - Bilateral Programming | Sowing skills, reaping futures: empowering rural youth
+  Smart Renewables and Electrification Pat | New Prospect Wind Project
+  International Development Assistance Pro | Strengthening School Canteens in Burkina Faso
+  Smart Renewables and Electrification Pat | Oromocto Renewable Microgrid Feasibility & Preliminary Design
+  Youth - Canada Summer Jobs | CSJ 2022- ING Robotic Aviation Inc.(Orléans)
+  Youth - Canada Summer Jobs | Chip and Dale Homes Inc.
+
+## Per-capita hand check (annual mean / population 2025 from the bundle's population metric)
+  cma 535 Toronto: reach mine 11.26 vs bundle 11.26 (fiscal 2021-22 to 2024-25); tech mine 39.27 vs bundle 39.27; agreements 1967.6
+  cma 462 Montréal: reach mine 19.38 vs bundle 19.38 (fiscal 2021-22 to 2024-25); tech mine 14.59 vs bundle 14.59; agreements 1466.8
+  cma 505 Ottawa - Gatineau: reach mine 21.77 vs bundle 21.77 (fiscal 2021-22 to 2024-25); tech mine 29.39 vs bundle 29.39; agreements 827.8
+  cma 933 Vancouver: reach mine 26.03 vs bundle 26.03 (fiscal 2021-22 to 2024-25); tech mine 13.63 vs bundle 13.63; agreements 1843.1
+  cma 705 Regina: reach mine 33.71 vs bundle 33.71 (fiscal 2021-22 to 2024-25); tech mine 28.01 vs bundle 28.01; agreements 116.9
+  cma 205 Halifax: reach mine 31.55 vs bundle 31.55 (fiscal 2021-22 to 2024-25); tech mine 9.15 vs bundle 9.15; agreements 524.4
+  cma 541 Kitchener - Cambridge - Waterloo: reach mine 22.21 vs bundle 22.21 (fiscal 2021-22 to 2024-25); tech mine 33.53 vs bundle 33.53; agreements 304.1
+  cma 825 Calgary: reach mine 19.19 vs bundle 19.19 (fiscal 2021-22 to 2024-25); tech mine 5.51 vs bundle 5.51; agreements 823.7
+  er 4720 Swift Current-Moose Jaw: reach mine 2.93 vs bundle 2.93 (fiscal 2021-22 to 2024-25); tech mine 0.41 vs bundle 0.41; agreements 16.9
+  er 2440 Montréal: reach mine 32.7 vs bundle 32.7 (fiscal 2021-22 to 2024-25); tech mine 27.78 vs bundle 27.78; agreements 1006.7
+  er 1210 Cape Breton: reach mine 6.04 vs bundle 6.04 (fiscal 2021-22 to 2024-25); tech mine 0.83 vs bundle 0.83; agreements 35.0
+  er 5920 Lower Mainland-Southwest: reach mine 23.11 vs bundle 23.11 (fiscal 2021-22 to 2024-25); tech mine 11.9 vs bundle 11.9; agreements 1919.1
+  cma: federal_reach statuses {'ok': 139, 'na': 13}; tech statuses {'ok': 139, 'na': 13}; zero values [('011', 'Gander'), ('210', 'Kentville'), ('215', 'Truro'), ('220', 'New Glasgow'), ('330', 'Campbellton'), ('335', 'Edmundston'), ('403', 'Matane'), ('411', 'Dolbeau-Mistassini'), ('412', 'Sept-Îles'), ('430', 'Thetford Mines'), ('437', 'Cowansville'), ('447', 'Drummondville')] (n=57)
+  cma: top federal_reach [(98.96, 'Charlottetown'), (46.98, "St. John's"), (45.28, 'Fredericton'), (38.41, 'Nelson'), (33.71, 'Regina'), (31.55, 'Halifax')]
+  er: federal_reach statuses {'ok': 76}; tech statuses {'ok': 76}; zero values [('1020', 'South Coast-Burin Peninsula'), ('1040', 'Notre Dame-Central Bonavista Bay'), ('2490', 'Nord-du-Québec'), ('4630', 'Southwest'), ('4670', 'Parklands'), ('4760', 'Northern'), ('4880', 'Wood Buffalo-Cold Lake'), ('5960', 'North Coast'), ('5970', 'Nechako'), ('5980', 'Northeast')] (n=10)
+  er: top federal_reach [(61.13, 'Prince Edward Island'), (37.87, 'Avalon Peninsula'), (35.09, 'Fredericton-Oromocto'), (33.07, 'Halifax'), (32.7, 'Montréal'), (26.58, 'Regina-Moose Mountain')]

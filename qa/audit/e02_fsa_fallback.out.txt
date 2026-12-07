@@ -1,0 +1,173 @@
+fallback entries 96: area 2, city 94; unplaced listed 427
+fallback FSAs that also have an F10 weight (should be 0): []
+
+## Every city-placed FSA: votes recomputed, placement, and the GAF subdivisions whose name contains the city
+fsa | records cipo/pd | my top city (share) | builder city | placed CMA / ER | invalid letters | largest namesakes (pop, CSD, CMA, ER)
+A3A | 0/4 | clarenville clarenville (4/4) | clarenville | outside CMA / Notre Dame--Central Bonavista Bay |  | [(6704, 'Clarenville', None, '1040')]
+B2K | 6/0 | halifax (6/6) | halifax | Halifax / Halifax |  | [(439819, 'Halifax', '205', '1250')]
+B3X | 2/1 | halifax (2/3) | halifax | Halifax / Halifax |  | [(439819, 'Halifax', '205', '1250')]
+B4K | 0/5 | halifax halifax (5/5) | halifax | Halifax / Halifax |  | [(439819, 'Halifax', '205', '1250')]
+B5K | 0/4 | yarmouth yarmouth (4/4) | yarmouth | outside CMA / Southern / Sud |  | [(10067, 'Yarmouth', None, '1240'), (6829, 'Yarmouth', None, '1240'), (181, 'Yarmouth 33', None, '1240')]
+B7E | 3/0 | richmond (3/3) | richmond | outside CMA / Cape Breton |  | [(3763, 'Richmond, Subd. A', None, '1210'), (3136, 'Richmond, Subd. C', None, '1210'), (1610, 'Richmond, Subd. B', None, '1210')]
+C2A | 3/0 | charlottetown (3/3) | charlottetown | Charlottetown / Prince Edward Island / Île-du-Prince-Édouard |  | [(38809, 'Charlottetown', '105', '1110')]
+E2R | 9/25 | saint john saint john (21/34) | saint john | Saint John / Saint John--St. Stephen |  | [(69895, 'Saint John', '310', '1330')]
+G0Q | 3/0 | quebec (3/3) | quebec | Québec / Capitale-Nationale | yes | [(549459, 'Québec', '421', '2420'), (1899, 'Venise-en-Québec', None, '2435')]
+G8X | 4/0 | trois rivieres (4/4) | trois rivieres | Trois-Rivières / Mauricie |  | [(139163, 'Trois-Rivières', '442', '2470')]
+H0A | 18/0 | laval (16/18) | laval | Montréal / Laval |  | [(438366, 'Laval', '462', '2445'), (8468, 'Sainte-Brigitte-de-Laval', '421', '2420')]
+H2F | 6/0 | montreal (6/6) | montreal | Montréal / Montréal | yes | [(1762949, 'Montréal', '462', '2440'), (5115, 'Montréal-Ouest', '462', '2440'), (4394, 'Montréal-Est', '462', '2440')]
+H2I | 3/0 | montreal (3/3) | montreal | Montréal / Montréal | yes | [(1762949, 'Montréal', '462', '2440'), (5115, 'Montréal-Ouest', '462', '2440'), (4394, 'Montréal-Est', '462', '2440')]
+H4Q | 19/0 | montreal (19/19) | montreal | Montréal / Montréal | yes | [(1762949, 'Montréal', '462', '2440'), (5115, 'Montréal-Ouest', '462', '2440'), (4394, 'Montréal-Est', '462', '2440')]
+H4Z | 29/36 | montreal (38/65) | montreal | Montréal / Montréal |  | [(1762949, 'Montréal', '462', '2440'), (5115, 'Montréal-Ouest', '462', '2440'), (4394, 'Montréal-Est', '462', '2440')]
+H5A | 8/57 | montreal (64/65) | montreal | Montréal / Montréal |  | [(1762949, 'Montréal', '462', '2440'), (5115, 'Montréal-Ouest', '462', '2440'), (4394, 'Montréal-Est', '462', '2440')]
+H5B | 4/63 | montreal (52/67) | montreal | Montréal / Montréal |  | [(1762949, 'Montréal', '462', '2440'), (5115, 'Montréal-Ouest', '462', '2440'), (4394, 'Montréal-Est', '462', '2440')]
+H5E | 7/0 | montreal (7/7) | montreal | Montréal / Montréal |  | [(1762949, 'Montréal', '462', '2440'), (5115, 'Montréal-Ouest', '462', '2440'), (4394, 'Montréal-Est', '462', '2440')]
+H7F | 4/0 | laval (4/4) | laval | Montréal / Laval | yes | [(438366, 'Laval', '462', '2445'), (8468, 'Sainte-Brigitte-de-Laval', '421', '2420')]
+H7I | 21/0 | laval (21/21) | laval | Montréal / Laval | yes | [(438366, 'Laval', '462', '2445'), (8468, 'Sainte-Brigitte-de-Laval', '421', '2420')]
+H9M | 0/3 | kirkland (3/3) | kirkland | Montréal / Montréal |  | [(19413, 'Kirkland', '462', '2440')]
+J1P | 3/0 | sherbrooke (3/3) | sherbrooke | Sherbrooke / Estrie |  | [(172950, 'Sherbrooke', '433', '2430')]
+J5N | 0/39 | sainte anne des plaines (31/39) | sainte anne des plaines | Montréal / Laurentides |  | [(15221, 'Sainte-Anne-des-Plaines', '462', '2455')]
+J7S | 3/0 | mirabel (3/3) | mirabel | Montréal / Laurentides |  | [(61108, 'Mirabel', '462', '2455')]
+K2Z | 4/1 | ottawa (4/5) | ottawa | Ottawa - Gatineau (Ontario part / partie de l'Ontario) / Ottawa |  | [(1017449, 'Ottawa', '505', '3510')]
+K3A | 5/0 | ottawa (5/5) | ottawa | Ottawa - Gatineau (Ontario part / partie de l'Ontario) / Ottawa |  | [(1017449, 'Ottawa', '505', '3510')]
+K3E | 5/0 | ottawa (5/5) | ottawa | Ottawa - Gatineau (Ontario part / partie de l'Ontario) / Ottawa |  | [(1017449, 'Ottawa', '505', '3510')]
+K3Y | 3/0 | ottawa (3/3) | ottawa | Ottawa - Gatineau (Ontario part / partie de l'Ontario) / Ottawa |  | [(1017449, 'Ottawa', '505', '3510')]
+K7I | 11/0 | kingston (11/11) | kingston | Kingston / Kingston--Pembroke | yes | [(132485, 'Kingston', '521', '3515')]
+K7O | 4/0 | kingston (4/4) | kingston | Kingston / Kingston--Pembroke | yes | [(132485, 'Kingston', '521', '3515')]
+K7Y | 6/1 | ottawa (6/7) | ottawa | Ottawa - Gatineau (Ontario part / partie de l'Ontario) / Ottawa |  | [(1017449, 'Ottawa', '505', '3510')]
+L1F | 3/0 | ajax (3/3) | ajax | Toronto / Toronto | yes | [(126666, 'Ajax', '535', '3530')]
+L3G | 10/0 | aurora (8/10) | aurora | Toronto / Toronto |  | [(62057, 'Aurora', '535', '3530')]
+L5X | 8/0 | mississauga (7/8) | mississauga | Toronto / Toronto |  | [(717961, 'Mississauga', '535', '3530')]
+L7W | 6/0 | pickering (6/6) | pickering | Toronto / Toronto |  | [(99186, 'Pickering', '535', '3530')]
+M1D | 4/0 | toronto (4/4) | toronto | Toronto / Toronto | yes | [(2794356, 'Toronto', '535', '3530')]
+M2G | 5/0 | toronto (5/5) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M3G | 3/0 | toronto (3/3) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M3V | 3/0 | toronto (3/3) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M3W | 18/1 | toronto (18/19) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M4I | 5/0 | toronto (5/5) | toronto | Toronto / Toronto | yes | [(2794356, 'Toronto', '535', '3530')]
+M4U | 10/0 | toronto (10/10) | toronto | Toronto / Toronto | yes | [(2794356, 'Toronto', '535', '3530')]
+M5K | 4607/92 | toronto (4664/4699) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M5L | 395/64 | toronto (400/459) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M5W | 195/5 | toronto (192/200) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M5X | 893/156 | toronto (952/1049) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M5Z | 3/0 | toronto (3/3) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M6T | 10/1 | toronto (11/11) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M6V | 3/0 | toronto (3/3) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M6X | 5/0 | toronto (5/5) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M7A | 12/264 | toronto toronto (139/276) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M9E | 3/0 | toronto (3/3) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M9K | 6/2 | toronto (6/8) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+M9S | 6/0 | toronto (6/6) | toronto | Toronto / Toronto |  | [(2794356, 'Toronto', '535', '3530')]
+N2I | 21/0 | waterloo (21/21) | waterloo | Kitchener - Cambridge - Waterloo / Kitchener--Waterloo--Barrie | yes | [(121436, 'Waterloo', '541', '3540')]
+N2Y | 14/0 | waterloo (14/14) | waterloo | Kitchener - Cambridge - Waterloo / Kitchener--Waterloo--Barrie |  | [(121436, 'Waterloo', '541', '3540')]
+N4F | 3/0 | woodstock (3/3) | woodstock | Woodstock / London | yes | [(46705, 'Woodstock', '544', '3560')]
+N5B | 4/0 | london (4/4) | london | London / London |  | [(422324, 'London', '555', '3560')]
+N6V | 4/0 | london (4/4) | london | London / London |  | [(422324, 'London', '555', '3560')]
+N7F | 6/0 | sarnia (6/6) | sarnia | Sarnia / Windsor--Sarnia | yes | [(72047, 'Sarnia', '562', '3570'), (648, 'Sarnia 45', '562', '3570')]
+N7Z | 5/0 | sarnia (5/5) | sarnia | Sarnia / Windsor--Sarnia |  | [(72047, 'Sarnia', '562', '3570'), (648, 'Sarnia 45', '562', '3570')]
+N8B | 4/2 | windsor (6/6) | windsor | Windsor / Windsor--Sarnia |  | [(229660, 'Windsor', '559', '3570')]
+N9T | 3/0 | kingsville (3/3) | kingsville | Windsor / Windsor--Sarnia |  | [(22119, 'Kingsville', '559', '3570')]
+P2C | 4/0 | sudbury (4/4) | sudbury | outside CMA / Northeast / Nord-est |  | [(166004, 'Greater Sudbury / Grand Sudbury', '580', '3590'), (2902, 'Sudbury, Unorganized, North Part', None, '3590')]
+P6K | 3/0 | sault ste marie (3/3) | sault ste marie | Sault Ste. Marie / Northeast / Nord-est |  | [(72051, 'Sault Ste. Marie', '590', '3590')]
+P8A | 0/3 | dryden dryden (3/3) | dryden | outside CMA / Northwest / Nord-ouest |  | [(7388, 'Dryden', None, '3595')]
+R0X | 3/0 | rosser (3/3) | rosser | Winnipeg / Interlake |  | [(1270, 'Rosser', '602', '4660')]
+R2B | 10/1 | winnipeg (9/11) | winnipeg | Winnipeg / Winnipeg |  | [(749607, 'Winnipeg', '602', '4650'), (1439, 'Winnipeg Beach', None, '4660')]
+R2T | 3/2 | winnipeg (4/5) | winnipeg | Winnipeg / Winnipeg |  | [(749607, 'Winnipeg', '602', '4650'), (1439, 'Winnipeg Beach', None, '4660')]
+R3F | 7/0 | winnipeg (7/7) | winnipeg | Winnipeg / Winnipeg | yes | [(749607, 'Winnipeg', '602', '4650'), (1439, 'Winnipeg Beach', None, '4660')]
+R3I | 9/0 | winnipeg (9/9) | winnipeg | Winnipeg / Winnipeg | yes | [(749607, 'Winnipeg', '602', '4650'), (1439, 'Winnipeg Beach', None, '4660')]
+R6P | 0/13 | stanley (11/13) | stanley | Winkler / South Central / Centre sud |  | [(8981, 'Stanley', '603', '4620')]
+R6T | 0/9 | stanley (8/9) | stanley | Winkler / South Central / Centre sud |  | [(8981, 'Stanley', '603', '4620')]
+S0I | 3/0 | milden (3/3) | milden | outside CMA / Saskatoon--Biggar | yes | [(280, 'Milden No. 286', None, '4730'), (153, 'Milden', None, '4730')]
+S7G | 14/0 | saskatoon (14/14) | saskatoon | Saskatoon / Saskatoon--Biggar |  | [(266141, 'Saskatoon', '725', '4730')]
+S7O | 4/0 | saskatoon (4/4) | saskatoon | Saskatoon / Saskatoon--Biggar | yes | [(266141, 'Saskatoon', '725', '4730')]
+T1O | 3/0 | longview (3/3) | longview | outside CMA / Calgary | yes | [(297, 'Longview', None, '4830')]
+T1T | 8/0 | calgary (8/8) | calgary | Calgary / Calgary |  | [(1306784, 'Calgary', '825', '4830')]
+T2I | 25/0 | calgary (25/25) | calgary | Calgary / Calgary | yes | [(1306784, 'Calgary', '825', '4830')]
+T3I | 3/0 | calgary (3/3) | calgary | Calgary / Calgary | yes | [(1306784, 'Calgary', '825', '4830')]
+T3X | 4/0 | calgary (4/4) | calgary | Calgary / Calgary |  | [(1306784, 'Calgary', '825', '4830')]
+T3Y | 3/0 | calgary (3/3) | calgary | Calgary / Calgary |  | [(1306784, 'Calgary', '825', '4830')]
+T6I | 6/0 | edmonton (6/6) | edmonton | Edmonton / Edmonton | yes | [(1010899, 'Edmonton', '835', '4860')]
+T7J | 3/0 | edmonton (3/3) | edmonton | Edmonton / Edmonton |  | [(1010899, 'Edmonton', '835', '4860')]
+T8M | 7/0 | st albert (6/7) | st albert | Edmonton / Edmonton |  | [(68232, 'St. Albert', '835', '4860')]
+V2D | 5/0 | kamloops (5/5) | kamloops | Kamloops / Thompson--Okanagan | yes | [(97902, 'Kamloops', '925', '5930'), (3915, 'Kamloops 1', '925', '5930')]
+V3F | 5/0 | surrey (5/5) | surrey | Vancouver / Lower Mainland--Southwest / Lower Mainland--Sud-ouest | yes | [(568322, 'Surrey', '933', '5920')]
+V3P | 5/0 | coquitlam (5/5) | coquitlam | Vancouver / Lower Mainland--Southwest / Lower Mainland--Sud-ouest |  | [(148625, 'Coquitlam', '933', '5920'), (61498, 'Port Coquitlam', '933', '5920'), (55, 'Coquitlam 1', '933', '5920')]
+V5I | 15/0 | vancouver (15/15) | vancouver | Vancouver / Lower Mainland--Southwest / Lower Mainland--Sud-ouest | yes | [(662248, 'Vancouver', '933', '5920'), (88168, 'North Vancouver', '933', '5920'), (58120, 'North Vancouver', '933', '5920')]
+V7X | 416/113 | vancouver (438/529) | vancouver | Vancouver / Lower Mainland--Southwest / Lower Mainland--Sud-ouest |  | [(662248, 'Vancouver', '933', '5920'), (88168, 'North Vancouver', '933', '5920'), (58120, 'North Vancouver', '933', '5920')]
+V7Y | 149/86 | vancouver (180/235) | vancouver | Vancouver / Lower Mainland--Southwest / Lower Mainland--Sud-ouest |  | [(662248, 'Vancouver', '933', '5920'), (88168, 'North Vancouver', '933', '5920'), (58120, 'North Vancouver', '933', '5920')]
+V9F | 3/0 | nanaimo (3/3) | nanaimo | Nanaimo / Vancouver Island and Coast / Île de Vancouver et la côte | yes | [(99863, 'Nanaimo', '938', '5910'), (8216, 'Nanaimo F', None, '5910'), (8109, 'Nanaimo G', '939', '5910')]
+X0Z | 0/4 | iqaluit iqaluit (4/4) | iqaluit | outside CMA / Nunavut |  | [(7429, 'Iqaluit', None, '6210')]
+Y1H | 0/4 | whitehorse (4/4) | whitehorse | Whitehorse / Yukon |  | [(28201, 'Whitehorse', '990', '6010'), (411, 'Whitehorse, Unorganized', '990', '6010')]
+
+## Flags
+  A3A: my top city 'clarenville clarenville' differs
+  B4K: my top city 'halifax halifax' differs
+  B5K: my top city 'yarmouth yarmouth' differs
+  E2R: my top city 'saint john saint john' differs
+  G0Q: invalid FSA lettering
+  H2F: invalid FSA lettering
+  H2I: invalid FSA lettering
+  H4Q: invalid FSA lettering
+  H7F: invalid FSA lettering
+  H7I: invalid FSA lettering
+  K7I: invalid FSA lettering
+  K7O: invalid FSA lettering
+  L1F: invalid FSA lettering
+  M1D: invalid FSA lettering
+  M4I: invalid FSA lettering
+  M4U: invalid FSA lettering
+  M7A: my top city 'toronto toronto' differs
+  N2I: invalid FSA lettering
+  N4F: invalid FSA lettering
+  N7F: invalid FSA lettering
+  P2C: largest namesake is elsewhere: Greater Sudbury / Grand Sudbury (Greater Sudbury / Grand Sudbury, Northeast / Nord-est, pop 166,004)
+  P8A: my top city 'dryden dryden' differs
+  R3F: invalid FSA lettering
+  R3I: invalid FSA lettering
+  S0I: invalid FSA lettering
+  S7O: invalid FSA lettering
+  T1O: invalid FSA lettering
+  T2I: invalid FSA lettering
+  T3I: invalid FSA lettering
+  T6I: invalid FSA lettering
+  V2D: invalid FSA lettering
+  V3F: invalid FSA lettering
+  V5I: invalid FSA lettering
+  V9F: invalid FSA lettering
+  X0Z: my top city 'iqaluit iqaluit' differs
+
+FSAs with lettering Canada Post never uses, placed anyway: 27: ['G0Q', 'H2F', 'H2I', 'H4Q', 'H7F', 'H7I', 'K7I', 'K7O', 'L1F', 'M1D', 'M4I', 'M4U', 'N2I', 'N4F', 'N7F', 'R3F', 'R3I', 'S0I', 'S7O', 'T1O', 'T2I', 'T3I', 'T6I', 'V2D', 'V3F', 'V5I', 'V9F']
+
+## FSAs named in the brief
+  M5K: {'basis': 'city', 'cma': {'535': 1.0}, 'er': {'3530': 1.0}} top votes [('toronto', 4664), ('toronto toronto', 30), ('totonto', 3)]
+  M5X: {'basis': 'city', 'cma': {'535': 1.0}, 'er': {'3530': 1.0}} top votes [('toronto', 952), ('toronto toronto', 94), ('torontoork', 2)]
+  M5L: {'basis': 'city', 'cma': {'535': 1.0}, 'er': {'3530': 1.0}} top votes [('toronto', 400), ('toronto toronto', 44), ('mississauga', 9)]
+  M7A: {'basis': 'city', 'cma': {'535': 1.0}, 'er': {'3530': 1.0}} top votes [('toronto toronto', 139), ('toronto', 118), ('torontotoronto', 12)]
+  H4Z: {'basis': 'city', 'cma': {'462': 1.0}, 'er': {'2440': 1.0}} top votes [('montreal', 38), ('montreal montreal', 23), ('montrealmontreal', 3)]
+  H4T: {'basis': 'area', 'cma': {'462': 1.0}, 'er': {'2440': 1.0}} top votes [('saint laurent', 669), ('st laurent', 530), ('montreal', 298)]
+  V7X: {'basis': 'city', 'cma': {'933': 1.0}, 'er': {'5920': 1.0}} top votes [('vancouver', 438), ('vancouver vancouver', 86), ('west vancouver', 2)]
+  V7Y: {'basis': 'city', 'cma': {'933': 1.0}, 'er': {'5920': 1.0}} top votes [('vancouver', 180), ('vancouver vancouver', 48), ('north vancouver', 3)]
+  L4V: {'basis': 'area', 'cma': {'535': 1.0}, 'er': {'3530': 1.0}} top votes [('mississauga', 1319), ('mississauga mississauga', 69), ('richmond hill', 19)]
+  M5W: {'basis': 'city', 'cma': {'535': 1.0}, 'er': {'3530': 1.0}} top votes [('toronto', 192), ('mississauga', 7), ('toronto toronto', 1)]
+  H5A: {'basis': 'city', 'cma': {'462': 1.0}, 'er': {'2440': 1.0}} top votes [('montreal', 64), ('montreal montreal', 1)]
+  H5B: {'basis': 'city', 'cma': {'462': 1.0}, 'er': {'2440': 1.0}} top votes [('montreal', 52), ('montreal montreal', 15)]
+
+## Area-based FSAs (EPSG:3347 equal-area shares, own code)
+  H4T: mine {'cma': {'462': 1.0}, 'er': {'2440': 1.0}} builder {'cma': {'462': 1.0}, 'er': {'2440': 1.0}}
+  L4V: mine {'cma': {'535': 1.0}, 'er': {'3530': 1.0}} builder {'cma': {'535': 1.0}, 'er': {'3530': 1.0}}
+
+## Largest unplaced FSAs (records) with my top 3 cities and whether they share one CMA
+  X0X 59520 no city named by 80% of records: [('toronto', 9029), ('montreal', 8134), ('hamilton', 3523)]
+  T3T 454 no city named by 80% of records: [('tsuut ina', 266), ('tsuu t ina', 118), ('tsuut ina tsuut ina', 22)]
+  H0M 382 city is not where the postal district's residents live (likely a mistyped code): [('akwesasne', 365), ('akwesasne akwesasne', 12), ('st regis', 2)]
+  L3J 119 no city named by 80% of records: [('lincoln', 59), ('beamsville', 53), ('beamsville beamsville', 4)]
+  Z0Z 102 no city named by 80% of records: [('belmont', 10), ('etobicoke', 6), ('mississauga', 6)]
+  E0A 73 no city named by 80% of records: [('cocagne', 8), ('sackville', 7), ('shediac bridge', 6)]
+  K2X 61 no city named by 80% of records: [('ottawa', 29), ('stittsville', 26), ('iberville', 2)]
+  Z9Z 59 city matches no census subdivision: [('via e mail', 53), ('dollard des ormeaux', 4), ('edmonton', 2)]
+  X9X 52 no city named by 80% of records: [('montreal', 9), ('vancouver', 6), ('toronto', 6)]
+  E0G 50 no city named by 80% of records: [('st george', 11), ('welsford', 10), ('westfield', 9)]
+  N8V 44 no city named by 80% of records: [('windsor', 35), ('toronto', 9)]
+  V8H 42 no city named by 80% of records: [('mill bay mill bay', 12), ('mill bay', 11), ('vancouver', 8)]
+  H4Y 40 no city named by 80% of records: [('dorval dorval', 18), ('dorval', 13), ('pierrefonds', 4)]
+  M2T 36 city matches no census subdivision: [('montreal', 36)]
+  H6H 35 city matches no census subdivision: [('edmonton', 35)]

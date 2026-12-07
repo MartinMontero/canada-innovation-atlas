@@ -1,1798 +1,2246 @@
 {
  "cma": {
   "535": {
-   "patents_per_year": 739.786,
-   "patents_total": 3698.928,
-   "retained_share": 0.9138,
+   "patents_per_year": 831.968,
+   "patents_total": 4159.839,
+   "retained_share": 0.9233,
+   "canadian_applicant_total": 3860.787,
+   "transferred_share": 0.0212,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "505": {
    "patents_per_year": 197.617,
    "patents_total": 988.087,
    "retained_share": 0.8845,
+   "canadian_applicant_total": 894.326,
+   "transferred_share": 0.0274,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "462": {
-   "patents_per_year": 593.979,
-   "patents_total": 2969.897,
-   "retained_share": 0.9289,
+   "patents_per_year": 607.035,
+   "patents_total": 3035.173,
+   "retained_share": 0.9295,
+   "canadian_applicant_total": 2854.71,
+   "transferred_share": 0.0128,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "705": {
    "patents_per_year": 19.825,
    "patents_total": 99.127,
    "retained_share": 0.9806,
+   "canadian_applicant_total": 97.419,
+   "transferred_share": 0.0022,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "450": {
    "patents_per_year": 9.514,
    "patents_total": 47.568,
    "retained_share": 0.8669,
+   "canadian_applicant_total": 43.237,
+   "transferred_share": 0.0463,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "447": {
    "patents_per_year": 13.665,
    "patents_total": 68.325,
    "retained_share": 0.9549,
+   "canadian_applicant_total": 65.592,
+   "transferred_share": 0.0053,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "835": {
-   "patents_per_year": 174.855,
-   "patents_total": 874.273,
+   "patents_per_year": 174.883,
+   "patents_total": 874.416,
    "retained_share": 0.9343,
+   "canadian_applicant_total": 822.021,
+   "transferred_share": 0.0086,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "935": {
    "patents_per_year": 52.515,
    "patents_total": 262.574,
    "retained_share": 0.9336,
+   "canadian_applicant_total": 248.785,
+   "transferred_share": 0.0147,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "933": {
-   "patents_per_year": 356.574,
-   "patents_total": 1782.872,
-   "retained_share": 0.9278,
+   "patents_per_year": 357.485,
+   "patents_total": 1787.427,
+   "retained_share": 0.928,
+   "canadian_applicant_total": 1702.82,
+   "transferred_share": 0.0275,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "602": {
-   "patents_per_year": 68.373,
-   "patents_total": 341.863,
-   "retained_share": 0.9583,
+   "patents_per_year": 68.806,
+   "patents_total": 344.03,
+   "retained_share": 0.9586,
+   "canadian_applicant_total": 333.624,
+   "transferred_share": 0.013,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "825": {
    "patents_per_year": 350.362,
    "patents_total": 1751.809,
    "retained_share": 0.9462,
+   "canadian_applicant_total": 1689.487,
+   "transferred_share": 0.0223,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "710": {
    "patents_per_year": 0.785,
    "patents_total": 3.925,
    "retained_share": 0.8726,
+   "canadian_applicant_total": 3.425,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "433": {
    "patents_per_year": 39.599,
    "patents_total": 197.994,
    "retained_share": 0.9759,
+   "canadian_applicant_total": 193.015,
+   "transferred_share": 0.0015,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "810": {
    "patents_per_year": 8.29,
    "patents_total": 41.449,
    "retained_share": 0.9055,
+   "canadian_applicant_total": 37.533,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "543": {
    "patents_per_year": 15.765,
    "patents_total": 78.825,
    "retained_share": 0.9117,
+   "canadian_applicant_total": 72.733,
+   "transferred_share": 0.012,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "550": {
    "patents_per_year": 21.943,
    "patents_total": 109.715,
    "retained_share": 0.9152,
+   "canadian_applicant_total": 102.696,
+   "transferred_share": 0.0228,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "541": {
    "patents_per_year": 124.824,
    "patents_total": 624.12,
    "retained_share": 0.9543,
+   "canadian_applicant_total": 606.662,
+   "transferred_share": 0.0184,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "537": {
    "patents_per_year": 74.291,
    "patents_total": 371.457,
    "retained_share": 0.8963,
+   "canadian_applicant_total": 340.996,
+   "transferred_share": 0.0236,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "850": {
    "patents_per_year": 5.199,
    "patents_total": 25.993,
    "retained_share": 1.0,
+   "canadian_applicant_total": 25.993,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "725": {
-   "patents_per_year": 61.784,
-   "patents_total": 308.919,
-   "retained_share": 0.8992,
+   "patents_per_year": 62.467,
+   "patents_total": 312.336,
+   "retained_share": 0.9003,
+   "canadian_applicant_total": 286.641,
+   "transferred_share": 0.019,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "555": {
    "patents_per_year": 46.819,
    "patents_total": 234.097,
    "retained_share": 0.7989,
+   "canadian_applicant_total": 194.253,
+   "transferred_share": 0.0373,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "544": {
    "patents_per_year": 4.008,
    "patents_total": 20.042,
    "retained_share": 0.9416,
+   "canadian_applicant_total": 16.709,
+   "transferred_share": 0.0502,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "598": {
    "patents_per_year": 0.56,
    "patents_total": 2.798,
    "retained_share": 0.75,
+   "canadian_applicant_total": 2.099,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "932": {
    "patents_per_year": 16.596,
    "patents_total": 82.981,
    "retained_share": 0.9755,
+   "canadian_applicant_total": 80.947,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "442": {
-   "patents_per_year": 9.547,
-   "patents_total": 47.735,
-   "retained_share": 0.9791,
+   "patents_per_year": 9.695,
+   "patents_total": 48.477,
+   "retained_share": 0.9794,
+   "canadian_applicant_total": 47.193,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "444": {
    "patents_per_year": 2.514,
    "patents_total": 12.57,
    "retained_share": 1.0,
+   "canadian_applicant_total": 11.411,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "828": {
    "patents_per_year": 1.754,
    "patents_total": 8.77,
    "retained_share": 1.0,
+   "canadian_applicant_total": 8.77,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "421": {
    "patents_per_year": 84.871,
    "patents_total": 424.353,
    "retained_share": 0.9256,
+   "canadian_applicant_total": 396.561,
+   "transferred_share": 0.0095,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "512": {
    "patents_per_year": 0.959,
    "patents_total": 4.793,
    "retained_share": 0.8539,
+   "canadian_applicant_total": 4.092,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "454": {
    "patents_per_year": 2.225,
    "patents_total": 11.127,
    "retained_share": 0.8488,
+   "canadian_applicant_total": 9.445,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "430": {
    "patents_per_year": 2.949,
    "patents_total": 14.746,
    "retained_share": 1.0,
+   "canadian_applicant_total": 14.746,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "539": {
    "patents_per_year": 17.547,
    "patents_total": 87.736,
    "retained_share": 0.9132,
+   "canadian_applicant_total": 80.122,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "502": {
    "patents_per_year": 1.545,
    "patents_total": 7.726,
    "retained_share": 0.8826,
+   "canadian_applicant_total": 6.819,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "915": {
    "patents_per_year": 26.157,
    "patents_total": 130.784,
    "retained_share": 0.9298,
+   "canadian_applicant_total": 125.439,
+   "transferred_share": 0.0306,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "568": {
    "patents_per_year": 19.081,
    "patents_total": 95.407,
    "retained_share": 0.927,
+   "canadian_applicant_total": 88.454,
+   "transferred_share": 0.0001,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "913": {
    "patents_per_year": 2.266,
    "patents_total": 11.332,
    "retained_share": 0.899,
+   "canadian_applicant_total": 10.187,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "934": {
    "patents_per_year": 2.988,
    "patents_total": 14.938,
    "retained_share": 0.939,
+   "canadian_applicant_total": 14.065,
+   "transferred_share": 0.0027,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "532": {
    "patents_per_year": 19.825,
    "patents_total": 99.127,
    "retained_share": 0.9448,
+   "canadian_applicant_total": 94.052,
+   "transferred_share": 0.0043,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "516": {
    "patents_per_year": 0.416,
    "patents_total": 2.081,
    "retained_share": 1.0,
+   "canadian_applicant_total": 2.081,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "805": {
    "patents_per_year": 9.535,
    "patents_total": 47.676,
    "retained_share": 0.6817,
+   "canadian_applicant_total": 46.668,
+   "transferred_share": 0.3036,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "529": {
    "patents_per_year": 9.156,
    "patents_total": 45.782,
    "retained_share": 0.9949,
+   "canadian_applicant_total": 45.547,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "820": {
    "patents_per_year": 4.155,
    "patents_total": 20.773,
    "retained_share": 0.9691,
+   "canadian_applicant_total": 20.131,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "404": {
    "patents_per_year": 1.287,
    "patents_total": 6.434,
    "retained_share": 0.9454,
+   "canadian_applicant_total": 6.083,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "405": {
    "patents_per_year": 1.528,
    "patents_total": 7.64,
    "retained_share": 0.9564,
+   "canadian_applicant_total": 7.307,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "501": {
    "patents_per_year": 2.798,
    "patents_total": 13.991,
    "retained_share": 1.0,
+   "canadian_applicant_total": 13.991,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "595": {
-   "patents_per_year": 5.741,
-   "patents_total": 28.705,
+   "patents_per_year": 5.841,
+   "patents_total": 29.205,
    "retained_share": 1.0,
+   "canadian_applicant_total": 29.205,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "936": {
    "patents_per_year": 0.334,
    "patents_total": 1.671,
    "retained_share": 0.9889,
+   "canadian_applicant_total": 1.653,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "938": {
    "patents_per_year": 6.549,
    "patents_total": 32.746,
    "retained_share": 0.8309,
+   "canadian_applicant_total": 27.209,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "480": {
    "patents_per_year": 1.87,
    "patents_total": 9.349,
    "retained_share": 1.0,
+   "canadian_applicant_total": 9.349,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "556": {
    "patents_per_year": 3.099,
    "patents_total": 15.497,
    "retained_share": 0.7363,
+   "canadian_applicant_total": 10.858,
+   "transferred_share": 0.0084,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "562": {
    "patents_per_year": 6.191,
    "patents_total": 30.954,
    "retained_share": 0.806,
+   "canadian_applicant_total": 23.311,
+   "transferred_share": 0.0003,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "860": {
    "patents_per_year": 4.755,
    "patents_total": 23.775,
    "retained_share": 0.979,
+   "canadian_applicant_total": 23.275,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "944": {
    "patents_per_year": 1.955,
    "patents_total": 9.776,
    "retained_share": 1.0,
+   "canadian_applicant_total": 9.776,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "205": {
    "patents_per_year": 40.558,
    "patents_total": 202.792,
    "retained_share": 0.8997,
+   "canadian_applicant_total": 197.627,
+   "transferred_share": 0.0768,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "105": {
    "patents_per_year": 5.153,
    "patents_total": 25.767,
    "retained_share": 0.8986,
+   "canadian_applicant_total": 24.154,
+   "transferred_share": 0.0414,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "403": {
    "patents_per_year": 0.361,
    "patents_total": 1.807,
    "retained_share": 1.0,
+   "canadian_applicant_total": 1.807,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "920": {
    "patents_per_year": 4.111,
    "patents_total": 20.556,
    "retained_share": 0.9304,
+   "canadian_applicant_total": 19.126,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "521": {
    "patents_per_year": 20.773,
    "patents_total": 103.866,
    "retained_share": 0.8177,
+   "canadian_applicant_total": 85.304,
+   "transferred_share": 0.0044,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "840": {
    "patents_per_year": 4.113,
    "patents_total": 20.565,
    "retained_share": 0.937,
+   "canadian_applicant_total": 19.27,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "452": {
    "patents_per_year": 3.549,
    "patents_total": 17.744,
    "retained_share": 0.9858,
+   "canadian_applicant_total": 17.544,
+   "transferred_share": 0.0029,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "546": {
    "patents_per_year": 0.649,
    "patents_total": 3.247,
    "retained_share": 0.7685,
+   "canadian_applicant_total": 2.496,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "547": {
    "patents_per_year": 4.86,
    "patents_total": 24.302,
    "retained_share": 0.9149,
+   "canadian_applicant_total": 22.859,
+   "transferred_share": 0.0273,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "925": {
    "patents_per_year": 6.003,
    "patents_total": 30.016,
    "retained_share": 0.9666,
+   "canadian_applicant_total": 29.993,
+   "transferred_share": 0.0327,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "580": {
    "patents_per_year": 9.148,
    "patents_total": 45.741,
    "retained_share": 0.9745,
+   "canadian_applicant_total": 44.251,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "569": {
    "patents_per_year": 1.161,
    "patents_total": 5.805,
    "retained_share": 0.9597,
+   "canadian_applicant_total": 5.62,
+   "transferred_share": 0.0088,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "586": {
    "patents_per_year": 1.783,
    "patents_total": 8.917,
    "retained_share": 1.0,
+   "canadian_applicant_total": 8.917,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "456": {
    "patents_per_year": 1.992,
    "patents_total": 9.958,
    "retained_share": 0.9662,
+   "canadian_applicant_total": 9.621,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "408": {
    "patents_per_year": 7.924,
    "patents_total": 39.621,
    "retained_share": 1.0,
+   "canadian_applicant_total": 39.621,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "830": {
    "patents_per_year": 9.166,
    "patents_total": 45.829,
    "retained_share": 0.9679,
+   "canadian_applicant_total": 44.157,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "905": {
    "patents_per_year": 1.234,
    "patents_total": 6.169,
    "retained_share": 0.9463,
+   "canadian_applicant_total": 5.838,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "575": {
    "patents_per_year": 3.439,
    "patents_total": 17.194,
    "retained_share": 0.9816,
+   "canadian_applicant_total": 16.877,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "210": {
    "patents_per_year": 0.33,
    "patents_total": 1.649,
    "retained_share": 1.0,
+   "canadian_applicant_total": 1.649,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "937": {
    "patents_per_year": 3.864,
    "patents_total": 19.322,
    "retained_share": 0.9691,
+   "canadian_applicant_total": 18.726,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "943": {
    "patents_per_year": 2.858,
    "patents_total": 14.289,
    "retained_share": 0.9937,
+   "canadian_applicant_total": 14.199,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "563": {
    "patents_per_year": 1.385,
    "patents_total": 6.923,
    "retained_share": 0.9409,
+   "canadian_applicant_total": 6.795,
+   "transferred_share": 0.0414,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "559": {
    "patents_per_year": 24.583,
    "patents_total": 122.917,
    "retained_share": 0.9385,
+   "canadian_applicant_total": 116.715,
+   "transferred_share": 0.0116,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "821": {
    "patents_per_year": 1.081,
    "patents_total": 5.404,
    "retained_share": 1.0,
+   "canadian_applicant_total": 5.404,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "001": {
    "patents_per_year": 12.069,
    "patents_total": 60.344,
    "retained_share": 0.9611,
+   "canadian_applicant_total": 58.244,
+   "transferred_share": 0.0043,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "755": {
    "patents_per_year": 1.289,
    "patents_total": 6.443,
    "retained_share": 0.9996,
+   "canadian_applicant_total": 6.442,
+   "transferred_share": 0.0003,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "918": {
    "patents_per_year": 3.181,
    "patents_total": 15.906,
    "retained_share": 0.9717,
+   "canadian_applicant_total": 15.656,
+   "transferred_share": 0.0128,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "553": {
    "patents_per_year": 2.892,
    "patents_total": 14.458,
    "retained_share": 0.5867,
+   "canadian_applicant_total": 8.482,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "970": {
    "patents_per_year": 3.428,
    "patents_total": 17.142,
    "retained_share": 0.9125,
+   "canadian_applicant_total": 17.142,
+   "transferred_share": 0.0875,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "440": {
    "patents_per_year": 3.203,
    "patents_total": 16.014,
    "retained_share": 0.9251,
+   "canadian_applicant_total": 14.814,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "530": {
    "patents_per_year": 2.739,
    "patents_total": 13.693,
    "retained_share": 0.9896,
+   "canadian_applicant_total": 13.551,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "428": {
    "patents_per_year": 2.354,
    "patents_total": 11.769,
    "retained_share": 1.0,
+   "canadian_applicant_total": 11.769,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "603": {
    "patents_per_year": 4.367,
    "patents_total": 21.833,
    "retained_share": 0.8779,
+   "canadian_applicant_total": 19.167,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "110": {
    "patents_per_year": 0.544,
    "patents_total": 2.72,
    "retained_share": 1.0,
+   "canadian_applicant_total": 2.72,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "735": {
    "patents_per_year": 0.35,
    "patents_total": 1.752,
    "retained_share": 1.0,
+   "canadian_applicant_total": 1.752,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "320": {
    "patents_per_year": 7.03,
    "patents_total": 35.15,
    "retained_share": 1.0,
+   "canadian_applicant_total": 35.15,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "610": {
    "patents_per_year": 1.128,
    "patents_total": 5.638,
    "retained_share": 1.0,
+   "canadian_applicant_total": 5.638,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "485": {
    "patents_per_year": 1.342,
    "patents_total": 6.708,
    "retained_share": 1.0,
+   "canadian_applicant_total": 6.708,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "566": {
    "patents_per_year": 0.857,
    "patents_total": 4.287,
    "retained_share": 1.0,
+   "canadian_applicant_total": 4.287,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "567": {
    "patents_per_year": 1.268,
    "patents_total": 6.339,
    "retained_share": 1.0,
+   "canadian_applicant_total": 6.339,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "930": {
    "patents_per_year": 6.981,
    "patents_total": 34.903,
    "retained_share": 0.9604,
+   "canadian_applicant_total": 33.903,
+   "transferred_share": 0.0113,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "940": {
    "patents_per_year": 1.233,
    "patents_total": 6.164,
    "retained_share": 1.0,
+   "canadian_applicant_total": 6.164,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "531": {
    "patents_per_year": 3.816,
    "patents_total": 19.082,
    "retained_share": 0.9749,
+   "canadian_applicant_total": 18.556,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "952": {
    "patents_per_year": 1.088,
    "patents_total": 5.439,
    "retained_share": 1.0,
+   "canadian_applicant_total": 5.439,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "467": {
    "patents_per_year": 0.86,
    "patents_total": 4.299,
    "retained_share": 1.0,
+   "canadian_applicant_total": 4.129,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "715": {
    "patents_per_year": 2.415,
    "patents_total": 12.076,
    "retained_share": 1.0,
+   "canadian_applicant_total": 12.076,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "305": {
    "patents_per_year": 10.376,
    "patents_total": 51.881,
    "retained_share": 0.9743,
+   "canadian_applicant_total": 50.548,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "907": {
    "patents_per_year": 0.921,
    "patents_total": 4.606,
    "retained_share": 1.0,
+   "canadian_applicant_total": 4.606,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "720": {
    "patents_per_year": 1.253,
    "patents_total": 6.266,
    "retained_share": 1.0,
+   "canadian_applicant_total": 6.266,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "406": {
    "patents_per_year": 0.348,
    "patents_total": 1.74,
    "retained_share": 0.9543,
+   "canadian_applicant_total": 1.66,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "832": {
    "patents_per_year": 1.381,
    "patents_total": 6.903,
    "retained_share": 0.8324,
+   "canadian_applicant_total": 5.583,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "015": {
    "patents_per_year": 0.679,
    "patents_total": 3.397,
    "retained_share": 1.0,
+   "canadian_applicant_total": 3.397,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "515": {
    "patents_per_year": 0.823,
    "patents_total": 4.116,
    "retained_share": 1.0,
+   "canadian_applicant_total": 4.116,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "410": {
    "patents_per_year": 0.967,
    "patents_total": 4.833,
    "retained_share": 1.0,
+   "canadian_applicant_total": 4.833,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "522": {
    "patents_per_year": 4.568,
    "patents_total": 22.841,
    "retained_share": 0.9684,
+   "canadian_applicant_total": 22.119,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "528": {
    "patents_per_year": 1.227,
    "patents_total": 6.133,
    "retained_share": 0.781,
+   "canadian_applicant_total": 6.133,
+   "transferred_share": 0.219,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "745": {
    "patents_per_year": 1.011,
    "patents_total": 5.054,
    "retained_share": 0.9026,
+   "canadian_applicant_total": 4.562,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "465": {
    "patents_per_year": 0.333,
    "patents_total": 1.667,
    "retained_share": 1.0,
+   "canadian_applicant_total": 1.667,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "571": {
    "patents_per_year": 1.425,
    "patents_total": 7.125,
    "retained_share": 0.8708,
+   "canadian_applicant_total": 6.205,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "590": {
    "patents_per_year": 2.049,
    "patents_total": 10.244,
    "retained_share": 0.9024,
+   "canadian_applicant_total": 10.244,
+   "transferred_share": 0.0976,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "939": {
    "patents_per_year": 1.445,
    "patents_total": 7.224,
    "retained_share": 0.8149,
+   "canadian_applicant_total": 5.887,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "411": {
    "patents_per_year": 0.322,
    "patents_total": 1.61,
    "retained_share": 1.0,
+   "canadian_applicant_total": 1.61,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "833": {
    "patents_per_year": 1.001,
    "patents_total": 5.005,
    "retained_share": 1.0,
+   "canadian_applicant_total": 5.005,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "990": {
    "patents_per_year": 1.267,
    "patents_total": 6.333,
    "retained_share": 1.0,
+   "canadian_applicant_total": 6.333,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "975": {
    "patents_per_year": 0.738,
    "patents_total": 3.691,
    "retained_share": 1.0,
+   "canadian_applicant_total": 3.691,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "977": {
    "patents_per_year": 1.883,
    "patents_total": 9.413,
    "retained_share": 1.0,
+   "canadian_applicant_total": 9.413,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "995": {
    "patents_per_year": 0.196,
    "patents_total": 0.978,
    "retained_share": 1.0,
+   "canadian_applicant_total": 0.978,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "565": {
    "patents_per_year": 0.767,
    "patents_total": 3.833,
    "retained_share": 1.0,
+   "canadian_applicant_total": 3.833,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "910": {
    "patents_per_year": 0.676,
    "patents_total": 3.38,
    "retained_share": 1.0,
+   "canadian_applicant_total": 3.38,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "865": {
    "patents_per_year": 0.764,
    "patents_total": 3.821,
    "retained_share": 1.0,
+   "canadian_applicant_total": 3.821,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "955": {
    "patents_per_year": 0.4,
    "patents_total": 2.0,
    "retained_share": 0.5,
+   "canadian_applicant_total": 2.0,
+   "transferred_share": 0.5,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "423": {
    "patents_per_year": 0.312,
    "patents_total": 1.56,
    "retained_share": 1.0,
+   "canadian_applicant_total": 1.56,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "310": {
-   "patents_per_year": 2.022,
-   "patents_total": 10.112,
-   "retained_share": 0.8434,
+   "patents_per_year": 2.222,
+   "patents_total": 11.112,
+   "retained_share": 0.8575,
+   "canadian_applicant_total": 9.528,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "437": {
    "patents_per_year": 0.517,
    "patents_total": 2.585,
    "retained_share": 1.0,
+   "canadian_applicant_total": 2.585,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "950": {
    "patents_per_year": 0.459,
    "patents_total": 2.296,
    "retained_share": 1.0,
+   "canadian_applicant_total": 2.296,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "533": {
    "patents_per_year": 0.265,
    "patents_total": 1.327,
    "retained_share": 1.0,
+   "canadian_applicant_total": 1.327,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "011": {
    "patents_per_year": 0.409,
    "patents_total": 2.046,
    "retained_share": 1.0,
+   "canadian_applicant_total": 2.046,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "750": {
    "patents_per_year": 0.575,
    "patents_total": 2.873,
    "retained_share": 0.942,
+   "canadian_applicant_total": 2.706,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "527": {
    "patents_per_year": 0.791,
    "patents_total": 3.953,
    "retained_share": 0.7449,
+   "canadian_applicant_total": 2.944,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "826": {
    "patents_per_year": 0.46,
    "patents_total": 2.299,
    "retained_share": 0.7273,
+   "canadian_applicant_total": 2.299,
+   "transferred_share": 0.2727,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "831": {
    "patents_per_year": 1.458,
    "patents_total": 7.292,
    "retained_share": 0.9879,
+   "canadian_applicant_total": 7.204,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "468": {
    "patents_per_year": 0.191,
    "patents_total": 0.954,
    "retained_share": 1.0,
+   "canadian_applicant_total": 0.954,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "215": {
    "patents_per_year": 0.826,
    "patents_total": 4.131,
    "retained_share": 0.9945,
+   "canadian_applicant_total": 4.131,
+   "transferred_share": 0.0055,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "220": {
    "patents_per_year": 0.564,
    "patents_total": 2.819,
    "retained_share": 0.9521,
+   "canadian_applicant_total": 2.819,
+   "transferred_share": 0.0479,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "412": {
    "patents_per_year": 0.619,
    "patents_total": 3.094,
    "retained_share": 1.0,
+   "canadian_applicant_total": 3.094,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "330": {
    "patents_per_year": 0.014,
    "patents_total": 0.069,
    "retained_share": 1.0,
+   "canadian_applicant_total": 0.069,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "335": {
    "patents_per_year": 0.147,
    "patents_total": 0.735,
    "retained_share": 1.0,
+   "canadian_applicant_total": 0.735,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "225": {
    "patents_per_year": 2.367,
    "patents_total": 11.833,
    "retained_share": 1.0,
+   "canadian_applicant_total": 11.833,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "945": {
    "patents_per_year": 0.319,
    "patents_total": 1.595,
    "retained_share": 0.8,
+   "canadian_applicant_total": 1.276,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "605": {
    "patents_per_year": 0.507,
    "patents_total": 2.534,
    "retained_share": 1.0,
+   "canadian_applicant_total": 2.534,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "010": {
    "patents_per_year": 0.433,
    "patents_total": 2.167,
    "retained_share": 1.0,
+   "canadian_applicant_total": 2.167,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "965": {
    "patents_per_year": 0.4,
    "patents_total": 2.0,
    "retained_share": 1.0,
+   "canadian_applicant_total": 2.0,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "329": {
    "patents_per_year": 0.558,
    "patents_total": 2.789,
    "retained_share": 1.0,
+   "canadian_applicant_total": 2.789,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "328": {
    "patents_per_year": 0.242,
    "patents_total": 1.21,
    "retained_share": 1.0,
+   "canadian_applicant_total": 1.21,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "481": {
    "patents_per_year": 0.026,
    "patents_total": 0.129,
    "retained_share": 1.0,
+   "canadian_applicant_total": 0.129,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   }
  },
  "er": {
   "3530": {
-   "patents_per_year": 756.771,
-   "patents_total": 3783.854,
-   "retained_share": 0.9154,
+   "patents_per_year": 848.953,
+   "patents_total": 4244.766,
+   "retained_share": 0.9245,
+   "canadian_applicant_total": 3944.862,
+   "transferred_share": 0.0208,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "3510": {
    "patents_per_year": 199.879,
    "patents_total": 999.395,
    "retained_share": 0.8889,
+   "canadian_applicant_total": 905.205,
+   "transferred_share": 0.0233,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2440": {
-   "patents_per_year": 336.864,
-   "patents_total": 1684.319,
-   "retained_share": 0.9146,
+   "patents_per_year": 349.919,
+   "patents_total": 1749.596,
+   "retained_share": 0.9161,
+   "canadian_applicant_total": 1629.411,
+   "transferred_share": 0.0177,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2435": {
    "patents_per_year": 220.933,
    "patents_total": 1104.666,
    "retained_share": 0.955,
+   "canadian_applicant_total": 1058.541,
+   "transferred_share": 0.0042,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4710": {
    "patents_per_year": 27.122,
    "patents_total": 135.612,
    "retained_share": 0.9791,
+   "canadian_applicant_total": 133.49,
+   "transferred_share": 0.0053,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2430": {
    "patents_per_year": 50.79,
    "patents_total": 253.951,
    "retained_share": 0.9682,
+   "canadian_applicant_total": 246.357,
+   "transferred_share": 0.004,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2433": {
    "patents_per_year": 24.968,
    "patents_total": 124.838,
    "retained_share": 0.9632,
+   "canadian_applicant_total": 120.511,
+   "transferred_share": 0.0033,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4630": {
    "patents_per_year": 3.36,
    "patents_total": 16.799,
    "retained_share": 1.0,
+   "canadian_applicant_total": 16.799,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4860": {
-   "patents_per_year": 179.131,
-   "patents_total": 895.654,
+   "patents_per_year": 179.159,
+   "patents_total": 895.797,
    "retained_share": 0.9358,
+   "canadian_applicant_total": 843.333,
+   "transferred_share": 0.0084,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "5910": {
    "patents_per_year": 77.675,
    "patents_total": 388.376,
    "retained_share": 0.9305,
+   "canadian_applicant_total": 365.166,
+   "transferred_share": 0.0104,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "5920": {
-   "patents_per_year": 389.499,
-   "patents_total": 1947.494,
-   "retained_share": 0.9307,
+   "patents_per_year": 390.41,
+   "patents_total": 1952.05,
+   "retained_share": 0.9309,
+   "canadian_applicant_total": 1862.279,
+   "transferred_share": 0.0257,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4650": {
-   "patents_per_year": 62.327,
-   "patents_total": 311.634,
-   "retained_share": 0.9584,
+   "patents_per_year": 62.76,
+   "patents_total": 313.801,
+   "retained_share": 0.9587,
+   "canadian_applicant_total": 303.668,
+   "transferred_share": 0.011,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4830": {
    "patents_per_year": 361.893,
    "patents_total": 1809.466,
    "retained_share": 0.9466,
+   "canadian_applicant_total": 1744.875,
+   "transferred_share": 0.0216,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4740": {
-   "patents_per_year": 3.732,
-   "patents_total": 18.661,
-   "retained_share": 0.9496,
+   "patents_per_year": 3.799,
+   "patents_total": 18.994,
+   "retained_share": 0.9505,
+   "canadian_applicant_total": 18.271,
+   "transferred_share": 0.0118,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4810": {
    "patents_per_year": 22.633,
    "patents_total": 113.167,
    "retained_share": 0.8231,
+   "canadian_applicant_total": 107.317,
+   "transferred_share": 0.132,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "3550": {
    "patents_per_year": 115.294,
    "patents_total": 576.469,
    "retained_share": 0.9016,
+   "canadian_applicant_total": 529.277,
+   "transferred_share": 0.0181,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "3540": {
    "patents_per_year": 195.824,
    "patents_total": 979.118,
    "retained_share": 0.9426,
+   "canadian_applicant_total": 936.754,
+   "transferred_share": 0.0151,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4870": {
    "patents_per_year": 14.239,
    "patents_total": 71.197,
    "retained_share": 0.9917,
+   "canadian_applicant_total": 70.605,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4880": {
    "patents_per_year": 7.117,
    "patents_total": 35.583,
    "retained_share": 0.957,
+   "canadian_applicant_total": 34.053,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4720": {
    "patents_per_year": 8.188,
    "patents_total": 40.94,
    "retained_share": 0.9996,
+   "canadian_applicant_total": 40.934,
+   "transferred_share": 0.0003,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4730": {
-   "patents_per_year": 66.194,
-   "patents_total": 330.968,
-   "retained_share": 0.902,
+   "patents_per_year": 66.877,
+   "patents_total": 334.385,
+   "retained_share": 0.903,
+   "canadian_applicant_total": 307.639,
+   "transferred_share": 0.0185,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4820": {
    "patents_per_year": 16.761,
    "patents_total": 83.807,
    "retained_share": 0.9555,
+   "canadian_applicant_total": 81.768,
+   "transferred_share": 0.0207,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4850": {
    "patents_per_year": 18.723,
    "patents_total": 93.614,
    "retained_share": 0.9549,
+   "canadian_applicant_total": 89.01,
+   "transferred_share": 0.0002,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "3560": {
    "patents_per_year": 59.227,
    "patents_total": 296.137,
    "retained_share": 0.8013,
+   "canadian_applicant_total": 242.927,
+   "transferred_share": 0.0356,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4840": {
    "patents_per_year": 6.91,
    "patents_total": 34.551,
    "retained_share": 0.9881,
+   "canadian_applicant_total": 34.141,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "3595": {
-   "patents_per_year": 8.78,
-   "patents_total": 43.9,
-   "retained_share": 0.9772,
+   "patents_per_year": 8.88,
+   "patents_total": 44.4,
+   "retained_share": 0.9775,
+   "canadian_applicant_total": 43.4,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "3590": {
    "patents_per_year": 21.428,
    "patents_total": 107.139,
    "retained_share": 0.9764,
+   "canadian_applicant_total": 105.273,
+   "transferred_share": 0.0095,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2450": {
    "patents_per_year": 19.21,
    "patents_total": 96.05,
    "retained_share": 0.8854,
+   "canadian_applicant_total": 85.744,
+   "transferred_share": 0.0097,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2470": {
-   "patents_per_year": 14.115,
-   "patents_total": 70.575,
-   "retained_share": 0.9806,
+   "patents_per_year": 14.263,
+   "patents_total": 71.317,
+   "retained_share": 0.9808,
+   "canadian_applicant_total": 67.074,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2455": {
    "patents_per_year": 46.055,
    "patents_total": 230.277,
    "retained_share": 0.9035,
+   "canadian_applicant_total": 208.823,
+   "transferred_share": 0.0078,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2460": {
    "patents_per_year": 19.861,
    "patents_total": 99.305,
    "retained_share": 0.9288,
+   "canadian_applicant_total": 95.978,
+   "transferred_share": 0.0391,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2425": {
    "patents_per_year": 33.788,
    "patents_total": 168.942,
    "retained_share": 0.9402,
+   "canadian_applicant_total": 160.119,
+   "transferred_share": 0.008,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "3570": {
    "patents_per_year": 35.784,
    "patents_total": 178.918,
    "retained_share": 0.8838,
+   "canadian_applicant_total": 157.077,
+   "transferred_share": 0.0092,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "3580": {
    "patents_per_year": 19.779,
    "patents_total": 98.897,
    "retained_share": 0.8285,
+   "canadian_applicant_total": 80.266,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "3515": {
    "patents_per_year": 36.96,
    "patents_total": 184.798,
    "retained_share": 0.877,
+   "canadian_applicant_total": 162.652,
+   "transferred_share": 0.0035,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2420": {
    "patents_per_year": 73.189,
    "patents_total": 365.943,
    "retained_share": 0.9282,
+   "canadian_applicant_total": 342.659,
+   "transferred_share": 0.0088,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "5930": {
    "patents_per_year": 50.687,
    "patents_total": 253.434,
    "retained_share": 0.9412,
+   "canadian_applicant_total": 243.912,
+   "transferred_share": 0.0221,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "5940": {
    "patents_per_year": 7.559,
    "patents_total": 37.796,
    "retained_share": 0.9795,
+   "canadian_applicant_total": 37.022,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2445": {
    "patents_per_year": 30.777,
    "patents_total": 153.884,
    "retained_share": 0.9157,
+   "canadian_applicant_total": 145.081,
+   "transferred_share": 0.0287,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4610": {
    "patents_per_year": 7.513,
    "patents_total": 37.565,
    "retained_share": 0.9551,
+   "canadian_applicant_total": 36.88,
+   "transferred_share": 0.0271,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "3520": {
    "patents_per_year": 22.014,
    "patents_total": 110.068,
    "retained_share": 0.9495,
+   "canadian_applicant_total": 107.352,
+   "transferred_share": 0.0265,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4620": {
    "patents_per_year": 10.7,
    "patents_total": 53.5,
    "retained_share": 0.9502,
+   "canadian_applicant_total": 50.833,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4640": {
    "patents_per_year": 3.898,
    "patents_total": 19.492,
    "retained_share": 1.0,
+   "canadian_applicant_total": 19.492,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2415": {
    "patents_per_year": 8.264,
    "patents_total": 41.319,
    "retained_share": 0.9615,
+   "canadian_applicant_total": 39.728,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2465": {
    "patents_per_year": 3.801,
    "patents_total": 19.003,
    "retained_share": 1.0,
+   "canadian_applicant_total": 19.003,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4660": {
    "patents_per_year": 7.902,
    "patents_total": 39.509,
    "retained_share": 0.973,
+   "canadian_applicant_total": 39.443,
+   "transferred_share": 0.0254,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4670": {
    "patents_per_year": 2.67,
    "patents_total": 13.35,
    "retained_share": 1.0,
+   "canadian_applicant_total": 13.35,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4680": {
    "patents_per_year": 1.749,
    "patents_total": 8.743,
    "retained_share": 0.9943,
+   "canadian_applicant_total": 8.693,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4750": {
    "patents_per_year": 10.033,
    "patents_total": 50.166,
    "retained_share": 0.9392,
+   "canadian_applicant_total": 47.488,
+   "transferred_share": 0.0079,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1250": {
    "patents_per_year": 39.833,
    "patents_total": 199.167,
    "retained_share": 0.8983,
+   "canadian_applicant_total": 194.003,
+   "transferred_share": 0.0778,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1110": {
    "patents_per_year": 8.36,
    "patents_total": 41.8,
    "retained_share": 0.933,
+   "canadian_applicant_total": 40.0,
+   "transferred_share": 0.025,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2410": {
    "patents_per_year": 1.203,
    "patents_total": 6.013,
    "retained_share": 0.8337,
+   "canadian_applicant_total": 5.013,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1310": {
    "patents_per_year": 3.495,
    "patents_total": 17.476,
    "retained_share": 1.0,
+   "canadian_applicant_total": 17.476,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2475": {
    "patents_per_year": 9.948,
    "patents_total": 49.738,
    "retained_share": 1.0,
+   "canadian_applicant_total": 49.738,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1230": {
    "patents_per_year": 2.004,
    "patents_total": 10.022,
    "retained_share": 0.9916,
+   "canadian_applicant_total": 10.022,
+   "transferred_share": 0.0084,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1350": {
    "patents_per_year": 2.203,
    "patents_total": 11.017,
    "retained_share": 1.0,
+   "canadian_applicant_total": 11.017,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1010": {
    "patents_per_year": 12.942,
    "patents_total": 64.711,
    "retained_share": 0.9637,
+   "canadian_applicant_total": 62.611,
+   "transferred_share": 0.004,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "5950": {
    "patents_per_year": 5.578,
    "patents_total": 27.888,
    "retained_share": 0.946,
+   "canadian_applicant_total": 27.882,
+   "transferred_share": 0.0538,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "5960": {
    "patents_per_year": 1.253,
    "patents_total": 6.263,
    "retained_share": 0.8403,
+   "canadian_applicant_total": 6.263,
+   "transferred_share": 0.1597,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "5970": {
    "patents_per_year": 1.49,
    "patents_total": 7.451,
    "retained_share": 1.0,
+   "canadian_applicant_total": 7.451,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "5980": {
    "patents_per_year": 3.542,
    "patents_total": 17.708,
    "retained_share": 1.0,
+   "canadian_applicant_total": 17.708,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "4760": {
    "patents_per_year": 0.606,
    "patents_total": 3.031,
    "retained_share": 1.0,
+   "canadian_applicant_total": 3.031,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1340": {
    "patents_per_year": 7.495,
    "patents_total": 37.474,
    "retained_share": 1.0,
+   "canadian_applicant_total": 37.474,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2490": {
    "patents_per_year": 0.084,
    "patents_total": 0.419,
    "retained_share": 1.0,
+   "canadian_applicant_total": 0.419,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1240": {
    "patents_per_year": 4.826,
    "patents_total": 24.131,
    "retained_share": 0.9709,
+   "canadian_applicant_total": 24.131,
+   "transferred_share": 0.0291,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1320": {
    "patents_per_year": 15.397,
    "patents_total": 76.983,
    "retained_share": 0.9372,
+   "canadian_applicant_total": 72.15,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "2480": {
    "patents_per_year": 0.984,
    "patents_total": 4.921,
    "retained_share": 0.971,
+   "canadian_applicant_total": 4.778,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1220": {
    "patents_per_year": 3.006,
    "patents_total": 15.032,
    "retained_share": 0.9825,
+   "canadian_applicant_total": 15.032,
+   "transferred_share": 0.0175,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1030": {
    "patents_per_year": 1.193,
    "patents_total": 5.963,
    "retained_share": 0.9441,
+   "canadian_applicant_total": 5.63,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1330": {
-   "patents_per_year": 3.878,
-   "patents_total": 19.388,
-   "retained_share": 0.9183,
+   "patents_per_year": 4.078,
+   "patents_total": 20.388,
+   "retained_share": 0.9223,
+   "canadian_applicant_total": 18.804,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "6010": {
    "patents_per_year": 1.267,
    "patents_total": 6.333,
    "retained_share": 1.0,
+   "canadian_applicant_total": 6.333,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1040": {
    "patents_per_year": 1.394,
    "patents_total": 6.971,
    "retained_share": 1.0,
+   "canadian_applicant_total": 6.971,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "6110": {
    "patents_per_year": 1.0,
    "patents_total": 5.0,
    "retained_share": 1.0,
+   "canadian_applicant_total": 5.0,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1210": {
    "patents_per_year": 3.011,
    "patents_total": 15.057,
    "retained_share": 1.0,
+   "canadian_applicant_total": 15.057,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "1020": {
    "patents_per_year": 0.255,
    "patents_total": 1.274,
    "retained_share": 1.0,
+   "canadian_applicant_total": 1.274,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   },
   "6210": {
    "patents_per_year": 0.083,
    "patents_total": 0.417,
    "retained_share": 1.0,
+   "canadian_applicant_total": 0.417,
+   "transferred_share": 0.0,
    "year": "2017-2021",
    "source": "CIPO patent data 2024-10-11",
-   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (population-weighted FSA, F10); annual mean"
+   "note": "CIPO applications filed 2017-2021, fractional by inventor, placed by inventor postal code (home or workplace; population-weighted FSA, F10); annual mean"
   }
  }
 }

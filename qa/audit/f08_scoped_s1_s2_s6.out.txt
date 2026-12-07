@@ -1,0 +1,53 @@
+## (a) agreement_sites.json entries, re-verified
+  NEXTSTAR ENERGY INC.: $500.0M; quote in own text True; place Windsor -> (559, 3570); postal M5L -> cma {'535': 1.0} er {'3530': 1.0}; named site differs from postal placement: True
+  Air Products Canada Ltd.: $300.0M; quote in own text True; place Edmonton -> (835, 4860); postal L5N -> cma {'535': 1.0} er {'3530': 1.0}; named site differs from postal placement: True
+  IBM Canada Limited - IBM Can: $210.0M; quote in own text True; place Bromont -> (450, 2435); postal L6G -> cma {'535': 1.0} er {'3530': 1.0}; named site differs from postal placement: True
+  Cedar LNG Partners LP: $200.0M; quote in own text True; place Kitimat -> (None, 5960); postal T2P -> cma {'825': 1.0} er {'4830': 1.0}; named site differs from postal placement: True
+  Honda Canada Inc.: $131.6M; quote in own text True; place Alliston -> (535, 3540); postal L6C -> cma {'535': 1.0} er {'3530': 1.0}; named site differs from postal placement: True
+  BHP Canada Inc.: $100.0M; quote in own text True; place Jansen -> (None, 4740); postal S7K -> cma {'725': 1.0} er {'4730': 1.0}; named site differs from postal placement: True
+  Umicore Rechargeable Battery: $551.3M; quote in own text True; place Loyalist -> (521, 3515); postal K0H -> cma {'521': 0.74008} er {'3510': 0.03558, '3515': 0.96442}; named site differs from postal placement: True
+  federal_reach caveat: ["each agreement is placed at the recipient's postal code, often a head office or a national organisation that passes funds on (cluster organisations, CIFAR, Mitacs), except 7 reviewed agreements of $50M or more whose own description names their site (Windsor, Edmonton, Bromont, Kitimat, Alliston, Jansen, Loyalist), which are placed there; the inspector shows the largest agreement's share and the pass-through share, and the value notes when one agreement is over half the total"]
+    count in caveat 7 vs entries 7; places 'Windsor, Edmonton, Bromont, Kitimat, Alliston, Jansen, Loyalist'; all >= $50M: True; 're-audit pending' still present: True
+  tech_funding caveat: ["each agreement is placed at the recipient's postal code, often a head office or a national organisation that passes funds on (cluster organisations, CIFAR, Mitacs), except 7 reviewed agreements of $50M or more whose own description names their site (Windsor, Edmonton, Bromont, Kitimat, Alliston, Jansen, Loyalist), which are placed there; the inspector shows the largest agreement's share and the pass-through share, and the value notes when one agreement is over half the total"]
+    count in caveat 7 vs entries 7; places 'Windsor, Edmonton, Bromont, Kitimat, Alliston, Jansen, Loyalist'; all >= $50M: True; 're-audit pending' still present: True
+
+## (b)(c) my recompute (7 named sites) vs rebuilt federal_funding.json: max |diff| $0.01/yr over all units and keys
+rebuilt vs committed (HEAD) federal_funding.json: units whose values moved
+  cma 521: {'reach_total': (104755491.12, 140582175.13), 'sif': (102010665.99, 137837350.0), 'reach_agreements': (51.74, 52.0), 'reach_top': (102010665.99, 137837350.0)}
+  er 3510: {'reach_total': (76314637.92, 71410385.01), 'sif': (43029252.91, 38125000.0), 'reach_agreements': (766.99, 766.95)}
+  er 3515: {'reach_total': (137111090.8, 142015343.72), 'sif': (132933097.09, 137837350.0), 'reach_agreements': (113.06, 113.1), 'reach_top': (132933097.09, 137837350.0)}
+  audit: {'dollars_not_placed': 64001157.8, 'dollars_placed': 10262859023.3, 'dollars_placed_by_fallback': 193774648.0, 'dollars_placed_at_named_site': 1992943400.0, 'placed_share_of_dollars': 0.9938}
+
+per capita, mine / bundle now / bundle HEAD; rank (mine) among 41 CMAs or 76 ERs; top-agreement % mine / bundle; note
+  cma 521 Kingston federal_reach: 726.65 / 726.65 / 541.47; rank 1; top 98.0 / 98.0; note starts 'one agreement is 98% of this total; NRC-'
+  cma 521 Kingston tech_funding: 6.02 / 6.02 / 6.02; rank 17; top 19.2 / 19.2; note starts 'AI, quantum and semiconductor agreements'
+  er 3515 Kingston-Pembroke federal_reach: 265.56 / 265.56 / 256.39; rank 3; top 97.1 / 97.1; note starts 'one agreement is 97% of this total; NRC-'
+  er 3510 Ottawa federal_reach: 44.03 / 44.03 / 47.05; rank 16; top 17.2 / 17.2; note starts 'NRC-IRAP + Strategic Innovation Fund + G'
+  er 3515 Kingston-Pembroke tech_funding: 2.48 / 2.48 / 2.48; rank 27; top 16.9 / 16.9; note starts 'AI, quantum and semiconductor agreements'
+  er 3510 Ottawa tech_funding: 30.76 / 30.76 / 30.76; rank 6; top 20.0 / 20.0; note starts 'AI, quantum and semiconductor agreements'
+
+regions.json metrics that changed vs HEAD (any key): 7: [('cma', '521', 'federal_reach_top_agreement_pct'), ('cma', '521', 'federal_reach'), ('cma', '521', 'federal_reach_agreements'), ('er', '3510', 'federal_reach_top_agreement_pct'), ('er', '3510', 'federal_reach'), ('er', '3515', 'federal_reach_top_agreement_pct'), ('er', '3515', 'federal_reach')]
+
+## (d) display state
+  patents_ip: display True; audit 'qa/VERIFICATION_REPORT.md §19'; reason None; 're-audit pending' caveat: False
+  federal_reach: display False; audit None; reason 'data conditions are met; waiting for an independent audit verdict (SPEC §5.8)'; 're-audit pending' caveat: True
+  tech_funding: display False; audit None; reason 'data conditions are met; waiting for an independent audit verdict (SPEC §5.8)'; 're-audit pending' caveat: True
+  innovation_chain: display True; audit 'qa/VERIFICATION_REPORT.md §19'; reason None; 're-audit pending' caveat: False
+  intl_patents: display True; audit 'qa/VERIFICATION_REPORT.md §19'; reason None; 're-audit pending' caveat: False
+  scores.json identical to HEAD: True
+  patents / intl / chain-input metrics changed vs HEAD: []
+  Toronto: patents 12.85 owned 92.3 PCT 10.39 EPO 6.98; label Growth ahead of research
+  Montréal: patents 14.02 owned 93.0 PCT 13.67 EPO 13.0; label Science ahead of startups
+  Calgary: patents 22.75 owned 94.6 PCT 13.39 EPO 7.69; label Low across stages / No clear break
+
+## (e) S6 test logic on sample texts
+  'VERDICT: patents_ip may display': accepted True
+  '`VERDICT: patents_ip may display`': accepted True
+  'VERDICT: patents_ip may display only after X': accepted False
+  'VERDICT: patents_ip_x may display': accepted False
+  'VERDICT: patents_ip must not display until S2': accepted False
+  §19 clears patents_ip: True
+  §19 clears federal_reach: False
+  §19 clears tech_funding: False
+  §19 clears innovation_chain: True
+  §19 clears intl_patents: True

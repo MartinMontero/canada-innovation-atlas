@@ -248,8 +248,15 @@ def test_break_rule_needs_prior_stage_above_50_and_drop_of_20():
     assert track1({"science": 50, "patents": 20, "startups": 30, "scaleup": 30})["breaks"] == []  # prior not > 50
 
 
-def test_ip_leakage_and_outcomes():
+def test_ip_leakage_and_outcomes(monkeypatch):
+    from pipeline.builders import score_pipeline
+    # Audit M3: with CIPO data only, the leakage warning is never raised.
+    r = track1({"science": 70, "patents": 65, "startups": 70, "scaleup": 70}, ip_retention_pct=35)
+    assert r["outcome"]["label"] == "Chain works" and r["ip_leakage_warning"] is False
+    # The rule itself, for when a source with foreign filings and assignments makes it assessable.
+    monkeypatch.setattr(score_pipeline, "IP_LEAKAGE_ASSESSABLE", True)
     assert track1({"science": 70, "patents": 65, "startups": 70, "scaleup": 70}, ip_retention_pct=35)["outcome"]["label"] == "Patents leaking abroad"
+    monkeypatch.setattr(score_pipeline, "IP_LEAKAGE_ASSESSABLE", False)
     assert track1({"science": 70, "patents": 65, "startups": 70, "scaleup": 70}, ip_retention_pct=45)["outcome"]["label"] == "Chain works"
     assert track1({"science": 70, "patents": 70, "startups": 75, "scaleup": 50})["outcome"]["label"] == "Startups ahead of scaleups"
     assert track1({"science": 30, "patents": 40, "startups": 45, "scaleup": 60})["outcome"]["label"] == "Growth ahead of research"
@@ -287,8 +294,9 @@ def test_layer_gating_follows_spec():
     layers = json.load(open(need(os.path.join(WEB, "layers.json")), encoding="utf-8"))
     f10 = emit.f10_closed()  # these three wait only on F10 (test_stage_inputs checks the gate itself)
     for gated in ("innovation_chain", "federal_reach", "patents_ip"):
-        assert layers[gated]["display"] is f10, gated
-        if not f10:
+        # SPEC §5.8 "closed AND verified" (audit M9): F10 and an independent audit verdict.
+        assert layers[gated]["display"] is (f10 and bool(layers[gated].get("audit"))), gated
+        if not layers[gated]["display"]:
             assert layers[gated]["reason"], gated
     assert_ai_talent_gate(layers["ai_talent"])
     for shown in ("economy_gdp", "business_density", "terrain", "cluster_beacons"):

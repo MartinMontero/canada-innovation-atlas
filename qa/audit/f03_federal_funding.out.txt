@@ -1,0 +1,59 @@
+named place Windsor: [('559', '3570')] (CSD)
+named place Edmonton: [('835', '4860')] (CSD)
+named place Bromont: [('450', '2435')] (CSD)
+named place Kitimat: [(None, '5960')] (CSD)
+named place Alliston: [('535', '3540')] (population centre)
+named place Jansen: [(None, '4740')] (CSD)
+totals $M (after): {'not_placed': 64.0, 'placed': 10262.9, 'named_site': 1441.6}
+federal_funding_audit.json $M: {'dollars_tagged': 10326.9, 'dollars_not_placed': 64.0, 'dollars_placed': 10262.9, 'dollars_to_intermediaries': 648.9, 'dollars_placed_by_fallback': 193.8, 'dollars_sif': 6968.6, 'dollars_gic': 265.4, 'dollars_placed_at_named_site': 1441.6, 'dollars_irap': 1976.5}
+every unit (215) vs federal_funding.json (annual mean $): max |diff| 0.01
+
+CMAs (type B) in regions.json: 41; ERs: 76
+
+## federal_reach cma: postal-only -> named site (mine) / bundle; rank among 41
+  559 Windsor: 6.97 (rank 30) -> 262.73 (rank 3) / bundle 262.73 [ok]
+  535 Toronto: 84.12 (rank 7) -> 48.60 (rank 10) / bundle 48.6 [ok]
+  835 Edmonton: 23.59 (rank 18) -> 67.91 (rank 7) / bundle 67.91 [ok]
+  450 Granby: 9.51 (rank -) -> 557.14 (rank -) / bundle 557.14 [ok]
+  462 Montréal: 63.66 (rank 9) -> 63.66 (rank 9) / bundle 63.66 [ok]
+  521 Kingston: 541.47 (rank 1) -> 541.47 (rank 1) / bundle 541.47 [ok]
+
+## federal_reach er: postal-only -> named site (mine) / bundle; rank among 76
+  3570 Windsor-Sarnia: 5.05 (rank 42) -> 172.61 (rank 5) / bundle 172.61 [ok]
+  3530 Toronto: 80.11 (rank 9) -> 41.91 (rank 18) / bundle 41.91 [ok]
+  2435 Montérégie: 60.15 (rank 11) -> 91.19 (rank 8) / bundle 91.19 [ok]
+  4740 Yorkton-Melville: 0.64 (rank 73) -> 286.21 (rank 2) / bundle 286.21 [ok]
+  3540 Kitchener-Waterloo-Barrie: 38.70 (rank 15) -> 58.47 (rank 14) / bundle 58.47 [ok]
+  5960 North Coast: 1.29 (rank 68) -> 813.55 (rank 1) / bundle 813.55 [ok]
+  4860 Edmonton: 23.14 (rank 21) -> 66.31 (rank 13) / bundle 66.31 [ok]
+  3515 Kingston-Pembroke: 256.39 (rank 1) -> 256.39 (rank 3) / bundle 256.39 [ok]
+  3510 Ottawa: 47.05 (rank 13) -> 47.05 (rank 16) / bundle 47.05 [ok]
+
+## tech_funding cma: postal-only -> named site (mine) / bundle; rank among 41
+  559 Windsor: 3.15 (rank 24) -> 3.15 (rank 24) / bundle 3.15 [ok]
+  535 Toronto: 39.34 (rank 3) -> 31.96 (rank 4) / bundle 31.96 [ok]
+  835 Edmonton: 16.77 (rank 10) -> 16.77 (rank 10) / bundle 16.77 [ok]
+  450 Granby: 4.12 (rank -) -> 551.75 (rank -) / bundle 551.75 [ok]
+  462 Montréal: 24.00 (rank 8) -> 24.00 (rank 8) / bundle 24.0 [ok]
+  521 Kingston: 6.02 (rank 17) -> 6.02 (rank 17) / bundle 6.02 [ok]
+
+## tech_funding er: postal-only -> named site (mine) / bundle; rank among 76
+  3570 Windsor-Sarnia: 2.28 (rank 29) -> 2.28 (rank 29) / bundle 2.28 [ok]
+  3530 Toronto: 37.40 (rank 5) -> 30.37 (rank 7) / bundle 30.37 [ok]
+  2435 Montérégie: 3.87 (rank 21) -> 34.92 (rank 5) / bundle 34.92 [ok]
+  4740 Yorkton-Melville: 0.03 (rank 65) -> 0.03 (rank 65) / bundle 0.03 [ok]
+  3540 Kitchener-Waterloo-Barrie: 40.41 (rank 4) -> 40.41 (rank 4) / bundle 40.41 [ok]
+  5960 North Coast: 0.00 (rank 74) -> 0.00 (rank 74) / bundle 0.0 [ok]
+  4860 Edmonton: 16.33 (rank 10) -> 16.33 (rank 11) / bundle 16.33 [ok]
+  3515 Kingston-Pembroke: 2.48 (rank 27) -> 2.48 (rank 27) / bundle 2.48 [ok]
+  3510 Ottawa: 30.76 (rank 6) -> 30.76 (rank 6) / bundle 30.76 [ok]
+
+## Umicore ($551.3M, 'Loyalist Township', GAF: Kingston 521 / ER 3515) under the K0H split: Kingston CMA gets 408.0M, outside any CMA/CA 143.3M, ER 3510 19.6M
+  cma 521 Kingston reach 541.47 (rank 1) -> 726.65 (rank 1)
+  er 3515 Kingston-Pembroke reach 256.39 (rank 3) -> 265.56 (rank 3)
+  er 3510 Ottawa reach 47.05 (rank 16) -> 44.03 (rank 16)
+
+## >50% note on every unit, judged on the share as shown (rounded to an integer, as metrics.py now does)
+  disagreements: 0 []
+  units whose exact share is in [50, 50.5]: [('cma', '481', 'federal_reach', 50.383, False), ('cma', '543', 'tech_funding', 50.407, False), ('cma', '546', 'federal_reach', 50.03, False), ('cma', '610', 'federal_reach', 50.02, False), ('cma', '920', 'federal_reach', 50.384, False), ('cma', '995', 'federal_reach', 50.024, False)]
+  counts: {('cma', 'federal_reach', False): 90, ('cma', 'tech_funding', False): 33, ('cma', 'federal_reach', 'no agreement', True): 13, ('cma', 'tech_funding', 'no agreement', True): 68, ('cma', 'federal_reach', True): 49, ('cma', 'tech_funding', True): 51, ('er', 'federal_reach', True): 17, ('er', 'tech_funding', False): 30, ('er', 'federal_reach', False): 59, ('er', 'tech_funding', 'no agreement', True): 9, ('er', 'tech_funding', True): 37}

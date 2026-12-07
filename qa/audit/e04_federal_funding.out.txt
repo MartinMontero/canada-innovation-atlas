@@ -1,0 +1,115 @@
+## SIF programme names in the window (own pattern) and $M
+  SIF Stream3- Attraction: 1,949.7
+  SIF Stream 3 - Attraction: 1,799.9
+  SIF Stream2- Growth: 1,658.5
+  SIF Stream 2 - Growth: 769.6
+  SIF Stream 1- R&D: 426.5
+  SIF Stream 1 - R&D: 219.3
+  SIF Stream 5 - National Innovation Ecosystems: 145.0
+  total own pattern 6,968.6; builder pattern 6,968.6
+  names the builder pattern matches but mine does not: []
+  names a loose pattern (SIF|FIS|FSI|strategic innovation) matches but neither does: ['CED & Diversification', 'Community Economic Development and Diversification (CEDD)', 'Green and Inclusive Community Building', 'Green and Inclusive Community Buildings Program', 'Green and Inclusive Community Buildings program', 'Inclusive Diversification and Economic Advancement in the No', 'Indigenous Agriculture and Food Systems Initiative (IAFSI)', 'Intensive Rehabilitative Custody and Supervision Program', 'Western Diversification Program']
+  SIF-like programmes starting outside the window (agreements): {'Western Diversification Program': 811, 'Community diversification program (CED-D': 730, 'Inclusive Diversification and Economic A': 691, 'Community diversification program / Comm': 440, 'Regional Strategic Initiatives Program /': 173, 'Community Economic Diversification Initi': 145, 'Business and Regional Growth Program / C': 109, 'Community Diversification Program - Temp': 92}
+totals $M: {'tagged': 10326.9, 'not_placed': 66.6, 'placed': 10260.2, 'by_fallback': 691.1, 'dollars_sif': 6968.6, 'dollars_gic': 265.4, 'dollars_irap': 1976.5}
+federal_funding_audit.json $M: {'dollars_tagged': 10326.9, 'dollars_not_placed': 66.6, 'dollars_placed': 10260.2, 'dollars_to_intermediaries': 648.9, 'dollars_placed_by_fallback': 691.1, 'dollars_sif': 6968.6, 'dollars_gic': 265.4, 'dollars_irap': 1976.5}
+every unit vs federal_funding.json (annual mean $): max |diff| 0.01
+
+## Per capita per year, mine / bundle (reach, tech, SIF share of reach)
+  cma 535 Toronto: reach 84.03 / 84.03; tech 39.34 / 39.34; SIF 86% of reach
+  cma 462 Montréal: reach 63.66 / 63.66; tech 24.00 / 24.0; SIF 69% of reach
+  cma 505 Ottawa - Gatineau: reach 44.20 / 44.2; tech 29.39 / 29.39; SIF 51% of reach
+  cma 933 Vancouver: reach 65.50 / 65.5; tech 13.81 / 13.81; SIF 60% of reach
+  cma 705 Regina: reach 33.71 / 33.71; tech 28.01 / 28.01; SIF 0% of reach
+  cma 205 Halifax: reach 31.55 / 31.55; tech 9.15 / 9.15; SIF 0% of reach
+  cma 105 Charlottetown: reach 284.09 / 284.09; tech 77.28 / 77.28; SIF 65% of reach
+  cma 521 Kingston: reach 541.47 / 541.47; tech 6.02 / 6.02; SIF 97% of reach
+  cma 555 London: reach 283.69 / 283.69; tech 3.92 / 3.92; SIF 97% of reach
+  cma 550 Guelph: reach 240.42 / 240.42; tech 234.87 / 234.87; SIF 96% of reach
+  cma 001 St. John's: reach 46.98 / 46.98; tech 14.34 / 14.34; SIF 0% of reach
+  cma 559 Windsor: reach 6.97 / 6.97; tech 3.15 / 3.15; SIF 0% of reach
+  er 3530 Toronto: reach 80.02 / 80.02; tech 37.40 / 37.4; SIF 86% of reach
+  er 2440 Montréal: reach 100.30 / 100.3; tech 47.70 / 47.7; SIF 67% of reach
+  er 1210 Cape Breton: reach 6.04 / 6.04; tech 0.83 / 0.83; SIF 0% of reach
+  er 5920 Lower Mainland-Southwest: reach 57.47 / 57.47; tech 12.05 / 12.05; SIF 59% of reach
+  er 3510 Ottawa: reach 47.05 / 47.05; tech 30.76 / 30.76; SIF 56% of reach
+
+## Concentration (M5): largest agreement and pass-through shares, mine / bundle
+  cma 105 Charlottetown reach: top 42.4 / 42.4 (BioVectra Inc); pass-through 25.5 / 25.5; >50% note shown: False
+  cma 105 Charlottetown tech: top 93.8 / 93.8 (Canada's Ocean Supercluster); pass-through 93.8 / 93.8; >50% note shown: True
+  cma 705 Regina reach: top 71.3 / 71.3 (Protein Industries Canada Inc.); pass-through 71.3 / 71.3; >50% note shown: True
+  cma 705 Regina tech: top 85.8 / 85.8 (Protein Industries Canada Inc.); pass-through 85.8 / 85.8; >50% note shown: True
+  cma 535 Toronto reach: top 20.9 / 20.9 (NEXTSTAR ENERGY INC.); pass-through 0.0 / 0.0; >50% note shown: False
+  cma 535 Toronto tech: top 21.5 / 21.5 (Cohere Inc.); pass-through 16.7 / 16.7; >50% note shown: False
+  cma 462 Montréal reach: top 14.8 / 14.8 (CAE Inc.); pass-through 19.3 / 19.3; >50% note shown: False
+  cma 462 Montréal tech: top 39.2 / 39.2 (CAE Inc.); pass-through 24.0 / 24.0; >50% note shown: False
+  cma 505 Ottawa - Gatineau reach: top 16.3 / 16.3 (Ross Video Limited); pass-through 0.0 / 0.0; >50% note shown: False
+  cma 505 Ottawa - Gatineau tech: top 20.0 / 20.0 (Nokia Canada Inc.); pass-through 19.5 / 19.5; >50% note shown: False
+  cma 521 Kingston reach: top 97.4 / 97.4 (Umicore Rechargeable Battery Materials Canada); pass-through 0.0 / 0.0; >50% note shown: True
+  cma 521 Kingston tech: top 19.2 / 19.2 (Kingston Employment & Youth Services Inc.); pass-through 0.1 / 0.1; >50% note shown: False
+  cma 555 London reach: top 97.5 / 97.5 (PowerCo Canada Inc.); pass-through 0.0 / 0.0; >50% note shown: True
+  cma 555 London tech: top 27.3 / 27.3 (Let's Talk Science); pass-through 0.0 / 0.0; >50% note shown: False
+  cma 559 Windsor reach: top 4.4 / 4.4 (Tessonics Inc.); pass-through 0.0 / 0.0; >50% note shown: False
+  cma 559 Windsor tech: top 21.6 / 21.6 (University of Windsor); pass-through 0.0 / 0.0; >50% note shown: False
+  er 3530 Toronto reach: top 20.9 / 20.9 (NEXTSTAR ENERGY INC.); pass-through 0.0 / 0.0; >50% note shown: False
+  er 3530 Toronto tech: top 21.5 / 21.5 (Cohere Inc.); pass-through 16.7 / 16.7; >50% note shown: False
+  er 2440 Montréal reach: top 19.9 / 19.9 (CAE Inc.); pass-through 25.9 / 25.9; >50% note shown: False
+  er 2440 Montréal tech: top 41.7 / 41.7 (CAE Inc.); pass-through 25.6 / 25.6; >50% note shown: False
+
+## >50% note: every unit
+  units where the note and the >50% rule disagree: 3 [('cma', '546', 'federal_reach', 50.0), ('cma', '610', 'federal_reach', 50.0), ('cma', '995', 'federal_reach', 50.0)]
+  units by (level, lens, one agreement > 50%): {('cma', 'federal_reach', False): 91, ('cma', 'tech_funding', False): 32, ('cma', 'federal_reach', True): 48, ('cma', 'tech_funding', True): 52, ('er', 'federal_reach', True): 15, ('er', 'tech_funding', False): 31, ('er', 'federal_reach', False): 61, ('er', 'tech_funding', True): 36}
+
+## 0 vs N/A (M6)
+  cma federal_reach: (status, is zero) {('ok', False): 138, ('ok', True): 14}
+  cma tech_funding_per_capita: (status, is zero) {('ok', False): 82, ('ok', True): 70}
+  cma tech_funding_ai_per_capita: (status, is zero) {('ok', False): 82, ('ok', True): 70}
+  cma federal_reach not ok: []
+  er federal_reach: (status, is zero) {('ok', False): 76}
+  er tech_funding_per_capita: (status, is zero) {('ok', False): 66, ('ok', True): 10}
+  er tech_funding_ai_per_capita: (status, is zero) {('ok', False): 65, ('ok', True): 11}
+  er federal_reach not ok: []
+  scores.json CMAs with a Track 2 reach score: 41
+
+## 25 largest placed recipients (reach or tech), $M over 4 years, pass-through flag, FSA
+     700.0        N5P  PowerCo Canada Inc.
+     551.3        K0H  Umicore Rechargeable Battery Materials Canada
+     500.0        M5L  NEXTSTAR ENERGY INC.
+     450.0        L8N  ArcelorMittal Dofasco G.P.
+     400.0        T2P  Dow Chemical Canada ULC
+     300.0        L5N  Air Products Canada Ltd.
+     295.0        L6J  Ford Motor Company of Canada, Limited
+     269.9        L6G  IBM Canada Limited - IBM Canada Ltée
+     240.0        M5T  Cohere Inc.
+     231.3        V5Y  AbCellera Biologics Inc.
+     222.0        J3R  Rio Tinto Fer et Titane Inc. (RTFT)
+     200.0        P6A  Algoma Steel Inc.
+     200.0        T2P  Cedar LNG Partners LP
+     173.0        H4T  CAE Inc.
+     169.4        N1K  Linamar Corporation
+     160.2  PASS  M5G  Canadian Institute For Advanced Research
+     147.7        H3A  Ultium CAM Limited Partnership
+     131.6        L6C  Honda Canada Inc.
+     120.0  PASS  H3C  Canadian Microelectronics Corporation
+     105.9  PASS  H2S  SCALE AI - Canadian Artificial Intelligence S
+     100.0        S7K  BHP Canada Inc.
+      93.8        L5N  Resilience Biotechnologies Inc.
+      79.1        L4W  Ericsson Canada Inc.
+      77.3        T5J  Entos Pharmaceuticals Inc.
+      64.9        T5J  Alberta Machine Intelligence Institute
+
+## 15 largest placed reach/tech agreements: recipient city vs places named in title/description
+    700.0  PowerCo Canada Inc. | city St. Thomas -> {'London': 1.0} | Project Connect This project will create a greenfield net-zero manufacturing facility in St. Thomas, ON.  The plant will produce lithium-ion battery cells for up to one million Electric Vehicles (EV) per year.
+    551.3  Umicore Rechargeable Battery Mater | city Bath -> {'Kingston': 0.74} | 514586 This project will create a greenfield manufacturing facility for cathode active battery materials (CAM) and their precursor materials (pCAM) in Loyalist Tonwship, Ontario. The project’s work phase is scheduled to end o
+    500.0  NEXTSTAR ENERGY INC. | city Toronto -> {'Toronto': 1.0} | 819553 This project is supported by a contribution of up to  $500,000,000. This project allows LG  Energy Solutions to build and operate  a 45 GWh lithium-ion electric vehicle  (EV) battery manufacturing plant in  Windsor, ON
+    450.0  ArcelorMittal Dofasco G.P. | city Hamilton -> {'Hamilton': 1.0} | 816105 This project aims to replace AMD's current Klockner Oxygen Blown Maxhutte (KOBM) steelmaking furnace, blast furnaces (used to produce molten iron from iron ore pellets), and two coke plants, resulting in significant emissio
+    400.0  Dow Chemical Canada ULC | city Calgary -> {'Calgary': 1.0} | Path 2 Zero Project This project will support the decarbonization and expansion of Dow's existing ethane cracker operations, while increasing its production capacity of low-emission plastics.
+    300.0  Air Products Canada Ltd. | city Mississauga -> {'Toronto': 1.0} | 816204 This project will support the construction of a clean hydrogen facility in Edmonton, Alberta by 2024. The facility will produce clean hydrogen for key Canadian industrial sectors, such as the growing transportation market. 
+    295.0  Ford Motor Company of Canada, Limi | city Oakville -> {'Toronto': 1.0} | 815949 This project was originally designed to convert Ford’s Oakville Assembly Complex (OAC) from a manufacturing facility that produces internal combustion engines (ICE) to a manufacturing facility that produces battery electric
+    240.0  Cohere Inc. | city Toronto -> {'Toronto': 1.0} | Advancing state-of-the-art Enterprise Artificial Intelligence (AI) Models with Compute Infrastructure and Annotator Workforce for Large Language Model (LLM) Training and Deployment. This investment will support Cohere to scale up 
+    225.0  AbCellera Biologics Inc. | city Vancouver -> {'Vancouver': 1.0} | Project Peregrine: Building and Accelerating Antibody Drug Development Capabilities in Canada This project builds capabilities for therapeutic antibody development, fortifies early-phase clinical research infrastructure, advances 
+    222.0  Rio Tinto Fer et Titane Inc. (RTFT | city Sorel-Tracy -> {'Sorel-Tracy': 1.0} | 819662 This project will increase RTFT's  production of critical minerals that will  go into products like electric vehicles  and batteries. Their BlueSmelting  initiative, a new technology for  carbon-neutral ilmenite extrac
+    210.0  IBM Canada Limited - IBM Canada Lt | city Markham -> {'Toronto': 1.0} | Phase 1.5 : Acquisition of Advanced Packaging capabilities This equipment upgrades to Bromont, QC facilities to grow Canadian semiconductor manufacturing capacity.
+    200.0  Algoma Steel Inc. | city Sault Ste. Marie -> {'Sault Ste. Marie': 0.97} | Algoma Steel EAF Transformation Replacement of Algoma Steel's current blast furnace, which is near end-of-life, with an electric arc furnace (EAF). Significant GHG reductions expected as a result and the project will improve the c
+    200.0  Cedar LNG Partners LP | city Calgary -> {'Calgary': 1.0} | Cedar LNG Project: Canada’s First Indigenous-Majority-Owned Liquid Natural Gas (LNG) Export Operation Cedar LNG is a partnership between the Haisla Nation and Pembina Pipeline Corporation. The project involves the construction and
+    173.0  CAE Inc. | city Montreal -> {'Montréal': 1.0} | Project Resilience This project will support the development of digital technologies for new and existing products and training services, including digitally immersive solutions and artificial intelligence in the areas of civil av
+    169.4  Linamar Corporation | city Guelph -> {'Guelph': 1.0} | 819534 This project offers innovating strategies in Linamar's Industrial & Mobility sectors including, electrification, emission reductions, precision agriculture, digitization & telematics, advanced manufacturing, artificial inte

@@ -1,0 +1,22 @@
+Canadian inventor rows with a valid postal code, filed 2017-2021: total fractional 19,887.1
+  M5K 1A2: 642 distinct inventor names, 409 applications, fractional 403.7; FSA in weights: False 
+  J4G 1A1: 266 distinct inventor names, 242 applications, fractional 212.1; FSA in weights: True {'462': 1.0}
+  M5J 2J5: 266 distinct inventor names, 96 applications, fractional 86.2; FSA in weights: True {'535': 1.0}
+  T2P 3E3: 186 distinct inventor names, 129 applications, fractional 112.7; FSA in weights: True {'825': 1.0}
+  H3C 3A9: 171 distinct inventor names, 78 applications, fractional 69.9; FSA in weights: True {'462': 1.0}
+  H2S 3G9: 113 distinct inventor names, 60 applications, fractional 58.0; FSA in weights: True {'462': 1.0}
+  N2K 0A7: 100 distinct inventor names, 107 applications, fractional 95.0; FSA in weights: True {'541': 1.0}
+  T2P 0M5: 99 distinct inventor names, 69 applications, fractional 59.8; FSA in weights: True {'825': 1.0}
+  K2P 2L8: 95 distinct inventor names, 52 applications, fractional 46.3; FSA in weights: True {'505': 1.0}
+  M5V 3B1: 88 distinct inventor names, 69 applications, fractional 58.0; FSA in weights: True {'535': 1.0}
+  V6T 1Z3: 70 distinct inventor names, 31 applications, fractional 20.2; FSA in weights: True {'933': 1.0}
+  H1H 0A1: 65 distinct inventor names, 60 applications, fractional 59.5; FSA in weights: True {'462': 1.0}
+  V6H 4E4: 56 distinct inventor names, 28 applications, fractional 27.3; FSA in weights: True {'933': 0.99464}
+  T2N 1N4: 55 distinct inventor names, 32 applications, fractional 24.0; FSA in weights: True {'825': 1.0}
+  V6J 1C7: 53 distinct inventor names, 23 applications, fractional 22.2; FSA in weights: True {'933': 1.0}
+  G1P 4S4: 52 distinct inventor names, 33 applications, fractional 31.6; FSA in weights: True {'421': 1.0}
+  N2L 3G1: 48 distinct inventor names, 28 applications, fractional 21.2; FSA in weights: True {'541': 1.0}
+  H4T 1G6: 48 distinct inventor names, 55 applications, fractional 53.6; FSA in weights: False 
+  K1A 0R6: 47 distinct inventor names, 19 applications, fractional 14.5; FSA in weights: True {'505': 1.0}
+  T5J 4P6: 45 distinct inventor names, 20 applications, fractional 17.6; FSA in weights: True {'835': 1.0}
+postal codes shared by >= 10 distinct inventors: 191, carrying 2,801.8 fractional applications (14.1%)

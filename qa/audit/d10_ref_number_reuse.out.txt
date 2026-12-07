@@ -1,0 +1,2 @@
+keys with >1 distinct agreement_number: 1,077
+in-scope (reach/tech text), in-window agreements dropped because another agreement_number shares the key: 2, $0.8M

@@ -1,0 +1,38 @@
+public-sector labels present in the table: ['Educational services [61]', 'Health care and social assistance [62]', 'Public administration [91]']
+large_employer_locations_per_10k (excl. 61/62/91): 41 CMAs checked, max |mine - bundle| 0.005
+sample: [('Fredericton', 3.67, 3.67), ('Ottawa - Gatin', 4.51, 4.51), ('Thunder Bay', 5.08, 5.08), ('Winnipeg', 4.98, 4.98), ('Regina', 4.77, 4.77), ('Victoria', 3.75, 3.75)]
+cma: peers 41; mismatches vs scores.json 0; labels {'Science ahead of startups': 12, 'Growth ahead of research': 7, 'Startups ahead of scaleups': 10, 'Low across stages / No clear break': 9, 'Chain works': 3}
+er: peers 76; mismatches vs scores.json 0; labels {'not computable': 76}
+scores.json rules: {'strong': 60, 'break_drop': 20, 'break_from': 50, 'disconnect': 25, 'ip_leakage': [60, 40], 'ip_leakage_assessable': False, 'small_base': 40}
+
+## Track 1 labels changed vs origin/main scores.json
+   ('Ottawa - Gatineau', 'Low across stages / No clear break', 'Startups ahead of scaleups')
+   ('Regina', 'Growth ahead of research', 'Low across stages / No clear break')
+   ('Thunder Bay', 'Growth ahead of research', 'Low across stages / No clear break')
+   ('Trois-Rivières', 'Low across stages / No clear break', 'Growth ahead of research')
+   ('Victoria', 'Low across stages / No clear break', 'Startups ahead of scaleups')
+   ('Windsor', 'Low across stages / No clear break', 'Growth ahead of research')
+   ('Winnipeg', 'Growth ahead of research', 'Low across stages / No clear break')
+  7 changed
+
+## The 7 diagnoses audit M7 named (Regina, Thunder Bay, Winnipeg, Victoria, Ottawa-Gatineau, Trois-Rivieres, Windsor)
+  Regina: Growth ahead of research -> Low across stages / No clear break; stages {'science': 36.48, 'patents': 42.68, 'startups': 43.06, 'scaleup': 50.0}
+  Thunder Bay: Growth ahead of research -> Low across stages / No clear break; stages {'science': 48.86, 'patents': 8.54, 'startups': 24.32, 'scaleup': 67.07}
+  Winnipeg: Growth ahead of research -> Low across stages / No clear break; stages {'science': 48.81, 'patents': 45.12, 'startups': 42.09, 'scaleup': 59.76}
+  Victoria: Low across stages / No clear break -> Startups ahead of scaleups; stages {'science': 72.61, 'patents': 74.39, 'startups': 63.58, 'scaleup': 20.73}
+  Ottawa - Gatineau: Low across stages / No clear break -> Startups ahead of scaleups; stages {'science': 56.12, 'patents': 79.27, 'startups': 62.79, 'scaleup': 40.24}
+  Trois-Rivières: Low across stages / No clear break -> Growth ahead of research; stages {'science': 47.8, 'patents': 30.49, 'startups': 10.07, 'scaleup': 71.95}
+  Windsor: Low across stages / No clear break -> Growth ahead of research; stages {'science': 23.09, 'patents': 25.61, 'startups': 40.27, 'scaleup': 46.34}
+ER labels: {'not computable': 76}
+
+## Spot check: patents stage and its input, 6 CMAs and 3 ERs (now / origin/main)
+  cma 535 Toronto: per100k 12.85; stages now {'science': 46.7, 'patents': 81.71, 'startups': 94.39, 'scaleup': 98.78} / main {'science': 46.7, 'patents': 69.51, 'startups': 94.39, 'scaleup': 86.59}; label Growth ahead of research / Growth ahead of research
+  cma 462 Montréal: per100k 14.02; stages now {'science': 66.18, 'patents': 89.02, 'startups': 49.73, 'scaleup': 81.71} / main {'science': 66.18, 'patents': 89.02, 'startups': 49.73, 'scaleup': 76.83}; label Science ahead of startups / Science ahead of startups
+  cma 559 Windsor: per100k 5.59; stages now {'science': 23.09, 'patents': 25.61, 'startups': 40.27, 'scaleup': 46.34} / main {'science': 23.09, 'patents': 25.61, 'startups': 40.27, 'scaleup': 35.37}; label Growth ahead of research / Low across stages / No clear break
+  cma 835 Edmonton: per100k 11.88; stages now {'science': 62.37, 'patents': 71.95, 'startups': 84.42, 'scaleup': 79.27} / main {'science': 62.37, 'patents': 74.39, 'startups': 84.42, 'scaleup': 79.27}; label Chain works / Chain works
+  cma 505 Ottawa - Gatineau: per100k 12.83; stages now {'science': 56.12, 'patents': 79.27, 'startups': 62.79, 'scaleup': 40.24} / main {'science': 56.12, 'patents': 81.71, 'startups': 62.79, 'scaleup': 45.12}; label Startups ahead of scaleups / Low across stages / No clear break
+  cma 541 Kitchener - Cambridge : per100k 20.72; stages now {'science': 84.33, 'patents': 96.34, 'startups': 75.26, 'scaleup': 74.39} / main {'science': 84.33, 'patents': 96.34, 'startups': 75.26, 'scaleup': 50.0}; label Science ahead of startups / Science ahead of startups
+  cma 933 Vancouver: per100k 12.9; stages now {'science': 68.93, 'patents': 84.15, 'startups': 89.09, 'scaleup': 86.59} / main {'science': 68.93, 'patents': 84.15, 'startups': 89.09, 'scaleup': 71.95}; label Chain works / Chain works
+  er 3530 Toronto: per100k 12.47; stages now {'science': 70.36, 'patents': 88.82, 'startups': None, 'scaleup': None} / main {'science': 70.36, 'patents': 86.18, 'startups': None, 'scaleup': None}; label not computable / not computable
+  er 2440 Montréal: per100k 17.36; stages now {'science': 91.26, 'patents': 96.71, 'startups': None, 'scaleup': None} / main {'science': 91.26, 'patents': 96.71, 'startups': None, 'scaleup': None}; label not computable / not computable
+  er 3570 Windsor-Sarnia: per100k 5.24; stages now {'science': 37.94, 'patents': 51.97, 'startups': None, 'scaleup': None} / main {'science': 37.94, 'patents': 51.97, 'startups': None, 'scaleup': None}; label not computable / not computable

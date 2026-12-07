@@ -8,12 +8,13 @@
    60,
    40
   ],
+  "ip_leakage_assessable": false,
   "small_base": 40
  },
  "indicators_ranked": {
   "business_opening_rate": 0,
   "federal_reach": 76,
-  "ip_retention_pct": 51,
+  "ip_retention_pct": 52,
   "ki_business_locations_per_1k": 0,
   "large_employer_locations_per_10k": 0,
   "patents_per_100k": 76,
@@ -87,7 +88,7 @@
    "track2": {
     "base": 60.15,
     "base_partial": true,
-    "reach": 98.03,
+    "reach": 84.87,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -151,7 +152,7 @@
    "track2": {
     "base": 3.29,
     "base_partial": true,
-    "reach": 15.79,
+    "reach": 13.16,
     "category": {
      "label": "Small base"
     }
@@ -215,7 +216,7 @@
    "track2": {
     "base": 17.38,
     "base_partial": true,
-    "reach": 37.5,
+    "reach": 32.24,
     "category": {
      "label": "Small base"
     }
@@ -279,7 +280,7 @@
    "track2": {
     "base": 6.66,
     "base_partial": true,
-    "reach": 36.18,
+    "reach": 30.92,
     "category": {
      "label": "Small base"
     }
@@ -302,9 +303,9 @@
      "strong": false
     },
     "patents": {
-     "score": 49.34,
+     "score": 48.03,
      "indicators": {
-      "patents_per_100k": 49.34
+      "patents_per_100k": 48.03
      },
      "missing": {},
      "strong": false
@@ -340,9 +341,9 @@
     }
    },
    "track2": {
-    "base": 43.45,
+    "base": 42.8,
     "base_partial": true,
-    "reach": 99.34,
+    "reach": 92.76,
     "category": {
      "label": "In line"
     }
@@ -365,9 +366,9 @@
      "strong": false
     },
     "patents": {
-     "score": 18.42,
+     "score": 17.11,
      "indicators": {
-      "patents_per_100k": 18.42
+      "patents_per_100k": 17.11
      },
      "missing": {},
      "strong": false
@@ -396,7 +397,7 @@
      {
       "from": "science",
       "to": "patents",
-      "drop": 39.3
+      "drop": 40.61
      }
     ],
     "ip_leakage_warning": false,
@@ -409,9 +410,9 @@
     }
    },
    "track2": {
-    "base": 38.07,
+    "base": 37.41,
     "base_partial": true,
-    "reach": 55.92,
+    "reach": 48.03,
     "category": {
      "label": "Small base"
     }
@@ -474,7 +475,7 @@
    "track2": {
     "base": 23.82,
     "base_partial": true,
-    "reach": 29.61,
+    "reach": 25.66,
     "category": {
      "label": "Small base"
     }
@@ -537,7 +538,7 @@
    "track2": {
     "base": 22.26,
     "base_partial": true,
-    "reach": 38.82,
+    "reach": 33.55,
     "category": {
      "label": "Small base"
     }
@@ -601,7 +602,7 @@
    "track2": {
     "base": 24.78,
     "base_partial": true,
-    "reach": 24.34,
+    "reach": 20.39,
     "category": {
      "label": "Small base"
     }
@@ -664,7 +665,7 @@
    "track2": {
     "base": 86.17,
     "base_partial": true,
-    "reach": 95.39,
+    "reach": 74.34,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -688,9 +689,9 @@
      "strong": false
     },
     "patents": {
-     "score": 18.42,
+     "score": 17.11,
      "indicators": {
-      "patents_per_100k": 18.42
+      "patents_per_100k": 17.11
      },
      "missing": {},
      "strong": false
@@ -726,9 +727,9 @@
     }
    },
    "track2": {
-    "base": 16.28,
+    "base": 15.62,
     "base_partial": true,
-    "reach": 44.08,
+    "reach": 38.82,
     "category": {
      "label": "Small base"
     }
@@ -791,7 +792,7 @@
    "track2": {
     "base": 50.94,
     "base_partial": true,
-    "reach": 65.13,
+    "reach": 54.61,
     "category": {
      "label": "In line"
     }
@@ -815,9 +816,9 @@
      "strong": false
     },
     "patents": {
-     "score": 16.45,
+     "score": 20.39,
      "indicators": {
-      "patents_per_100k": 16.45
+      "patents_per_100k": 20.39
      },
      "missing": {},
      "strong": false
@@ -853,9 +854,9 @@
     }
    },
    "track2": {
-    "base": 18.29,
+    "base": 20.26,
     "base_partial": true,
-    "reach": 79.61,
+    "reach": 65.13,
     "category": {
      "label": "Small base"
     }
@@ -924,7 +925,7 @@
    "track2": {
     "base": 59.31,
     "base_partial": true,
-    "reach": 96.71,
+    "reach": 75.66,
     "category": {
      "label": "In line"
     }
@@ -988,7 +989,7 @@
    "track2": {
     "base": 15.88,
     "base_partial": true,
-    "reach": 61.18,
+    "reach": 50.66,
     "category": {
      "label": "Small base"
     }
@@ -1052,7 +1053,7 @@
    "track2": {
     "base": 17.77,
     "base_partial": true,
-    "reach": 63.16,
+    "reach": 52.63,
     "category": {
      "label": "Small base"
     }
@@ -1115,7 +1116,7 @@
    "track2": {
     "base": 39.34,
     "base_partial": true,
-    "reach": 63.16,
+    "reach": 52.63,
     "category": {
      "label": "Small base"
     }
@@ -1178,7 +1179,7 @@
    "track2": {
     "base": 81.19,
     "base_partial": true,
-    "reach": 87.5,
+    "reach": 78.29,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -1242,7 +1243,7 @@
    "track2": {
     "base": 52.12,
     "base_partial": true,
-    "reach": 74.34,
+    "reach": 61.18,
     "category": {
      "label": "In line"
     }
@@ -1305,7 +1306,7 @@
    "track2": {
     "base": 84.09,
     "base_partial": true,
-    "reach": 82.24,
+    "reach": 66.45,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -1369,7 +1370,7 @@
    "track2": {
     "base": 51.37,
     "base_partial": true,
-    "reach": 46.71,
+    "reach": 41.45,
     "category": {
      "label": "In line"
     }
@@ -1433,7 +1434,7 @@
    "track2": {
     "base": 58.46,
     "base_partial": true,
-    "reach": 67.76,
+    "reach": 90.13,
     "category": {
      "label": "In line"
     }
@@ -1496,7 +1497,7 @@
    "track2": {
     "base": 93.98,
     "base_partial": true,
-    "reach": 94.08,
+    "reach": 91.45,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -1560,7 +1561,7 @@
    "track2": {
     "base": 43.12,
     "base_partial": true,
-    "reach": 30.92,
+    "reach": 73.03,
     "category": {
      "label": "In line"
     }
@@ -1584,9 +1585,9 @@
      "strong": false
     },
     "patents": {
-     "score": 30.92,
+     "score": 30.26,
      "indicators": {
-      "patents_per_100k": 30.92
+      "patents_per_100k": 30.26
      },
      "missing": {},
      "strong": false
@@ -1622,9 +1623,9 @@
     }
    },
    "track2": {
-    "base": 21.21,
+    "base": 20.88,
     "base_partial": true,
-    "reach": 40.13,
+    "reach": 34.87,
     "category": {
      "label": "Small base"
     }
@@ -1688,7 +1689,7 @@
    "track2": {
     "base": 36.8,
     "base_partial": true,
-    "reach": 57.24,
+    "reach": 70.39,
     "category": {
      "label": "Small base"
     }
@@ -1751,7 +1752,7 @@
    "track2": {
     "base": 35.14,
     "base_partial": true,
-    "reach": 78.29,
+    "reach": 63.82,
     "category": {
      "label": "Small base"
     }
@@ -1814,7 +1815,7 @@
    "track2": {
     "base": 33.0,
     "base_partial": true,
-    "reach": 49.34,
+    "reach": 42.76,
     "category": {
      "label": "Small base"
     }
@@ -1837,9 +1838,9 @@
      "strong": false
     },
     "patents": {
-     "score": 48.03,
+     "score": 50.66,
      "indicators": {
-      "patents_per_100k": 48.03
+      "patents_per_100k": 50.66
      },
      "missing": {},
      "strong": false
@@ -1875,9 +1876,9 @@
     }
    },
    "track2": {
-    "base": 53.45,
+    "base": 54.77,
     "base_partial": true,
-    "reach": 45.39,
+    "reach": 40.13,
     "category": {
      "label": "In line"
     }
@@ -1900,9 +1901,9 @@
      "strong": false
     },
     "patents": {
-     "score": 29.61,
+     "score": 28.29,
      "indicators": {
-      "patents_per_100k": 29.61
+      "patents_per_100k": 28.29
      },
      "missing": {},
      "strong": false
@@ -1938,9 +1939,9 @@
     }
    },
    "track2": {
-    "base": 39.38,
+    "base": 38.72,
     "base_partial": true,
-    "reach": 58.55,
+    "reach": 49.34,
     "category": {
      "label": "Small base"
     }
@@ -2004,7 +2005,7 @@
    "track2": {
     "base": 21.22,
     "base_partial": true,
-    "reach": 33.55,
+    "reach": 28.29,
     "category": {
      "label": "Small base"
     }
@@ -2068,7 +2069,7 @@
    "track2": {
     "base": 18.23,
     "base_partial": true,
-    "reach": 5.92,
+    "reach": 4.61,
     "category": {
      "label": "Small base"
     }
@@ -2131,7 +2132,7 @@
    "track2": {
     "base": 83.31,
     "base_partial": true,
-    "reach": 88.82,
+    "reach": 79.61,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -2194,7 +2195,7 @@
    "track2": {
     "base": 72.19,
     "base_partial": true,
-    "reach": 69.08,
+    "reach": 96.71,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -2257,9 +2258,9 @@
    "track2": {
     "base": 46.78,
     "base_partial": true,
-    "reach": 21.05,
+    "reach": 67.76,
     "category": {
-     "label": "Base ahead of reach"
+     "label": "In line"
     }
    }
   },
@@ -2280,9 +2281,9 @@
      "strong": true
     },
     "patents": {
-     "score": 86.18,
+     "score": 88.82,
      "indicators": {
-      "patents_per_100k": 86.18
+      "patents_per_100k": 88.82
      },
      "missing": {},
      "strong": true
@@ -2318,7 +2319,7 @@
     }
    },
    "track2": {
-    "base": 78.27,
+    "base": 79.59,
     "base_partial": true,
     "reach": 76.97,
     "category": {
@@ -2383,7 +2384,7 @@
    "track2": {
     "base": 87.23,
     "base_partial": true,
-    "reach": 80.92,
+    "reach": 82.24,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -2446,7 +2447,7 @@
    "track2": {
     "base": 71.52,
     "base_partial": true,
-    "reach": 83.55,
+    "reach": 86.18,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -2509,9 +2510,9 @@
    "track2": {
     "base": 80.09,
     "base_partial": true,
-    "reach": 59.87,
+    "reach": 95.39,
     "category": {
-     "label": "In line"
+     "label": "Strong base, strong reach"
     }
    }
   },
@@ -2572,7 +2573,7 @@
    "track2": {
     "base": 44.95,
     "base_partial": true,
-    "reach": 48.03,
+    "reach": 94.08,
     "category": {
      "label": "In line"
     }
@@ -2636,7 +2637,7 @@
    "track2": {
     "base": 35.05,
     "base_partial": true,
-    "reach": 21.05,
+    "reach": 17.76,
     "category": {
      "label": "Small base"
     }
@@ -2699,7 +2700,7 @@
    "track2": {
     "base": 32.99,
     "base_partial": true,
-    "reach": 54.61,
+    "reach": 87.5,
     "category": {
      "label": "Small base"
     }
@@ -2722,9 +2723,9 @@
      "strong": false
     },
     "patents": {
-     "score": 28.29,
+     "score": 30.26,
      "indicators": {
-      "patents_per_100k": 28.29
+      "patents_per_100k": 30.26
      },
      "missing": {},
      "strong": false
@@ -2753,7 +2754,7 @@
      {
       "from": "science",
       "to": "patents",
-      "drop": 26.27
+      "drop": 24.3
      }
     ],
     "ip_leakage_warning": false,
@@ -2766,9 +2767,9 @@
     }
    },
    "track2": {
-    "base": 41.42,
+    "base": 42.41,
     "base_partial": true,
-    "reach": 50.66,
+    "reach": 44.08,
     "category": {
      "label": "In line"
     }
@@ -2832,7 +2833,7 @@
    "track2": {
     "base": 35.75,
     "base_partial": true,
-    "reach": 66.45,
+    "reach": 55.92,
     "category": {
      "label": "Small base"
     }
@@ -2896,7 +2897,7 @@
    "track2": {
     "base": 69.66,
     "base_partial": true,
-    "reach": 41.45,
+    "reach": 36.18,
     "category": {
      "label": "Base ahead of reach"
     }
@@ -2965,7 +2966,7 @@
    "track2": {
     "base": 40.09,
     "base_partial": true,
-    "reach": 13.82,
+    "reach": 11.18,
     "category": {
      "label": "Base ahead of reach"
     }
@@ -3029,7 +3030,7 @@
    "track2": {
     "base": 33.9,
     "base_partial": true,
-    "reach": 25.66,
+    "reach": 21.71,
     "category": {
      "label": "Small base"
     }
@@ -3052,9 +3053,9 @@
      "strong": true
     },
     "patents": {
-     "score": 75.66,
+     "score": 78.29,
      "indicators": {
-      "patents_per_100k": 75.66
+      "patents_per_100k": 78.29
      },
      "missing": {},
      "strong": true
@@ -3090,9 +3091,9 @@
     }
    },
    "track2": {
-    "base": 75.75,
+    "base": 77.07,
     "base_partial": true,
-    "reach": 75.66,
+    "reach": 62.5,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -3156,7 +3157,7 @@
    "track2": {
     "base": 43.48,
     "base_partial": true,
-    "reach": 12.5,
+    "reach": 9.87,
     "category": {
      "label": "Base ahead of reach"
     }
@@ -3220,7 +3221,7 @@
    "track2": {
     "base": 30.31,
     "base_partial": true,
-    "reach": 9.87,
+    "reach": 8.55,
     "category": {
      "label": "Small base"
     }
@@ -3347,7 +3348,7 @@
    "track2": {
     "base": 65.17,
     "base_partial": true,
-    "reach": 92.76,
+    "reach": 71.71,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -3411,7 +3412,7 @@
    "track2": {
     "base": 56.46,
     "base_partial": true,
-    "reach": 28.29,
+    "reach": 24.34,
     "category": {
      "label": "Base ahead of reach"
     }
@@ -3474,7 +3475,7 @@
    "track2": {
     "base": 84.75,
     "base_partial": true,
-    "reach": 90.13,
+    "reach": 69.08,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -3538,7 +3539,7 @@
    "track2": {
     "base": 22.43,
     "base_partial": true,
-    "reach": 4.61,
+    "reach": 98.03,
     "category": {
      "label": "Small base"
     }
@@ -3602,7 +3603,7 @@
    "track2": {
     "base": 29.84,
     "base_partial": true,
-    "reach": 8.55,
+    "reach": 7.24,
     "category": {
      "label": "Small base"
     }
@@ -3729,7 +3730,7 @@
    "track2": {
     "base": 55.98,
     "base_partial": true,
-    "reach": 53.29,
+    "reach": 46.71,
     "category": {
      "label": "In line"
     }
@@ -3753,9 +3754,9 @@
      "strong": false
     },
     "patents": {
-     "score": 78.29,
+     "score": 76.97,
      "indicators": {
-      "patents_per_100k": 78.29
+      "patents_per_100k": 76.97
      },
      "missing": {},
      "strong": true
@@ -3791,9 +3792,9 @@
     }
    },
    "track2": {
-    "base": 49.0,
+    "base": 48.34,
     "base_partial": true,
-    "reach": 23.03,
+    "reach": 19.08,
     "category": {
      "label": "Base ahead of reach"
     }
@@ -3856,7 +3857,7 @@
    "track2": {
     "base": 85.08,
     "base_partial": true,
-    "reach": 86.18,
+    "reach": 88.82,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -3920,7 +3921,7 @@
    "track2": {
     "base": 49.8,
     "base_partial": true,
-    "reach": 15.79,
+    "reach": 13.16,
     "category": {
      "label": "Base ahead of reach"
     }
@@ -3984,7 +3985,7 @@
    "track2": {
     "base": 54.39,
     "base_partial": true,
-    "reach": 26.97,
+    "reach": 23.03,
     "category": {
      "label": "Base ahead of reach"
     }
@@ -4007,9 +4008,9 @@
      "strong": true
     },
     "patents": {
-     "score": 87.5,
+     "score": 86.18,
      "indicators": {
-      "patents_per_100k": 87.5
+      "patents_per_100k": 86.18
      },
      "missing": {},
      "strong": true
@@ -4045,9 +4046,9 @@
     }
    },
    "track2": {
-    "base": 84.75,
+    "base": 84.09,
     "base_partial": true,
-    "reach": 84.87,
+    "reach": 83.55,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -4070,9 +4071,9 @@
      "strong": false
     },
     "patents": {
-     "score": 50.66,
+     "score": 49.34,
      "indicators": {
-      "patents_per_100k": 50.66
+      "patents_per_100k": 49.34
      },
      "missing": {},
      "strong": false
@@ -4108,9 +4109,9 @@
     }
    },
    "track2": {
-    "base": 44.32,
+    "base": 43.66,
     "base_partial": true,
-    "reach": 7.24,
+    "reach": 5.92,
     "category": {
      "label": "Base ahead of reach"
     }
@@ -4237,9 +4238,9 @@
    "track2": {
     "base": 76.66,
     "base_partial": true,
-    "reach": 73.03,
+    "reach": 59.87,
     "category": {
-     "label": "Strong base, strong reach"
+     "label": "In line"
     }
    }
   },
@@ -4260,9 +4261,9 @@
      "strong": true
     },
     "patents": {
-     "score": 88.82,
+     "score": 87.5,
      "indicators": {
-      "patents_per_100k": 88.82
+      "patents_per_100k": 87.5
      },
      "missing": {},
      "strong": true
@@ -4298,9 +4299,9 @@
     }
    },
    "track2": {
-    "base": 85.54,
+    "base": 84.88,
     "base_partial": true,
-    "reach": 91.45,
+    "reach": 80.92,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -4323,9 +4324,9 @@
      "strong": false
     },
     "patents": {
-     "score": 76.97,
+     "score": 75.66,
      "indicators": {
-      "patents_per_100k": 76.97
+      "patents_per_100k": 75.66
      },
      "missing": {},
      "strong": true
@@ -4361,11 +4362,11 @@
     }
    },
    "track2": {
-    "base": 60.88,
+    "base": 60.23,
     "base_partial": true,
-    "reach": 71.71,
+    "reach": 58.55,
     "category": {
-     "label": "Strong base, strong reach"
+     "label": "In line"
     }
    }
   },
@@ -4427,7 +4428,7 @@
    "track2": {
     "base": 32.15,
     "base_partial": true,
-    "reach": 70.39,
+    "reach": 57.24,
     "category": {
      "label": "Small base"
     }
@@ -4490,7 +4491,7 @@
    "track2": {
     "base": 37.39,
     "base_partial": true,
-    "reach": 32.24,
+    "reach": 26.97,
     "category": {
      "label": "Small base"
     }
@@ -4554,7 +4555,7 @@
    "track2": {
     "base": 21.41,
     "base_partial": true,
-    "reach": 11.18,
+    "reach": 99.34,
     "category": {
      "label": "Small base"
     }
@@ -4618,7 +4619,7 @@
    "track2": {
     "base": 33.55,
     "base_partial": true,
-    "reach": 19.08,
+    "reach": 16.45,
     "category": {
      "label": "Small base"
     }
@@ -4682,7 +4683,7 @@
    "track2": {
     "base": 25.72,
     "base_partial": true,
-    "reach": 17.76,
+    "reach": 15.13,
     "category": {
      "label": "Small base"
     }
@@ -4752,7 +4753,7 @@
    "track2": {
     "base": 40.04,
     "base_partial": true,
-    "reach": 42.76,
+    "reach": 37.5,
     "category": {
      "label": "In line"
     }
@@ -4776,9 +4777,9 @@
      "strong": false
     },
     "patents": {
-     "score": 20.39,
+     "score": 19.08,
      "indicators": {
-      "patents_per_100k": 20.39
+      "patents_per_100k": 19.08
      },
      "missing": {},
      "strong": false
@@ -4807,7 +4808,7 @@
      {
       "from": "science",
       "to": "patents",
-      "drop": 38.09
+      "drop": 39.4
      }
     ],
     "ip_leakage_warning": false,
@@ -4820,9 +4821,9 @@
     }
    },
    "track2": {
-    "base": 39.44,
+    "base": 38.78,
     "base_partial": true,
-    "reach": 51.97,
+    "reach": 45.39,
     "category": {
      "label": "Small base"
     }
@@ -4886,7 +4887,7 @@
    "track2": {
     "base": 25.14,
     "base_partial": true,
-    "reach": 34.87,
+    "reach": 29.61,
     "category": {
      "label": "Small base"
     }

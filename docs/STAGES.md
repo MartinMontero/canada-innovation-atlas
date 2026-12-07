@@ -6,10 +6,10 @@ What each Track 1 stage measures, where every input comes from, and what is stil
 | Stage | Indicators | Source | Geography |
 | --- | --- | --- | --- |
 | Science | research works per 100k; top-10% cited share; **council grants per person**; **research chairs per 100k** | OpenAlex; NSERC/SSHRC/CIHR award files via the grant crosswalk ([GRANTS.md](GRANTS.md)) | CMA/CA, ER |
-| Patents & IP | **patent applications per 100k by inventor home**; **domestic IP retention** (alarm) | CIPO patent data, snapshot 2024-10-11 | CMA/CA, ER; needs F10 |
+| Patents & IP | **patent applications per 100k per year by inventor address**; **Canadian-owned share** (the leakage alarm cannot be assessed with these data) | CIPO patent data, snapshot 2024-10-11 | CMA/CA, ER; needs F10 |
 | Startups | knowledge-intensive locations per 1,000; **business openings per 100 active** | 33-10-1176-01; 33-10-0270-01 (experimental) | CMA |
-| Scale-up | VC per person (blocked at CMA, B4); **locations with 100+ employees per 10k** | CVCA; 33-10-1176-01 | CMA |
-| International patents (lens, not scored) | PCT and EPO applications per 100k by inventor home | OECD REGPAT, August 2026 | CMA/CA, ER via census divisions |
+| Scale-up | VC per person (blocked at CMA, B4); **locations with 100+ employees per 10k, excluding NAICS 61, 62 and 91** | CVCA; 33-10-1176-01 | CMA |
+| International patents (lens, not scored) | PCT and EPO applications per 100k by inventor address | OECD REGPAT, August 2026 | CMA/CA, ER via census divisions |
 
 The bold indicators are new in this build.
 
@@ -21,14 +21,33 @@ The bold indicators are new in this build.
   - Startups now use business openings (33-10-0270-01). An opening is any month a business has employees
     after a month without them, so seasonal reopenings count. First-time entrants are not published for CMAs.
   - Scale-up uses locations with 100 or more employees. That is a **size** measure, not growth. The
-    legend and notes say so.
+    legend and notes say so. Education (NAICS 61), health care and social assistance (62) and public
+    administration (91) are left out (audit M7, `qa/VERIFICATION_REPORT.md` §17). Schools, hospitals and
+    government offices made up 35-50% of these locations in some capitals and changed 7 of 41 diagnoses.
 - **Research chairs (C2):** Canada Research Chairs and Canada Excellence Research Chairs paid in 2024-25, as
   distinct award ids in the three councils' files. 2,277 of the 2,279 chairs are placed by host institution;
   INRS's 2 chairs are not, because INRS is a multi-site network.
 - **Patents (replacing B1-B3):** CIPO applications filed 2017-2021, counted fractionally by inventor.
-  - Each inventor is placed by postal code, using population-weighted postal areas (F10).
-  - Retention is the share whose current owners (as of the 2024-10-11 snapshot) include a Canadian party,
-    so a patent sold abroad after filing counts as leaked.
+  - Each inventor is placed by postal code, using population-weighted postal areas (F10). The code is the
+    inventor's address on file, often a workplace (employer, university or agent), so the label says
+    "address", not "home". Postal areas with no residents use the fallback below.
+  - The **Canadian-owned share** is the share whose current owners (2024-10-11 snapshot) include a Canadian
+    party. It mostly reflects who filed: 1.9% of applications with a Canadian applicant passed to foreign
+    owners after filing. That share is shown separately as "transferred abroad after filing" (audit M3).
+  - The "Patents leaking abroad" diagnosis (patents > 60, owned share < 40) cannot be assessed with CIPO
+    data. The owned share runs from about 80 to 100 among the 41 CMAs, and patents filed only abroad are not
+    in the data. `score_pipeline.IP_LEAKAGE_ASSESSABLE` stays false until a source with foreign filings and
+    assignments is added.
+  - The displayed value is an annual mean of fractional applications per 100k (2017-2021), labelled so (M4).
+- **Postal areas with no residents (audit M1):** `fsa_fallback.py` places them, for patents and federal
+  funding only.
+  - An FSA with a 2021 boundary polygon (H4T, L4V) is split by area.
+  - One without a polygon (M5K, M5X, M7A, V7X, H4Z, …) is placed by the city its own records name. It needs
+    at least 3 records and 80% agreement, matched to one 2021 census subdivision in the Geographic
+    Attribute File.
+  - The place must also hold residents of the same postal district (or letter), which rejects mistyped
+    codes.
+  - The audits report what was placed this way (`fractions_located_by_fallback`, `dollars_placed_by_fallback`).
   - USPTO stays blocked. REGPAT now has its own layer (next item), but the Patents stage score still uses
     CIPO filings only.
 - **International patents (REGPAT, 2026-12-07):** OECD REGPAT, August 2026 edition, registered from the
@@ -46,6 +65,15 @@ The bold indicators are new in this build.
 - **Federal reach (Track 2):** NRC-IRAP, Strategic Innovation Fund and Global Innovation Clusters
   commitments from Proactive Disclosure, deduplicated to each agreement's latest amendment (F6). BDC and the
   Canada Growth Fund are not in Proactive Disclosure.
+  - SIF agreements are named by stream ("SIF Stream 1- R&D", "FIS Volet", "FSI Volet"). Until audit C1 the
+    pattern matched none of them, so $6,968.6M was missing.
+  - A place with no disclosed agreement of a kind shows 0 with a note, on both funding lenses (audit M6).
+    Proactive Disclosure lists agreements over $25k.
+  - Agreements are placed at the recipient's postal code. That is often a head office (IBM in Markham,
+    NextStar in Toronto) or a national pass-through organisation (cluster organisations, CIFAR, Mitacs, the
+    Digital Research Alliance, CMC).
+  - Each place's inspector shows the largest single agreement's share and the pass-through share. The
+    value's note says so when one agreement is more than half the total (audit M5). Nothing is removed.
 - **Technology funding (C4):** Proactive Disclosure agreements that name AI or machine learning, quantum, or
   semiconductors (English or French), per person per year. "AI" counts only in capitals. The lens shows
   commitments and is not part of any score.

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FEEDBACK_URL } from "../config";
-import { LAYER_REASON_FR, LENSES, num, period, t } from "../i18n";
+import { layerReason, LENSES, num, period, t } from "../i18n";
 import { computeStats, type Stats } from "../stats";
 import type { Bundle, Lang } from "../types";
 import { PRESERVATION_TITLE, PreservationRecord } from "./Preservation";
@@ -97,7 +97,7 @@ export function Reference({ bundle, lang }: { bundle: Bundle; lang: Lang }) {
         <summary>{TEXT.hiddenTitle[lang]}</summary>
         <ul>
           {hidden.map(([id, l]) => (
-            <li key={id}><strong>{lensName(id)}</strong> — {lang === "fr" ? LAYER_REASON_FR[id] ?? l.reason : l.reason}</li>
+            <li key={id}><strong>{lensName(id)}</strong> — {layerReason(id, l.reason, lang)}</li>
           ))}
         </ul>
       </details>

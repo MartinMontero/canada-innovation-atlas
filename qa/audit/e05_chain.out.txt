@@ -1,0 +1,26 @@
+public-sector labels present in the table: ['Educational services [61]', 'Health care and social assistance [62]', 'Public administration [91]']
+large_employer_locations_per_10k (excl. 61/62/91): 41 CMAs checked, max |mine - bundle| 0.005
+sample: [('Fredericton', 3.67, 3.67), ('Ottawa - Gatin', 4.51, 4.51), ('Thunder Bay', 5.08, 5.08), ('Winnipeg', 4.98, 4.98), ('Regina', 4.77, 4.77), ('Victoria', 3.75, 3.75)]
+cma: peers 41; mismatches vs scores.json 0; labels {'Science ahead of startups': 12, 'Growth ahead of research': 7, 'Startups ahead of scaleups': 10, 'Low across stages / No clear break': 9, 'Chain works': 3}
+er: peers 76; mismatches vs scores.json 0; labels {'not computable': 76}
+scores.json rules: {'strong': 60, 'break_drop': 20, 'break_from': 50, 'disconnect': 25, 'ip_leakage': [60, 40], 'ip_leakage_assessable': False, 'small_base': 40}
+
+## Track 1 labels changed vs origin/main scores.json
+   ('Ottawa - Gatineau', 'Low across stages / No clear break', 'Startups ahead of scaleups')
+   ('Regina', 'Growth ahead of research', 'Low across stages / No clear break')
+   ('Thunder Bay', 'Growth ahead of research', 'Low across stages / No clear break')
+   ('Trois-Rivières', 'Low across stages / No clear break', 'Growth ahead of research')
+   ('Victoria', 'Low across stages / No clear break', 'Startups ahead of scaleups')
+   ('Windsor', 'Low across stages / No clear break', 'Growth ahead of research')
+   ('Winnipeg', 'Growth ahead of research', 'Low across stages / No clear break')
+  7 changed
+
+## The 7 diagnoses audit M7 named (Regina, Thunder Bay, Winnipeg, Victoria, Ottawa-Gatineau, Trois-Rivieres, Windsor)
+  Regina: Growth ahead of research -> Low across stages / No clear break; stages {'science': 36.48, 'patents': 42.68, 'startups': 43.06, 'scaleup': 50.0}
+  Thunder Bay: Growth ahead of research -> Low across stages / No clear break; stages {'science': 48.86, 'patents': 8.54, 'startups': 24.32, 'scaleup': 67.07}
+  Winnipeg: Growth ahead of research -> Low across stages / No clear break; stages {'science': 48.81, 'patents': 45.12, 'startups': 42.09, 'scaleup': 59.76}
+  Victoria: Low across stages / No clear break -> Startups ahead of scaleups; stages {'science': 72.61, 'patents': 74.39, 'startups': 63.58, 'scaleup': 20.73}
+  Ottawa - Gatineau: Low across stages / No clear break -> Startups ahead of scaleups; stages {'science': 56.12, 'patents': 79.27, 'startups': 62.79, 'scaleup': 40.24}
+  Trois-Rivières: Low across stages / No clear break -> Growth ahead of research; stages {'science': 47.8, 'patents': 30.49, 'startups': 10.07, 'scaleup': 71.95}
+  Windsor: Low across stages / No clear break -> Growth ahead of research; stages {'science': 23.09, 'patents': 25.61, 'startups': 40.27, 'scaleup': 46.34}
+ER labels: {'not computable': 76}

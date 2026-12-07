@@ -20,8 +20,8 @@ export const ABOUT = {
   } as T,
   more: [
     {
-      en: "Each region gets game-style scores for wealth and research, with its leading universities and federal innovation hubs marked. Once patent data is live, an alarm will flag places whose inventions stall or are sold abroad.",
-      fr: "Chaque région reçoit des scores de style jeu pour la richesse et la recherche, et ses grandes universités et pôles d'innovation fédéraux sont signalés. Dès que les données sur les brevets seront en ligne, une alarme signalera les lieux dont les inventions stagnent ou sont vendues à l'étranger.",
+      en: "Each region gets game-style scores for wealth and research, with its leading universities and federal innovation hubs marked. An alarm for inventions sold abroad is designed, but Canadian patent-office data cannot test it yet: it shows who filed, not who bought the patents later.",
+      fr: "Chaque région reçoit des scores de style jeu pour la richesse et la recherche, et ses grandes universités et pôles d'innovation fédéraux sont signalés. Une alarme pour les inventions vendues à l'étranger est prévue, mais les données de l'office canadien des brevets ne permettent pas encore de la vérifier : elles montrent qui a déposé, pas qui a acheté les brevets ensuite.",
     },
     {
       en: "Use it to see where your local economy is thriving, where it is leaking opportunity, and where support such as research tax credits could do the most good.",
@@ -87,18 +87,27 @@ export const CHAIN = {
     en: "A diagnosis needs all four stages. {live} are scored now; {pending} wait on blocked data, so no region has a diagnosis yet.",
     fr: "Un diagnostic exige les quatre étapes. {live} sont notées aujourd'hui; {pending} attendent des données bloquées, donc aucune région n'a encore de diagnostic.",
   } as T,
+  // Shown instead of `status` once every stage is scored (audit M8).
+  statusLive: {
+    en: "All four stages are scored, so each census metropolitan area has a diagnosis. Economic regions have none: startup and scale-up counts are not published for them.",
+    fr: "Les quatre étapes sont notées : chaque RMR a donc un diagnostic. Les régions économiques n'en ont pas, car les données sur les jeunes pousses et l'expansion ne sont pas publiées pour elles.",
+  } as T,
+  leakNotAssessable: {
+    en: "Cannot be assessed with the data the atlas has. Canadian patent-office records show who filed: only about 2% of applications filed by Canadians passed to foreign owners later, and patents filed only abroad are not in them. No region is given this diagnosis.",
+    fr: "Impossible à évaluer avec les données de l'atlas. Les dossiers de l'office canadien des brevets montrent qui a déposé : environ 2 % seulement des demandes déposées par des Canadiens sont passées ensuite à des propriétaires étrangers, et les brevets déposés seulement à l'étranger n'y figurent pas. Aucune région ne reçoit ce diagnostic.",
+  } as T,
   scored: { en: "{n} of {total} CMAs scored", fr: "{n} RMR sur {total} notées" } as T,
   stageWhat: {
     science: { en: "Distinct research works per person (OpenAlex, 2021–2025), and the share in the world's top 10% most cited.", fr: "Publications distinctes par habitant (OpenAlex, 2021-2025) et part dans le 10 % le plus cité au monde." },
-    patents: { en: "Patents per person and how much of the IP stays owned in Canada.", fr: "Brevets par habitant et part de la PI qui reste détenue au Canada." },
-    startups: { en: "Employer business locations per 1,000 people, overall and in knowledge-intensive industries.", fr: "Établissements employeurs pour 1 000 habitants, au total et dans les industries à forte intensité de savoir." },
-    scaleup: { en: "Venture capital and fast-growing firms.", fr: "Capital de risque et entreprises à forte croissance." },
+    patents: { en: "Patent applications filed in Canada per person each year, and the share owned by Canadians.", fr: "Demandes de brevet déposées au Canada par habitant et par an, et la part détenue par des Canadiens." },
+    startups: { en: "Knowledge-intensive business locations per 1,000 people, and the rate at which businesses open.", fr: "Établissements à forte intensité de savoir pour 1 000 habitants, et le taux d'ouverture d'entreprises." },
+    scaleup: { en: "Business locations with 100 or more employees per 10,000 people, leaving out schools, hospitals and government (a size measure: city-level venture capital is not published).", fr: "Établissements de 100 employés ou plus pour 10 000 habitants, sans les écoles, les hôpitaux et l'administration publique (une mesure de taille : le capital de risque n'est pas publié par ville)." },
   } as Record<string, T>,
   diagnoses: [
     {
       id: "Chain works", shape: [75, 72, 70, 68],
       rule: { en: "Every stage above 60.", fr: "Toutes les étapes au-dessus de 60." },
-      ground: { en: "Labs, patents, new firms and growth capital all run above the national middle.", fr: "Labos, brevets, nouvelles entreprises et capital de croissance sont tous au-dessus du milieu national." },
+      ground: { en: "Labs, patents, new firms and large employers all run above the national middle.", fr: "Labos, brevets, nouvelles entreprises et grands employeurs sont tous au-dessus du milieu national." },
       ask: { en: "Which stage is closest to slipping under 60? What keeps talent and capital here?", fr: "Quelle étape est la plus près de passer sous 60? Qu'est-ce qui retient ici les talents et le capital?" },
     },
     {
@@ -141,12 +150,12 @@ export const REACH = {
   } as T,
   base: { en: "Base: the average of Science, Patents and Startups", fr: "Base : moyenne de Science, Brevets et Jeunes pousses" } as T,
   reachDef: {
-    en: "Reach: federal innovation programmes per person (Global Innovation Clusters, IRAP, Strategic Innovation Fund, BDC / Canada Growth Fund), as a 0–100 score",
-    fr: "Portée : programmes fédéraux d'innovation par habitant (grappes d'innovation mondiales, PARI, Fonds stratégique pour l'innovation, BDC / Fonds de croissance du Canada), en score de 0 à 100",
+    en: "Reach: federal innovation commitments per person (Global Innovation Clusters, IRAP, Strategic Innovation Fund), as a 0–100 score. BDC and the Canada Growth Fund are not in the public disclosure data, so they are not counted.",
+    fr: "Portée : engagements fédéraux d'innovation par habitant (grappes d'innovation mondiales, PARI, Fonds stratégique pour l'innovation), en score de 0 à 100. BDC et le Fonds de croissance du Canada ne figurent pas dans les données de divulgation publique : ils ne sont pas comptés.",
   } as T,
   status: {
-    en: "Not computable yet: the federal reach layer is not built ({reason}).",
-    fr: "Pas encore calculable : la couche de portée fédérale n'est pas construite ({reason}).",
+    en: "Not shown yet ({reason}).",
+    fr: "Pas encore affiché ({reason}).",
   } as T,
   categories: [
     { id: "Strong base, strong reach", rule: { en: "Base and reach both above 60.", fr: "Base et portée au-dessus de 60." }, ground: { en: "Local strength and federal support line up.", fr: "La force locale et le soutien fédéral s'alignent." }, ask: { en: "Is the support reaching the next generation of firms, not only established ones?", fr: "Le soutien atteint-il la prochaine génération d'entreprises, et pas seulement les établies?" } },

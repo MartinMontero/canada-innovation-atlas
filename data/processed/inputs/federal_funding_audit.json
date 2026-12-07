@@ -1,7 +1,13 @@
 {
- "agreements_tagged": 14650.0,
- "dollars_tagged": 4436766105.1,
- "dollars_not_placed": 257775805.8,
- "dollars_placed": 4178990299.3,
- "placed_share_of_dollars": 0.9419
+ "agreements_tagged": 14704.0,
+ "dollars_tagged": 10326860181.1,
+ "dollars_not_placed": 64001157.8,
+ "dollars_placed": 10262859023.3,
+ "dollars_to_intermediaries": 648884524.4,
+ "dollars_placed_by_fallback": 193774648.0,
+ "dollars_sif": 6968562076.0,
+ "dollars_gic": 265380173.0,
+ "dollars_placed_at_named_site": 1992943400.0,
+ "dollars_irap": 1976515528.7,
+ "placed_share_of_dollars": 0.9938
 }

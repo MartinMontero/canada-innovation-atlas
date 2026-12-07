@@ -1,0 +1,40 @@
+## cma: peer set 41
+  business_opening_rate: ranked 35; statuses {'ok': 35, 'na': 6}
+  ip_retention_pct: ranked 40; statuses {'ok': 40, 'na': 1}
+  ki_business_locations_per_1k: ranked 41; statuses {'ok': 41}
+  large_employer_locations_per_10k: ranked 41; statuses {'ok': 41}
+  patents_per_100k: ranked 41; statuses {'ok': 41}
+  research_chairs_per_100k: ranked 33; statuses {'ok': 33, 'na': 8}
+  science_top10_share_pct: ranked 35; statuses {'ok': 35, 'na': 6}
+  science_works_per_100k: ranked 41; statuses {'ok': 41}
+  tricouncil_grants_per_capita: ranked 38; statuses {'ok': 38, 'na': 3}
+  vc_per_capita: ranked 0; statuses {'blocked': 41}
+  mismatches vs scores.json: 0; labels {'Science ahead of startups': 12, 'Growth ahead of research': 8, 'Low across stages / No clear break': 10, 'Startups ahead of scaleups': 8, 'Chain works': 3}
+  hand detail:
+   Toronto: {'science': {'science_works_per_100k': 45.1, 'science_top10_share_pct': 52.9, 'tricouncil_grants_per_capita': 53.9, 'research_chairs_per_100k': 34.8}, 'patents': {'patents_per_100k': 69.5}, 'startups': {'ki_business_locations_per_1k': 98.8, 'business_opening_rate': 90.0}, 'scaleup': {'vc_per_capita': 'blocked', 'large_employer_locations_per_10k': 86.6}} -> stages {'science': 46.7, 'patents': 69.51, 'startups': 94.39, 'scaleup': 86.59} -> Growth ahead of research breaks [] ret 91.4
+   Montréal: {'science': {'science_works_per_100k': 59.8, 'science_top10_share_pct': 55.7, 'tricouncil_grants_per_capita': 75.0, 'research_chairs_per_100k': 74.2}, 'patents': {'patents_per_100k': 89.0}, 'startups': {'ki_business_locations_per_1k': 86.6, 'business_opening_rate': 12.9}, 'scaleup': {'vc_per_capita': 'blocked', 'large_employer_locations_per_10k': 76.8}} -> stages {'science': 66.18, 'patents': 89.02, 'startups': 49.73, 'scaleup': 76.83} -> Science ahead of startups breaks [{'from': 'patents', 'to': 'startups', 'drop': 39.29}] ret 92.9
+   Ottawa - Gatineau: {'science': {'science_works_per_100k': 72.0, 'science_top10_share_pct': 47.1, 'tricouncil_grants_per_capita': 64.5, 'research_chairs_per_100k': 40.9}, 'patents': {'patents_per_100k': 81.7}, 'startups': {'ki_business_locations_per_1k': 84.1, 'business_opening_rate': 41.4}, 'scaleup': {'vc_per_capita': 'blocked', 'large_employer_locations_per_10k': 45.1}} -> stages {'science': 56.12, 'patents': 81.71, 'startups': 62.79, 'scaleup': 45.12} -> Low across stages / No clear break breaks [] ret 88.4
+   Kitchener - Cambridge - Waterloo: {'science': {'science_works_per_100k': 86.6, 'science_top10_share_pct': 87.1, 'tricouncil_grants_per_capita': 80.3, 'research_chairs_per_100k': 83.3}, 'patents': {'patents_per_100k': 96.3}, 'startups': {'ki_business_locations_per_1k': 72.0, 'business_opening_rate': 78.6}, 'scaleup': {'vc_per_capita': 'blocked', 'large_employer_locations_per_10k': 50.0}} -> stages {'science': 84.33, 'patents': 96.34, 'startups': 75.26, 'scaleup': 50.0} -> Science ahead of startups breaks [{'from': 'patents', 'to': 'startups', 'drop': 21.08}, {'from': 'startups', 'to': 'scaleup', 'drop': 25.26}] ret 95.4
+   Calgary: {'science': {'science_works_per_100k': 54.9, 'science_top10_share_pct': 75.7, 'tricouncil_grants_per_capita': 48.7, 'research_chairs_per_100k': 28.8}, 'patents': {'patents_per_100k': 98.8}, 'startups': {'ki_business_locations_per_1k': 96.3, 'business_opening_rate': 98.6}, 'scaleup': {'vc_per_capita': 'blocked', 'large_employer_locations_per_10k': 84.1}} -> stages {'science': 52.02, 'patents': 98.78, 'startups': 97.45, 'scaleup': 84.15} -> Low across stages / No clear break breaks [] ret 94.6
+   Halifax: {'science': {'science_works_per_100k': 79.3, 'science_top10_share_pct': 61.4, 'tricouncil_grants_per_capita': 90.8, 'research_chairs_per_100k': 86.4}, 'patents': {'patents_per_100k': 52.4}, 'startups': {'ki_business_locations_per_1k': 59.8, 'business_opening_rate': 50.0}, 'scaleup': {'vc_per_capita': 'blocked', 'large_employer_locations_per_10k': 69.5}} -> stages {'science': 79.46, 'patents': 52.44, 'startups': 54.88, 'scaleup': 69.51} -> Science ahead of startups breaks [{'from': 'science', 'to': 'patents', 'drop': 27.02}] ret 90.0
+   Regina: {'science': {'science_works_per_100k': 37.8, 'science_top10_share_pct': 58.6, 'tricouncil_grants_per_capita': 32.9, 'research_chairs_per_100k': 16.7}, 'patents': {'patents_per_100k': 42.7}, 'startups': {'ki_business_locations_per_1k': 47.6, 'business_opening_rate': 38.6}, 'scaleup': {'vc_per_capita': 'blocked', 'large_employer_locations_per_10k': 93.9}} -> stages {'science': 36.48, 'patents': 42.68, 'startups': 43.06, 'scaleup': 93.9} -> Growth ahead of research breaks [] ret 98.1
+  ip_retention_pct among peers: min 79.9, max 100.0; leakage alarm (<40) reachable: False
+  smallest peers (pop 2025, name, patents stage): [(109151.0, 'Drummondville', 86.59), (115273.0, 'Red Deer', 57.32), (124978.0, 'Belleville - Quinte West', 6.1), (125303.0, 'Fredericton', 32.93)]
+  indicators per scored stage (count of stages by #indicators): {4: 33, 1: 90, 2: 40, 3: 1}
+  stages scored with no indicator (zero-fill): []
+## er: peer set 76
+  business_opening_rate: ranked 0; statuses {'na': 76}
+  ip_retention_pct: ranked 51; statuses {'ok': 51, 'na': 25}
+  ki_business_locations_per_1k: ranked 0; statuses {'na': 76}
+  large_employer_locations_per_10k: ranked 0; statuses {'na': 76}
+  patents_per_100k: ranked 76; statuses {'ok': 76}
+  research_chairs_per_100k: ranked 39; statuses {'ok': 39, 'na': 37}
+  science_top10_share_pct: ranked 42; statuses {'ok': 42, 'na': 34}
+  science_works_per_100k: ranked 74; statuses {'ok': 74, 'na': 2}
+  tricouncil_grants_per_capita: ranked 59; statuses {'ok': 59, 'na': 17}
+  vc_per_capita: ranked 0; statuses {'blocked': 76}
+  mismatches vs scores.json: 0; labels {'not computable': 76}
+  ip_retention_pct among peers: min 80.1, max 100.0; leakage alarm (<40) reachable: False
+  smallest peers (pop 2025, name, patents stage): [(32400.0, 'South Coast-Burin Peninsula', 3.29), (38525.0, 'Northern', 11.18), (40256.0, 'Nechako', 33.55), (41830.0, 'Nunavut', 1.97)]
+  indicators per scored stage (count of stages by #indicators): {4: 38, 1: 91, 2: 16, 3: 5}
+  stages scored with no indicator (zero-fill): []

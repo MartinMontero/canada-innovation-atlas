@@ -1,0 +1,59 @@
+## 1. Inputs
+dbf records 498547, deleted 0, unique DBUID 498547
+dbf fields: [('DBUID', 'C', 11, 0), ('DGUID', 'C', 21, 0), ('DBRPLAMX', 'N', 17, 8), ('DBRPLAMY', 'N', 17, 8), ('LANDAREA', 'N', 12, 4), ('PRUID', 'C', 2, 0)]
+prj: PROJCS["NAD83_Statistics_Canada_Lambert",GEOGCS["GCS_North_American_1983",DATUM["D_North_American_1983",SPHEROID["Geodetic_Reference_System_of_1980",6378137,298
+GAF rows 498786, unique DBUID 498786
+GAF block population total 36,991,981; blank (suppressed) blocks 847; zero-pop blocks 113,653
+GAF blocks without a dbf point 239; population on them 10; dbf points not in GAF 0
+98-10-0015-01 column used: 'Population and dwelling counts (5): Population, 2021 [1]'; DAs 57758 with value, 178 blank; total 36,991,981
+DA sums GAF vs 98-10-0015-01: 0 mismatching DAs (of 57758) []
+DAs containing a blank block: 178; of which blank in 98-10-0015-01: 178; with a published value: 0
+Total match: True (36,991,981 vs 36,991,981)
+
+## 3. CRS
+DA points: 57936; max |dlat| 5.05e-07 deg, max |dlon| 5.05e-07 deg (GAF publishes 6 decimals)
+axis-swapped sanity (should be nonsense): [(np.float64(128.77), np.float64(46.07)), (np.float64(128.77), np.float64(46.08)), (np.float64(128.77), np.float64(46.08))]
+
+## 4-5. Full recomputation (bbox mask + shapely.intersects_xy, no STRtree)
+populated blocks 384,286, at DA point 2
+multi-hits: fsa 156, cma 1, er 1
+population outside every FSA polygon 45,718 (0.124%); outside every ER 14,997
+FSAs: mine 1641, fsa_weights 1641, only mine [], only theirs []
+all FSAs compared: max share difference 0.000000 at None; max pop difference 0
+placed total mine 36,946,263 vs audit 36,946,263
+FSAs whose ER shares do not sum to 1: 22 ['B1N', 'B1R', 'B3P', 'E2L', 'G4V', 'G6V', 'H1A', 'H3K', 'H7B', 'J5R']
+FSAs whose CMA shares + outside do not sum to 1: 0
+CMA by point-in-polygon vs GAF CMAUID: 5,967,821 people differ (16.133%)
+  largest (GAF cma -> PIP cma, people): [(('997', None), np.float64(2240520.0)), (('996', None), np.float64(2019558.0)), (('998', None), np.float64(1417959.0)), (('999', None), np.float64(213694.0)), (('000', None), np.float64(65907.0)), (('462', None), np.float64(3480.0)), (('535', None), np.float64(1237.0)), (('933', None), np.float64(834.0)), (('559', None), np.float64(768.0)), (('205', None), np.float64(494.0)), (('938', None), np.float64(420.0)), (('421', None), np.float64(397.0))]
+ER by point-in-polygon vs GAF ERUID: 15,042 people differ (0.041%)
+  largest relative CMA population error from generalized polygons: [('999', 213694, 0, '100.00%'), ('998', 1417959, 0, '100.00%'), ('997', 2240520, 0, '100.00%'), ('996', 2019615, 0, '100.00%'), ('000', 65907, 0, '100.00%'), ('831', 16514, 16349, '1.00%'), ('944', 40704, 40495, '0.51%'), ('938', 115459, 115039, '0.36%')]
+
+## 6. Ray-casting re-test (pure python) on 2,000 random blocks + straddling FSAs
+sample 2,000: FSA disagreements ray-cast vs shapely 0; CMA disagreements 0
+X1A: blocks 169, pop 20,805; ray-cast CMA shares {'995': np.float64(0.97765), 'outside': np.float64(0.02235)}; GAF-CMAUID shares {'995': np.float64(0.97765), '000': np.float64(0.02235)}; stored cma {'995': 0.97765} outside 0.02235; shapely/ray disagreements 0
+K0A: blocks 1455, pop 111,974; ray-cast CMA shares {'505': np.float64(0.83069), 'outside': np.float64(0.16931)}; GAF-CMAUID shares {'505': np.float64(0.83069), '996': np.float64(0.16931)}; stored cma {'505': 0.83069} outside 0.16931; shapely/ray disagreements 0
+J9J: blocks 248, pop 41,884; ray-cast CMA shares {'505': np.float64(1.0)}; GAF-CMAUID shares {'505': np.float64(1.0)}; stored cma {'505': 1.0} outside 0.0; shapely/ray disagreements 0
+L0R: blocks 842, pop 84,531; ray-cast CMA shares {'537': np.float64(0.5185), '539': np.float64(0.30537), 'outside': np.float64(0.17614)}; GAF-CMAUID shares {'537': np.float64(0.5185), '539': np.float64(0.30537), '996': np.float64(0.17614)}; stored cma {'537': 0.5185, '539': 0.30537} outside 0.17614; shapely/ray disagreements 0
+T4B: blocks 367, pop 57,630; ray-cast CMA shares {'825': np.float64(1.0)}; GAF-CMAUID shares {'825': np.float64(1.0)}; stored cma {'825': 1.0} outside 0.0; shapely/ray disagreements 0
+N0B: blocks 1267, pop 90,435; ray-cast CMA shares {'outside': np.float64(0.34285), '541': np.float64(0.28538), '550': np.float64(0.17938), '531': np.float64(0.14554), '537': np.float64(0.02627), '543': np.float64(0.0134), '535': np.float64(0.00718)}; GAF-CMAUID shares {'996': np.float64(0.34285), '541': np.float64(0.28538), '550': np.float64(0.17938), '531': np.float64(0.14554), '537': np.float64(0.02627), '543': np.float64(0.0134), '535': np.float64(0.00718)}; stored cma {'531': 0.14554, '535': 0.00718, '537': 0.02627, '541': 0.28538, '543': 0.0134, '550': 0.17938} outside 0.34285; shapely/ray disagreements 0
+S7T: blocks 132, pop 18,279; ray-cast CMA shares {'725': np.float64(1.0)}; GAF-CMAUID shares {'725': np.float64(1.0)}; stored cma {'725': 1.0} outside 0.0; shapely/ray disagreements 0
+V0N: blocks 1019, pop 69,304; ray-cast CMA shares {'outside': np.float64(0.84272), '933': np.float64(0.08147), '934': np.float64(0.07581)}; GAF-CMAUID shares {'997': np.float64(0.5284), '998': np.float64(0.26154), '933': np.float64(0.08147), '934': np.float64(0.07581), '999': np.float64(0.03475), '996': np.float64(0.01804)}; stored cma {'933': 0.08147, '934': 0.07581} outside 0.84272; shapely/ray disagreements 0
+
+## 7. vs 98-10-0019-01
+98-10-0019-01 column 'Population and dwelling counts (3):Population, 2021[1]': 1646 FSAs, blank 0; total 36,991,979
+sum |weighted - official| over FSAs 813,028 = 1.10% of people in a different FSA
+official FSAs absent from weights: [('E2R', 10), ('H4T', 0), ('J5N', 169), ('L4V', 5), ('M7A', 5)]
+  N5X: official 36,963, weighted 27925, cma {'555': 1.0}, outside 0.0
+  N6G: official 50,940, weighted 58978, cma {'555': 1.0}, outside 0.0
+  V5Y: official 19,032, weighted 24129, cma {'933': 1.0}, outside 0.0
+  M8Y: official 21,986, weighted 17564, cma {'535': 1.0}, outside 0.0
+  L3R: official 62,060, weighted 57684, cma {'535': 1.0}, outside 0.0
+  M5B: official 17,422, weighted 13319, cma {'535': 1.0}, outside 0.0
+  T3N: official 33,539, weighted 37243, cma {'825': 1.0}, outside 0.0
+  T3J: official 78,834, weighted 75203, cma {'825': 1.0}, outside 0.0
+  N0B: official 86,919, weighted 90435, cma {'531': 0.14554, '535': 0.00718, '537': 0.02627, '541': 0.28538, '543': 0.0134, '550': 0.17938}, outside 0.34285
+  K0K: official 115,850, weighted 112371, cma {'522': 0.24798}, outside 0.75202
+  M5S: official 17,074, weighted 13628, cma {'535': 1.0}, outside 0.0
+  T0A: official 57,940, weighted 61318, cma {'835': 0.21079}, outside 0.78921
+FSAs that straddle a CMA/CA edge (2-98% split or >1 CMA): 203 of 1641
+of the 12 largest differences, straddling: ['N0B', 'K0K', 'T0A']

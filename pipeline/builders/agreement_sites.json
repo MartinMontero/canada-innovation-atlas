@@ -1,0 +1,20 @@
+{
+ "_about": "Re-audit R1 (qa/VERIFICATION_REPORT.md §18): tagged agreements of $50M or more, in the window, whose own description names a site in a different CMA than the recipient's postal code. Reviewed 2026-12-07 against every such agreement (26). Each entry is placed at the named place instead of the recipient's office. 'quote' must appear in the agreement's description (whitespace collapsed); 'place' is resolved in the 2021 Geographic Attribute File as a census subdivision or population centre name in 'province' (PRUID). Agreements whose text names no site (Dow, Cohere, CAE...) or names the recipient's own place stay where they are.",
+ "agreements": [
+  {"owner_org": "ic", "ref_number": "033-2022-2023-Q2-819553", "recipient": "NextStar Energy Inc.",
+   "quote": "battery manufacturing plant in Windsor, ON", "place": "Windsor", "province": "35"},
+  {"owner_org": "ic", "ref_number": "033-2022-2023-Q2-816204", "recipient": "Air Products Canada Ltd.",
+   "quote": "clean hydrogen facility in Edmonton, Alberta", "place": "Edmonton", "province": "48"},
+  {"owner_org": "ic", "ref_number": "033-2024-2025-Q4-820215", "recipient": "IBM Canada Limited",
+   "quote": "upgrades to Bromont, QC facilities", "place": "Bromont", "province": "24"},
+  {"owner_org": "ic", "ref_number": "033-2024-2025-Q4-820025", "recipient": "Cedar LNG Partners LP",
+   "quote": "export facility in Kitimat, BC", "place": "Kitimat", "province": "59"},
+  {"owner_org": "ic", "ref_number": "033-2021-2022-Q4-815750", "recipient": "Honda Canada Inc.",
+   "quote": "retool its Alliston, Ontario plant", "place": "Alliston", "province": "35"},
+  {"owner_org": "ic", "ref_number": "033-2022-2023-Q3-816038", "recipient": "BHP Canada Inc.",
+   "quote": "potash mine in Jansen, Saskatchewan", "place": "Jansen", "province": "47"},
+  {"owner_org": "ic", "ref_number": "033-2023-2024-Q2-514586", "recipient": "Umicore Rechargeable Battery Materials Canada Inc.",
+   "quote": "in Loyalist Tonwship, Ontario", "place": "Loyalist", "province": "35",
+   "_note": "re-audit S1 (§19): 'Tonwship' is the source's spelling; the French text says 'canton de Loyalist'. Its postal area K0H sends 26% outside the Kingston CMA."}
+ ]
+}

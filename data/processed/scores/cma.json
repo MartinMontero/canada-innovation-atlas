@@ -8,6 +8,7 @@
    60,
    40
   ],
+  "ip_leakage_assessable": false,
   "small_base": 40
  },
  "indicators_ranked": {
@@ -58,9 +59,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 96.34,
+     "score": 89.02,
      "indicators": {
-      "large_employer_locations_per_10k": 96.34
+      "large_employer_locations_per_10k": 89.02
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -84,7 +85,7 @@
    "track2": {
     "base": 47.93,
     "base_partial": false,
-    "reach": 98.78,
+    "reach": 71.95,
     "category": {
      "label": "In line"
     }
@@ -124,9 +125,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 69.51,
+     "score": 64.63,
      "indicators": {
-      "large_employer_locations_per_10k": 69.51
+      "large_employer_locations_per_10k": 64.63
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -150,9 +151,9 @@
    "track2": {
     "base": 62.26,
     "base_partial": false,
-    "reach": 91.46,
+    "reach": 59.76,
     "category": {
-     "label": "Strong base, strong reach"
+     "label": "In line"
     }
    }
   },
@@ -190,9 +191,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 63.41,
+     "score": 84.15,
      "indicators": {
-      "large_employer_locations_per_10k": 63.41
+      "large_employer_locations_per_10k": 84.15
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -210,7 +211,7 @@
    "track2": {
     "base": 28.41,
     "base_partial": false,
-    "reach": 40.24,
+    "reach": 32.93,
     "category": {
      "label": "Small base"
     }
@@ -251,9 +252,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 59.76,
+     "score": 52.44,
      "indicators": {
-      "large_employer_locations_per_10k": 59.76
+      "large_employer_locations_per_10k": 52.44
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -271,7 +272,7 @@
    "track2": {
     "base": 15.88,
     "base_partial": false,
-    "reach": 59.76,
+    "reach": 47.56,
     "category": {
      "label": "Small base"
     }
@@ -312,14 +313,14 @@
      "strong": true
     },
     "scaleup": {
-     "score": 81.71,
+     "score": 15.85,
      "indicators": {
-      "large_employer_locations_per_10k": 81.71
+      "large_employer_locations_per_10k": 15.85
      },
      "missing": {
       "vc_per_capita": "blocked"
      },
-     "strong": true
+     "strong": false
     }
    },
    "track1": {
@@ -328,6 +329,11 @@
       "from": "science",
       "to": "patents",
       "drop": 31.47
+     },
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 48.78
      }
     ],
     "ip_leakage_warning": false,
@@ -338,7 +344,7 @@
    "track2": {
     "base": 53.99,
     "base_partial": false,
-    "reach": 96.34,
+    "reach": 69.51,
     "category": {
      "label": "In line"
     }
@@ -378,14 +384,14 @@
      "strong": false
     },
     "scaleup": {
-     "score": 54.88,
+     "score": 62.2,
      "indicators": {
-      "large_employer_locations_per_10k": 54.88
+      "large_employer_locations_per_10k": 62.2
      },
      "missing": {
       "vc_per_capita": "blocked"
      },
-     "strong": false
+     "strong": true
     }
    },
    "track1": {
@@ -398,7 +404,7 @@
    "track2": {
     "base": 16.38,
     "base_partial": false,
-    "reach": 35.37,
+    "reach": 28.05,
     "category": {
      "label": "Small base"
     }
@@ -438,9 +444,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 98.78,
+     "score": 93.9,
      "indicators": {
-      "large_employer_locations_per_10k": 98.78
+      "large_employer_locations_per_10k": 93.9
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -464,7 +470,7 @@
    "track2": {
     "base": 55.37,
     "base_partial": false,
-    "reach": 71.95,
+    "reach": 64.63,
     "category": {
      "label": "In line"
     }
@@ -504,9 +510,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 42.68,
+     "score": 40.24,
      "indicators": {
-      "large_employer_locations_per_10k": 42.68
+      "large_employer_locations_per_10k": 40.24
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -530,9 +536,9 @@
    "track2": {
     "base": 63.83,
     "base_partial": false,
-    "reach": 69.51,
+    "reach": 52.44,
     "category": {
-     "label": "Strong base, strong reach"
+     "label": "In line"
     }
    }
   },
@@ -553,9 +559,9 @@
      "strong": false
     },
     "patents": {
-     "score": 28.05,
+     "score": 30.49,
      "indicators": {
-      "patents_per_100k": 28.05
+      "patents_per_100k": 30.49
      },
      "missing": {},
      "strong": false
@@ -570,9 +576,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 67.07,
+     "score": 71.95,
      "indicators": {
-      "large_employer_locations_per_10k": 67.07
+      "large_employer_locations_per_10k": 71.95
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -584,13 +590,13 @@
     "breaks": [],
     "ip_leakage_warning": false,
     "outcome": {
-     "label": "Low across stages / No clear break"
+     "label": "Growth ahead of research"
     }
    },
    "track2": {
-    "base": 28.64,
+    "base": 29.45,
     "base_partial": false,
-    "reach": 23.17,
+    "reach": 20.73,
     "category": {
      "label": "Small base"
     }
@@ -632,14 +638,14 @@
      "strong": false
     },
     "scaleup": {
-     "score": 52.44,
+     "score": 76.83,
      "indicators": {
-      "large_employer_locations_per_10k": 52.44
+      "large_employer_locations_per_10k": 76.83
      },
      "missing": {
       "vc_per_capita": "blocked"
      },
-     "strong": false
+     "strong": true
     }
    },
    "track1": {
@@ -658,7 +664,7 @@
    "track2": {
     "base": 33.45,
     "base_partial": false,
-    "reach": 25.61,
+    "reach": 23.17,
     "category": {
      "label": "Small base"
     }
@@ -698,9 +704,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 76.83,
+     "score": 81.71,
      "indicators": {
-      "large_employer_locations_per_10k": 76.83
+      "large_employer_locations_per_10k": 81.71
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -724,7 +730,7 @@
    "track2": {
     "base": 68.31,
     "base_partial": false,
-    "reach": 76.83,
+    "reach": 79.27,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -747,9 +753,9 @@
      "strong": false
     },
     "patents": {
-     "score": 81.71,
+     "score": 79.27,
      "indicators": {
-      "patents_per_100k": 81.71
+      "patents_per_100k": 79.27
      },
      "missing": {},
      "strong": true
@@ -764,9 +770,9 @@
      "strong": true
     },
     "scaleup": {
-     "score": 45.12,
+     "score": 40.24,
      "indicators": {
-      "large_employer_locations_per_10k": 45.12
+      "large_employer_locations_per_10k": 40.24
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -775,16 +781,22 @@
     }
    },
    "track1": {
-    "breaks": [],
+    "breaks": [
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 22.55
+     }
+    ],
     "ip_leakage_warning": false,
     "outcome": {
-     "label": "Low across stages / No clear break"
+     "label": "Startups ahead of scaleups"
     }
    },
    "track2": {
-    "base": 66.87,
+    "base": 66.06,
     "base_partial": false,
-    "reach": 79.27,
+    "reach": 67.07,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -807,9 +819,9 @@
      "strong": true
     },
     "patents": {
-     "score": 71.95,
+     "score": 69.51,
      "indicators": {
-      "patents_per_100k": 71.95
+      "patents_per_100k": 69.51
      },
      "missing": {},
      "strong": true
@@ -824,9 +836,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 12.2,
+     "score": 10.98,
      "indicators": {
-      "large_employer_locations_per_10k": 12.2
+      "large_employer_locations_per_10k": 10.98
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -839,7 +851,7 @@
      {
       "from": "patents",
       "to": "startups",
-      "drop": 35.78
+      "drop": 33.34
      }
     ],
     "ip_leakage_warning": false,
@@ -848,9 +860,9 @@
     }
    },
    "track2": {
-    "base": 63.44,
+    "base": 62.63,
     "base_partial": false,
-    "reach": 62.2,
+    "reach": 98.78,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -891,9 +903,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 20.73,
+     "score": 18.29,
      "indicators": {
-      "large_employer_locations_per_10k": 20.73
+      "large_employer_locations_per_10k": 18.29
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -911,7 +923,7 @@
    "track2": {
     "base": 8.87,
     "base_partial": false,
-    "reach": 20.73,
+    "reach": 18.29,
     "category": {
      "label": "Small base"
     }
@@ -951,9 +963,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 8.54,
+     "score": 3.66,
      "indicators": {
-      "large_employer_locations_per_10k": 8.54
+      "large_employer_locations_per_10k": 3.66
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -971,7 +983,7 @@
    "track2": {
     "base": 33.27,
     "base_partial": false,
-    "reach": 13.41,
+    "reach": 74.39,
     "category": {
      "label": "Small base"
     }
@@ -1060,9 +1072,9 @@
      "strong": false
     },
     "patents": {
-     "score": 69.51,
+     "score": 81.71,
      "indicators": {
-      "patents_per_100k": 69.51
+      "patents_per_100k": 81.71
      },
      "missing": {},
      "strong": true
@@ -1077,9 +1089,9 @@
      "strong": true
     },
     "scaleup": {
-     "score": 86.59,
+     "score": 98.78,
      "indicators": {
-      "large_employer_locations_per_10k": 86.59
+      "large_employer_locations_per_10k": 98.78
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1095,11 +1107,11 @@
     }
    },
    "track2": {
-    "base": 70.2,
+    "base": 74.27,
     "base_partial": false,
-    "reach": 54.88,
+    "reach": 76.83,
     "category": {
-     "label": "In line"
+     "label": "Strong base, strong reach"
     }
    }
   },
@@ -1137,9 +1149,9 @@
      "strong": true
     },
     "scaleup": {
-     "score": 32.93,
+     "score": 40.24,
      "indicators": {
-      "large_employer_locations_per_10k": 32.93
+      "large_employer_locations_per_10k": 40.24
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1152,7 +1164,7 @@
      {
       "from": "startups",
       "to": "scaleup",
-      "drop": 41.7
+      "drop": 34.39
      }
     ],
     "ip_leakage_warning": false,
@@ -1163,7 +1175,7 @@
    "track2": {
     "base": 70.12,
     "base_partial": false,
-    "reach": 84.15,
+    "reach": 89.02,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -1203,9 +1215,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 15.85,
+     "score": 29.27,
      "indicators": {
-      "large_employer_locations_per_10k": 15.85
+      "large_employer_locations_per_10k": 29.27
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1223,7 +1235,7 @@
    "track2": {
     "base": 28.74,
     "base_partial": false,
-    "reach": 15.85,
+    "reach": 13.41,
     "category": {
      "label": "Small base"
     }
@@ -1263,14 +1275,14 @@
      "strong": true
     },
     "scaleup": {
-     "score": 50.0,
+     "score": 74.39,
      "indicators": {
-      "large_employer_locations_per_10k": 50.0
+      "large_employer_locations_per_10k": 74.39
      },
      "missing": {
       "vc_per_capita": "blocked"
      },
-     "strong": false
+     "strong": true
     }
    },
    "track1": {
@@ -1279,11 +1291,6 @@
       "from": "patents",
       "to": "startups",
       "drop": 21.08
-     },
-     {
-      "from": "startups",
-      "to": "scaleup",
-      "drop": 25.26
      }
     ],
     "ip_leakage_warning": false,
@@ -1294,9 +1301,9 @@
    "track2": {
     "base": 85.31,
     "base_partial": false,
-    "reach": 81.71,
+    "reach": 54.88,
     "category": {
-     "label": "Strong base, strong reach"
+     "label": "Base ahead of reach"
     }
    }
   },
@@ -1335,9 +1342,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 28.05,
+     "score": 32.93,
      "indicators": {
-      "large_employer_locations_per_10k": 28.05
+      "large_employer_locations_per_10k": 32.93
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1384,9 +1391,9 @@
      "strong": true
     },
     "patents": {
-     "score": 79.27,
+     "score": 76.83,
      "indicators": {
-      "patents_per_100k": 79.27
+      "patents_per_100k": 76.83
      },
      "missing": {},
      "strong": true
@@ -1401,9 +1408,9 @@
      "strong": true
     },
     "scaleup": {
-     "score": 89.02,
+     "score": 96.34,
      "indicators": {
-      "large_employer_locations_per_10k": 89.02
+      "large_employer_locations_per_10k": 96.34
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1419,11 +1426,11 @@
     }
    },
    "track2": {
-    "base": 77.84,
+    "base": 77.03,
     "base_partial": false,
-    "reach": 45.12,
+    "reach": 91.46,
     "category": {
-     "label": "Base ahead of reach"
+     "label": "Strong base, strong reach"
     }
    }
   },
@@ -1461,9 +1468,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 40.24,
+     "score": 56.1,
      "indicators": {
-      "large_employer_locations_per_10k": 40.24
+      "large_employer_locations_per_10k": 56.1
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1487,9 +1494,9 @@
    "track2": {
     "base": 58.6,
     "base_partial": false,
-    "reach": 32.93,
+    "reach": 96.34,
     "category": {
-     "label": "Base ahead of reach"
+     "label": "In line"
     }
    }
   },
@@ -1527,9 +1534,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 35.37,
+     "score": 46.34,
      "indicators": {
-      "large_employer_locations_per_10k": 35.37
+      "large_employer_locations_per_10k": 46.34
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1541,13 +1548,13 @@
     "breaks": [],
     "ip_leakage_warning": false,
     "outcome": {
-     "label": "Low across stages / No clear break"
+     "label": "Growth ahead of research"
     }
    },
    "track2": {
     "base": 29.66,
     "base_partial": false,
-    "reach": 30.49,
+    "reach": 93.9,
     "category": {
      "label": "Small base"
     }
@@ -1588,9 +1595,9 @@
      "strong": true
     },
     "scaleup": {
-     "score": 3.66,
+     "score": 8.54,
      "indicators": {
-      "large_employer_locations_per_10k": 3.66
+      "large_employer_locations_per_10k": 8.54
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1603,7 +1610,7 @@
      {
       "from": "startups",
       "to": "scaleup",
-      "drop": 62.06
+      "drop": 57.18
      }
     ],
     "ip_leakage_warning": false,
@@ -1614,7 +1621,7 @@
    "track2": {
     "base": 42.72,
     "base_partial": false,
-    "reach": 28.05,
+    "reach": 25.61,
     "category": {
      "label": "In line"
     }
@@ -1654,9 +1661,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 57.32,
+     "score": 56.1,
      "indicators": {
-      "large_employer_locations_per_10k": 57.32
+      "large_employer_locations_per_10k": 56.1
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1674,7 +1681,7 @@
    "track2": {
     "base": 18.47,
     "base_partial": false,
-    "reach": 50.0,
+    "reach": 40.24,
     "category": {
      "label": "Small base"
     }
@@ -1714,9 +1721,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 91.46,
+     "score": 67.07,
      "indicators": {
-      "large_employer_locations_per_10k": 91.46
+      "large_employer_locations_per_10k": 67.07
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1728,13 +1735,13 @@
     "breaks": [],
     "ip_leakage_warning": false,
     "outcome": {
-     "label": "Growth ahead of research"
+     "label": "Low across stages / No clear break"
     }
    },
    "track2": {
     "base": 27.24,
     "base_partial": false,
-    "reach": 42.68,
+    "reach": 35.37,
     "category": {
      "label": "Small base"
     }
@@ -1774,27 +1781,27 @@
      "strong": false
     },
     "scaleup": {
-     "score": 74.39,
+     "score": 59.76,
      "indicators": {
-      "large_employer_locations_per_10k": 74.39
+      "large_employer_locations_per_10k": 59.76
      },
      "missing": {
       "vc_per_capita": "blocked"
      },
-     "strong": true
+     "strong": false
     }
    },
    "track1": {
     "breaks": [],
     "ip_leakage_warning": false,
     "outcome": {
-     "label": "Growth ahead of research"
+     "label": "Low across stages / No clear break"
     }
    },
    "track2": {
     "base": 45.34,
     "base_partial": false,
-    "reach": 47.56,
+    "reach": 37.8,
     "category": {
      "label": "In line"
     }
@@ -1834,27 +1841,27 @@
      "strong": false
     },
     "scaleup": {
-     "score": 93.9,
+     "score": 50.0,
      "indicators": {
-      "large_employer_locations_per_10k": 93.9
+      "large_employer_locations_per_10k": 50.0
      },
      "missing": {
       "vc_per_capita": "blocked"
      },
-     "strong": true
+     "strong": false
     }
    },
    "track1": {
     "breaks": [],
     "ip_leakage_warning": false,
     "outcome": {
-     "label": "Growth ahead of research"
+     "label": "Low across stages / No clear break"
     }
    },
    "track2": {
     "base": 40.74,
     "base_partial": false,
-    "reach": 93.9,
+    "reach": 62.2,
     "category": {
      "label": "In line"
     }
@@ -1894,9 +1901,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 63.41,
+     "score": 69.51,
      "indicators": {
-      "large_employer_locations_per_10k": 63.41
+      "large_employer_locations_per_10k": 69.51
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1920,9 +1927,9 @@
    "track2": {
     "base": 67.9,
     "base_partial": false,
-    "reach": 86.59,
+    "reach": 57.32,
     "category": {
-     "label": "Strong base, strong reach"
+     "label": "In line"
     }
    }
   },
@@ -1960,9 +1967,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 37.8,
+     "score": 25.61,
      "indicators": {
-      "large_employer_locations_per_10k": 37.8
+      "large_employer_locations_per_10k": 25.61
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -1980,7 +1987,7 @@
    "track2": {
     "base": 44.42,
     "base_partial": false,
-    "reach": 52.44,
+    "reach": 42.68,
     "category": {
      "label": "In line"
     }
@@ -2020,9 +2027,9 @@
      "strong": true
     },
     "scaleup": {
-     "score": 84.15,
+     "score": 91.46,
      "indicators": {
-      "large_employer_locations_per_10k": 84.15
+      "large_employer_locations_per_10k": 91.46
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -2040,7 +2047,7 @@
    "track2": {
     "base": 82.75,
     "base_partial": false,
-    "reach": 74.39,
+    "reach": 86.59,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -2082,9 +2089,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 25.61,
+     "score": 35.37,
      "indicators": {
-      "large_employer_locations_per_10k": 25.61
+      "large_employer_locations_per_10k": 35.37
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -2097,7 +2104,7 @@
      {
       "from": "startups",
       "to": "scaleup",
-      "drop": 31.71
+      "drop": 21.95
      }
     ],
     "ip_leakage_warning": false,
@@ -2131,9 +2138,9 @@
      "strong": true
     },
     "patents": {
-     "score": 74.39,
+     "score": 71.95,
      "indicators": {
-      "patents_per_100k": 74.39
+      "patents_per_100k": 71.95
      },
      "missing": {},
      "strong": true
@@ -2166,9 +2173,9 @@
     }
    },
    "track2": {
-    "base": 73.73,
+    "base": 72.91,
     "base_partial": false,
-    "reach": 64.63,
+    "reach": 84.15,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -2209,9 +2216,9 @@
      "strong": true
     },
     "scaleup": {
-     "score": 30.49,
+     "score": 46.34,
      "indicators": {
-      "large_employer_locations_per_10k": 30.49
+      "large_employer_locations_per_10k": 46.34
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -2224,7 +2231,7 @@
      {
       "from": "startups",
       "to": "scaleup",
-      "drop": 46.17
+      "drop": 30.32
      }
     ],
     "ip_leakage_warning": false,
@@ -2235,7 +2242,7 @@
    "track2": {
     "base": 63.88,
     "base_partial": false,
-    "reach": 57.32,
+    "reach": 45.12,
     "category": {
      "label": "In line"
     }
@@ -2276,9 +2283,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 18.29,
+     "score": 29.27,
      "indicators": {
-      "large_employer_locations_per_10k": 18.29
+      "large_employer_locations_per_10k": 29.27
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -2291,7 +2298,7 @@
      {
       "from": "startups",
       "to": "scaleup",
-      "drop": 36.59
+      "drop": 25.61
      }
     ],
     "ip_leakage_warning": false,
@@ -2302,7 +2309,7 @@
    "track2": {
     "base": 32.28,
     "base_partial": false,
-    "reach": 37.8,
+    "reach": 30.49,
     "category": {
      "label": "Small base"
     }
@@ -2326,9 +2333,9 @@
      "strong": false
     },
     "patents": {
-     "score": 30.49,
+     "score": 28.05,
      "indicators": {
-      "patents_per_100k": 30.49
+      "patents_per_100k": 28.05
      },
      "missing": {},
      "strong": false
@@ -2344,9 +2351,9 @@
      "strong": false
     },
     "scaleup": {
-     "score": 12.2,
+     "score": 13.41,
      "indicators": {
-      "large_employer_locations_per_10k": 12.2
+      "large_employer_locations_per_10k": 13.41
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -2362,7 +2369,7 @@
     }
    },
    "track2": {
-    "base": 22.36,
+    "base": 21.54,
     "base_partial": false,
     "reach": 1.22,
     "category": {
@@ -2470,9 +2477,9 @@
      "strong": true
     },
     "scaleup": {
-     "score": 71.95,
+     "score": 86.59,
      "indicators": {
-      "large_employer_locations_per_10k": 71.95
+      "large_employer_locations_per_10k": 86.59
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -2490,7 +2497,7 @@
    "track2": {
     "base": 80.72,
     "base_partial": false,
-    "reach": 89.02,
+    "reach": 81.71,
     "category": {
      "label": "Strong base, strong reach"
     }
@@ -2513,9 +2520,9 @@
      "strong": true
     },
     "patents": {
-     "score": 76.83,
+     "score": 74.39,
      "indicators": {
-      "patents_per_100k": 76.83
+      "patents_per_100k": 74.39
      },
      "missing": {},
      "strong": true
@@ -2530,9 +2537,9 @@
      "strong": true
     },
     "scaleup": {
-     "score": 47.56,
+     "score": 20.73,
      "indicators": {
-      "large_employer_locations_per_10k": 47.56
+      "large_employer_locations_per_10k": 20.73
      },
      "missing": {
       "vc_per_capita": "blocked"
@@ -2541,18 +2548,24 @@
     }
    },
    "track1": {
-    "breaks": [],
+    "breaks": [
+     {
+      "from": "startups",
+      "to": "scaleup",
+      "drop": 42.85
+     }
+    ],
     "ip_leakage_warning": false,
     "outcome": {
-     "label": "Low across stages / No clear break"
+     "label": "Startups ahead of scaleups"
     }
    },
    "track2": {
-    "base": 71.01,
+    "base": 70.19,
     "base_partial": false,
-    "reach": 67.07,
+    "reach": 50.0,
     "category": {
-     "label": "Strong base, strong reach"
+     "label": "In line"
     }
    }
   },
@@ -2617,9 +2630,9 @@
    "track2": {
     "base": 41.58,
     "base_partial": false,
-    "reach": 18.29,
+    "reach": 15.85,
     "category": {
-     "label": "In line"
+     "label": "Base ahead of reach"
     }
    }
   }

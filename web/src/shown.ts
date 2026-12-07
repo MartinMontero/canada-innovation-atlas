@@ -9,8 +9,9 @@ export const CMA_SECTIONS = {
     "large_employer_locations_per_10k", "stem_share_pct"],
   science: ["science_works_per_100k", "science_top10_share_pct", "tricouncil_grants_per_capita", "research_chairs",
     "research_chairs_per_100k", "ai_chairs", "ai_chairs_per_100k"],
-  patentsFunding: ["patents_per_100k", "ip_retention_pct", "pct_patents_per_100k", "epo_patents_per_100k", "federal_reach",
-    "tech_funding_per_capita"],
+  patentsFunding: ["patents_per_100k", "ip_retention_pct", "ip_transferred_abroad_pct", "pct_patents_per_100k",
+    "epo_patents_per_100k", "federal_reach", "federal_reach_top_agreement_pct", "federal_reach_intermediary_pct",
+    "tech_funding_per_capita", "tech_funding_top_agreement_pct", "tech_funding_intermediary_pct"],
   unavailableData: ["vc_per_capita"],
 } as const;
 
@@ -18,8 +19,9 @@ export const ER_SECTIONS = {
   economy: ["population"],
   science: ["science_works_per_100k", "science_top10_share_pct", "tricouncil_grants_per_capita", "research_chairs_per_100k",
     "ai_chairs_per_100k"],
-  patentsFunding: ["patents_per_100k", "ip_retention_pct", "pct_patents_per_100k", "epo_patents_per_100k", "federal_reach",
-    "tech_funding_per_capita"],
+  patentsFunding: ["patents_per_100k", "ip_retention_pct", "ip_transferred_abroad_pct", "pct_patents_per_100k",
+    "epo_patents_per_100k", "federal_reach", "federal_reach_top_agreement_pct", "federal_reach_intermediary_pct",
+    "tech_funding_per_capita", "tech_funding_top_agreement_pct", "tech_funding_intermediary_pct"],
 } as const;
 
 export const PR_SECTIONS = {
@@ -33,9 +35,11 @@ export const METRIC_LAYER: Record<string, string> = {
   science_works_per_100k: "science", science_top10_share_pct: "science", tricouncil_grants_per_capita: "science",
   research_chairs: "science", research_chairs_per_100k: "science",
   ai_chairs: "ai_talent", ai_chairs_per_100k: "ai_talent",
-  patents_per_100k: "patents_ip", ip_retention_pct: "patents_ip",
+  patents_per_100k: "patents_ip", ip_retention_pct: "patents_ip", ip_transferred_abroad_pct: "patents_ip",
   pct_patents_per_100k: "intl_patents", epo_patents_per_100k: "intl_patents",
   federal_reach: "federal_reach", tech_funding_per_capita: "tech_funding",
+  federal_reach_top_agreement_pct: "federal_reach", federal_reach_intermediary_pct: "federal_reach",
+  tech_funding_top_agreement_pct: "tech_funding", tech_funding_intermediary_pct: "tech_funding",
   stem_share_pct: "stem_workforce", gdp_per_capita: "economy_gdp", business_locations_per_1k: "business_density",
   vc_per_capita: "venture_capital", vc_musd: "venture_capital", vc_deals: "venture_capital",
 };

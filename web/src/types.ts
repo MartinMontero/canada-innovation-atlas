@@ -98,7 +98,8 @@ export interface ScoredRegion {
 }
 
 export interface Scores {
-  cma: { regions: ScoredRegion[] };
+  // rules.ip_leakage_assessable is false while only CIPO data exists (audit M3); older bundles omit it.
+  cma: { regions: ScoredRegion[]; rules?: { ip_leakage_assessable?: boolean } };
   er: { regions: ScoredRegion[] };
 }
 

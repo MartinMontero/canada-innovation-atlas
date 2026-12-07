@@ -11,7 +11,10 @@ Track 1 (General Innovation Chain): Science -> Patents & IP -> Startups -> Scale
   * Strong: stage > 60.
   * Break: between ADJACENT stages that both have a score, the later stage is
     >= 20 points below an earlier stage that is > 50.
-  * IP Leakage Warning: patent intensity > 60 and domestic IP retention < 40.
+  * IP Leakage Warning: patent intensity > 60 and domestic IP retention < 40. NOT ASSESSABLE with CIPO data
+    (audit M3, qa/VERIFICATION_REPORT.md §17): the Canadian-owned share mostly reflects who filed, ranges 80-100
+    across peers, and only 1.9% of Canadian-filed applications moved abroad. The warning is never raised until a
+    source that sees foreign filings and sales (REGPAT ownership, USPTO assignments) is added.
   * Outcome (only when all four stages have scores):
       Patents leaking abroad   IP leakage warning
       Science ahead of startups  break at Science->Patents or Patents->Startups
@@ -42,6 +45,7 @@ PROC = os.path.join(ROOT, "data", "processed")
 
 STRONG, BREAK_DROP, BREAK_FROM, DISCONNECT = 60, 20, 50, 25
 IP_PATENT_MIN, IP_RETENTION_MAX = 60, 40
+IP_LEAKAGE_ASSESSABLE = False  # see the module docstring (audit M3)
 SMALL_BASE = 40
 
 # Indicators per stage. BIGS beneficiaries and high-growth density (the framework's choices) are published
@@ -99,7 +103,7 @@ def track1(scores, ip_retention_pct=None):
         sa, sb = scores.get(a), scores.get(b)
         if sa is not None and sb is not None and sa > BREAK_FROM and sa - sb >= BREAK_DROP:
             breaks.append({"from": a, "to": b, "drop": round(sa - sb, 2)})
-    leak = (scores.get("patents") is not None and ip_retention_pct is not None
+    leak = (IP_LEAKAGE_ASSESSABLE and scores.get("patents") is not None and ip_retention_pct is not None
             and scores["patents"] > IP_PATENT_MIN and ip_retention_pct < IP_RETENTION_MAX)
     missing = [s for s in order if scores.get(s) is None]
     if missing:
@@ -166,6 +170,7 @@ def main() -> int:
         with open(os.path.join(PROC, "scores", f"{level}.json"), "w", encoding="utf-8") as fh:
             json.dump({"rules": {"strong": STRONG, "break_drop": BREAK_DROP, "break_from": BREAK_FROM,
                                  "disconnect": DISCONNECT, "ip_leakage": [IP_PATENT_MIN, IP_RETENTION_MAX],
+                                 "ip_leakage_assessable": IP_LEAKAGE_ASSESSABLE,
                                  "small_base": SMALL_BASE},
                        "indicators_ranked": {k: len(v) for k, v in pct.items()},
                        "regions": scored}, fh, ensure_ascii=False, indent=1)

@@ -1,0 +1,118 @@
+## Fallback
+entries 80: area 2, city 78; unplaced 443; overlap with F10 []
+placed FSAs with lettering Canada Post never uses: []
+unplaced reasons: {'fewer than 3 records': 147, "city is not where the postal district's residents live (likely a mistyped code)": 27, 'no city on the records matches one census subdivision': 73, 'no single place named by 80% of records': 76, 'not a valid postal code (letters Canada Post does not use)': 120}
+city-placed FSAs: mine agrees with fsa_fallback.json on 78, differs on 0
+  A3A n=4 city 'clarenville' -> builder (None, '1040') | mine (None, '1040') (agree 1.00) OK | GAF {'out /1040': 6704}
+  B2K n=6 city 'halifax' -> builder ('205', '1250') | mine ('205', '1250') (agree 1.00) OK | GAF {'205 Halifax/1250': 439819}
+  B3X n=3 city 'halifax' -> builder ('205', '1250') | mine ('205', '1250') (agree 1.00) OK | GAF {'205 Halifax/1250': 439819}
+  B4K n=5 city 'halifax' -> builder ('205', '1250') | mine ('205', '1250') (agree 1.00) OK | GAF {'205 Halifax/1250': 439819}
+  B5K n=4 city 'yarmouth' -> builder (None, '1240') | mine (None, '1240') (agree 1.00) OK | GAF {'out /1240': 16896}
+  C2A n=3 city 'charlottetown' -> builder ('105', '1110') | mine ('105', '1110') (agree 1.00) OK | GAF {'105 Charlottetown/1110': 38809}
+  E0K n=9 city 'dalhousie' -> builder (None, '1310') | mine (None, '1310') (agree 1.00) OK | GAF {'out /1310': 4313}
+  E2R n=34 city 'saint john' -> builder ('310', '1330') | mine ('310', '1330') (agree 1.00) OK | GAF {'310 Saint John/1330': 69895}
+  E3K n=3 city 'harvey' -> builder ('320', '1340') | mine ('320', '1340') (agree 1.00) OK | GAF {'out /1320': 358, '320 Fredericton/1340': 402}
+  G8X n=4 city 'trois rivieres' -> builder ('442', '2470') | mine ('442', '2470') (agree 1.00) OK | GAF {'442 Trois-Rivières/2470': 139163}
+  H0A n=18 city 'laval' -> builder ('462', '2445') | mine ('462', '2445') (agree 0.89) OK | GAF {'462 Montréal/2445': 438366}
+  H4Y n=40 city 'dorval' -> builder ('462', '2440') | mine ('462', '2440') (agree 0.82) OK | GAF {'462 Montréal/2440': 19302}
+  H4Z n=65 city 'montreal' -> builder ('462', '2440') | mine ('462', '2440') (agree 0.98) OK | GAF {'462 Montréal/2440': 1762949}
+  H5A n=65 city 'montreal' -> builder ('462', '2440') | mine ('462', '2440') (agree 1.00) OK | GAF {'462 Montréal/2440': 1762949}
+  H5B n=67 city 'montreal' -> builder ('462', '2440') | mine ('462', '2440') (agree 1.00) OK | GAF {'462 Montréal/2440': 1762949}
+  H5E n=7 city 'montreal' -> builder ('462', '2440') | mine ('462', '2440') (agree 1.00) OK | GAF {'462 Montréal/2440': 1762949}
+  H9M n=3 city 'kirkland' -> builder ('462', '2440') | mine ('462', '2440') (agree 1.00) OK | GAF {'462 Montréal/2440': 19413}
+  J1P n=3 city 'sherbrooke' -> builder ('433', '2430') | mine ('433', '2430') (agree 1.00) OK | GAF {'433 Sherbrooke/2430': 172950}
+  J3W n=3 city 'varennes' -> builder ('462', '2435') | mine ('462', '2435') (agree 1.00) OK | GAF {'462 Montréal/2435': 21198}
+  J5N n=39 city 'sainte anne des plaines' -> builder ('462', '2455') | mine ('462', '2455') (agree 1.00) OK | GAF {'462 Montréal/2455': 15221}
+  J7S n=3 city 'mirabel' -> builder ('462', '2455') | mine ('462', '2455') (agree 1.00) OK | GAF {'462 Montréal/2455': 61108}
+  K2Z n=5 city 'ottawa' -> builder ('505', '3510') | mine ('505', '3510') (agree 1.00) OK | GAF {'505 Ottawa - Gatin/3510': 1017449}
+  K3A n=5 city 'ottawa' -> builder ('505', '3510') | mine ('505', '3510') (agree 1.00) OK | GAF {'505 Ottawa - Gatin/3510': 1017449}
+  K3E n=5 city 'ottawa' -> builder ('505', '3510') | mine ('505', '3510') (agree 1.00) OK | GAF {'505 Ottawa - Gatin/3510': 1017449}
+  K3Y n=3 city 'ottawa' -> builder ('505', '3510') | mine ('505', '3510') (agree 1.00) OK | GAF {'505 Ottawa - Gatin/3510': 1017449}
+  K7Y n=7 city 'ottawa' -> builder ('505', '3510') | mine ('505', '3510') (agree 0.86) OK | GAF {'505 Ottawa - Gatin/3510': 1017449}
+  L3G n=10 city 'aurora' -> builder ('535', '3530') | mine ('535', '3530') (agree 0.80) OK | GAF {'535 Toronto/3530': 62057}
+  L3H n=4 city 'grimsby' -> builder ('537', '3550') | mine ('537', '3550') (agree 1.00) OK | GAF {'537 Hamilton/3550': 28883}
+  L5P n=21 city 'mississauga' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 717961}
+  L5X n=8 city 'mississauga' -> builder ('535', '3530') | mine ('535', '3530') (agree 0.88) OK | GAF {'535 Toronto/3530': 717961}
+  L6N n=17 city 'oakville' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 213759}
+  L7W n=6 city 'pickering' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 99186}
+  M2G n=5 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  M3G n=3 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  M3V n=3 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  M3W n=19 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 0.95) OK | GAF {'535 Toronto/3530': 2794356}
+  M5K n=4699 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  M5L n=459 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 0.99) OK | GAF {'535 Toronto/3530': 2794356}
+  M5W n=200 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  M5X n=1049 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  M5Z n=3 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  M6T n=11 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  M6V n=3 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  M6X n=5 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  M7A n=276 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 0.97) OK | GAF {'535 Toronto/3530': 2794356}
+  M9E n=3 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  M9K n=8 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 0.88) OK | GAF {'535 Toronto/3530': 2794356}
+  M9S n=6 city 'toronto' -> builder ('535', '3530') | mine ('535', '3530') (agree 1.00) OK | GAF {'535 Toronto/3530': 2794356}
+  N2X n=5 city 'kitchener' -> builder ('541', '3540') | mine ('541', '3540') (agree 1.00) OK | GAF {'541 Kitchener - Ca/3540': 256885}
+  N2Y n=14 city 'waterloo' -> builder ('541', '3540') | mine ('541', '3540') (agree 1.00) OK | GAF {'541 Kitchener - Ca/3540': 121436}
+  N5B n=4 city 'london' -> builder ('555', '3560') | mine ('555', '3560') (agree 1.00) OK | GAF {'555 London/3560': 422324}
+  N6V n=4 city 'london' -> builder ('555', '3560') | mine ('555', '3560') (agree 1.00) OK | GAF {'555 London/3560': 422324}
+  N7Z n=5 city 'sarnia' -> builder ('562', '3570') | mine ('562', '3570') (agree 1.00) OK | GAF {'562 Sarnia/3570': 72047}
+  N8B n=6 city 'windsor' -> builder ('559', '3570') | mine ('559', '3570') (agree 1.00) OK | GAF {'559 Windsor/3570': 229660}
+  N9T n=3 city 'kingsville' -> builder ('559', '3570') | mine ('559', '3570') (agree 1.00) OK | GAF {'559 Windsor/3570': 22119}
+  P6K n=3 city 'sault ste marie' -> builder ('590', '3590') | mine ('590', '3590') (agree 1.00) OK | GAF {'590 Sault Ste. Mar/3590': 72051}
+  P7V n=5 city 'thunder bay' -> builder ('595', '3595') | mine ('595', '3595') (agree 1.00) OK | GAF {'595 Thunder Bay/3595': 108843}
+  P7Z n=3 city 'thunder bay' -> builder ('595', '3595') | mine ('595', '3595') (agree 1.00) OK | GAF {'595 Thunder Bay/3595': 108843}
+  P8A n=3 city 'dryden' -> builder (None, '3595') | mine (None, '3595') (agree 1.00) OK | GAF {'out /3595': 7388}
+  R0X n=3 city 'rosser' -> builder ('602', '4660') | mine ('602', '4660') (agree 1.00) OK | GAF {'602 Winnipeg/4660': 1270}
+  R2B n=11 city 'winnipeg' -> builder ('602', '4650') | mine ('602', '4650') (agree 0.91) OK | GAF {'602 Winnipeg/4650': 749607}
+  R2T n=5 city 'winnipeg' -> builder ('602', '4650') | mine ('602', '4650') (agree 1.00) OK | GAF {'602 Winnipeg/4650': 749607}
+  R4T n=8 city 'winnipeg' -> builder ('602', '4650') | mine ('602', '4650') (agree 1.00) OK | GAF {'602 Winnipeg/4650': 749607}
+  R6P n=13 city 'stanley' -> builder ('603', '4620') | mine ('603', '4620') (agree 0.85) OK | GAF {'603 Winkler/4620': 8981}
+  R6T n=9 city 'stanley' -> builder ('603', '4620') | mine ('603', '4620') (agree 0.89) OK | GAF {'603 Winkler/4620': 8981}
+  S0Z n=4 city 'norquay' -> builder (None, '4740') | mine (None, '4740') (agree 1.00) OK | GAF {'out /4740': 420}
+  S7G n=14 city 'saskatoon' -> builder ('725', '4730') | mine ('725', '4730') (agree 1.00) OK | GAF {'725 Saskatoon/4730': 266141}
+  T1T n=8 city 'calgary' -> builder ('825', '4830') | mine ('825', '4830') (agree 1.00) OK | GAF {'825 Calgary/4830': 1306784}
+  T3X n=4 city 'calgary' -> builder ('825', '4830') | mine ('825', '4830') (agree 1.00) OK | GAF {'825 Calgary/4830': 1306784}
+  T3Y n=3 city 'calgary' -> builder ('825', '4830') | mine ('825', '4830') (agree 1.00) OK | GAF {'825 Calgary/4830': 1306784}
+  T4K n=8 city 'beaumont' -> builder ('835', '4860') | mine ('835', '4860') (agree 1.00) OK | GAF {'835 Edmonton/4860': 20888}
+  T7J n=3 city 'edmonton' -> builder ('835', '4860') | mine ('835', '4860') (agree 1.00) OK | GAF {'835 Edmonton/4860': 1010899}
+  T8M n=7 city 'st albert' -> builder ('835', '4860') | mine ('835', '4860') (agree 0.86) OK | GAF {'835 Edmonton/4860': 68232}
+  V3P n=5 city 'coquitlam' -> builder ('933', '5920') | mine ('933', '5920') (agree 1.00) OK | GAF {'933 Vancouver/5920': 148625}
+  V7X n=529 city 'vancouver' -> builder ('933', '5920') | mine ('933', '5920') (agree 0.99) OK | GAF {'933 Vancouver/5920': 662248}
+  V7Y n=235 city 'vancouver' -> builder ('933', '5920') | mine ('933', '5920') (agree 0.99) OK | GAF {'933 Vancouver/5920': 662248}
+  X0Z n=4 city 'iqaluit' -> builder (None, '6210') | mine (None, '6210') (agree 1.00) OK | GAF {}
+  Y1H n=4 city 'whitehorse' -> builder ('990', '6010') | mine ('990', '6010') (agree 1.00) OK | GAF {'990 Whitehorse/6010': 28201}
+
+## Named R5/R6 cases
+  H4Y: builder {'cma': {'462': 1.0}, 'er': {'2440': 1.0}, 'basis': 'city', 'city': 'dorval'} | mine ('462', '2440') (agree 0.82, n=40) | top votes [('dorval', 31), ('pierrefonds', 4), ('brossard', 3)]
+  K2X: builder unplaced: no single place named by 80% of records | mine None (agreement 0.51, n=61) | top votes [('ottawa', 31), ('stittsville', 26), ('iberville', 2)]
+  L3J: builder unplaced: no single place named by 80% of records | mine None (agreement 0.51, n=119) | top votes [('lincoln', 61), ('beamsville', 57), ('beamsville lincoln', 1)]
+  N8V: builder unplaced: no single place named by 80% of records | mine None (agreement 0.80, n=44) | top votes [('windsor', 35), ('toronto', 9)]
+  P2C: builder unplaced: no city on the records matches one census subdivision | mine None (no single CSD, n=4) | top votes [('sudbury', 4)]
+  B7E: builder unplaced: no city on the records matches one census subdivision | mine None (no single CSD, n=3) | top votes [('richmond', 3)]
+  H2F: builder unplaced: not a valid postal code (letters Canada Post does not use) | mine None (invalid lettering, n=6) | top votes [('montreal', 6)]
+  K7O: builder unplaced: not a valid postal code (letters Canada Post does not use) | mine None (invalid lettering, n=4) | top votes [('kingston', 4)]
+  M4U: builder unplaced: not a valid postal code (letters Canada Post does not use) | mine None (invalid lettering, n=10) | top votes [('toronto', 10)]
+  M5K: builder {'cma': {'535': 1.0}, 'er': {'3530': 1.0}, 'basis': 'city', 'city': 'toronto'} | mine ('535', '3530') (agree 1.00, n=4699) | top votes [('toronto', 4694), ('totonto', 3), ('toromto', 1)]
+  M5L: builder {'cma': {'535': 1.0}, 'er': {'3530': 1.0}, 'basis': 'city', 'city': 'toronto'} | mine ('535', '3530') (agree 0.99, n=459) | top votes [('toronto', 444), ('mississauga', 9), ('belmont', 4)]
+  H4T: builder {'cma': {'462': 1.0}, 'er': {'2440': 1.0}, 'basis': 'area', 'city': None} | mine None (agreement 0.22, n=1753) | top votes [('saint laurent', 760), ('st laurent', 539), ('montreal', 331)]
+
+## Patents
+Canadian-inventor fractions 21,190.5; located 19,835.0 (93.60%); by fallback 539.0
+patents_audit.json: {'fractions_located': 19835.0, 'fractions_located_by_fallback': 539.0, 'located_share': 0.936}
+every unit vs patents.json: max |patents_total| 0.0005; max |retained_share| 0.00005
+per 100k per year, mine (rank of 41) / bundle; Canadian-owned share mine / bundle
+  cma 535 Toronto: 12.85 (rank 8) / 12.85; owned 92.3 / 92.3
+  cma 462 Montréal: 14.02 (rank 5) / 14.02; owned 92.9 / 93.0
+  cma 505 Ottawa - Gatineau: 12.83 (rank 9) / 12.83; owned 88.5 / 88.4
+  cma 933 Vancouver: 12.90 (rank 7) / 12.9; owned 92.8 / 92.8
+  cma 825 Calgary: 22.75 (rank 1) / 22.75; owned 94.6 / 94.6
+  cma 835 Edmonton: 11.88 (rank 12) / 11.88; owned 93.4 / 93.4
+  cma 541 Kitchener - Cambridge - Wate: 20.72 (rank 2) / 20.72; owned 95.4 / 95.4
+  cma 550 Guelph: 12.69 (rank 10) / 12.69; owned 91.5 / 91.5
+  cma 421 Québec: 10.05 (rank 16) / 10.05; owned 92.6 / 92.6
+  cma 559 Windsor: 5.59 (rank 31) / 5.59; owned 93.9 / 93.8
+  er 3530 Toronto: 12.47 / 12.47; owned 92.5 / 92.5
+  er 2440 Montréal: 17.36 / 17.36; owned 91.6 / 91.6
+  er 5920 Lower Mainland-Southwest: 12.22 / 12.22; owned 93.1 / 93.1
+  er 4830 Calgary: 21.89 / 21.89; owned 94.7 / 94.7
+  er 3570 Windsor-Sarnia: 5.24 / 5.24; owned 88.4 / 88.4

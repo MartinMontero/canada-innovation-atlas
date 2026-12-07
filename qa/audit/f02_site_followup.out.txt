@@ -1,0 +1,40 @@
+## French title/description (and any other English text) of $50M+ agreements without a named site
+
+  Dow: FR: Projet Path 2 Zero | Ce projet soutiendra la décarbonisation et l’expansion des activités existantes de craquage d’éthane de Dow, tout en augmentant sa capacité de production de plastiques à faibles émissions.
+     expected results EN: This investment will increase Dow's production of low-emission polyethylene to capture growing customer demands for high-value markets, while decreasing green house gas emissions and becoming the world’s first net zero, Scope 1 and Scope 2 carbon emissions integrated ethylene cracker.
+
+  Ultium CAM: FR: Usine de production CAM en Amérique du Nord | Usine de production CAM en Amérique du Nord
+     expected results EN: 
+
+  P&WC: FR: 513663 | Le projet permettra de mettre au point et d'intégrer un système de propulsion hybride électrique (PHE) dans un avion régional et de faire la démonstration de la technologie en vol en tant que validation du principe. La plateforme de démonstration ciblée est un aéronef De Havilland Dash 8-100.
+     expected results EN: Successful completion of the hybrid-electric propulsion system will optimize performance across different phases of flight and target a 30% reduction in fuel burn and CO2 emissions. This project will result in the creation of 115 high-paying jobs. The outcomes of this project will contribute to the 
+
+  CMC: FR: 819430 | FABrIC - Fabrication de composants intégrés destinés à l’informatique en périphérie du réseau internet
+     expected results EN: 
+
+  ArcelorMittal: FR: 816105 | Ce projet vise à remplacer le four de fabrication d'acier Klockner Oxygen Blown Maxhutte actuel d'AMD, les hauts fourneaux (utilisés pour produire du fer fondu à partir de pellets de minerai de fer) et deux usines de coke, ce qui entraînera des réductions significatives des émissions.
+     expected results EN: This investment will reduce green house gas (GHG) emissions by up to 3 million tonnes per year by 2030, increase productivity, product quality and energy efficiency at ArcelorMittal Dofasco, and support thousands of jobs during the engineering and construction phases.
+
+  Cohere: FR: Faire progresser les modèles d'intelligence artificielle (IA) de pointe pour les entreprises avec une infrastructure de calcul et une main-d'œuvre d'annotateurs pour l'entraînement et le déploiement des modèles de langage de grande taille | Cet investissement soutiendra Cohere dans l’expansion de ses opérations, l’élargissement de son offre de produits en intelligence artificielle (IA) et l’attraction d’investissements de la part d’un fournisseur de centres de données.
+     expected results EN: This investment will attract an investment from a Data Center provider, anchored by Cohere, ensuring Canadian Artificial Intelligence (AI) innovators have access to state-of-the-art domestic compute capacity to develop Made-in-Canada solutions and compete on a global scale.
+
+  Umicore: FR: 514586 | Ce projet créera une installation de fabrication pour les matériaux actifs de cathode (MAC) des batteries et leurs matériaux précurseurs (PMAC) dans le canton de Loyalist, en ON. La phase de travail du projet est prévue se terminer le 31 mars 2029.
+     expected results EN: This investment will see the construction of a battery materials production plant in Loyalist Township, ON which will help create the North American electric vehicle (EV) supply chain.
+
+  CAE: FR: Projet Résilience | Ce projet appuiera le développement de technologies numériques pour les produits et les services de formation nouveaux et existants, y compris des solutions d'immersion numérique et l'intelligence artificielle dans le domaine de l'aviation civile.
+     expected results EN: This investment will enable the company to develop operational support and training solutions for civil aviation and green aircraft technology, to reduce greenhouse emissions.
+
+  Linamar: FR: 819534 | Le projet offre des stratégies innovantes dans les secteurs industriels et de la mobilité de Linamar, notamment l’électrification, la réduction des émissions, l’agriculture de précision, la numérisation et la télématique, la fabrication avancée et l’intelligence artificielle. La phase de travail du projet est prévue se terminer le 31 mars 2028.
+     expected results EN: This investment allows Linamar to secure investments in zero-emission vehicles (ZEV) markets; support research & development for ZEV production and net-zero transition; develop advanced semiconductor packaging to boost electric vehicle (EV) range and charging efficiency; and create green tech for mo
+
+  Ericsson: FR: Recherche et développement pour les réseaux mobiles avancés, l’intilligence artificielle et le quantique | Ce projet vise à faire progresser la technologie 5G et à stimuler la recherche et le développement et les technologies de réseautage sans fil au Canada.
+     expected results EN: This investment will support Ericsson Canada to attract future mandates to Canada to broaden Canada’s patent portfolio within 5G and the evolution towards 6G, cloud Radio Access Network (RAN) advanced, Artificial Intelligence (AI) and quantum communications and bolstering Ericsson's footprint in Can
+
+  AbCellera: FR: Projet Peregrine : Renforcer et accélérer les capacités de développement de médicaments à base d’anticorps au Canada | Ce projet renforce les capacités de développement d'anticorps thérapeutiques, consolide l'infrastructure de recherche clinique en phase précoce, fait progresser la propriété intellectuelle en biotechnologie pour le bénéfice sanitaire et économique des Canadiens et permet une réponse rapide face aux futures pandémies.
+     expected results EN: The investment will allow the company to increase its capabilities in the drug development value chain to advance a portfolio of high value antibody drug targets through pre-clinical and phase 1 clinical work.
+
+## Loyalist (Ontario) in the GAF, and the K0H split used for Umicore
+  ('Loyalist', '521', 'Kingston', '3515'): 17943
+  ('St. Thomas', '555', 'London', '3560'): 42840
+  ('New Tecumseth', '535', 'Toronto', '3540'): 43948
+  K0H weights: cma {'521': 0.74008} er {'3510': 0.03558, '3515': 0.96442}

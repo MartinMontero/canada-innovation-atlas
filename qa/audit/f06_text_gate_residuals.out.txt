@@ -1,0 +1,49 @@
+## R2 Inspector rendering of ok-value notes
+   ['{(m?.status === "blocked" || m?.status === "na") && m.note && <span className="metric-note">{m.note}</span>}', '{m && m.status !== "blocked" && m.status !== "na" && valueNote(m.note, lang) && <span className="metric-note">{valueNote(m.note, lang)}</span>}']
+  valueNote: export function valueNote(note: string | null | undefined, lang: Lang): string | null { const one = /^one agreement is (\d+)% of this total/.exec(note ?? ""); if (one) return lang === "fr" ? `une seule entente représente ${one[1]} % de ce total` : `one agreement is ${one[1]}% of this total`; if ((note ?? "").startsWith("0: no disclosed agreement")) return lang === "fr" ? "0 : aucune entente divulguée de ce type n'est située ici (ententes de plus de 25 000 $)" : "0: no disclosed agreement of this kind placed here (agreements over $25k)"; return null; }
+  notes by kind (a kind valueNote cannot see would be 'NOT at start'): {('federal_reach', 'other'): 149, ('tech_funding_per_capita', 'other'): 63, ('tech_funding_ai_per_capita', 'other'): 148, ('tech_funding_quantum_per_capita', 'other'): 47, ('tech_funding_semiconductors_per_capita', 'zero'): 196, ('federal_reach', 'zero'): 13, ('tech_funding_per_capita', 'zero'): 77, ('tech_funding_ai_per_capita', 'zero'): 80, ('tech_funding_quantum_per_capita', 'zero'): 181, ('federal_reach', 'one-agreement'): 66, ('tech_funding_per_capita', 'one-agreement'): 88, ('tech_funding_semiconductors_per_capita', 'other'): 32}
+  map tooltip / legend mention of a dominant agreement: []
+
+## R3 intl labels and lens text
+   ['pct_patents_per_100k: { en: "PCT applications per 100k per year (annual mean)", fr: "Demandes PCT pour 100 000 hab. par an (moyenne annuelle)" }', 'epo_patents_per_100k: { en: "EPO applications per 100k per year (annual mean)", fr: "Demandes à l\'OEB pour 100 000 hab. par an (moyenne annuelle)" }']
+  lens en: "OECD REGPAT · by inventor address, census divisions"
+  lens fr: "REGPAT de l'OCDE · selon l'adresse de l'inventeur, divisions de recensement"
+  caveat: OECD REGPAT, August 2026: PCT international applications per 100k per year (annual mean of priority years 2019-2023; EPO 2018-2022 in the inspector), by inventor address
+
+## R7 REACH.status
+   status: { en: "Not shown yet ({reason}
+
+## R1 caveat text vs named-site placement
+  federal_reach: ["each agreement is placed at the recipient's postal code, often a head office or a national organisation that passes funds on (cluster organisations, CIFAR, Mitacs): the inspector shows the largest agreement's share and the pass-through share, and the value notes when one agreement is over half the total"]
+  tech_funding: ["each agreement is placed at the recipient's postal code, often a head office or a national organisation that passes funds on (cluster organisations, CIFAR, Mitacs): the inspector shows the largest agreement's share and the pass-through share, and the value notes when one agreement is over half the total"]
+
+## m7 inspector label for funding; m10 caveat lang; m11 chain CAs
+   ['federal_reach: { en: "Federal innovation funding per person ($/yr)", fr: "Financement fédéral de l\'innovation par habitant ($/an)" }', 'tech_funding_per_capita: { en: "AI, quantum & chips funding per person ($/yr)", fr: "Financement IA, quantique et puces par habitant ($/an)" }']
+   ['{(layer?.caveats ?? []).map((c) => <p key={c} className="note" lang="en">{c}</p>)}']
+  CA labels in scores.json: Counter()
+  m9 track2 calls: ['def track2(scores, reach, active_projects=None):', '"track2": track2(scores, reach),']
+  m1 SPEC F10 lines mentioning 'area-weighted': ['| F10 | FSA → CMA assignment uses area-weighted overlap of the FSA polygon with CMA/CA polygons, not a single representative point. FSAs outside every CMA/CA go', "| F10 | Grant layer (FSA route) | FSA → CMA weighting by **population**, not area. Area weighting sends Yellowknife's X1A (273,151 km², 0.05% inside the CA) to "]
+
+## R8 test
+   def test_audit_keys_name_a_real_verdict(): | """Re-audit R8: a layer's "audit" key must point at a report section that says the layer may display.""" | import re | layers = load(os.path.join(ROOT, "web", "public", "data", "layers.json")) | report = open(os.path.join(ROOT, "qa", "VERIFICATION_REPORT.md"), encoding="utf-8").read() | sections = re.split(r"\n(?=## )", report) | for lid, layer in layers.items(): | ref = layer.get("audit") | if not ref or not layer["conditions"]: | continue | num = re.search(r"§(\d+)", ref).group(1) | body = next((s for s in sections if re.match(rf"## {num}[ .]", s)), None) | assert body, f"{lid}: {ref} has no section in the report" | assert f"VERDICT: {lid} may display" in body, f"{lid}: {ref} does not clear it"
+  patents_ip with qa/VERIFICATION_REPORT.md §18: test would PASS
+  federal_reach with qa/VERIFICATION_REPORT.md §18: test would FAIL
+  federal_reach with qa/VERIFICATION_REPORT.md §17: test would FAIL
+  substring weakness: 'VERDICT: patents_ip may display' would also match a line 'VERDICT: patents_ip may display only after ...'?  True
+
+## R4 Ask corpus
+  entries HEAD~1 / now: 10273 / 7300 ; by kind old {'card': 8902, 'method': 52, 'policy': 1319} new {'card': 5932, 'method': 49, 'policy': 1319}
+  contains 'Canadian party. 9% of applications': False ; contains '1.9% of applications': True
+  old entries absent now, by id prefix: {'card:cma': 1906, 'card:er': 1064, 'method:caveat': 5}
+
+## R6 residual: unplaced FSAs whose votes name one CMA
+  K2X: patent fractions 2017-2021 0.0; tagged in-window dollars (approx. tag) $0.00M
+  L3J: patent fractions 2017-2021 0.0; tagged in-window dollars (approx. tag) $0.11M
+  N8V: patent fractions 2017-2021 0.0; tagged in-window dollars (approx. tag) $0.00M
+
+## R9 / m4 smallest bases shown
+  intl cma smallest PCT totals (5 yrs, total, shown value, status): [('Sept-Îles', 0.013, 0.01, 'ok'), ('Matane', 0.034, 0.04, 'ok'), ('Baie-Comeau', 0.079, 0.06, 'ok'), ('Dolbeau-Mistassi', 0.081, 0.1, 'ok')]
+  CIPO cma smallest totals: [('Campbellton', 0.07, 0.09, 'ok'), ('Amos', 0.13, 0.14, 'ok'), ('Edmundston', 0.73, 0.65, 'ok'), ('Lachute', 0.95, 1.34, 'ok')]
+  intl er smallest PCT totals (5 yrs, total, shown value, status): [('North', 0.002, 0.0, 'ok'), ('Côte-Nord', 0.143, 0.03, 'ok'), ('Yukon', 1.0, 0.47, 'ok'), ('Northwest Territ', 1.0, 0.45, 'ok')]
+  CIPO er smallest totals: [('Nunavut', 0.42, 0.21, 'ok'), ('Nord-du-Québec', 0.42, 0.18, 'ok'), ('South Coast-Buri', 1.27, 0.75, 'ok'), ('Northern', 3.03, 1.62, 'ok')]
+  minimum-base constants in metrics.py: ['MIN_WORKS_FOR_SHARE', 'MIN_PATENTS_FOR_SHARE']

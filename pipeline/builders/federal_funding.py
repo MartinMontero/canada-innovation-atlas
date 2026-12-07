@@ -25,6 +25,8 @@ import re
 import sys
 from collections import defaultdict
 
+from pipeline.builders import fsa_fallback
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PD = os.path.join(ROOT, "data", "raw", "open_canada", "432527ab-7aac-45b5-81d6-7597107a7013", "grants.csv")
 OUT = os.path.join(ROOT, "data", "processed", "inputs")
@@ -42,9 +44,46 @@ AI_ACRONYM = re.compile(r"\bAI\b|\bIA\b")  # upper case only, on the original te
 
 REACH = {
     "irap": re.compile(r"Industrial Research Assistance Program", re.I),
-    "sif": re.compile(r"Strategic Innovation Fund", re.I),
+    # Proactive Disclosure names SIF agreements by stream: "SIF Stream 1- R&D", "FIS Volet 1", "FSI Volet 2",
+    # "Fonds stratégique pour l'innovation" (audit C1, qa/VERIFICATION_REPORT.md §17). No other programme name in
+    # the file matches these acronyms (checked 2026-12-07). Strategic Response Fund agreements, SIF's successor, all
+    # start after the window.
+    "sif": re.compile(r"\bSIF\b|\bFIS\b|\bFSI\b|Strategic Innovation Fund|Fonds strat\S*gique pour l.innovation", re.I),
     "gic": re.compile(r"Global Innovation Cluster|Innovation Superclusters? Initiative", re.I),
 }
+
+# National pass-through organisations (audit M5, qa/VERIFICATION_REPORT.md §17): they re-grant or serve members across
+# Canada, but Proactive Disclosure places the whole agreement at their office. Every Global Innovation Cluster agreement
+# goes to a cluster organisation, so all of them count too. They are flagged, never removed.
+INTERMEDIARY = re.compile(r"Canadian Institute for Advanced Research|\bCIFAR\b|\bMitacs\b|Digital Research Alliance|"
+                          r"Alliance de recherche num|Canadian Microelectronics Corporation|CMC Microsystems|"
+                          r"Supercluster|Supergrappe", re.I)
+DOMINANT = 0.5  # one agreement above half of a place's total is stated beside the value
+SITES = os.path.join(os.path.dirname(__file__), "agreement_sites.json")
+
+
+def collapse(s: str) -> str:
+    return " ".join((s or "").split())
+
+
+def named_sites(agreements, places=None):
+    """Re-audit R1: reviewed large agreements whose own description names the site. Returns
+    {(owner_org, ref_number): weights} placing each at the named place. Fails loudly if a quote is not in the
+    agreement's text or a place does not resolve to exactly one CMA/ER, so the list cannot drift silently."""
+    places = places if places is not None else fsa_fallback.csd_places(centres=True)
+    out = {}
+    for s in json.load(open(SITES, encoding="utf-8"))["agreements"]:
+        key = (s["owner_org"], s["ref_number"])
+        if key not in agreements:
+            raise ValueError(f"agreement_sites: {key} is not in Proactive Disclosure")
+        if collapse(s["quote"]) not in collapse(agreements[key][6]):
+            raise ValueError(f"agreement_sites: quote for {key} is not in the agreement's text")
+        match = places.get((s["province"], fsa_fallback.norm(s["place"], cut_comma=False)), set())
+        if len(match) != 1:
+            raise ValueError(f"agreement_sites: {s['place']} resolves to {len(match)} places, not one")
+        cma, er = next(iter(match))
+        out[key] = {"cma": {cma: 1.0} if cma else {}, "er": {er: 1.0}, "outside_cma": 0.0 if cma else 1.0}
+    return out
 
 
 def latest_agreements():
@@ -61,16 +100,20 @@ def latest_agreements():
                 text = " ".join((r["prog_name_en"], r["prog_name_fr"], r["agreement_title_en"], r["agreement_title_fr"],
                                  r["description_en"], r["description_fr"]))
                 latest[key] = (amend, r["agreement_start_date"], r["recipient_country"], r["recipient_postal_code"],
-                               r["agreement_value"], r["prog_name_en"] + " " + r["prog_name_fr"], text)
+                               r["agreement_value"], r["prog_name_en"] + " " + r["prog_name_fr"], text,
+                               r["recipient_legal_name"] + " " + r["recipient_operating_name"])
     return latest
 
 
 def build():
-    weights = json.load(open(os.path.join(ROOT, "data", "processed", "fsa", "fsa_weights.json"), encoding="utf-8"))
+    weights, fallback = fsa_fallback.placement_weights()  # F10 plus postal areas with no residents (audit M1)
     keys = list(AREAS) + ["tech_total"] + list(REACH) + ["reach_total"]
-    acc = {lvl: defaultdict(lambda: {k: 0.0 for k in keys} | {"reach_agreements": 0.0}) for lvl in ("cma", "er")}
+    extra = ("reach_agreements", "tech_agreements", "reach_top", "tech_top", "reach_intermediary", "tech_intermediary")
+    acc = {lvl: defaultdict(lambda: {k: 0.0 for k in keys} | {k: 0.0 for k in extra}) for lvl in ("cma", "er")}
     audit = defaultdict(float)
-    for _amend, start, country, postal, value, prog, text in latest_agreements().values():
+    agreements = latest_agreements()
+    sites = named_sites(agreements)
+    for key, (_amend, start, country, postal, value, prog, text, recipient) in agreements.items():
         if not (START <= (start or "")[:10] <= END):
             continue
         try:
@@ -85,12 +128,21 @@ def build():
             continue
         audit["agreements_tagged"] += 1
         audit["dollars_tagged"] += dollars
+        for k in reach:
+            audit[f"dollars_{k}"] += dollars
         m = POSTAL.match((postal or "").strip().upper())
         w = weights.get(m.group(1)) if m and (country or "CA") == "CA" else None
+        if key in sites:  # the agreement's own text names the site (re-audit R1)
+            w = sites[key]
+            audit["dollars_placed_at_named_site"] += dollars
         if w is None:
             audit["dollars_not_placed"] += dollars
             continue
         audit["dollars_placed"] += dollars
+        if key not in sites and m.group(1) in fallback:
+            audit["dollars_placed_by_fallback"] += dollars
+        passthrough = "gic" in reach or bool(INTERMEDIARY.search(recipient))
+        audit["dollars_to_intermediaries"] += dollars * passthrough
         for lvl in ("cma", "er"):
             for uid, share in w[lvl].items():
                 row = acc[lvl][uid]
@@ -98,14 +150,19 @@ def build():
                     row[a] += dollars * share
                 if areas:
                     row["tech_total"] += dollars * share
+                    row["tech_agreements"] += share
+                    row["tech_top"] = max(row["tech_top"], dollars * share)
+                    row["tech_intermediary"] += dollars * share * passthrough
                 for k in reach:
                     row[k] += dollars * share
                 if reach:
                     row["reach_total"] += dollars * share
                     row["reach_agreements"] += share
+                    row["reach_top"] = max(row["reach_top"], dollars * share)
+                    row["reach_intermediary"] += dollars * share * passthrough
     out = {}
     for lvl, d in acc.items():
-        out[lvl] = {uid: {k: round(v / YEARS, 2) if k != "reach_agreements" else round(v, 2) for k, v in row.items()}
+        out[lvl] = {uid: {k: round(v, 2) if k.endswith("_agreements") else round(v / YEARS, 2) for k, v in row.items()}
                     | {"year": "fiscal 2021-22 to 2024-25", "source": "Proactive Disclosure G&C (commitments)"}
                     for uid, row in d.items()}
     audit = {k: round(v, 1) for k, v in audit.items()}
