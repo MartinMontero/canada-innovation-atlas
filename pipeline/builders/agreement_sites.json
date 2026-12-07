@@ -12,6 +12,9 @@
   {"owner_org": "ic", "ref_number": "033-2021-2022-Q4-815750", "recipient": "Honda Canada Inc.",
    "quote": "retool its Alliston, Ontario plant", "place": "Alliston", "province": "35"},
   {"owner_org": "ic", "ref_number": "033-2022-2023-Q3-816038", "recipient": "BHP Canada Inc.",
-   "quote": "potash mine in Jansen, Saskatchewan", "place": "Jansen", "province": "47"}
+   "quote": "potash mine in Jansen, Saskatchewan", "place": "Jansen", "province": "47"},
+  {"owner_org": "ic", "ref_number": "033-2023-2024-Q2-514586", "recipient": "Umicore Rechargeable Battery Materials Canada Inc.",
+   "quote": "in Loyalist Tonwship, Ontario", "place": "Loyalist", "province": "35",
+   "_note": "re-audit S1 (§19): 'Tonwship' is the source's spelling; the French text says 'canton de Loyalist'. Its postal area K0H sends 26% outside the Kingston CMA."}
  ]
 }

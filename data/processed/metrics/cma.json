@@ -15367,7 +15367,7 @@
     "note": "of applications with a Canadian applicant at filing, the share now owned with no Canadian party (CIPO 2024-10-11)"
    },
    "federal_reach_top_agreement_pct": {
-    "value": 97.4,
+    "value": 98.0,
     "status": "ok",
     "year": "fiscal 2021-22 to 2024-25",
     "source": "Proactive Disclosure G&C (commitments)",
@@ -15383,15 +15383,15 @@
     "note": "share committed to national pass-through organisations (cluster organisations, CIFAR, Mitacs, the Digital Research Alliance, CMC), placed at their office"
    },
    "federal_reach": {
-    "value": 541.47,
+    "value": 726.65,
     "status": "ok",
     "year": "fiscal 2021-22 to 2024-25",
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
-    "note": "one agreement is 97% of this total; NRC-IRAP + Strategic Innovation Fund + Global Innovation Clusters; committed dollars (Proactive Disclosure, agreements over $25k, latest amendment), annual mean, per person, population 2025"
+    "note": "one agreement is 98% of this total; NRC-IRAP + Strategic Innovation Fund + Global Innovation Clusters; committed dollars (Proactive Disclosure, agreements over $25k, latest amendment), annual mean, per person, population 2025"
    },
    "federal_reach_agreements": {
-    "value": 51.7,
+    "value": 52.0,
     "status": "ok",
     "year": "fiscal 2021-22 to 2024-25",
     "source": "Proactive Disclosure G&C (commitments)",

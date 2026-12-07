@@ -156,7 +156,9 @@ def test_audit_keys_name_a_real_verdict():
         num = re.search(r"§(\d+)", ref).group(1)
         body = next((s for s in sections if re.match(rf"## {num}[ .]", s)), None)
         assert body, f"{lid}: {ref} has no section in the report"
-        assert f"VERDICT: {lid} may display" in body, f"{lid}: {ref} does not clear it"
+        # Re-audit S6: the whole line must read exactly so; "may display until" or a longer id does not count.
+        lines = {ln.strip().strip("`") for ln in body.splitlines()}
+        assert f"VERDICT: {lid} may display" in lines, f"{lid}: {ref} does not clear it"
 
 
 def test_fsa_weights_when_built():

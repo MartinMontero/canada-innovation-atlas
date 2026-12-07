@@ -240,12 +240,24 @@
  ],
  "measures": [
   [
+   "AI, quantum & chips funding to national pass-through organisations",
+   "Financement IA, quantique et puces versé à des organismes nationaux intermédiaires"
+  ],
+  [
+   "AI, quantum & chips funding",
+   "Financement IA, quantique et puces"
+  ],
+  [
    "Business openings",
    "Ouvertures d'entreprises"
   ],
   [
    "Canada CIFAR AI Chairs",
    "Chaires en IA Canada-CIFAR"
+  ],
+  [
+   "Canadian-owned share of CIPO applications",
+   "Part des demandes à l'OPIC détenue"
   ],
   [
    "Capital de risque",
@@ -256,6 +268,26 @@
    "Research chairs"
   ],
   [
+   "Chaîne d'innovation",
+   "Innovation chain"
+  ],
+  [
+   "Cédées à l'étranger après le dépôt",
+   "Transferred abroad after filing"
+  ],
+  [
+   "Demandes PCT",
+   "PCT applications"
+  ],
+  [
+   "Demandes de brevet",
+   "Patent applications"
+  ],
+  [
+   "Demandes à l'OEB",
+   "EPO applications"
+  ],
+  [
    "Dépenses de R-D",
    "R&D spending"
   ],
@@ -264,12 +296,28 @@
    "Établissements employeurs"
   ],
   [
+   "Federal innovation funding",
+   "Financement fédéral de l'innovation"
+  ],
+  [
+   "Federal reach to national pass-through organisations",
+   "Portée fédérale versée à des organismes nationaux intermédiaires"
+  ],
+  [
    "GDP",
    "PIB"
   ],
   [
    "Knowledge-intensive business locations",
    "Établissements à forte intensité de savoir"
+  ],
+  [
+   "Largest single agreement's share of AI, quantum & chips funding",
+   "Part de la plus grande entente dans le financement IA, quantique et puces"
+  ],
+  [
+   "Largest single agreement's share of federal reach",
+   "Part de la plus grande entente dans la portée fédérale"
   ],
   [
    "Locations with 100+ employees",

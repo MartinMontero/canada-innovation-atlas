@@ -32,8 +32,12 @@ WONDERS = 25
 BIOME_ORDER = ["boreal_forest", "temperate_forest", "prairie_cropland", "tundra", "wetland", "alpine_barren", "urban", "water"]
 
 NEW_LAYER = "new in this build: checked by the pipeline tests; independent re-audit pending"
+_SITES = json.load(open(os.path.join(os.path.dirname(__file__), "agreement_sites.json"), encoding="utf-8"))["agreements"]
+# Re-audit S2 (§19): the caveat names the reviewed exceptions, read from the same list the builder uses.
 PLACED_AT_OFFICE = ("each agreement is placed at the recipient's postal code, often a head office or a national "
-                    "organisation that passes funds on (cluster organisations, CIFAR, Mitacs): the inspector shows the "
+                    "organisation that passes funds on (cluster organisations, CIFAR, Mitacs), except "
+                    f"{len(_SITES)} reviewed agreements of $50M or more whose own description names their site "
+                    f"({', '.join(s['place'] for s in _SITES)}), which are placed there; the inspector shows the "
                     "largest agreement's share and the pass-through share, and the value notes when one agreement is "
                     "over half the total")
 
@@ -67,7 +71,8 @@ LAYERS = {
     # stays blocked, and the scale-up stage uses locations with 100+ employees instead. F5 passes
     # (docs/GRANTS.md). What is left is F10, the population-weighted postal areas: these layers switch on
     # when data/processed/fsa/fsa_weights.json exists and places at least 99% of the 2021 population.
-    "innovation_chain": {"display": False, "conditions": ["F10"],
+    # Cleared by the independent re-audit, qa/VERIFICATION_REPORT.md §19 ("VERDICT: <layer> may display").
+    "innovation_chain": {"display": False, "conditions": ["F10"], "audit": "qa/VERIFICATION_REPORT.md §19",
                          "reason": "the Patents stage needs population-weighted postal areas (F10)",
                          "caveats": ["Patents & IP from CIPO filings in Canada only",
                                      "startups: knowledge-intensive locations and business openings (CMAs only)",
@@ -75,20 +80,20 @@ LAYERS = {
                                      "public administration (a size measure); CMA-level VC is blocked (B4)",
                                      "the 'Patents leaking abroad' diagnosis cannot be assessed with CIPO data",
                                      NEW_LAYER]},
-    "federal_reach": {"display": False, "conditions": ["F10"],
+    "federal_reach": {"display": False, "conditions": ["F10"], "audit": "qa/VERIFICATION_REPORT.md §20",
                       "reason": "recipients are placed by population-weighted postal areas (F10), not built yet",
                       "caveats": ["NRC-IRAP, Strategic Innovation Fund and Global Innovation Clusters commitments "
                                   "(agreements over $25k)",
                                   "BDC and the Canada Growth Fund are not in Proactive Disclosure", PLACED_AT_OFFICE,
                                   NEW_LAYER]},
-    "patents_ip": {"display": False, "conditions": ["F10"],
+    "patents_ip": {"display": False, "conditions": ["F10"], "audit": "qa/VERIFICATION_REPORT.md §19",
                    "reason": "inventors are placed by population-weighted postal areas (F10), not built yet",
                    "caveats": ["CIPO applications filed 2017-2021, annual mean per 100k, by inventor address (home or "
                                "workplace); filings abroad only are not counted",
                                "Canadian-owned share: current owners include a Canadian party (CIPO snapshot 2024-10-11)",
                                "the 'Patents leaking abroad' diagnosis cannot be assessed with CIPO data",
                                NEW_LAYER]},
-    "intl_patents": {"display": False, "conditions": ["F10", "REGPAT"],
+    "intl_patents": {"display": False, "conditions": ["F10", "REGPAT"], "audit": "qa/VERIFICATION_REPORT.md §19",
                      "reason": "needs the OECD REGPAT archives and population-weighted census divisions (F10)",
                      "caveats": ["OECD REGPAT, August 2026: PCT international applications per 100k per year (annual "
                                  "mean of priority years 2019-2023; EPO 2018-2022 in the inspector), by inventor address",
@@ -96,7 +101,7 @@ LAYERS = {
                                  "cities and regions by where the division's 2021 population lives, so places in the same "
                                  "division show about the same rate (a small town beside a big city shares its rate)",
                                  "inventors REGPAT could not place in a region are not counted", NEW_LAYER]},
-    "tech_funding": {"display": False, "conditions": ["F10"],
+    "tech_funding": {"display": False, "conditions": ["F10"], "audit": "qa/VERIFICATION_REPORT.md §20",
                      "reason": "recipients are placed by population-weighted postal areas (F10), not built yet",
                      "caveats": ["commitments (agreement values), not payments; latest amendment of each agreement; "
                                  "agreements over $25k",

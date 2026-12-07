@@ -23,11 +23,16 @@ Its verdict: **F10 is correct; none of the four layers may display until its lis
 on the live site today (`web/public/data/layers.json`: `display: true`).
 
 **Progress (branch `fix-f10-layers`, 2026-12-07):** the owner chose to keep the layers up while they are fixed.
-The audit is committed as §17 of `qa/VERIFICATION_REPORT.md`. C1, M1, M3, M4, M5, M6, M7, M8 and M9 are fixed in
-code (see `docs/STAGES.md`). M2 is fixed in the caveats and labels. Still to do: rebuild, run the gates, the
-independent re-audit (it must also cover `intl_patents`, which the M9 gate now holds back as well), and then
-deploy. The minor items m1–m12 stay open. `ai_talent` turns itself on outside the gate (`emit.ai_talent_layer`)
-and has never had an independent audit.
+The audit is committed as §17 of `qa/VERIFICATION_REPORT.md`; independent re-audits followed in §18 (round 2,
+findings R1–R9) and §19 (round 3, findings S1–S6). §19 clears `patents_ip`, `innovation_chain` and `intl_patents`,
+which now carry an `"audit"` key and display. `federal_reach` and `tech_funding` waited only on S2 (the placement
+caveat), fixed on this branch together with S1 (Umicore placed at Loyalist) and S6 (exact verdict-line test); the
+scoped independent check in §20 confirmed them, so both carry a §20 audit key and display. All five layers are now
+cleared. Still open, none blocking: the audit-key test does not notice a later section withdrawing a verdict (§20), S3 (one agreement is 96–99.8%
+of every top-5 reach region; noted per value, not marked on the map), S4 (K2X, L3J unplaced: Stittsville and
+Beamsville are not census subdivisions; no figure changes), S5 = R9/m4 (no minimum base for small-region rates:
+Sept-Îles 0.01, the North ER 0.0), R6 partly fixed, and the minor items listed in §19. `ai_talent` turns itself on
+outside the gate (`emit.ai_talent_layer`) and has never had an independent audit.
 
 Before that branch: **the audit was not committed.** It existed only in the main checkout's working tree
 (`C:\Users\User\dev\canada-innovation-atlas`): `qa/VERIFICATION_REPORT.md` (uncommitted §16, 198 lines) and the
