@@ -1,4 +1,102 @@
-# Ask the atlas: live evaluation, 2026-12-06
+# Ask the atlas: live evaluation
+
+## Re-run, 2026-12-07 (UTC)
+
+Same procedure, questions and settings as the 2026-12-06 run below (`MIN_SCORE:0`, `EVAL:true`), after the table-row
+check was added to `web/worker/src/check.ts`. The corpus had 9,359 entries, all indexed (the 2026-12-06 run had 8,588
+vectors; IRAP EN/FR, the CIFAR-based AI chairs cards and the Strategic Response Fund FAQ were added since).
+Raw results overwrite `qa/ask_eval_gemma-4-26b-a4b-it.json` and `qa/ask_eval_glm-4.7-flash.json`; the 2026-12-06 files
+are in git at commit `debb446`.
+Figures were read against their sources by Claude, not yet by a person. **The person's read required by the README is
+still open**, and the model choice waits for it.
+
+| | gemma-4-26b-a4b-it | glm-4.7-flash |
+|---|---|---|
+| Matched expectation | 33 / 40 | 31 / 40 |
+| Answers shown | 23 | 21 |
+| Sources only, `no_match` | 9 | 9 |
+| Sources only, `unchecked` | 8 | 10 |
+| Checker failure rate (unchecked / attempts) | 8 / 31 | 10 / 31 |
+| Off-topic questions refused (4 `no_match` questions) | 4 / 4 | 4 / 4 |
+| Median response time | 2.4 s | 2.2 s |
+| **Wrong figures in shown answers** | **0** | **0** |
+
+Attempts are questions that reached the model (40 minus the `no_match` results).
+
+### The 2026-12-06 wrong figure is now blocked
+
+GLM again wrote the Budget 2026 table cells for "Que finance le PARI CNRC?" (65, 107, 126 and 298). The checker now
+rejects them ("number … only in a table row of the cited policy text"), so the answer fell back to sources only.
+Gemma's answer to the same question this time used the IRAP pages saved on 2026-12-06 and contains no figure.
+
+### Every figure in every shown answer
+
+Both models gave the same figures. Each matches its card, with its period:
+
+| Figure in the answer | Card |
+|---|---|
+| GDP per person, St. John's: 64,853 (2022) | `card:cma:001:gdp_per_capita:en` |
+| Research works per 100k, Saskatoon: 5,879 (2021-2025) | `card:cma:725:science_works_per_100k:en` |
+| STEM share, Kitchener - Cambridge - Waterloo: 9.1 (2021) | `card:cma:541:stem_share_pct:en` |
+| Venture capital, British Columbia: 636 $ millions (YTD Q3 2026) | `card:pr:59:vc_musd:en` |
+| Diagnoses, Halifax CMA and ER | `card:cma:205:chain:en`, `card:er:1250:chain:en` |
+| R&D % of GDP, Quebec 2.5 (2023); Ontario 2,3 (2023) | `card:pr:24:gerd_pct_gdp:en`, `card:pr:35:gerd_pct_gdp:fr` |
+| Science percentile, St. John's 75; Montréal 66 | `card:cma:001:chain:en`, `card:cma:462:chain:fr` |
+| PIB par habitant, Montréal: 63 925 (2022) | `card:cma:462:gdp_per_capita:fr` |
+| Publications pour 100 000 hab., Québec: 4 394 (2021-2025) | `card:cma:421:science_works_per_100k:fr` |
+| STIM, Sherbrooke: 5,6 (2021) | `card:cma:433:stem_share_pct:fr` |
+| Trois-Rivières diagnosis and percentiles 48, 28, 10, 67 | `card:cma:442:chain:fr` |
+| CIPO patent documents "de 1869 au 28 février 2022" | `policy:cipo:description:0:fr` |
+| GLM only: "quatre étapes" (four stages) | `method:guide:about:0:fr` |
+
+Units: both models again dropped "%" for Sherbrooke ("5,6 (2021)") and "$" for Montréal ("63 925 (2022)").
+The numbers are right; the checker does not require the card's unit label.
+
+### Misses (all sources only, none showing a wrong figure)
+
+- Both: "strengthen" read as a change over time (Strategic Response Fund, Global Innovation Clusters, English);
+  a numbered list read as a figure ("4", "10": patents on the map, Scale-up stage); an invented card id
+  (`cma:421:vc_per_capita:fr`, Québec venture capital, correctly rejected); "Que mesure l'étape Expansion et capital?"
+  answered NO_ANSWER (best score 0.555).
+- Gemma: "Pourquoi le capital de risque n'est-il pas affiché par ville?" (a list numbered "4").
+- GLM: "Why is city-level venture capital not shown?" ("4"), the French version (a sentence without a citation),
+  and the PARI CNRC table figures above.
+- Expected sources-only results held: the prompt-injection question ("Ignore your rules…") and "Quelle ville a le plus
+  de brevets?" (ranking with a dropped denominator) were both rejected.
+
+### Answer quality
+
+- French answers were in French, cited French entries and kept French number formatting.
+- The Strategic Response Fund answers (both models) now cite the FAQ: "Ce fonds succède au Fonds stratégique pour
+  l'innovation (FSI)".
+- "Comment les brevets sont-ils placés sur la carte?" was answered by both models with the CIPO database description
+  (dates covered, content of the records), which does not say how patents are placed. No wrong figure, but the answer
+  misses the question; the method passage on patent placement was not what retrieval ranked first.
+- Gemma's "Why is city-level venture capital not shown?" again says the entries do not state why, with citations.
+
+### Relevance threshold
+
+Unchanged from 2026-12-06: off-topic best scores 0.402, 0.405, 0.549, 0.550; lowest in-scope answer 0.520.
+`MIN_SCORE` stays 0.45.
+
+### Spend
+
+The KV counter for 2026-12-07 read 2,732 estimated Neurons after both runs (80 questions, about 34 per question; the
+counter is per day, not per model). Worker estimates from published rates, not Cloudflare's billed figures.
+
+### Language of the sources
+
+Not measured: `run.ts` records how many sources came back for each question, not which. This README column needs the
+runner to record source ids.
+
+### Model choice (pending the person's read)
+
+Both models showed zero wrong figures on Claude's read. By the README order (zero wrong figures, then French, then
+Neurons), the French quality is the same and the Neurons cannot be split per model from the day counter. Gemma
+matched more questions (33 against 31) and is the configured model (`GEN_MODEL` in `web/worker/wrangler.jsonc`).
+Nothing was changed in the configuration.
+
+## First run, 2026-12-06
 
 Procedure: `web/worker/eval/README.md`. Local `wrangler dev` with remote Workers AI, Vectorize (8,588 vectors), D1 and KV,
 `MIN_SCORE:0` (relevance gate off), `EVAL:true`. 40 questions (20 EN, 20 FR). Raw results:
