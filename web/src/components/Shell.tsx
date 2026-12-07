@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { ABOUT } from "../guide";
 import { RAMP } from "../colors";
-import { LAYER_REASON_FR, LENSES, METRIC_LABELS, colon, num, period, t } from "../i18n";
+import { layerReason, LENSES, METRIC_LABELS, colon, num, period, t } from "../i18n";
 import type { LegendItem, LensStyle } from "../lens";
 import type { Bundle, Finding, Lang, LensId } from "../types";
 import { Icon } from "./GuideVisuals";
@@ -87,8 +87,8 @@ const QUALITY: Record<string, L> = {
   research_chairs: { en: "Council award files · by host institution", fr: "Fichiers des conseils · selon l'établissement hôte" },
   ai_talent: { en: "CIFAR roster · by university and institute", fr: "Liste du CIFAR · selon l'université et l'institut" },
   tech_funding: { en: "Federal agreements · commitments, keyword-tagged", fr: "Ententes fédérales · engagements, repérés par mots clés" },
-  patents_ip: { en: "CIPO filings in Canada · by inventor home", fr: "Demandes à l'OPIC · selon le domicile de l'inventeur" },
-  intl_patents: { en: "OECD REGPAT · by inventor home, census divisions", fr: "REGPAT de l'OCDE · selon le domicile de l'inventeur, divisions de recensement" },
+  patents_ip: { en: "CIPO filings in Canada · by inventor address (home or workplace)", fr: "Demandes à l'OPIC · selon l'adresse de l'inventeur (domicile ou travail)" },
+  intl_patents: { en: "OECD REGPAT · by inventor address, census divisions", fr: "REGPAT de l'OCDE · selon l'adresse de l'inventeur, divisions de recensement" },
   federal_reach: { en: "Federal agreements · commitments by recipient", fr: "Ententes fédérales · engagements selon le bénéficiaire" },
   innovation_chain: { en: "Diagnosis from four stages · built from ranks", fr: "Diagnostic sur quatre étapes · fondé sur des rangs" },
 };
@@ -103,8 +103,8 @@ const LENS_WHAT: Record<string, L> = {
   research_chairs: { en: "Canada Research Chairs and Canada Excellence Research Chairs per 100,000 people, by host institution (2024–25).", fr: "Chaires de recherche du Canada et chaires d'excellence en recherche du Canada pour 100 000 habitants, selon l'établissement hôte (2024-2025)." },
   ai_talent: { en: "Canada CIFAR AI Chairs per 100,000 people, counted once in each place where a chair's university or research institute is (roster on cifar.ca, December 2026).", fr: "Chaires en IA Canada-CIFAR pour 100 000 habitants, comptées une fois dans chaque lieu où se trouve l'université ou l'institut de recherche de la chaire (liste sur cifar.ca, décembre 2026)." },
   tech_funding: { en: "Federal grants and contributions naming AI, quantum or semiconductors, per person per year (commitments, 2021–22 to 2024–25).", fr: "Subventions et contributions fédérales qui mentionnent l'IA, le quantique ou les semi-conducteurs, par habitant et par an (engagements, 2021-2022 à 2024-2025)." },
-  patents_ip: { en: "Patent applications filed in Canada per 100,000 people, by where inventors live (2017–2021); the inspector shows how many are still owned in Canada.", fr: "Demandes de brevet déposées au Canada pour 100 000 habitants, selon le domicile des inventeurs (2017-2021); l'inspecteur indique combien appartiennent encore à des intérêts canadiens." },
-  intl_patents: { en: "International (PCT) patent applications per 100,000 people, by where inventors live (priority years 2019–2023); the inspector also shows applications to the European Patent Office (2018–2022). Inventors are located by census division, so towns in one division share its rate.", fr: "Demandes de brevet internationales (PCT) pour 100 000 habitants, selon le domicile des inventeurs (années de priorité 2019-2023); l'inspecteur indique aussi les demandes à l'Office européen des brevets (2018-2022). Les inventeurs sont situés par division de recensement : les villes d'une même division partagent son taux." },
+  patents_ip: { en: "Patent applications filed in Canada per 100,000 people per year (2017–2021 average), by the inventor's address, which is often a workplace. The inspector shows the share owned by Canadians, which mostly reflects who filed, and the share transferred abroad after filing.", fr: "Demandes de brevet déposées au Canada pour 100 000 habitants par an (moyenne 2017-2021), selon l'adresse de l'inventeur, souvent celle du travail. L'inspecteur indique la part détenue par des Canadiens, qui reflète surtout qui a déposé, et la part cédée à l'étranger après le dépôt." },
+  intl_patents: { en: "International (PCT) patent applications per 100,000 people, by inventor address (priority years 2019–2023); the inspector also shows applications to the European Patent Office (2018–2022). Inventors are located by census division, so towns in one division share its rate.", fr: "Demandes de brevet internationales (PCT) pour 100 000 habitants, selon l'adresse des inventeurs (années de priorité 2019-2023); l'inspecteur indique aussi les demandes à l'Office européen des brevets (2018-2022). Les inventeurs sont situés par division de recensement : les villes d'une même division partagent son taux." },
   federal_reach: { en: "IRAP, Strategic Innovation Fund and innovation-cluster commitments per person per year (2021–22 to 2024–25).", fr: "Engagements du PARI, du Fonds stratégique pour l'innovation et des grappes d'innovation par habitant et par an (2021-2022 à 2024-2025)." },
   innovation_chain: { en: "Where each city's chain from lab to scale-up breaks, from its four stage ranks.", fr: "Où se brise la chaîne de chaque ville, du labo à l'expansion, selon ses rangs aux quatre étapes." },
 };
@@ -174,7 +174,7 @@ export function LensRail({ bundle, lang, lens, onLens, presets, preset, onPreset
   open: boolean; onClose: () => void;
 }) {
   const name = (id: LensId) => LENSES.find((l) => l.id === id)?.[lang] ?? id;
-  const reason = (id: string) => (lang === "fr" ? LAYER_REASON_FR[id] : bundle.layers[id]?.reason) ?? "";
+  const reason = (id: string) => layerReason(id, bundle.layers[id]?.reason, lang);
   return (
     <aside className={`rail${open ? " open" : ""}`} aria-label={tx(SHELL.menu, lang)}>
       {GROUPS.map((g) => (

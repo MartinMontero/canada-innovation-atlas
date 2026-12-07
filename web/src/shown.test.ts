@@ -13,8 +13,12 @@ describe("shown metrics", () => {
     }
   });
   it("lists match the Inspector sections", () => {
-    expect(CMA_SECTIONS.patentsFunding).toEqual(["patents_per_100k", "ip_retention_pct", "pct_patents_per_100k", "epo_patents_per_100k", "federal_reach",
-      "tech_funding_per_capita"]);
+    // Audit M3 and M5 (qa/VERIFICATION_REPORT.md §17): the transferred share and the concentration shares.
+    expect(CMA_SECTIONS.patentsFunding).toEqual(["patents_per_100k", "ip_retention_pct", "ip_transferred_abroad_pct",
+      "pct_patents_per_100k", "epo_patents_per_100k", "federal_reach", "federal_reach_top_agreement_pct",
+      "federal_reach_intermediary_pct", "tech_funding_per_capita", "tech_funding_top_agreement_pct",
+      "tech_funding_intermediary_pct"]);
+    expect(ER_SECTIONS.patentsFunding).toEqual(CMA_SECTIONS.patentsFunding);
     expect(ER_SECTIONS.economy).toEqual(["population"]);
     expect(PR_SECTIONS.capital).toEqual(["vc_musd", "vc_deals", "vc_per_capita"]);
   });

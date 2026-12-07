@@ -22,7 +22,14 @@ reached 99%. An independent audit of those four layers was run on 2026-12-03 (sc
 Its verdict: **F10 is correct; none of the four layers may display until its listed items are fixed.** They display
 on the live site today (`web/public/data/layers.json`: `display: true`).
 
-**The audit is not committed.** It exists only in the main checkout's working tree
+**Progress (branch `fix-f10-layers`, 2026-12-07):** the owner chose to keep the layers up while they are fixed.
+The audit is committed as §17 of `qa/VERIFICATION_REPORT.md`. C1, M1, M3, M4, M5, M6, M7, M8 and M9 are fixed in
+code (see `docs/STAGES.md`). M2 is fixed in the caveats and labels. Still to do: rebuild, run the gates, the
+independent re-audit (it must also cover `intl_patents`, which the M9 gate now holds back as well), and then
+deploy. The minor items m1–m12 stay open. `ai_talent` turns itself on outside the gate (`emit.ai_talent_layer`)
+and has never had an independent audit.
+
+Before that branch: **the audit was not committed.** It existed only in the main checkout's working tree
 (`C:\Users\User\dev\canada-innovation-atlas`): `qa/VERIFICATION_REPORT.md` (uncommitted §16, 198 lines) and the
 untracked `qa/audit/d01_*` to `d10_*` scripts and outputs. That checkout also has uncommitted edits to
 `.claude/launch.json` and `CLAUDE.md`, and the untracked `docs/superpowers/` (the Ask design spec and plan).

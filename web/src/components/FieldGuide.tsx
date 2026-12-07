@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CHAIN, GUIDE, NUMBERS, READ, REACH, STAGES4, YIELDS, type GuideTab } from "../guide";
-import { LAYER_REASON_FR, METRIC_LABELS, OUTCOMES, STAGES, num, t } from "../i18n";
+import { layerReason, METRIC_LABELS, OUTCOMES, STAGES, num, t } from "../i18n";
 import { computeStats } from "../stats";
 import type { Bundle, Lang, LensId } from "../types";
 import { ChainFlow, HexArea, Icon, PatternBars, PercentileMeter, ReachQuadrant, StatusBar } from "./GuideVisuals";
@@ -111,7 +111,9 @@ function ChainTab({ bundle, lang, focus }: { bundle: Bundle; lang: Lang; focus?:
         <div className="rule-chip"><PercentileMeter /><span>{CHAIN.how[lang]}</span></div>
         <div className="rule-chip"><span className="chip strong">{CHAIN.strong[lang]}</span><span className="chip break">{CHAIN.break[lang]}</span></div>
       </div>
-      <Status live={false} lang={lang}>{fill(CHAIN.status[lang], { live: live.join(", "), pending: pending.join(", ") })}</Status>
+      <Status live={pending.length === 0} lang={lang}>
+        {pending.length ? fill(CHAIN.status[lang], { live: live.join(", "), pending: pending.join(", ") }) : CHAIN.statusLive[lang]}
+      </Status>
       <h3 className="section-label">{lang === "en" ? "Six diagnoses" : "Six diagnostics"}</h3>
       <div className="dx-grid">
         {CHAIN.diagnoses.map((d) => {
@@ -131,8 +133,11 @@ function ChainTab({ bundle, lang, focus }: { bundle: Bundle; lang: Lang; focus?:
                   <Practical ground={d.ground[lang]} ask={d.ask[lang]} lang={lang} />
                   {d.leak && !bundle.layers.patents_ip?.display && (
                     <Status live={false} lang={lang}>
-                      {GUIDE.whyPending[lang]}{lang === "fr" ? " : " : ": "}{(lang === "fr" ? LAYER_REASON_FR.patents_ip : bundle.layers.patents_ip?.reason) ?? ""}
+                      {GUIDE.whyPending[lang]}{lang === "fr" ? " : " : ": "}{layerReason("patents_ip", bundle.layers.patents_ip?.reason, lang)}
                     </Status>
+                  )}
+                  {d.leak && bundle.layers.patents_ip?.display && bundle.scores.cma.rules?.ip_leakage_assessable === false && (
+                    <Status live={false} lang={lang}>{CHAIN.leakNotAssessable[lang]}</Status>
                   )}
                   <p className="small">{GUIDE.illustrative[lang]} · {GUIDE.regionsNow[lang]}: {num(n, lang)}</p>
                 </div>
@@ -148,7 +153,7 @@ function ChainTab({ bundle, lang, focus }: { bundle: Bundle; lang: Lang; focus?:
 function ReachTab({ bundle, lang }: { bundle: Bundle; lang: Lang }) {
   const [cat, setCat] = useState<string>("Base ahead of reach");
   const c = REACH.categories.find((x) => x.id === cat)!;
-  const reason = (lang === "fr" ? LAYER_REASON_FR.federal_reach : bundle.layers.federal_reach?.reason) ?? "";
+  const reason = layerReason("federal_reach", bundle.layers.federal_reach?.reason, lang);
   const live = !!bundle.layers.federal_reach?.display;
   const names: Record<string, Record<Lang, string>> = {
     "Strong base, strong reach": { en: "Strong base, strong reach", fr: "Base forte, portée forte" },

@@ -230,15 +230,25 @@ def business_openings():
     return {"cma": out, "er": {}}
 
 
+# Schools, hospitals and government offices are large employers but not scale-ups (audit M7,
+# qa/VERIFICATION_REPORT.md §17): they made up 35-50% of 100+-employee locations in some capitals.
+PUBLIC_SECTOR = ("Educational services [61]", "Health care and social assistance [62]", "Public administration [91]")
+
+
 def large_employers():
     big = ("100 to 199 employees", "200 to 499 employees", "500 plus employees")
-    out = defaultdict(float)
+    total, public = defaultdict(float), defaultdict(float)
     for r in table("33101176"):
-        if (r["DGUID"][4:9] == "S0503" and r["Employment size"] in big
-                and r["North American Industry Classification System (NAICS)"] == "Total, all industries [1]"
-                and value(r) is not None):
-            out[r["DGUID"][-3:]] += value(r)
-    note = "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+        naics = r["North American Industry Classification System (NAICS)"]
+        if r["DGUID"][4:9] != "S0503" or r["Employment size"] not in big or value(r) is None:
+            continue
+        if naics == "Total, all industries [1]":
+            total[r["DGUID"][-3:]] += value(r)
+        elif naics in PUBLIC_SECTOR:
+            public[r["DGUID"][-3:]] += value(r)
+    out = {u: v - public[u] for u, v in total.items()}
+    note = ("employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care "
+            "and social assistance (62) and public administration (91): a size measure, not growth")
     return {"cma": {u: {"num": v, "year": "2026-06", "source": "33-10-1176-01", "note": note} for u, v in out.items()},
             "er": {}}
 

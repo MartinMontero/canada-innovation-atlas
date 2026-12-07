@@ -1,14 +1,17 @@
 """Patents & IP stage from CIPO open data (snapshot 2024-10-11), no network.
 
-Counts Canadian patent applications (filed with CIPO) by where their inventors live, and how many of them
-are still owned in Canada:
+Counts Canadian patent applications (filed with CIPO) by their inventors' postal address (home or workplace: many
+inventors give an employer, university or agent address), and how many of them are owned in Canada:
 
   patents      applications filed 2017-2021 with at least one inventor in the place, counted fractionally:
                each application is 1, split equally among all its inventors (Canadian or not); a Canadian
                inventor's fraction goes to places through the postal-area weights (F10). Annual mean.
   retained     of those fractional counts, the share whose CURRENT owners (OWNR with no ownership end date;
                applicants when no owner is listed) include at least one Canadian party. A patent sold to a
-               foreign buyer after filing counts as not retained.
+               foreign buyer after filing counts as not retained. Audit M3 (qa/VERIFICATION_REPORT.md §17): this mostly
+               measures who FILED (a Canadian applicant), so it is shown as the "Canadian-owned share", not retention.
+  transferred  of the fractional counts with a Canadian applicant at filing, the share whose current owners include
+               no Canadian party: inventions that passed to foreign owners after filing.
 
 Window: filing years 2017-2021. 2022 is incomplete (PCT applications may enter Canada up to 30 months after
 first filing) and 2023 is nearly empty in this snapshot. Covers filings with CIPO only: Canadians who file
@@ -85,7 +88,7 @@ def build():
     keep = filed()
     inv, owners, applicants = parties(keep)
     weights, fallback = fsa_fallback.placement_weights()  # F10 plus postal areas with no residents (audit M1)
-    acc = {"cma": defaultdict(lambda: [0.0, 0.0]), "er": defaultdict(lambda: [0.0, 0.0])}
+    acc = {"cma": defaultdict(lambda: [0.0, 0.0, 0.0, 0.0]), "er": defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])}
     audit = defaultdict(float)
     for pn, people in inv.items():
         ca = [p for p in people if p[0] == "CA"]
@@ -94,7 +97,11 @@ def build():
         audit["applications_with_canadian_inventor"] += 1
         own = owners.get(pn) or applicants.get(pn) or set()
         retained = "CA" in own
+        filed_ca = "CA" in applicants.get(pn, set())
+        moved = filed_ca and not retained
         audit["retained_applications"] += retained
+        audit["applications_with_canadian_applicant"] += filed_ca
+        audit["transferred_abroad_after_filing"] += moved
         audit["no_owner_listed"] += not own
         frac = 1 / len(people)
         for _country, fsa in ca:
@@ -110,17 +117,23 @@ def build():
                 for uid, share in w[lvl].items():
                     acc[lvl][uid][0] += frac * share
                     acc[lvl][uid][1] += frac * share * retained
+                    acc[lvl][uid][2] += frac * share * filed_ca
+                    acc[lvl][uid][3] += frac * share * moved
     n_years = len(YEARS)
     note = (f"CIPO applications filed {YEARS[0]}-{YEARS[-1]}, fractional by inventor, placed by inventor postal "
-            "code (population-weighted FSA, F10); annual mean")
+            "code (home or workplace; population-weighted FSA, F10); annual mean")
     out = {}
     for lvl, d in acc.items():
         out[lvl] = {uid: {"patents_per_year": round(p / n_years, 3), "patents_total": round(p, 3),
-                          "retained_share": round(r / p, 4) if p else None, "year": f"{YEARS[0]}-{YEARS[-1]}",
-                          "source": "CIPO patent data 2024-10-11", "note": note} for uid, (p, r) in d.items()}
+                          "retained_share": round(r / p, 4) if p else None,
+                          "canadian_applicant_total": round(a, 3), "transferred_share": round(t / a, 4) if a else None,
+                          "year": f"{YEARS[0]}-{YEARS[-1]}",
+                          "source": "CIPO patent data 2024-10-11", "note": note} for uid, (p, r, a, t) in d.items()}
     audit = {k: round(v, 1) for k, v in audit.items()}
     audit["applications_filed_in_window"] = len(keep)
     audit["located_share"] = round(audit["fractions_located"] / audit["canadian_inventor_fractions"], 4)
+    audit["transferred_share_of_canadian_applicant"] = round(
+        audit["transferred_abroad_after_filing"] / audit["applications_with_canadian_applicant"], 4)
     return out, audit
 
 

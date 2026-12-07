@@ -245,16 +245,25 @@ def stage_metrics(level, uid, cmatype, pop21, pmean, pop25, si, pat, fed):
         p = pat.get(level, {}).get(uid)
         if p and pop21:
             out["patents_per_100k"] = m(round(1e5 * p["patents_per_year"] / pop21, 2), year=p["year"], source=p["source"],
-                                        note=p["note"] + "; per 100k, population 2021")
+                                        note=p["note"] + "; applications per 100k per year, population 2021")
             out["ip_retention_pct"] = (
                 m(round(100 * p["retained_share"], 1), year=p["year"], source=p["source"],
-                  note="share of these applications whose current owners include a Canadian party (CIPO 2024-10-11)")
+                  note="Canadian-owned share: applications whose current owners include a Canadian party (CIPO "
+                       "2024-10-11). It mostly reflects a Canadian applicant at filing; CIPO filings only")
                 if p["patents_total"] >= MIN_PATENTS_FOR_SHARE else
                 na(p["source"], f"fewer than {MIN_PATENTS_FOR_SHARE} applications {p['year']} ({p['patents_total']}); "
                                 "a share on so few is not reliable", p["year"]))
+            a = p.get("canadian_applicant_total") or 0
+            out["ip_transferred_abroad_pct"] = (
+                m(round(100 * p["transferred_share"], 1), year=p["year"], source=p["source"],
+                  note="of applications with a Canadian applicant at filing, the share now owned with no Canadian party "
+                       "(CIPO 2024-10-11)")
+                if a >= MIN_PATENTS_FOR_SHARE else
+                na(p["source"], f"fewer than {MIN_PATENTS_FOR_SHARE} applications with a Canadian applicant", p["year"]))
         else:
             out["patents_per_100k"] = na("CIPO patent data 2024-10-11", "no Canadian-inventor application placed here", "2017-2021")
             out["ip_retention_pct"] = na("CIPO patent data 2024-10-11", "no Canadian-inventor application placed here", "2017-2021")
+            out["ip_transferred_abroad_pct"] = na("CIPO patent data 2024-10-11", "no Canadian-inventor application placed here", "2017-2021")
 
     if fed is None:
         out["federal_reach"] = blocked("awaiting the population-weighted postal areas (F10)")
@@ -269,13 +278,29 @@ def stage_metrics(level, uid, cmatype, pop21, pmean, pop25, si, pat, fed):
                "per person, population 2025"
         none = "0: no disclosed agreement of this kind placed here (Proactive Disclosure lists agreements over $25k); "
         reach, tech = f.get("reach_total", 0.0), f.get("tech_total", 0.0)
+
+        def concentration(kind, total):
+            """Audit M5: the largest single agreement and pass-through organisations, as shares of the total."""
+            if not total:
+                return ""
+            top, mid = f.get(f"{kind}_top", 0.0) / total, f.get(f"{kind}_intermediary", 0.0) / total
+            label = "federal_reach" if kind == "reach" else "tech_funding"
+            out[f"{label}_top_agreement_pct"] = m(round(100 * top, 1), year=year, source=source,
+                                                  note="largest single agreement's share of this place's total")
+            out[f"{label}_intermediary_pct"] = m(round(100 * mid, 1), year=year, source=source,
+                                                 note="share committed to national pass-through organisations (cluster "
+                                                      "organisations, CIFAR, Mitacs, the Digital Research Alliance, CMC), "
+                                                      "placed at their office")
+            return (f"one agreement is {round(100 * top)}% of this total; " if top > DOMINANT else "")
+
         out["federal_reach"] = m(round(reach / pop25, 2), year=year, source=source,
-                                 note=("" if reach else none) + "NRC-IRAP + Strategic Innovation Fund + Global Innovation "
-                                      "Clusters; " + note)
+                                 note=("" if reach else none) + concentration("reach", reach) + "NRC-IRAP + Strategic "
+                                      "Innovation Fund + Global Innovation Clusters; " + note)
         out["federal_reach_agreements"] = m(round(f.get("reach_agreements", 0.0), 1), year=year, source=source,
                                             note="agreements weighted by recipient postal-area population share")
         out["tech_funding_per_capita"] = m(round(tech / pop25, 2), year=year, source=source,
-                                           note=("" if tech else none) + "AI, quantum and semiconductor agreements; " + note)
+                                           note=("" if tech else none) + concentration("tech", tech)
+                                           + "AI, quantum and semiconductor agreements; " + note)
         for a in ("ai", "quantum", "semiconductors"):
             v = f.get(a, 0.0)
             out[f"tech_funding_{a}_per_capita"] = m(round(v / pop25, 2), year=year, source=source,
@@ -287,6 +312,7 @@ def stage_metrics(level, uid, cmatype, pop21, pmean, pop25, si, pat, fed):
 
 
 FED_YEAR, FED_SOURCE = "fiscal 2021-22 to 2024-25", "Proactive Disclosure G&C (commitments)"
+DOMINANT = 0.5  # pipeline/builders/federal_funding.py DOMINANT
 
 
 REGPAT_SOURCE = "OECD, REGPAT database, August 2026"

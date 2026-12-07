@@ -118,8 +118,12 @@ def test_f10_layers_follow_the_f10_gate():
     layers = load(os.path.join(ROOT, "web", "public", "data", "layers.json"))
     closed = emit.f10_closed()
     for lid in ("patents_ip", "federal_reach", "tech_funding", "innovation_chain"):
-        assert layers[lid]["display"] == closed, lid
+        assert layers[lid]["display"] == (closed and bool(layers[lid].get("audit"))), lid
         assert layers[lid]["conditions"] == ["F10"]
+    # Audit M9: a layer with data conditions displays only with an independent audit verdict (SPEC §5.8).
+    for lid, layer in layers.items():
+        if layer["conditions"] and layer["display"]:
+            assert layer.get("audit"), f"{lid} displays without an audit verdict"
     regions = load(os.path.join(ROOT, "web", "public", "data", "regions.json"))
     statuses = {r["metrics"]["patents_per_100k"]["status"] for r in regions["cma"]}
     assert statuses == {"blocked"} if not closed else "blocked" not in statuses

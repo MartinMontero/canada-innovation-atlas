@@ -52,6 +52,14 @@ REACH = {
     "gic": re.compile(r"Global Innovation Cluster|Innovation Superclusters? Initiative", re.I),
 }
 
+# National pass-through organisations (audit M5, qa/VERIFICATION_REPORT.md §17): they re-grant or serve members across
+# Canada, but Proactive Disclosure places the whole agreement at their office. Every Global Innovation Cluster agreement
+# goes to a cluster organisation, so all of them count too. They are flagged, never removed.
+INTERMEDIARY = re.compile(r"Canadian Institute for Advanced Research|\bCIFAR\b|\bMitacs\b|Digital Research Alliance|"
+                          r"Alliance de recherche num|Canadian Microelectronics Corporation|CMC Microsystems|"
+                          r"Supercluster|Supergrappe", re.I)
+DOMINANT = 0.5  # one agreement above half of a place's total is stated beside the value
+
 
 def latest_agreements():
     csv.field_size_limit(10 ** 8)
@@ -67,17 +75,18 @@ def latest_agreements():
                 text = " ".join((r["prog_name_en"], r["prog_name_fr"], r["agreement_title_en"], r["agreement_title_fr"],
                                  r["description_en"], r["description_fr"]))
                 latest[key] = (amend, r["agreement_start_date"], r["recipient_country"], r["recipient_postal_code"],
-                               r["agreement_value"], r["prog_name_en"] + " " + r["prog_name_fr"], text)
+                               r["agreement_value"], r["prog_name_en"] + " " + r["prog_name_fr"], text,
+                               r["recipient_legal_name"] + " " + r["recipient_operating_name"])
     return latest
 
 
 def build():
     weights, fallback = fsa_fallback.placement_weights()  # F10 plus postal areas with no residents (audit M1)
     keys = list(AREAS) + ["tech_total"] + list(REACH) + ["reach_total"]
-    acc = {lvl: defaultdict(lambda: {k: 0.0 for k in keys} | {"reach_agreements": 0.0, "tech_agreements": 0.0})
-           for lvl in ("cma", "er")}
+    extra = ("reach_agreements", "tech_agreements", "reach_top", "tech_top", "reach_intermediary", "tech_intermediary")
+    acc = {lvl: defaultdict(lambda: {k: 0.0 for k in keys} | {k: 0.0 for k in extra}) for lvl in ("cma", "er")}
     audit = defaultdict(float)
-    for _amend, start, country, postal, value, prog, text in latest_agreements().values():
+    for _amend, start, country, postal, value, prog, text, recipient in latest_agreements().values():
         if not (START <= (start or "")[:10] <= END):
             continue
         try:
@@ -102,6 +111,8 @@ def build():
         audit["dollars_placed"] += dollars
         if m.group(1) in fallback:
             audit["dollars_placed_by_fallback"] += dollars
+        passthrough = "gic" in reach or bool(INTERMEDIARY.search(recipient))
+        audit["dollars_to_intermediaries"] += dollars * passthrough
         for lvl in ("cma", "er"):
             for uid, share in w[lvl].items():
                 row = acc[lvl][uid]
@@ -110,11 +121,15 @@ def build():
                 if areas:
                     row["tech_total"] += dollars * share
                     row["tech_agreements"] += share
+                    row["tech_top"] = max(row["tech_top"], dollars * share)
+                    row["tech_intermediary"] += dollars * share * passthrough
                 for k in reach:
                     row[k] += dollars * share
                 if reach:
                     row["reach_total"] += dollars * share
                     row["reach_agreements"] += share
+                    row["reach_top"] = max(row["reach_top"], dollars * share)
+                    row["reach_intermediary"] += dollars * share * passthrough
     out = {}
     for lvl, d in acc.items():
         out[lvl] = {uid: {k: round(v, 2) if k.endswith("_agreements") else round(v / YEARS, 2) for k, v in row.items()}

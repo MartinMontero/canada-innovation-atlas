@@ -119,7 +119,7 @@ export const LENSES: { id: LensId; en: string; fr: string }[] = [
   { id: "science", en: "Science & citations", fr: "Science et citations" },
   { id: "innovation_chain", en: "Where the chain breaks", fr: "Où la chaîne se brise" },
   { id: "federal_reach", en: "Deep tech & federal reach", fr: "Technologies de pointe et portée fédérale" },
-  { id: "patents_ip", en: "Patents & IP retention", fr: "Brevets et rétention de la PI" },
+  { id: "patents_ip", en: "Patents & IP ownership", fr: "Brevets et propriété de la PI" },
   { id: "intl_patents", en: "International patents (PCT)", fr: "Brevets internationaux (PCT)" },
   { id: "stem_workforce", en: "STEM workforce", fr: "Main-d'œuvre STIM" },
   { id: "research_chairs", en: "Research chairs", fr: "Chaires de recherche" },
@@ -139,6 +139,18 @@ export const LAYER_REASON_FR: Record<string, string> = {
   ai_talent: "La liste des chaires en IA Canada-CIFAR n'a pas encore été enregistrée depuis cifar.ca et analysée.",
 };
 
+// Reasons that apply to any layer (layers.json "reason" in English -> French).
+export const REASON_FR: Record<string, string> = {
+  "data conditions are met; waiting for an independent audit verdict (SPEC §5.8)":
+    "Les données sont prêtes; la couche attend le verdict d'une vérification indépendante (SPEC §5.8).",
+};
+
+/** A hidden layer's reason in the reader's language: shared reasons first, then the per-layer French text. */
+export function layerReason(id: string, reason: string | undefined, lang: Lang): string {
+  if (lang !== "fr") return reason ?? "";
+  return (reason && REASON_FR[reason]) ?? LAYER_REASON_FR[id] ?? reason ?? "";
+}
+
 export const METRIC_LABELS: Dict = {
   population: { en: "Population", fr: "Population" },
   gdp_musd: { en: "GDP ($ millions)", fr: "PIB (millions $)" },
@@ -151,10 +163,17 @@ export const METRIC_LABELS: Dict = {
   science_works_2021_2025: { en: "Distinct research works (2021–25)", fr: "Publications distinctes (2021-2025)" },
   science_works_per_100k: { en: "Research works per 100k (2021–25)", fr: "Publications pour 100 000 hab. (2021-2025)" },
   science_top10_share_pct: { en: "Share in global top 10% cited (%)", fr: "Part dans le 10 % le plus cité (%)" },
-  patents_per_100k: { en: "Patents per 100k", fr: "Brevets pour 100 000 hab." },
+  // Audit M4: an annual mean of applications, not a count of granted patents. The period (2017-2021) is shown with
+  // each value, so the label carries no years (a year in a measure name would read as a figure to the Ask checker).
+  patents_per_100k: { en: "Patent applications per 100k per year (annual mean)", fr: "Demandes de brevet pour 100 000 hab. par an (moyenne annuelle)" },
   pct_patents_per_100k: { en: "PCT applications per 100k", fr: "Demandes PCT pour 100 000 hab." },
   epo_patents_per_100k: { en: "EPO applications per 100k", fr: "Demandes à l'OEB pour 100 000 hab." },
-  ip_retention_pct: { en: "Domestic IP retention (%)", fr: "Rétention de la PI au pays (%)" },
+  ip_retention_pct: { en: "Canadian-owned share of CIPO applications (%)", fr: "Part des demandes à l'OPIC détenue par des Canadiens (%)" },
+  ip_transferred_abroad_pct: { en: "Transferred abroad after filing (%)", fr: "Cédées à l'étranger après le dépôt (%)" },
+  federal_reach_top_agreement_pct: { en: "Largest single agreement's share of federal reach (%)", fr: "Part de la plus grande entente dans la portée fédérale (%)" },
+  federal_reach_intermediary_pct: { en: "Federal reach to national pass-through organisations (%)", fr: "Portée fédérale versée à des organismes nationaux intermédiaires (%)" },
+  tech_funding_top_agreement_pct: { en: "Largest single agreement's share of AI, quantum & chips funding (%)", fr: "Part de la plus grande entente dans le financement IA, quantique et puces (%)" },
+  tech_funding_intermediary_pct: { en: "AI, quantum & chips funding to national pass-through organisations (%)", fr: "Financement IA, quantique et puces versé à des organismes nationaux intermédiaires (%)" },
   vc_per_capita: { en: "Venture capital per person ($)", fr: "Capital de risque par habitant ($)" },
   vc_musd: { en: "Venture capital ($ millions)", fr: "Capital de risque (millions $)" },
   vc_deals: { en: "Venture capital deals", fr: "Transactions de capital de risque" },
@@ -221,7 +240,8 @@ export function decimalsFor(metric: string): number {
   if (metric === "vc_per_capita") return 2;
   if (["stem_share_pct", "business_opening_rate", "large_employer_locations_per_10k", "research_chairs_per_100k",
        "ai_chairs_per_100k", "patents_per_100k", "ip_retention_pct", "pct_patents_per_100k",
-       "epo_patents_per_100k"].includes(metric)) return 1;
+       "epo_patents_per_100k", "ip_transferred_abroad_pct", "federal_reach_top_agreement_pct",
+       "federal_reach_intermediary_pct", "tech_funding_top_agreement_pct", "tech_funding_intermediary_pct"].includes(metric)) return 1;
   return 0;
 }
 

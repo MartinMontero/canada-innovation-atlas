@@ -1,4 +1,4 @@
-import { LAYER_REASON_FR, METRIC_LABELS, OUTCOMES, STAGES, colon, formatMetric, num, period, provinceName, regionName, t } from "../i18n";
+import { layerReason, METRIC_LABELS, OUTCOMES, STAGES, colon, formatMetric, num, period, provinceName, regionName, t } from "../i18n";
 import { CMA_SECTIONS, ER_SECTIONS, PR_SECTIONS } from "../shown";
 import type { Bundle, ComputeSite, Lang, MetricRecord, ScienceRegionContext, ScoredRegion, Selection, Wonder } from "../types";
 
@@ -75,7 +75,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function Pending({ layer, bundle, lang }: { layer: string; bundle: Bundle; lang: Lang }) {
-  const reason = lang === "fr" ? LAYER_REASON_FR[layer] : bundle.layers[layer]?.reason;
+  const reason = layerReason(layer, bundle.layers[layer]?.reason, lang);
   return (
     <p className="pending">
       <strong>{t("pending", lang)}.</strong> {reason}
