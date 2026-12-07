@@ -85,6 +85,35 @@ def test_tech_tags_follow_the_rules():
     assert not federal_funding.AREAS["quantum"].search("quantity surveying")
 
 
+def test_sif_programme_names_match():
+    """Audit C1 (qa/VERIFICATION_REPORT.md §17): Proactive Disclosure names SIF agreements by stream."""
+    rx = federal_funding.REACH["sif"]
+    for name in ("SIF Stream 1- R&D FIS Volet 1- R&D", "SIF Stream3- Attraction", "FSI Volet 2 - Croissance",
+                 "Strategic Innovation Fund", "Fonds stratégique pour l'innovation - Programme de soutien"):
+        assert rx.search(name), name
+    for name in ("Industrial Research Assistance Program", "Strategic Response Fund", "Fiscal Transfer Program"):
+        assert not rx.search(name), name
+
+
+def test_sif_dollars_are_counted():
+    a = load(os.path.join(INPUTS, "federal_funding_audit.json"))
+    assert a.get("dollars_sif", 0) > 1e9, "SIF commitments missing from federal reach (audit C1)"
+
+
+def test_zero_funding_is_one_rule():
+    """Audit M6: a place with no disclosed agreement of a kind shows 0 with a note, never N/A beside a 0."""
+    from pipeline.builders import metrics
+    fed = {"cma": {"1": {"reach_total": 4e6, "reach_agreements": 2.0, "tech_total": 0.0, "ai": 0.0, "quantum": 0.0,
+                         "semiconductors": 0.0}}, "er": {}}
+    with_reach = metrics.stage_metrics("cma", "1", "B", 1e5, 1e5, 1e5, None, None, fed)
+    nothing = metrics.stage_metrics("cma", "2", "B", 1e5, 1e5, 1e5, None, None, fed)
+    for out in (with_reach, nothing):
+        assert out["tech_funding_per_capita"]["status"] == "ok"
+        assert out["tech_funding_per_capita"]["value"] == 0
+        assert out["tech_funding_per_capita"]["note"].startswith("0: no disclosed agreement")
+    assert nothing["federal_reach"]["value"] == 0 and with_reach["federal_reach"]["value"] == 40.0
+
+
 def test_f10_layers_follow_the_f10_gate():
     layers = load(os.path.join(ROOT, "web", "public", "data", "layers.json"))
     closed = emit.f10_closed()

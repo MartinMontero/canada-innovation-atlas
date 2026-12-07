@@ -259,22 +259,34 @@ def stage_metrics(level, uid, cmatype, pop21, pmean, pop25, si, pat, fed):
     if fed is None:
         out["federal_reach"] = blocked("awaiting the population-weighted postal areas (F10)")
         out["tech_funding_per_capita"] = blocked("awaiting the population-weighted postal areas (F10)")
+    elif pop25:
+        # One rule for both lenses (audit M6, qa/VERIFICATION_REPORT.md §17): Proactive Disclosure is the complete
+        # register of agreements over $25k, so a place with none of a kind shows 0, stated as "no disclosed agreement",
+        # whether or not it has agreements of the other kind. Never N/A for one and 0 for the other.
+        f = fed.get(level, {}).get(uid) or {}
+        year, source = FED_YEAR, FED_SOURCE
+        note = "committed dollars (Proactive Disclosure, agreements over $25k, latest amendment), annual mean, " \
+               "per person, population 2025"
+        none = "0: no disclosed agreement of this kind placed here (Proactive Disclosure lists agreements over $25k); "
+        reach, tech = f.get("reach_total", 0.0), f.get("tech_total", 0.0)
+        out["federal_reach"] = m(round(reach / pop25, 2), year=year, source=source,
+                                 note=("" if reach else none) + "NRC-IRAP + Strategic Innovation Fund + Global Innovation "
+                                      "Clusters; " + note)
+        out["federal_reach_agreements"] = m(round(f.get("reach_agreements", 0.0), 1), year=year, source=source,
+                                            note="agreements weighted by recipient postal-area population share")
+        out["tech_funding_per_capita"] = m(round(tech / pop25, 2), year=year, source=source,
+                                           note=("" if tech else none) + "AI, quantum and semiconductor agreements; " + note)
+        for a in ("ai", "quantum", "semiconductors"):
+            v = f.get(a, 0.0)
+            out[f"tech_funding_{a}_per_capita"] = m(round(v / pop25, 2), year=year, source=source,
+                                                    note=("" if v else none) + note)
     else:
-        f = fed.get(level, {}).get(uid)
-        if f and pop25:
-            note = "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
-            out["federal_reach"] = m(round(f["reach_total"] / pop25, 2), year=f["year"], source=f["source"],
-                                     note="NRC-IRAP + Strategic Innovation Fund + Global Innovation Clusters; " + note)
-            out["federal_reach_agreements"] = m(round(f["reach_agreements"], 1), year=f["year"], source=f["source"],
-                                                note="agreements weighted by recipient postal-area population share")
-            out["tech_funding_per_capita"] = m(round(f["tech_total"] / pop25, 2), year=f["year"], source=f["source"],
-                                               note="AI, quantum and semiconductor agreements; " + note)
-            for a in ("ai", "quantum", "semiconductors"):
-                out[f"tech_funding_{a}_per_capita"] = m(round(f[a] / pop25, 2), year=f["year"], source=f["source"], note=note)
-        else:
-            out["federal_reach"] = na("Proactive Disclosure G&C", "no IRAP, SIF or cluster agreement placed here")
-            out["tech_funding_per_capita"] = na("Proactive Disclosure G&C", "no AI, quantum or semiconductor agreement placed here")
+        out["federal_reach"] = na(FED_SOURCE, "no 2025 population estimate for this place")
+        out["tech_funding_per_capita"] = na(FED_SOURCE, "no 2025 population estimate for this place")
     return out
+
+
+FED_YEAR, FED_SOURCE = "fiscal 2021-22 to 2024-25", "Proactive Disclosure G&C (commitments)"
 
 
 REGPAT_SOURCE = "OECD, REGPAT database, August 2026"

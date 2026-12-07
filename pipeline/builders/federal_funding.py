@@ -42,7 +42,11 @@ AI_ACRONYM = re.compile(r"\bAI\b|\bIA\b")  # upper case only, on the original te
 
 REACH = {
     "irap": re.compile(r"Industrial Research Assistance Program", re.I),
-    "sif": re.compile(r"Strategic Innovation Fund", re.I),
+    # Proactive Disclosure names SIF agreements by stream: "SIF Stream 1- R&D", "FIS Volet 1", "FSI Volet 2",
+    # "Fonds stratégique pour l'innovation" (audit C1, qa/VERIFICATION_REPORT.md §17). No other programme name in
+    # the file matches these acronyms (checked 2026-12-07). Strategic Response Fund agreements, SIF's successor, all
+    # start after the window.
+    "sif": re.compile(r"\bSIF\b|\bFIS\b|\bFSI\b|Strategic Innovation Fund|Fonds strat\S*gique pour l.innovation", re.I),
     "gic": re.compile(r"Global Innovation Cluster|Innovation Superclusters? Initiative", re.I),
 }
 
@@ -68,7 +72,8 @@ def latest_agreements():
 def build():
     weights = json.load(open(os.path.join(ROOT, "data", "processed", "fsa", "fsa_weights.json"), encoding="utf-8"))
     keys = list(AREAS) + ["tech_total"] + list(REACH) + ["reach_total"]
-    acc = {lvl: defaultdict(lambda: {k: 0.0 for k in keys} | {"reach_agreements": 0.0}) for lvl in ("cma", "er")}
+    acc = {lvl: defaultdict(lambda: {k: 0.0 for k in keys} | {"reach_agreements": 0.0, "tech_agreements": 0.0})
+           for lvl in ("cma", "er")}
     audit = defaultdict(float)
     for _amend, start, country, postal, value, prog, text in latest_agreements().values():
         if not (START <= (start or "")[:10] <= END):
@@ -85,6 +90,8 @@ def build():
             continue
         audit["agreements_tagged"] += 1
         audit["dollars_tagged"] += dollars
+        for k in reach:
+            audit[f"dollars_{k}"] += dollars
         m = POSTAL.match((postal or "").strip().upper())
         w = weights.get(m.group(1)) if m and (country or "CA") == "CA" else None
         if w is None:
@@ -98,6 +105,7 @@ def build():
                     row[a] += dollars * share
                 if areas:
                     row["tech_total"] += dollars * share
+                    row["tech_agreements"] += share
                 for k in reach:
                     row[k] += dollars * share
                 if reach:
@@ -105,7 +113,7 @@ def build():
                     row["reach_agreements"] += share
     out = {}
     for lvl, d in acc.items():
-        out[lvl] = {uid: {k: round(v / YEARS, 2) if k != "reach_agreements" else round(v, 2) for k, v in row.items()}
+        out[lvl] = {uid: {k: round(v, 2) if k.endswith("_agreements") else round(v / YEARS, 2) for k, v in row.items()}
                     | {"year": "fiscal 2021-22 to 2024-25", "source": "Proactive Disclosure G&C (commitments)"}
                     for uid, row in d.items()}
     audit = {k: round(v, 1) for k, v in audit.items()}
