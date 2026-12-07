@@ -1,5 +1,36 @@
 # Ask the atlas: live evaluation
 
+## Second re-run, 2026-12-07 (UTC): source languages
+
+Run again the same day, with the same settings, after `run.ts` began recording every source id, its language and whether
+it is cited (`source_ids`, `same_lang_sources`). The raw files now hold this run; the first 2026-12-07 run is in git at
+commit `018abb9`. Figures were read against their cited entries by Claude, not yet by a person.
+
+| | gemma-4-26b-a4b-it | glm-4.7-flash |
+|---|---|---|
+| Matched expectation | 32 / 40 | 31 / 40 |
+| Answers shown | 22 | 23 |
+| Sources only, `no_match` / `unchecked` / `error` | 9 / 9 / 0 | 9 / 7 / 1 |
+| **Wrong figures in shown answers** | **0** | **0** |
+| Sources in the question's language | 327 / 328 | 325 / 328 |
+| Cited sources in another language | 0 | 0 |
+| Median response time | 2.5 s | 2.4 s |
+
+- **Source languages.** English questions got only English sources (164 of 164 for both models). French questions got
+  163 of 164 (Gemma) and 161 of 164 (GLM) French sources; every other-language source was on one question,
+  "Où la chaîne d'innovation se brise-t-elle à Trois-Rivières?", and none was cited. Moving same-language entries ahead of
+  the context cut is enough on this question set.
+- **Figures.** Every figure in every shown answer appears in an entry the answer cites, with the same values and periods
+  as the first 2026-12-07 run. New in this run: GLM answered "Quelle ville a le plus de brevets?" with Ottawa (economic
+  region) 13,6 and London (economic region) 7,9 patents per 100 000 (2017-2021), matching `card:er:3510:patents_per_100k:fr`
+  and `card:er:3560:patents_per_100k:fr`. It names neither as highest, so it makes no ranking claim, but the question
+  expected sources only and asked about cities. GLM also wrote "de 0 à 100" for the score range
+  (`method:guide:read:0:fr`).
+- **Error.** GLM's Trois-Rivières question returned `error` after 236 s (the generation request did not complete);
+  the user sees sources only.
+- **Spend.** The KV counter for 2026-12-07 read 5,464 estimated Neurons after this run, 2,732 more than after the first.
+- Misses and answer-quality notes are otherwise the same as the first 2026-12-07 run below.
+
 ## Re-run, 2026-12-07 (UTC)
 
 Same procedure, questions and settings as the 2026-12-06 run below (`MIN_SCORE:0`, `EVAL:true`), after the table-row
@@ -86,9 +117,7 @@ counter is per day, not per model). Worker estimates from published rates, not C
 
 ### Language of the sources
 
-Not measured in this run: `run.ts` then recorded how many sources came back for each question, not which. Since this
-run it records every source id, its language and whether it is cited (`source_ids`, `same_lang_sources`); the next run
-fills this column.
+Not measured in this run (the runner then recorded only a count). Measured in the second re-run above.
 
 ### Model choice (pending the person's read)
 
