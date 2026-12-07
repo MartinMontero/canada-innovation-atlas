@@ -6,7 +6,8 @@ Background detail for sources stays in [FOLLOW_UP_SOURCES.md](FOLLOW_UP_SOURCES.
 This file is the one to-do list; the hand-off prompt for other models is [HANDOFF.md](HANDOFF.md).
 
 Live site: https://atlas-canadian-innovation.these3remain.workers.dev (Worker version
-`6bf1217b-bfcc-4b78-9ad0-981836e4d33f`, main `c2ad349`, Ask on).
+`806992c1-48b5-4c55-94f4-0bcb129f93ae`, main `91076ff`, deployed 2026-12-07 ~09:45 UTC, **Ask switched off**; see A2
+item 0). The five F10 layers display under independent verdicts §19 and §20.
 
 Who acts: **Owner** = a person must do it (sign-in, e-mail, decision). **Engineer** = any coding agent or developer
 can do it from this repository. **Retry** = no person needed, try again later.
@@ -67,6 +68,7 @@ Ask was released on 2026-12-07 on the owner's decision, before these checks pass
 
 | # | Who | Item | Exact next step | Done when |
 |---|---|---|---|---|
+| 0 | Engineer | **Ask is off until its index matches main `91076ff`.** On 2026-12-07 `npm run chat:index` found 5,223 changed entries (≈619 neurons) and failed on the first batch: `AiError: 4006: you have used up your daily free allocation of 10,000 neurons`. D1 still holds the pre-#4 corpus, so Ask would quote old figures (federal reach without SIF, for one) that contradict the map. The site was deployed with `ASK_ENABLED:false` (`/api/ask` answers 404 by design, `web/worker/src/index.ts:50`). | After 00:00 UTC: detached worktree at `origin/main`, `npm ci`, start the indexer (`npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788 --ip 127.0.0.1`), `npm run chat:index` until it reports 0 changed, then the usual deploy with `--var ASK_ENABLED:true`. Do this before item 1, which spends the same allowance. | `chat:index` reports `changed 0`; live `/api/ask` answers |
 | 1 | Engineer | **Evaluation questions 23–40** of the third run (stopped when the account's Workers AI allowance ran out). | After 00:00 UTC, with no other Ask traffic planned that day: follow `web/worker/eval/README.md` ("Live runs"). Run both models. Save results as `qa/ask_eval_<model>.json` and add a section to `qa/ask_eval_2026-12.md`. The run spends the same daily allowance as the public site. | 40/40 answered, wrong-figure count recorded |
 | 2 | Owner | **Read every figure** in every shown answer against its card (README step 6). | Open `qa/ask_eval_2026-12.md` and the JSON files; tick each figure. | Owner's sign-off line in `qa/ask_eval_2026-12.md` |
 | 3 | Owner | **Confirm `GEN_MODEL` and `MIN_SCORE`.** Gemma `@cf/google/gemma-4-26b-a4b-it` and 0.45 are configured. | Choose from the evaluation; change `web/worker/wrangler.jsonc` vars if needed and redeploy. | CHAT.md gate row passes |
