@@ -186,3 +186,6 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-07T01:11:33+00:00 · E · CIFAR AI Chairs — pages saved**: both roster pages opened in the app's browser with no human check. Claude saved each page's title, the FacetWP settings script (`total_rows` 148) and every chair card (100 + 48), indentation trimmed, SHA-256 checked between the page and the file. The parser in `pipeline/sources/atlas_of_ai.py` dropped every chair's country (a card ended at the first four closing `</div>` tags); fixed and tested. 148 chairs parsed. The AI talent layer stays hidden until placement is decided.  
   URL: `https://cifar.ca/ai/canada-cifar-ai-chairs/`
+
+- **2026-12-07T02:04:55+00:00 · D · OECD REGPAT**: the dataset page URL logged earlier now returns HTTP 404. The current page is https://www.oecd.org/en/data/datasets/intellectual-property-statistics.html; its access form (https://forms.office.com/r/1tUjVJUdu6) covers REGPAT and four other patent datasets (August 2026 edition). The form needs the owner's personal details and shows a login for a password-protected server on its last page, so the owner submits it and downloads the files. Steps in docs/FOLLOW_UP_SOURCES.md row 4.  
+  URL: `https://forms.office.com/r/1tUjVJUdu6`
