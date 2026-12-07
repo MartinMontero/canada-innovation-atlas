@@ -33,8 +33,10 @@ The running log of failures is [data/ISSUES.md](../data/ISSUES.md).
 |---|---|---|
 | 13 | Ask the atlas live evaluation (40 questions, two models) | **Third run 2026-12-07 (UTC), partial:** the new patents layer answers correctly (live questions in [qa/ask_eval_2026-12.md](../qa/ask_eval_2026-12.md)); the 40-question run stopped at question 23 when the account's Workers AI allowance ran out, with zero wrong figures in questions 1-22 and three checker fixes. **Questions 23-40 need a run after 00:00 UTC.** **Re-run 2026-12-07 (UTC)**: zero wrong figures for both models on Claude's read; the table-row check blocked the figure that was wrong on 2026-12-06. Results and every figure with its card: [qa/ask_eval_2026-12.md](../qa/ask_eval_2026-12.md). **Still open:** a person must compare every figure in every shown answer with its source (README step 6) and then confirm the model (Gemma is configured) and `MIN_SCORE` 0.45. A second run the same day measured source languages: 327/328 (Gemma) and 325/328 (GLM) in the question's language, none cited in another language. |
 | 14 | Independent audit of the Ask checker | Open false-pass classes are listed in `qa/VERIFICATION_REPORT.md` §16.1 and `docs/CHAT.md` "Known limits". |
-| 15 | Audit findings C1, M1–M9 on the four layers shown since commit e5b6a4e | Recorded in `qa/audit/`; the decision to hide or keep those layers is open. |
-| 16 | Golden benchmarks marked `"verified": false` | `pipeline/verify/golden_benchmarks.json`. Targets only, not confirmed figures. |
+| 15 | Audit findings C1, M1–M9 on the four layers shown since commit e5b6a4e | Scripts `qa/audit/d01`–`d10` and the write-up exist only uncommitted in the owner's main checkout. The verdict is that none of the four layers may display, yet they are live. The decision to hide or keep them is open; see [MISSING_WORK.md](MISSING_WORK.md) A1. |
+| 16 | Golden benchmarks marked `"verified": false` | **Resolved (checked 2026-12-07):** all 12 entries in `pipeline/verify/golden_benchmarks.json` are `"verified": true`. |
+
+The full open to-do list, including the audit of the four F10-gated layers, is [MISSING_WORK.md](MISSING_WORK.md).
 
 ## Your research files (2026-12-06)
 
