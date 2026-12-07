@@ -188,6 +188,12 @@ const statesDen = (sentenceKeys: string[], want: string[]) => want.some((w) => {
   return sentenceKeys.some((k) => { const [, n, c] = k.split(":"); return n === wn && (c === "" || c === wc); });
 });
 /** An unknown unit token must be a word of a cited entry, case-sensitively ("MM" is not "mm"). */
+/** "F10" for the 10 in "(FSA, F10)": one to four letters glued before a plain whole number, else null. */
+const idToken = (text: string, n: Num): string | null => {
+  if (n.scale !== 1 || n.dec !== 0 || n.base < 0 || n.raw.includes(",") || n.raw.includes(".")) return null;
+  const m = /(?<![\p{L}\p{N}_])\p{L}{1,4}$/u.exec(text.slice(0, n.index));
+  return m ? m[0] + n.raw : null;
+};
 const hasToken = (tok: string, text: string) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(tok)}(?![\\p{L}\\p{N}])`, "u").test(text);
 
 /** True when position `i` of a policy text sits on a table line (cells joined by " | ", one line per table). */
@@ -246,6 +252,10 @@ export function check(answer: string, lang: Lang, given: Map<string, Entry>): Fa
     const dropped = new Set<string>();
     for (const n of claimNums) {
       if (n.glued) { f.push({ rule: 2, detail: `unknown unit glued to ${n.raw}` }); continue; }
+      // An id with letters before its digits ("F10", "B4") is not a figure when a cited entry has the same token
+      // (live evaluation 2026-12-07: "population-weighted FSA, F10" quoted from a card's note failed as "10").
+      const id = idToken(claim, n);
+      if (id && entries.some((e) => hasToken(id, e.text))) continue;
       if (n.unit && !entries.some((e) => hasToken(n.unit!, e.text))) { f.push({ rule: 2, detail: `unknown unit "${n.unit}" after ${n.raw}` }); continue; }
       // The label-scale and percent-label allowances are for cards only; a policy number must carry its own (R2-M4).
       const hits = pool.filter((p) => sameNumber(n, p.n, p.label));

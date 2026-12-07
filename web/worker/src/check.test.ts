@@ -741,6 +741,12 @@ describe("final A1: comparative shapes in every claim sentence", () => {
   it("passes 'delivers'", () => ok("St. John's delivers 5.5 patents per 100k [pa]."));
   it("does not flag deliver, consider, cover, discover, gather, enter, encounter, remember", () =>
     ok("Remember that the figures cover, enter, deliver, gather, encounter, discover and consider the measure: St. John's has 5.5 patents per 100k [pa]."));
+  it("accepts an id such as F10 that the cited entry contains (live evaluation 2026-12-07)", () =>
+    ok("St. John's has 5.5 patents per 100k, placed by postal code (population-weighted FSA, F10) [pa]."));
+  it("still checks a letter-glued number the cited entry does not contain", () =>
+    bad("St. John's has 5.5 patents per 100k, placed by postal code (F11) [pa].", 2));
+  it("does not flag layer, marker, filter, header, user (live test 2026-12-07)", () =>
+    ok("The layer, its marker, filter and header tell the user that St. John's has 5.5 patents per 100k [pa]."));
 });
 
 describe("final A2: dropped or changed denominators", () => {

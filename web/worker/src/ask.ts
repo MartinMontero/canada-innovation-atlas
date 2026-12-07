@@ -22,7 +22,9 @@ export interface Deps {
   minScore: number;
 }
 
-const NO_ANSWER_RE = /^\s*NO_ANSWER\b/;   // the NO_ANSWER sentinel, tolerating trailing text (M2)
+// The NO_ANSWER sentinel anywhere in the reply, tolerating text around it (M2; live evaluation 2026-12-07: "The provided
+// entries do not state why ... [NO_ANSWER]"). It can only turn a reply into sources, never show one.
+const NO_ANSWER_RE = /(?<![\p{L}\p{N}_])NO_ANSWER(?![\p{L}\p{N}_])/u;
 const TOP_K = 20;
 const CONTEXT = 8;
 const REGION_CARDS = 4;
