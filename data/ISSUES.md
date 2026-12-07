@@ -213,3 +213,9 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-07T05:01:20+00:00 · D · OECD archives, batch 1 registered**: the owner downloaded 26 archives in a browser (OECD Triadic Patent Families: 10; OECD Citations: 16; 8.85 GB). Each passed the 7z signature and start/end header CRC checks and is registered under `data/raw/oecd/` with OECD's citation (`pipeline.sources.oecd_files`). REGPAT, HAN and Patent Quality archives are still to come.  
   URL: `https://webfs-sti.oecd.org/files/STI-PIE/IP_DATA/2026_2/`
+
+## 2026-12-07T05:15:12Z — Worker D — OECD batch 2 registered; browser-saved region lists are re-encoded
+
+- The owner downloaded the remaining 14 archives in a browser: REGPAT (8), HAN (4) and Patent Quality (2). All passed the 7z start and end header CRC checks and are registered under `data/raw/oecd/`. All 40 archives in OECD's August 2026 file list are now registered.
+- `REGPAT_REGIONS_US.TXT` (https://webfs-sti.oecd.org/files/STI-PIE/IP_DATA/2026_2/OECD_REGPAT_202608/REGPAT_REGIONS_US.TXT) is registered: 3,145 regions, 5 fields.
+- Both browser-saved region lists are re-encoded. A UTF-8 byte-order mark was added, and the text was decoded as Windows-1252 and saved again as UTF-8, so "ñ" reads "Ã±". This affects 1 row of the US list and 410 rows of `REGPAT_REGIONS.txt`. The project's own server copy of `REGPAT_REGIONS.txt` (HTTP 200, 2026-12-07) has no such damage and the same 5,733 regions, so it stays registered and the browser copy is not used. The US list is kept as saved; its manifest note says names must be repaired before display. No figures are affected.

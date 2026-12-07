@@ -39,18 +39,45 @@ DATABASES = {
 }
 FILES = {f"{prefix}{stem}.7z": (folder, cite)
          for folder, (cite, stems, prefix) in DATABASES.items() for stem in stems}
+# REGPAT's region lists (pipe-separated text, same folder). The server answers 403 to scripts for the US list.
+REGION_LISTS = ("REGPAT_REGIONS.txt", "REGPAT_REGIONS_US.TXT")
+REGION_HEADER = ['"ctry_code"', '"reg_code"', '"reg_label"']
+FILES.update({n: ("OECD_REGPAT_202608", DATABASES["OECD_REGPAT_202608"][0]) for n in REGION_LISTS})
+
+
+def check_region_list(path: str) -> str:
+    """Pipe-separated UTF-8 text whose header starts ctry_code|reg_code|reg_label and whose rows all have the header's width.
+
+    Flags text that was decoded as Windows-1252 and saved again as UTF-8 ("Ã±" for "ñ"), which a browser's
+    "save page" can produce; the copy is kept as it is and the note says so."""
+    with open(path, "rb") as f:
+        raw = f.read()
+    bom = raw.startswith(b"\xef\xbb\xbf")
+    lines = raw.decode("utf-8-sig", errors="strict").splitlines()
+    head = lines[0].split("|") if lines else []
+    if head[:3] != REGION_HEADER:
+        raise ValueError(f"unexpected header {lines[0][:80] if lines else '(empty)'!r}")
+    width = [i + 2 for i, line in enumerate(lines[1:]) if line.count("|") != len(head) - 1]
+    if width:
+        raise ValueError(f"{len(width)} rows without {len(head)} fields (first at line {width[0]})")
+    mojibake = sum(1 for line in lines if "Ã" in line or "Â" in line)
+    note = f"{len(lines) - 1} regions, {len(head)} fields" + (", UTF-8 byte-order mark" if bom else "")
+    if mojibake:
+        note += (f"; {mojibake} row(s) carry doubly encoded UTF-8 (Windows-1252 read back as UTF-8, e.g. 'Ã±' for "
+                 f"'ñ'): repair names before display")
+    return note
 
 
 def register(src, replace=False):
     name = os.path.basename(src)
     if name not in FILES:
-        print(f"  {name}: not an archive in OECD's August 2026 file list")
+        print(f"  {name}: not a file in OECD's August 2026 file list")
         return False
     folder, cite = FILES[name]
     url = BASE + folder + "/" + name
     try:
-        note = check_7z(src)
-    except (OSError, ValueError) as exc:
+        note = check_region_list(src) if name in REGION_LISTS else check_7z(src)
+    except (OSError, ValueError, UnicodeDecodeError) as exc:
         log_issue(WORKER, f"OECD {name}", url, f"owner download rejected: {exc}")
         print(f"  {name}: REJECTED ({exc})")
         return False

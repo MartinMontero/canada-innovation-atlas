@@ -38,10 +38,26 @@ def test_truncated_or_damaged_archives_fail(tmp_path):
 
 def test_file_list_matches_oecd_pdf():
     # 40 archives across the five databases (OECD Patent Databases - August 2026, file directory pages).
-    assert len(oecd_files.FILES) == 40
+    assert len(oecd_files.FILES) == 42  # 40 archives + REGPAT's two region lists
     assert oecd_files.FILES["202608_EPO_Inv_reg.7z"] == ("OECD_REGPAT_202608", "OECD, REGPAT database, August 2026")
     assert oecd_files.FILES["202608_TPF_Core.7z"][0] == "OECD_TPF_202608"
     assert oecd_files.FILES["202608_USPTO_NPL_Citations_2.7z"][0] == "OECD_Citations_202608"
+
+
+def test_region_list_is_checked_and_mojibake_flagged(tmp_path):
+    header = '"ctry_code"|"reg_code"|"reg_label"|"reg_tl3"|"reg_tl3_label"'
+    p = tmp_path / "REGPAT_REGIONS_US.TXT"
+    p.write_bytes(("﻿" + header + "\r\n" + '"US"|"US35013"|"DoÃ±a Ana County, NM"|"US051"|"El Paso, TX"').encode())
+    note = oecd_files.check_region_list(str(p))
+    assert "1 regions, 5 fields" in note and "byte-order mark" in note and "doubly encoded" in note
+    p.write_bytes((header + "\n" + '"US"|"US1"|"Clean"|"US0"|"Place"').encode())
+    assert "doubly encoded" not in oecd_files.check_region_list(str(p))
+    p.write_bytes((header + "\n" + '"US"|"US1"|"Short"').encode())
+    with pytest.raises(ValueError, match="rows without 5 fields"):
+        oecd_files.check_region_list(str(p))
+    p.write_bytes(b"something|else\n1|2")
+    with pytest.raises(ValueError, match="unexpected header"):
+        oecd_files.check_region_list(str(p))
 
 
 def test_unknown_file_is_refused(tmp_path):
