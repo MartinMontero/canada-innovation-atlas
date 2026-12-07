@@ -25,6 +25,8 @@ import re
 import sys
 from collections import defaultdict
 
+from pipeline.builders import fsa_fallback
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PD = os.path.join(ROOT, "data", "raw", "open_canada", "432527ab-7aac-45b5-81d6-7597107a7013", "grants.csv")
 OUT = os.path.join(ROOT, "data", "processed", "inputs")
@@ -70,7 +72,7 @@ def latest_agreements():
 
 
 def build():
-    weights = json.load(open(os.path.join(ROOT, "data", "processed", "fsa", "fsa_weights.json"), encoding="utf-8"))
+    weights, fallback = fsa_fallback.placement_weights()  # F10 plus postal areas with no residents (audit M1)
     keys = list(AREAS) + ["tech_total"] + list(REACH) + ["reach_total"]
     acc = {lvl: defaultdict(lambda: {k: 0.0 for k in keys} | {"reach_agreements": 0.0, "tech_agreements": 0.0})
            for lvl in ("cma", "er")}
@@ -98,6 +100,8 @@ def build():
             audit["dollars_not_placed"] += dollars
             continue
         audit["dollars_placed"] += dollars
+        if m.group(1) in fallback:
+            audit["dollars_placed_by_fallback"] += dollars
         for lvl in ("cma", "er"):
             for uid, share in w[lvl].items():
                 row = acc[lvl][uid]

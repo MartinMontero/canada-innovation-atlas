@@ -27,6 +27,8 @@ import sys
 import zipfile
 from collections import defaultdict
 
+from pipeline.builders import fsa_fallback
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CIPO = os.path.join(ROOT, "data", "raw", "cipo")
 OUT = os.path.join(ROOT, "data", "processed", "inputs")
@@ -82,7 +84,7 @@ def parties(keep):
 def build():
     keep = filed()
     inv, owners, applicants = parties(keep)
-    weights = json.load(open(os.path.join(ROOT, "data", "processed", "fsa", "fsa_weights.json"), encoding="utf-8"))
+    weights, fallback = fsa_fallback.placement_weights()  # F10 plus postal areas with no residents (audit M1)
     acc = {"cma": defaultdict(lambda: [0.0, 0.0]), "er": defaultdict(lambda: [0.0, 0.0])}
     audit = defaultdict(float)
     for pn, people in inv.items():
@@ -102,6 +104,8 @@ def build():
                 audit["fractions_without_usable_postal_code"] += frac
                 continue
             audit["fractions_located"] += frac
+            if fsa in fallback:
+                audit["fractions_located_by_fallback"] += frac
             for lvl in ("cma", "er"):
                 for uid, share in w[lvl].items():
                     acc[lvl][uid][0] += frac * share

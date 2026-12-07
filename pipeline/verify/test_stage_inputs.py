@@ -133,3 +133,24 @@ def test_fsa_weights_when_built():
         assert abs(sum(row["cma"].values()) + row["outside_cma"] - 1) < 0.01, fsa
     # SPEC F10: Yellowknife's X1A is 0.05% CA by area but mostly CA by population.
     assert w["X1A"]["cma"].get("995", 0) > 0.8
+
+
+def test_city_names_normalise():
+    from pipeline.builders.fsa_fallback import norm
+    assert norm("TorontoToronto") == norm("Toronto Toronto") == norm("TORONTO, ON") == "toronto"
+    assert norm("Montréal Montréal") == "montreal"
+    assert norm("Sainte-Anne-des-Plaines") == "sainte anne des plaines"
+
+
+def test_postal_areas_without_residents_are_placed():
+    """Audit M1: business FSAs with no residents are placed by area or by the city on their records."""
+    fb = load(os.path.join(ROOT, "data", "processed", "fsa", "fsa_fallback.json"))
+    w = load(FSA)
+    assert not set(fb) & set(w), "the fallback only covers FSAs with no F10 weight"
+    for fsa, cma in (("M5K", "535"), ("M5X", "535"), ("M7A", "535"), ("H4Z", "462"), ("H4T", "462"), ("V7X", "933")):
+        assert fb[fsa]["cma"] == {cma: 1.0}, fsa
+    for row in fb.values():
+        assert abs(sum(row["cma"].values()) + row["outside_cma"] - 1) < 0.01
+        assert row["basis"] in ("area", "city")
+    pat = load(os.path.join(INPUTS, "patents_audit.json"))
+    assert pat["fractions_located_by_fallback"] > 400

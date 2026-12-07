@@ -16,7 +16,7 @@ the network and an API key; run it separately when its inputs change.
 import os
 import sys
 
-from pipeline.builders import (chat_corpus, emit, federal_funding, findings, fsa_weights, grants, hexgrid, metrics, patents,
+from pipeline.builders import (chat_corpus, emit, federal_funding, findings, fsa_fallback, fsa_weights, grants, hexgrid, metrics, patents,
                                preservation, regpat, score_pipeline, stage_inputs)
 from pipeline.sources import normalize_boundaries
 
@@ -29,6 +29,7 @@ def block_points_present() -> bool:
 STEPS = [("normalize_boundaries", normalize_boundaries.main, None), ("hexgrid", hexgrid.main, None),
          ("grants", grants.main, None), ("stage_inputs", stage_inputs.main, None),
          ("fsa_weights", fsa_weights.main, block_points_present),
+         ("fsa_fallback", fsa_fallback.main, block_points_present),
          ("patents", patents.main, block_points_present),
          ("regpat", regpat.main, block_points_present),
          ("federal_funding", federal_funding.main, block_points_present),
