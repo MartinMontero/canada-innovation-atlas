@@ -204,3 +204,6 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-07T02:34:59+00:00 · policy_docs · Strategic Innovation Fund pages, retried**: FR `https://ised-isde.canada.ca/site/fonds-strategique-innovation/fr` still HTTP 503 (maintenance page, also in the app's browser); `.../strategic-innovation-fund/fr` still 404; EN still 301 to the Strategic Response Fund page. Resolved the open question: ISED's SRF FAQ (date modified 2025-10-14) says "The SRF replaces the Strategic Innovation Fund (SIF)". No substitute content; the corpus keeps the SRF landing pages.  
   URL: `https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/strategic-response-fund/frequently-asked-questions`
+
+- **2026-12-07T02:49:52+00:00 · B · 33-10-1176-01 metadata — resolved**: retried `getCubeMetadata` for productId 33101176: HTTP 200, status SUCCESS, releaseTime 2026-08-14T08:30, cubeEndDate 2026-01-01, current. The 2026-11-30 502 was transient; `data/raw/statcan/_cube_metadata.json` (fetched 2026-12-01T05:59:15Z) already holds this metadata and matches the live answer. Nothing re-downloaded.  
+  URL: `https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata`
