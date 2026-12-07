@@ -208,6 +208,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 3.62,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.94,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -418,6 +434,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "no PCT international applications with an inventor placed here"
+   },
+   "epo_patents_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "no EPO applications with an inventor placed here"
    },
    "vc_per_capita": {
     "value": null,
@@ -638,6 +670,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.79,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.5,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -856,6 +904,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 0.51,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.32,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -1076,6 +1140,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 3.21,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 2.35,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -1294,6 +1374,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 1.06,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.06,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -1514,6 +1610,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.86,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.41,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -1732,6 +1844,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 0.96,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.81,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -1952,6 +2080,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.91,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.55,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -2170,6 +2314,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 6.88,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 5.16,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -2390,6 +2550,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.44,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.26,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -2608,6 +2784,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 2.89,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 2.39,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -2828,6 +3020,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 1.96,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.73,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -3046,6 +3254,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 5.7,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 3.29,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -3266,6 +3490,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.72,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.55,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -3484,6 +3724,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 2.17,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.52,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -3704,6 +3960,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 2.6,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.5,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -3922,6 +4194,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 9.08,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 7.1,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -4142,6 +4430,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 4.1,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 3.13,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -4360,6 +4664,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 12.12,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 7.43,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -4580,6 +4900,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 4.1,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 3.55,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -4798,6 +5134,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 6.37,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 13.54,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -5018,6 +5370,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 23.15,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 15.83,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -5236,6 +5604,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 6.02,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 4.99,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -5456,6 +5840,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 2.14,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.7,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -5674,6 +6074,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 2.92,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 2.86,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -5894,6 +6310,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 4.1,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 3.18,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -6112,6 +6544,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 1.22,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.29,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -6332,6 +6780,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 2.77,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 2.14,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -6550,6 +7014,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 1.96,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.48,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -6770,6 +7250,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.03,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.06,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -6988,6 +7484,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 0.61,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "no EPO applications with an inventor placed here"
    },
    "vc_per_capita": {
     "value": null,
@@ -7208,6 +7720,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 24.28,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 18.83,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -7426,6 +7954,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 4.84,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 3.52,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -7646,6 +8190,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 2.19,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 2.11,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -7864,6 +8424,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 10.11,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 6.78,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -8084,6 +8660,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 12.54,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 12.51,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -8302,6 +8894,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 4.48,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 3.6,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -8522,6 +9130,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 5.57,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 3.57,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -8740,6 +9364,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 4.16,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 2.8,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -8960,6 +9600,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 1.8,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.74,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -9178,6 +9834,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 1.75,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.13,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -9398,6 +10070,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.89,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.49,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -9616,6 +10304,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 2.43,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.9,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -9836,6 +10540,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 2.29,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.1,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -10054,6 +10774,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 2.44,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.35,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -10274,6 +11010,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.87,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.58,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -10492,6 +11244,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 4.76,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 2.59,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -10712,6 +11480,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 4.44,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 2.12,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -10930,6 +11714,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 1.52,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.63,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -11150,6 +11950,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.0,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.0,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -11368,6 +12184,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 1.89,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.81,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -11588,6 +12420,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 3.2,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.58,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -11806,6 +12654,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 6.61,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 4.76,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -12026,6 +12890,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 1.84,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.5,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -12244,6 +13124,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 1.47,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.92,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -12464,6 +13360,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "no PCT international applications with an inventor placed here"
+   },
+   "epo_patents_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "no EPO applications with an inventor placed here"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -12682,6 +13594,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 2.66,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.39,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -12902,6 +13830,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 1.63,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.44,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -13120,6 +14064,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 13.39,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 7.69,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -13340,6 +14300,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 2.45,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.31,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -13558,6 +14534,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 2.55,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 1.33,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -13778,6 +14770,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 5.69,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 2.64,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -13996,6 +15004,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 1.03,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.26,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -14216,6 +15240,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.15,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.43,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -14434,6 +15474,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 4.48,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 2.45,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -14654,6 +15710,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 12.61,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 8.06,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -14872,6 +15944,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 4.42,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 2.14,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -15092,6 +16180,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 1.51,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.83,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -15310,6 +16414,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 1.13,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.15,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -15530,6 +16650,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 1.1,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.34,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -15740,6 +16876,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 1.31,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.5,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
    },
    "vc_per_capita": {
     "value": null,
@@ -15960,6 +17112,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.69,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": 0.1,
+    "status": "ok",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "EPO applications, priority years 2018-2022, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -16178,6 +17346,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": 0.47,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "no EPO applications with an inventor placed here"
    },
    "vc_per_capita": {
     "value": null,
@@ -16398,6 +17582,22 @@
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
    },
+   "pct_patents_per_100k": {
+    "value": 0.45,
+    "status": "ok",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "PCT international applications, priority years 2019-2023, fractional by inventor (REGPAT inv_share x reg_share), inventors placed by census division and spread by 2021 population (F10); annual mean; per 100k, population 2021"
+   },
+   "epo_patents_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "no EPO applications with an inventor placed here"
+   },
    "vc_per_capita": {
     "value": null,
     "status": "blocked",
@@ -16616,6 +17816,22 @@
     "source": "Proactive Disclosure G&C (commitments)",
     "is_estimated": false,
     "note": "committed dollars (Proactive Disclosure, latest amendment), annual mean, per person, population 2025"
+   },
+   "pct_patents_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": "2019-2023",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "no PCT international applications with an inventor placed here"
+   },
+   "epo_patents_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": "2018-2022",
+    "source": "OECD, REGPAT database, August 2026",
+    "is_estimated": false,
+    "note": "no EPO applications with an inventor placed here"
    },
    "vc_per_capita": {
     "value": null,

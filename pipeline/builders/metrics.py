@@ -277,6 +277,28 @@ def stage_metrics(level, uid, cmatype, pop21, pmean, pop25, si, pat, fed):
     return out
 
 
+REGPAT_SOURCE = "OECD, REGPAT database, August 2026"
+
+
+def regpat_metrics(level, uid, pop21, rp):
+    """International patent applications per 100k (OECD REGPAT, pipeline/builders/regpat.py). rp is the input
+    file or None: missing means the builder has not run (archives not registered), so blocked, never zero."""
+    out = {}
+    for office, label in (("pct", "PCT international applications"), ("epo", "EPO applications")):
+        key = f"{office}_patents_per_100k"
+        if rp is None:
+            out[key] = blocked("awaiting the OECD REGPAT archives (pipeline.sources.oecd_files) and its builder")
+            continue
+        r = rp.get(level, {}).get(uid) or {}
+        if f"{office}_per_year" in r and pop21:
+            out[key] = m(round(1e5 * r[f"{office}_per_year"] / pop21, 2), year=r[f"{office}_year"], source=r["source"],
+                         note=r[f"{office}_note"] + "; per 100k, population 2021")
+        else:
+            out[key] = na(REGPAT_SOURCE, f"no {label} with an inventor placed here",
+                          "2019-2023" if office == "pct" else "2018-2022")
+    return out
+
+
 # ---------------------------------------------------------------- builders
 
 def build_cmas():
@@ -287,6 +309,7 @@ def build_cmas():
     biz, ki = business_locations()
     sci, _ = science("cma")
     si, pat, fed = load_input("stage_inputs.json"), load_input("patents.json"), load_input("federal_funding.json")
+    rp = load_input("regpat.json")
 
     # Non-CMA population 2022 per province (2021 boundaries) for CA GDP imputation (SPEC §5.6).
     # Province of each CMA/CA comes from the boundary layer; cross-border CMAs use their published parts.
@@ -368,6 +391,7 @@ def build_cmas():
 
         mt.update(science_metrics(sci.get(uid), pmean, "OpenAlex distinct works (openalex_cma.py)"))
         mt.update(stage_metrics("cma", uid, info["type"], p.get("2021"), pmean, pop25, si, pat, fed))
+        mt.update(regpat_metrics("cma", uid, p.get("2021"), rp))
         mt["vc_per_capita"] = blocked("CVCA publishes provinces only (B4)")
         rec["metrics"] = mt
         out.append(rec)
@@ -378,6 +402,7 @@ def build_ers():
     pop, names = er_population()
     sci, _ = science("er")
     si, pat, fed = load_input("stage_inputs.json"), load_input("patents.json"), load_input("federal_funding.json")
+    rp = load_input("regpat.json")
     out = []
     for uid, nm in sorted(names.items()):
         p = pop[uid]
@@ -390,6 +415,7 @@ def build_ers():
                        ("ki_business_locations_per_1k", "not published by economic region")):
             mt[k] = na("33-10-1176-01", why)
         mt.update(stage_metrics("er", uid, None, p.get("2021"), pmean, p.get("2025"), si, pat, fed))
+        mt.update(regpat_metrics("er", uid, p.get("2021"), rp))
         mt["vc_per_capita"] = blocked("CVCA publishes provinces only (B4)")
         out.append({"id": uid, "level": "er", "name": nm, "pruids": [uid[:2]], "peer_set": True, "metrics": mt})
     return out

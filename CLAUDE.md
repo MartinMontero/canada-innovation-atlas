@@ -47,6 +47,7 @@ python -m venv .venv; .venv\Scripts\python -m pip install -r requirements-dev.tx
 .venv\Scripts\python -m pipeline.sources.oecd_files <7z> <7z>   # OECD patent archives the owner downloaded in a browser (server answers 403 to scripts; no network)
 .venv\Scripts\python -m pipeline.sources.population_points   # F10 fallback: 2021 dissemination-block points, StatCan ArcGIS (network)
 .venv\Scripts\python -m pipeline.sources.cipo_patents        # CIPO patent tables, snapshot 2024-10-11 (network)
+.venv\Scripts\python -m pipeline.builders.regpat           # OECD REGPAT inventors by region (no network; needs a 7z reader, first run ~10 min)
 .venv\Scripts\python -m pipeline.builders.run_phase3    # Phase 3: repaired boundaries, hex grids, metrics, scores, web bundle (no network)
 .venv\Scripts\python -m pipeline.builders.preservation --check   # re-verify fixity of data/raw and the published bundle (docs/PRESERVATION.md)
 .venv\Scripts\python -m pipeline.sources.policy_docs          # Ask: fetch approved policy documents (network)

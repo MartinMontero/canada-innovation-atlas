@@ -13,7 +13,8 @@ describe("shown metrics", () => {
     }
   });
   it("lists match the Inspector sections", () => {
-    expect(CMA_SECTIONS.patentsFunding).toEqual(["patents_per_100k", "ip_retention_pct", "federal_reach", "tech_funding_per_capita"]);
+    expect(CMA_SECTIONS.patentsFunding).toEqual(["patents_per_100k", "ip_retention_pct", "pct_patents_per_100k", "epo_patents_per_100k", "federal_reach",
+      "tech_funding_per_capita"]);
     expect(ER_SECTIONS.economy).toEqual(["population"]);
     expect(PR_SECTIONS.capital).toEqual(["vc_musd", "vc_deals", "vc_per_capita"]);
   });

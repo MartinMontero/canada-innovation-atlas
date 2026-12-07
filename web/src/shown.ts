@@ -9,7 +9,8 @@ export const CMA_SECTIONS = {
     "large_employer_locations_per_10k", "stem_share_pct"],
   science: ["science_works_per_100k", "science_top10_share_pct", "tricouncil_grants_per_capita", "research_chairs",
     "research_chairs_per_100k", "ai_chairs", "ai_chairs_per_100k"],
-  patentsFunding: ["patents_per_100k", "ip_retention_pct", "federal_reach", "tech_funding_per_capita"],
+  patentsFunding: ["patents_per_100k", "ip_retention_pct", "pct_patents_per_100k", "epo_patents_per_100k", "federal_reach",
+    "tech_funding_per_capita"],
   unavailableData: ["vc_per_capita"],
 } as const;
 
@@ -17,7 +18,8 @@ export const ER_SECTIONS = {
   economy: ["population"],
   science: ["science_works_per_100k", "science_top10_share_pct", "tricouncil_grants_per_capita", "research_chairs_per_100k",
     "ai_chairs_per_100k"],
-  patentsFunding: ["patents_per_100k", "ip_retention_pct", "federal_reach", "tech_funding_per_capita"],
+  patentsFunding: ["patents_per_100k", "ip_retention_pct", "pct_patents_per_100k", "epo_patents_per_100k", "federal_reach",
+    "tech_funding_per_capita"],
 } as const;
 
 export const PR_SECTIONS = {
@@ -32,6 +34,7 @@ export const METRIC_LAYER: Record<string, string> = {
   research_chairs: "science", research_chairs_per_100k: "science",
   ai_chairs: "ai_talent", ai_chairs_per_100k: "ai_talent",
   patents_per_100k: "patents_ip", ip_retention_pct: "patents_ip",
+  pct_patents_per_100k: "intl_patents", epo_patents_per_100k: "intl_patents",
   federal_reach: "federal_reach", tech_funding_per_capita: "tech_funding",
   stem_share_pct: "stem_workforce", gdp_per_capita: "economy_gdp", business_locations_per_1k: "business_density",
   vc_per_capita: "venture_capital", vc_musd: "venture_capital", vc_deals: "venture_capital",
@@ -42,6 +45,7 @@ export const LENS_MEASURES: Record<LensId, readonly string[]> = {
   terrain: [], economy_gdp: ["gdp_per_capita"], business_density: ["business_locations_per_1k"],
   venture_capital: ["vc_per_capita", "vc_musd", "vc_deals"], science: ["science_works_per_100k"],
   innovation_chain: ["chain"], federal_reach: ["federal_reach"], patents_ip: ["patents_per_100k", "ip_retention_pct"],
+  intl_patents: ["pct_patents_per_100k", "epo_patents_per_100k"],
   stem_workforce: ["stem_share_pct"], research_chairs: ["research_chairs_per_100k"], tech_funding: ["tech_funding_per_capita"],
   ai_talent: ["ai_chairs_per_100k"],
 };

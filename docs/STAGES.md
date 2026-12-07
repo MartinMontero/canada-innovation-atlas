@@ -9,6 +9,7 @@ What each Track 1 stage measures, where every input comes from, and what is stil
 | Patents & IP | **patent applications per 100k by inventor home**; **domestic IP retention** (alarm) | CIPO patent data, snapshot 2024-10-11 | CMA/CA, ER; needs F10 |
 | Startups | knowledge-intensive locations per 1,000; **business openings per 100 active** | 33-10-1176-01; 33-10-0270-01 (experimental) | CMA |
 | Scale-up | VC per person (blocked at CMA, B4); **locations with 100+ employees per 10k** | CVCA; 33-10-1176-01 | CMA |
+| International patents (lens, not scored) | PCT and EPO applications per 100k by inventor home | OECD REGPAT, August 2026 | CMA/CA, ER via census divisions |
 
 The bold indicators are new in this build.
 
@@ -28,7 +29,20 @@ The bold indicators are new in this build.
   - Each inventor is placed by postal code, using population-weighted postal areas (F10).
   - Retention is the share whose current owners (as of the 2024-10-11 snapshot) include a Canadian party,
     so a patent sold abroad after filing counts as leaked.
-  - USPTO and REGPAT stay blocked, so Canadians who file only abroad are not counted.
+  - USPTO stays blocked. REGPAT now has its own layer (next item), but the Patents stage score still uses
+    CIPO filings only.
+- **International patents (REGPAT, 2026-12-07):** OECD REGPAT, August 2026 edition, registered from the
+  owner's browser downloads (`pipeline/builders/regpat.py`). The lens is not part of any score.
+  - PCT international applications by priority year 2019-2023 colour the map. EPO applications by priority
+    year 2018-2022 appear in the inspector. Each window ends at the last complete priority year in this
+    edition: Canadian counts halve in 2024 (PCT) and 2023 (EPO).
+  - Counts use REGPAT's own fractions: an application is split among its inventors (`inv_share`), and an
+    inventor's part among regions (`reg_share`).
+  - REGPAT places Canadian inventors in census divisions. Each division is spread over CMAs/CAs and
+    economic regions by where its 2021 population lives, using the same block points as F10
+    (`data/processed/fsa/cd_weights.json`).
+  - Inventors REGPAT could not regionalise (`CAZZZ`) are counted in `regpat_audit.json` and not placed.
+  - Inventor names and addresses are read only while streaming the archives. They are never stored.
 - **Federal reach (Track 2):** NRC-IRAP, Strategic Innovation Fund and Global Innovation Clusters
   commitments from Proactive Disclosure, deduplicated to each agreement's latest amendment (F6). BDC and the
   Canada Growth Fund are not in Proactive Disclosure.

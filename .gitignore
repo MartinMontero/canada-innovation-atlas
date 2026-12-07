@@ -13,6 +13,8 @@ qa/audit/__pycache__/
 data/processed/boundaries/
 # 3.8 MB of full-precision grids; the compact copies the site uses are in web/public/data/
 data/processed/hex/
+# Canadian inventor rows extracted from the OECD REGPAT archives (data/raw), a cache for pipeline/builders/regpat.py
+data/processed/regpat/
 .playwright-mcp/
 web/.playwright-mcp/
 

@@ -121,5 +121,7 @@
    "6110": 1.0
   },
   "outside_cma": 0.02235
- }
+ },
+ "cds": 293,
+ "blocks_outside_every_cd": 15922
 }

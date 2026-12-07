@@ -73,7 +73,7 @@ const GROUPS: { title: L; items: { id: LensId; icon: string }[] }[] = [
   { title: { en: "Economy", fr: "Économie" }, items: [{ id: "economy_gdp", icon: "gold" }, { id: "business_density", icon: "industry" }, { id: "stem_workforce", icon: "people" }] },
   { title: { en: "Capital", fr: "Capital" }, items: [{ id: "venture_capital", icon: "growth" }, { id: "tech_funding", icon: "chip" }] },
   { title: { en: "Science", fr: "Science" }, items: [{ id: "science", icon: "science" }, { id: "research_chairs", icon: "lab" }, { id: "ai_talent", icon: "spark" }] },
-  { title: { en: "Innovation chain", fr: "Chaîne d'innovation" }, items: [{ id: "innovation_chain", icon: "chain" }, { id: "federal_reach", icon: "compare" }, { id: "patents_ip", icon: "shield" }] },
+  { title: { en: "Innovation chain", fr: "Chaîne d'innovation" }, items: [{ id: "innovation_chain", icon: "chain" }, { id: "federal_reach", icon: "compare" }, { id: "patents_ip", icon: "shield" }, { id: "intl_patents", icon: "globe" }] },
 ];
 
 // What kind of data each lens rests on (words, not figures).
@@ -88,6 +88,7 @@ const QUALITY: Record<string, L> = {
   ai_talent: { en: "CIFAR roster · by university and institute", fr: "Liste du CIFAR · selon l'université et l'institut" },
   tech_funding: { en: "Federal agreements · commitments, keyword-tagged", fr: "Ententes fédérales · engagements, repérés par mots clés" },
   patents_ip: { en: "CIPO filings in Canada · by inventor home", fr: "Demandes à l'OPIC · selon le domicile de l'inventeur" },
+  intl_patents: { en: "OECD REGPAT · by inventor home, census divisions", fr: "REGPAT de l'OCDE · selon le domicile de l'inventeur, divisions de recensement" },
   federal_reach: { en: "Federal agreements · commitments by recipient", fr: "Ententes fédérales · engagements selon le bénéficiaire" },
   innovation_chain: { en: "Diagnosis from four stages · built from ranks", fr: "Diagnostic sur quatre étapes · fondé sur des rangs" },
 };
@@ -103,6 +104,7 @@ const LENS_WHAT: Record<string, L> = {
   ai_talent: { en: "Canada CIFAR AI Chairs per 100,000 people, counted once in each place where a chair's university or research institute is (roster on cifar.ca, December 2026).", fr: "Chaires en IA Canada-CIFAR pour 100 000 habitants, comptées une fois dans chaque lieu où se trouve l'université ou l'institut de recherche de la chaire (liste sur cifar.ca, décembre 2026)." },
   tech_funding: { en: "Federal grants and contributions naming AI, quantum or semiconductors, per person per year (commitments, 2021–22 to 2024–25).", fr: "Subventions et contributions fédérales qui mentionnent l'IA, le quantique ou les semi-conducteurs, par habitant et par an (engagements, 2021-2022 à 2024-2025)." },
   patents_ip: { en: "Patent applications filed in Canada per 100,000 people, by where inventors live (2017–2021); the inspector shows how many are still owned in Canada.", fr: "Demandes de brevet déposées au Canada pour 100 000 habitants, selon le domicile des inventeurs (2017-2021); l'inspecteur indique combien appartiennent encore à des intérêts canadiens." },
+  intl_patents: { en: "International (PCT) patent applications per 100,000 people, by where inventors live (priority years 2019–2023); the inspector also shows applications to the European Patent Office (2018–2022). Inventors are located by census division, so towns in one division share its rate.", fr: "Demandes de brevet internationales (PCT) pour 100 000 habitants, selon le domicile des inventeurs (années de priorité 2019-2023); l'inspecteur indique aussi les demandes à l'Office européen des brevets (2018-2022). Les inventeurs sont situés par division de recensement : les villes d'une même division partagent son taux." },
   federal_reach: { en: "IRAP, Strategic Innovation Fund and innovation-cluster commitments per person per year (2021–22 to 2024–25).", fr: "Engagements du PARI, du Fonds stratégique pour l'innovation et des grappes d'innovation par habitant et par an (2021-2022 à 2024-2025)." },
   innovation_chain: { en: "Where each city's chain from lab to scale-up breaks, from its four stage ranks.", fr: "Où se brise la chaîne de chaque ville, du labo à l'expansion, selon ses rangs aux quatre étapes." },
 };

@@ -17,6 +17,8 @@ each FSA is split by where its people live, not by area:
 
 Output data/processed/fsa/fsa_weights.json:
   {fsa: {"pop": n, "cma": {cmauid: share}, "er": {eruid: share}, "outside_cma": share}}
+and, from the same block points, data/processed/fsa/cd_weights.json with the same shape keyed by census
+division (CDUID), for sources that place people by census division (OECD REGPAT, pipeline/builders/regpat.py).
 plus fsa_audit.json comparing each FSA's total with 98-10-0019-01 (FSA populations).
 
 Usage:  .venv\\Scripts\\python -m pipeline.builders.fsa_weights
@@ -158,35 +160,33 @@ def build():
     else:
         source = "98-10-0015-01 DA populations split over ArcGIS layer 13 block points"
         blocks = arcgis_blocks(stats)
-    fsa_of, cma_of, er_of = (locator("fsa_2021.geojson", "CFSAUID"), locator("cma_ca_2021.geojson", "CMAUID"),
-                             locator("er_2021.geojson", "ERUID"))
-    acc = defaultdict(lambda: {"pop": 0.0, "cma": defaultdict(float), "er": defaultdict(float), "outside_cma": 0.0})
-    no_fsa = 0.0
+    fsa_of, cma_of, er_of, cd_of = (
+        locator("fsa_2021.geojson", "CFSAUID"), locator("cma_ca_2021.geojson", "CMAUID"),
+        locator("er_2021.geojson", "ERUID"), locator("cd_2021.geojson", "CDUID"))
+    new = lambda: {"pop": 0.0, "cma": defaultdict(float), "er": defaultdict(float), "outside_cma": 0.0}
+    acc, cd_acc = defaultdict(new), defaultdict(new)
+    no_fsa = no_cd = 0.0
     for x, y, share in blocks:
         lon, lat = to_ll.transform(x, y)
         pt = Point(lon, lat)
+        cma, er, cd = cma_of(pt), er_of(pt), cd_of(pt)
+        if cd is None:
+            no_cd += share
         fsa = fsa_of(pt)
         if fsa is None:
             no_fsa += share
-            continue
-        a = acc[fsa]
-        a["pop"] += share
-        cma = cma_of(pt)
-        if cma:
-            a["cma"][cma] += share
-        else:
-            a["outside_cma"] += share
-        er = er_of(pt)
-        if er:
-            a["er"][er] += share
-    weights = {}
-    for fsa, a in sorted(acc.items()):
-        p = a["pop"]
-        if p <= 0:
-            continue
-        weights[fsa] = {"pop": round(p), "cma": {k: round(v / p, 5) for k, v in sorted(a["cma"].items())},
-                        "er": {k: round(v / p, 5) for k, v in sorted(a["er"].items())},
-                        "outside_cma": round(a["outside_cma"] / p, 5)}
+        for key, table in ((fsa, acc), (cd, cd_acc)):
+            if key is None:
+                continue
+            a = table[key]
+            a["pop"] += share
+            if cma:
+                a["cma"][cma] += share
+            else:
+                a["outside_cma"] += share
+            if er:
+                a["er"][er] += share
+    weights, cd_weights = shares(acc), shares(cd_acc)
     official = fsa_population()
     diffs = sorted(((abs(weights.get(f, {}).get("pop", 0) - v), f, v, weights.get(f, {}).get("pop", 0))
                     for f, v in official.items()), reverse=True)
@@ -200,15 +200,30 @@ def build():
              "official_population_98_10_0015": round(sum(da_population().values())),
              "fsas": len(weights), "fsas_official": len(official),
              "largest_differences_vs_98_10_0019": [{"fsa": f, "official": v, "weighted": w} for _, f, v, w in diffs[:20]],
-             "X1A": weights.get("X1A")}
-    return weights, audit
+             "X1A": weights.get("X1A"), "cds": len(cd_weights), "blocks_outside_every_cd": round(no_cd)}
+    return weights, audit, cd_weights
+
+
+def shares(acc):
+    """Population totals to shares: {key: {"pop", "cma": {uid: share}, "er": {uid: share}, "outside_cma"}}."""
+    out = {}
+    for key, a in sorted(acc.items()):
+        p = a["pop"]
+        if p <= 0:
+            continue
+        out[key] = {"pop": round(p), "cma": {k: round(v / p, 5) for k, v in sorted(a["cma"].items())},
+                    "er": {k: round(v / p, 5) for k, v in sorted(a["er"].items())},
+                    "outside_cma": round(a["outside_cma"] / p, 5)}
+    return out
 
 
 def main() -> int:
-    weights, audit = build()
+    weights, audit, cd_weights = build()
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "fsa_weights.json"), "w", encoding="utf-8") as f:
         json.dump(weights, f, separators=(",", ":"))
+    with open(os.path.join(OUT, "cd_weights.json"), "w", encoding="utf-8") as f:
+        json.dump(cd_weights, f, separators=(",", ":"))
     with open(os.path.join(OUT, "fsa_audit.json"), "w", encoding="utf-8") as f:
         json.dump(audit, f, indent=1)
     print(json.dumps({k: v for k, v in audit.items() if k != "largest_differences_vs_98_10_0019"}, indent=1))

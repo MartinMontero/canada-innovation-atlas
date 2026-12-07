@@ -58,7 +58,8 @@ LAYERS = {
                             "are reported as government totals, not credited to a city or region",
                             "distinct works 2021-2025 per 100k mean population; top-10% share needs >= 500 works",
                             "in the largest regions only the 100 most active institutions are counted"]},
-    # B1-B3 (USPTO / REGPAT) are replaced by CIPO filings (pipeline/builders/patents.py); B4 (CMA-level VC)
+    # B1 (USPTO) is replaced by CIPO filings (pipeline/builders/patents.py); B2-B3 (REGPAT) became available on
+    # 2026-12-07 and feed the intl_patents layer (pipeline/builders/regpat.py). B4 (CMA-level VC)
     # stays blocked, and the scale-up stage uses locations with 100+ employees instead. F5 passes
     # (docs/GRANTS.md). What is left is F10, the population-weighted postal areas: these layers switch on
     # when data/processed/fsa/fsa_weights.json exists and places at least 99% of the 2021 population.
@@ -77,6 +78,14 @@ LAYERS = {
                    "caveats": ["CIPO applications filed 2017-2021, by inventor home; filings abroad only are not counted",
                                "IP retention: current owners include a Canadian party (CIPO snapshot 2024-10-11)",
                                NEW_LAYER]},
+    "intl_patents": {"display": False, "conditions": ["F10", "REGPAT"],
+                     "reason": "needs the OECD REGPAT archives and population-weighted census divisions (F10)",
+                     "caveats": ["OECD REGPAT, August 2026: PCT international applications by priority year "
+                                 "2019-2023 (EPO 2018-2022 in the inspector), by inventor home",
+                                 "fractional counts; inventors are placed by census division and spread over "
+                                 "cities and regions by where the division's 2021 population lives, so places in the same "
+                                 "division show about the same rate (a small town beside a big city shares its rate)",
+                                 "inventors REGPAT could not place in a region are not counted", NEW_LAYER]},
     "tech_funding": {"display": False, "conditions": ["F10"],
                      "reason": "recipients are placed by population-weighted postal areas (F10), not built yet",
                      "caveats": ["commitments (agreement values), not payments; latest amendment of each agreement",
@@ -101,6 +110,18 @@ LAYERS = {
     "ai_talent": {"display": False, "conditions": ["CIFAR-roster"],
                   "reason": "the Canada CIFAR AI Chairs roster has not been saved from cifar.ca and parsed yet"},
 }
+
+
+def intl_patents_caveats():
+    """State the REGPAT audit's own unplaced shares in the layer's caveat."""
+    path = os.path.join(PROC, "inputs", "regpat_audit.json")
+    if not os.path.exists(path):
+        return
+    a = load(path)
+    share = lambda o: 100 * (1 - a[o]["placed_share"])
+    caveats = LAYERS["intl_patents"]["caveats"]
+    caveats[2] = (f"inventor shares REGPAT could not place in a Canadian region are not counted: "
+                  f"{share('pct'):.1f}% of PCT and {share('epo'):.1f}% of EPO in the window")
 
 
 def ai_talent_layer():
@@ -366,7 +387,10 @@ def main() -> int:
                                "ai_compute": ai_compute(national)})
     dump("science_context.json", science_context())
     ai_talent_layer()
+    intl_patents_caveats()
     closed = {"F10"} if f10_closed() else set()
+    if os.path.exists(os.path.join(PROC, "inputs", "regpat.json")):
+        closed.add("REGPAT")
     for layer in LAYERS.values():
         if layer["conditions"] and set(layer["conditions"]) <= closed:
             layer["display"] = True
