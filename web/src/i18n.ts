@@ -123,6 +123,7 @@ export const LENSES: { id: LensId; en: string; fr: string }[] = [
   { id: "stem_workforce", en: "STEM workforce", fr: "Main-d'œuvre STIM" },
   { id: "research_chairs", en: "Research chairs", fr: "Chaires de recherche" },
   { id: "tech_funding", en: "AI, quantum & chips funding", fr: "Financement IA, quantique et puces" },
+  { id: "ai_talent", en: "AI chairs", fr: "Chaires en IA" },
 ];
 
 // French versions of the reasons in layers.json (which are written in English by the builder).
@@ -133,7 +134,7 @@ export const LAYER_REASON_FR: Record<string, string> = {
   patents_ip: "Les inventeurs sont situés par secteurs postaux pondérés selon la population (F10), pas encore construits.",
   tech_funding: "Les bénéficiaires sont situés par secteurs postaux pondérés selon la population (F10), pas encore construits.",
   cluster_beacons: "Aucune source primaire n'indique l'emplacement des grappes (les pages d'ISDE n'en nomment aucun).",
-  ai_talent: "cifar.ca refuse les clients automatisés; les pages de la liste des chaires en IA Canada-CIFAR doivent être enregistrées depuis un navigateur avant de construire cette couche.",
+  ai_talent: "La liste des chaires en IA Canada-CIFAR n'a pas encore été enregistrée depuis cifar.ca et analysée.",
 };
 
 export const METRIC_LABELS: Dict = {
@@ -159,6 +160,8 @@ export const METRIC_LABELS: Dict = {
   tricouncil_grants_per_capita: { en: "Research council grants per person ($/yr)", fr: "Subventions des conseils de recherche par habitant ($/an)" },
   research_chairs: { en: "Research chairs (2024–25)", fr: "Chaires de recherche (2024-2025)" },
   research_chairs_per_100k: { en: "Research chairs per 100k", fr: "Chaires de recherche pour 100 000 hab." },
+  ai_chairs: { en: "Canada CIFAR AI Chairs", fr: "Chaires en IA Canada-CIFAR" },
+  ai_chairs_per_100k: { en: "Canada CIFAR AI Chairs per 100k", fr: "Chaires en IA Canada-CIFAR pour 100 000 hab." },
   business_opening_rate: { en: "Business openings per 100 active (12 months)", fr: "Ouvertures d'entreprises pour 100 actives (12 mois)" },
   large_employer_locations_per_10k: { en: "Locations with 100+ employees per 10k", fr: "Établissements de 100 employés et plus pour 10 000 hab." },
   stem_share_pct: { en: "Workers in STEM occupations (%)", fr: "Travailleurs en professions STIM (%)" },
@@ -213,7 +216,7 @@ export function decimalsFor(metric: string): number {
   if (metric === "gerd_pct_gdp" || metric === "science_top10_share_pct") return 1;
   if (metric === "vc_per_capita") return 2;
   if (["stem_share_pct", "business_opening_rate", "large_employer_locations_per_10k", "research_chairs_per_100k",
-       "patents_per_100k", "ip_retention_pct"].includes(metric)) return 1;
+       "ai_chairs_per_100k", "patents_per_100k", "ip_retention_pct"].includes(metric)) return 1;
   return 0;
 }
 

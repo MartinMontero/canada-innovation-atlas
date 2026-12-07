@@ -217,6 +217,12 @@ def stage_metrics(level, uid, cmatype, pop21, pmean, pop25, si, pat, fed):
         if c and pop25 else na("NSERC / SSHRC / CIHR award files", "no research chair at an institution here", "2024-25"))
     out["research_chairs"] = m(c["num"], year=c["year"], source=c["source"], note=c["note"]) if c else \
         na("NSERC / SSHRC / CIHR award files", "no research chair at an institution here", "2024-25")
+    a = row("ai_chairs")
+    ai_src, ai_none = "CIFAR (Canada CIFAR AI Chairs roster)", "no Canada CIFAR AI Chair at a university or institute here"
+    out["ai_chairs_per_100k"] = (
+        m(round(1e5 * a["num"] / pop25, 2), year=a["year"], source=a["source"], note=a["note"] + "; per 100k, population 2025")
+        if a and pop25 else na(ai_src, ai_none))
+    out["ai_chairs"] = m(a["num"], year=a["year"], source=a["source"], note=a["note"]) if a else na(ai_src, ai_none)
 
     o = row("business_openings")
     out["business_opening_rate"] = (

@@ -35,6 +35,39 @@ def test_research_chairs_are_complete():
     assert a["chairs_placed"] >= 0.99 * a["chairs_total"]
 
 
+def test_ai_chair_places_follow_the_rule():
+    """A chair counts once in each place where it has a Canadian university or institute (owner rule, 2026-12-06)."""
+    from pipeline.builders import stage_inputs
+    by_id = {"U1": {"display_name": "Uni One", "type": "education"},
+             "I1": {"display_name": "Inst One", "type": "facility"},
+             "U2": {"display_name": "Uni Two", "type": "education"},
+             "NL": {"display_name": "Network Inst", "type": "facility"},
+             "CO": {"display_name": "Big Lab Inc", "type": "company"}}
+    index = {grants.fold(i["display_name"]): {k} for k, i in by_id.items()}
+    cma = {"U1": "462", "I1": "462", "U2": "535", "NL": None, "CO": "535"}
+    er = {"U1": "2440", "I1": "2440", "U2": "3530", "CO": "3530"}
+    place = lambda affs: stage_inputs.ai_chair_places(affs, by_id, index, {"NL": {}}, cma, er)
+    cmas, ers, skipped = place(["Uni One", "Inst One"])
+    assert (cmas, ers, skipped) == ({"462"}, {"2440"}, [])
+    cmas, _, _ = place(["Inst One", "Uni Two"])
+    assert cmas == {"462", "535"}
+    cmas, _, skipped = place(["Network Inst", "Big Lab Inc", "Yale University", "Uni Two"])
+    assert cmas == {"535"}
+    assert [s["reason"] for s in skipped] == ["no city-level location", "not a university or institute",
+                                              "no institution match"]
+
+
+def test_ai_chairs_are_all_placed(si):
+    a = load(os.path.join(INPUTS, "ai_chairs_audit.json"))
+    roster = load(os.path.join(ROOT, "data", "raw", "cifar", "chairs.extract.json"))
+    assert a["chairs_total"] == len(roster["chairs"]) == roster["page_total_rows"]
+    assert a["chairs_placed"] == a["chairs_total"]
+    rows = si["ai_chairs"]["cma"]
+    hist = {int(k): v for k, v in a["chairs_by_cma_count"].items()}  # {number of CMAs a chair is in: chairs}
+    assert sum(hist.values()) == a["chairs_total"]
+    assert sum(r["num"] for r in rows.values()) == sum(k * v for k, v in hist.items()) == a["cma_placements"]
+
+
 def test_shares_and_rates_are_in_range(si):
     stem = si["stem_workforce"]["cma"]
     assert len(stem) == 152, "every CMA and CA"

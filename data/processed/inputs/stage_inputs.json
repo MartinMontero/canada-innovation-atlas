@@ -2840,5 +2840,149 @@
    }
   },
   "er": {}
+ },
+ "ai_chairs": {
+  "cma": {
+   "462": {
+    "num": 48,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "835": {
+    "num": 42,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "535": {
+    "num": 40,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "933": {
+    "num": 24,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "421": {
+    "num": 2,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "205": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "541": {
+    "num": 7,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "550": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "521": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "705": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "537": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "505": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   }
+  },
+  "er": {
+   "2440": {
+    "num": 48,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "4860": {
+    "num": 42,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "3530": {
+    "num": 40,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "5920": {
+    "num": 24,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "2420": {
+    "num": 2,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "1250": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "3540": {
+    "num": 8,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "3515": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "4710": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "3550": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "3510": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   }
+  }
  }
 }

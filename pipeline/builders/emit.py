@@ -98,10 +98,32 @@ LAYERS = {
                    "caveats": ["AI compute and infrastructure organizations in British Columbia only, from the "
                                "BC AI Ecosystem Compass (bc-aicompass.ca, CC BY 4.0); other provinces have no "
                                "comparable verified list, so absence elsewhere means 'not covered', not 'none'"]},
-    "ai_talent": {"display": False, "conditions": ["CIFAR-pages"],
-                  "reason": "the Canada CIFAR AI Chairs roster (148 chairs, saved 2026-12-06) lists institutions, "
-                            "not places; placing chairs on the map is not built yet"},
+    "ai_talent": {"display": False, "conditions": ["CIFAR-roster"],
+                  "reason": "the Canada CIFAR AI Chairs roster has not been saved from cifar.ca and parsed yet"},
 }
+
+
+def ai_talent_layer():
+    """Open the AI talent layer when the roster is placed; its caveats state the audit's own counts."""
+    path = os.path.join(PROC, "inputs", "ai_chairs_audit.json")
+    a = load(path) if os.path.exists(path) else None
+    if not a or not a["chairs_total"] or a["chairs_placed"] != a["chairs_total"]:
+        return
+    multi = sum(v for k, v in a["chairs_by_cma_count"].items() if int(k) > 1)
+    layer = LAYERS["ai_talent"]
+    layer.update({"display": True, "conditions": []})
+    layer.pop("reason", None)
+    layer["caveats"] = [
+        f"Canada CIFAR AI Chairs as listed on cifar.ca ({a['roster_saved'][:10]}): {a['chairs_total']} chairs, each "
+        "placed at every Canadian university or research institute named on its card",
+        f"{multi} chairs are named at places in more than one metropolitan area and count in each, so the areas add "
+        f"up to {a['cma_placements']}",
+        "companies and universities outside Canada are not places",
+        NEW_LAYER]
+    no_city = [s["affiliation"] for s in a["skipped"] if s["reason"] == "no city-level location"]
+    if no_city:
+        layer["caveats"].insert(2, f"{', '.join(no_city)}: no city in the institution list, so not a place here; "
+                                   "those chairs are placed by the other universities or institutes on their cards")
 
 
 def load(path):
@@ -343,6 +365,7 @@ def main() -> int:
     dump("map_features.json", {"cities": cities, "wonders": wonders(national), "beacons": beacons(national),
                                "ai_compute": ai_compute(national)})
     dump("science_context.json", science_context())
+    ai_talent_layer()
     closed = {"F10"} if f10_closed() else set()
     for layer in LAYERS.values():
         if layer["conditions"] and set(layer["conditions"]) <= closed:

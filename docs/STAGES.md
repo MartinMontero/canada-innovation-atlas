@@ -37,6 +37,15 @@ The bold indicators are new in this build.
   commitments and is not part of any score.
 - **STEM workforce:** 2021 Census (98-10-0454-01). The share of workers in STEM occupations (NOC 2021
   category A), for every CMA and CA.
+- **AI chairs (C6, AI talent):** Canada CIFAR AI Chairs from the roster on cifar.ca, saved from a browser
+  because the site refuses automated clients (`pipeline/sources/atlas_of_ai.py`).
+  - Owner rule (2026-12-06): a chair is placed at every Canadian university or research institute named on
+    its card, matched through the same institution list as the research chairs, and counts once per place.
+    A chair named in two metropolitan areas counts in both, so the areas add up to more than the roster.
+  - Not places: companies, universities outside Canada, and institutes the list locates only to a province
+    (Amii). Every chair still has at least one place. `data/processed/inputs/ai_chairs_audit.json` lists
+    each affiliation left out and why.
+  - The lens is not part of any score.
 
 ## F10: population-weighted postal areas
 
@@ -66,6 +75,6 @@ shows at least 99% of the population placed. Below that, their metrics read "Not
 
 ## Display
 
-STEM workforce and research chairs display now. Every new layer carries the caveat "independent re-audit
+STEM workforce, research chairs and AI chairs display now. Every new layer carries the caveat "independent re-audit
 pending": the build's tests check these layers, but the fresh-context adjudication of SPEC §8 Phase 2 has
 not been run on them yet.

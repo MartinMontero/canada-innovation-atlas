@@ -155,6 +155,7 @@ export function buildLens(bundle: Bundle, lens: LensId): LensStyle {
 const MEASURE_LENSES: Partial<Record<LensId, string>> = {
   stem_workforce: "stem_share_pct",
   research_chairs: "research_chairs_per_100k",
+  ai_talent: "ai_chairs_per_100k",
   tech_funding: "tech_funding_per_capita",
   patents_ip: "patents_per_100k",
   federal_reach: "federal_reach",

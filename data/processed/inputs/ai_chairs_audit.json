@@ -1,0 +1,102 @@
+{
+ "chairs_total": 148,
+ "chairs_placed": 148,
+ "cma_placements": 169,
+ "roster_saved": "2026-12-07T01:11:33+00:00",
+ "chairs_by_cma_count": {
+  "1": 127,
+  "2": 21
+ },
+ "skipped": [
+  {
+   "affiliation": "Amii",
+   "reason": "no city-level location",
+   "chairs": 59
+  },
+  {
+   "affiliation": "DeepMind",
+   "reason": "no institution match",
+   "chairs": 4
+  },
+  {
+   "affiliation": "IVADO",
+   "reason": "no institution match",
+   "chairs": 4
+  },
+  {
+   "affiliation": "Google DeepMind",
+   "reason": "no institution match",
+   "chairs": 2
+  },
+  {
+   "affiliation": "Anthropic",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "Borealis AI",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "Cohere",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "FAIR (Meta AI)",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "Google Brain",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "Hugging Face",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "Indian Institute of Technology Madras",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "Microsoft",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "NVIDIA",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "NextAI",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "Reliant AI",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "Samsung SAIT AI Lab in Montreal",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "Schwartz Reisman Institute",
+   "reason": "no institution match",
+   "chairs": 1
+  },
+  {
+   "affiliation": "Yale University",
+   "reason": "no institution match",
+   "chairs": 1
+  }
+ ]
+}

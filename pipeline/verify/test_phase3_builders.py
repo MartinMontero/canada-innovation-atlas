@@ -290,7 +290,7 @@ def test_layer_gating_follows_spec():
         assert layers[gated]["display"] is f10, gated
         if not f10:
             assert layers[gated]["reason"], gated
-    assert layers["ai_talent"]["display"] is False and layers["ai_talent"]["reason"]
+    assert_ai_talent_gate(layers["ai_talent"])
     for shown in ("economy_gdp", "business_density", "terrain", "cluster_beacons"):
         assert layers[shown]["display"] is True
 
@@ -305,7 +305,19 @@ def test_ai_compute_sites_match_source_and_stay_bc_only():
     assert "CC BY" in feats["credit"]
     layers = json.load(open(os.path.join(WEB, "layers.json"), encoding="utf-8"))
     assert layers["ai_compute"]["display"] is True and "British Columbia" in layers["ai_compute"]["scope"]
-    assert layers["ai_talent"]["display"] is False and layers["ai_talent"]["reason"]
+    assert_ai_talent_gate(layers["ai_talent"])
+
+
+def assert_ai_talent_gate(layer):
+    """AI talent shows only when every chair on the saved CIFAR roster is placed (stage_inputs.ai_chairs)."""
+    path = os.path.join(ROOT, "data", "processed", "inputs", "ai_chairs_audit.json")
+    a = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else None
+    ready = bool(a and a["chairs_total"] and a["chairs_placed"] == a["chairs_total"])
+    assert layer["display"] is ready
+    if ready:
+        assert "reason" not in layer and str(a["chairs_total"]) in layer["caveats"][0]
+    else:
+        assert layer["reason"]
 
 
 def test_cluster_beacons_come_from_saved_pages_and_land_in_their_province():

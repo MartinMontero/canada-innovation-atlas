@@ -8,14 +8,15 @@ export const CMA_SECTIONS = {
   business: ["business_locations_per_1k", "ki_business_locations_per_1k", "business_opening_rate",
     "large_employer_locations_per_10k", "stem_share_pct"],
   science: ["science_works_per_100k", "science_top10_share_pct", "tricouncil_grants_per_capita", "research_chairs",
-    "research_chairs_per_100k"],
+    "research_chairs_per_100k", "ai_chairs", "ai_chairs_per_100k"],
   patentsFunding: ["patents_per_100k", "ip_retention_pct", "federal_reach", "tech_funding_per_capita"],
   unavailableData: ["vc_per_capita"],
 } as const;
 
 export const ER_SECTIONS = {
   economy: ["population"],
-  science: ["science_works_per_100k", "science_top10_share_pct", "tricouncil_grants_per_capita", "research_chairs_per_100k"],
+  science: ["science_works_per_100k", "science_top10_share_pct", "tricouncil_grants_per_capita", "research_chairs_per_100k",
+    "ai_chairs_per_100k"],
   patentsFunding: ["patents_per_100k", "ip_retention_pct", "federal_reach", "tech_funding_per_capita"],
 } as const;
 
@@ -29,6 +30,7 @@ export const PR_SECTIONS = {
 export const METRIC_LAYER: Record<string, string> = {
   science_works_per_100k: "science", science_top10_share_pct: "science", tricouncil_grants_per_capita: "science",
   research_chairs: "science", research_chairs_per_100k: "science",
+  ai_chairs: "ai_talent", ai_chairs_per_100k: "ai_talent",
   patents_per_100k: "patents_ip", ip_retention_pct: "patents_ip",
   federal_reach: "federal_reach", tech_funding_per_capita: "tech_funding",
   stem_share_pct: "stem_workforce", gdp_per_capita: "economy_gdp", business_locations_per_1k: "business_density",
@@ -41,6 +43,7 @@ export const LENS_MEASURES: Record<LensId, readonly string[]> = {
   venture_capital: ["vc_per_capita", "vc_musd", "vc_deals"], science: ["science_works_per_100k"],
   innovation_chain: ["chain"], federal_reach: ["federal_reach"], patents_ip: ["patents_per_100k", "ip_retention_pct"],
   stem_workforce: ["stem_share_pct"], research_chairs: ["research_chairs_per_100k"], tech_funding: ["tech_funding_per_capita"],
+  ai_talent: ["ai_chairs_per_100k"],
 };
 
 export function metricShown(layers: Layers, key: string): boolean {

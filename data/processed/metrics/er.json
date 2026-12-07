@@ -88,6 +88,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -282,6 +298,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -486,6 +518,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -688,6 +736,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -892,6 +956,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -1094,6 +1174,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -1298,6 +1394,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -1500,6 +1612,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -1704,6 +1832,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -1906,6 +2050,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": 0.19,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place; per 100k, population 2025"
+   },
+   "ai_chairs": {
+    "value": 1,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
    },
    "business_opening_rate": {
     "value": null,
@@ -2110,6 +2270,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -2312,6 +2488,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -2516,6 +2708,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -2718,6 +2926,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -2922,6 +3146,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -3124,6 +3364,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -3328,6 +3584,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -3530,6 +3802,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": 0.25,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place; per 100k, population 2025"
+   },
+   "ai_chairs": {
+    "value": 2,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
    },
    "business_opening_rate": {
     "value": null,
@@ -3734,6 +4022,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -3936,6 +4240,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -4140,6 +4460,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -4342,6 +4678,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -4546,6 +4898,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": 2.21,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place; per 100k, population 2025"
+   },
+   "ai_chairs": {
+    "value": 48,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -4748,6 +5116,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -4952,6 +5336,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -5154,6 +5554,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -5358,6 +5774,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -5560,6 +5992,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -5764,6 +6212,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -5966,6 +6430,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -6170,6 +6650,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -6372,6 +6868,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -6576,6 +7088,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": 0.06,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place; per 100k, population 2025"
+   },
+   "ai_chairs": {
+    "value": 1,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -6778,6 +7306,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": 0.19,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place; per 100k, population 2025"
+   },
+   "ai_chairs": {
+    "value": 1,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
    },
    "business_opening_rate": {
     "value": null,
@@ -6982,6 +7526,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -7184,6 +7744,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": 0.54,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place; per 100k, population 2025"
+   },
+   "ai_chairs": {
+    "value": 40,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
    },
    "business_opening_rate": {
     "value": null,
@@ -7388,6 +7964,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": 0.48,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place; per 100k, population 2025"
+   },
+   "ai_chairs": {
+    "value": 8,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -7590,6 +8182,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": 0.06,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place; per 100k, population 2025"
+   },
+   "ai_chairs": {
+    "value": 1,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
    },
    "business_opening_rate": {
     "value": null,
@@ -7794,6 +8402,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -7996,6 +8620,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -8200,6 +8840,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -8402,6 +9058,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -8606,6 +9278,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -8808,6 +9496,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -9012,6 +9716,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -9214,6 +9934,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -9418,6 +10154,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -9620,6 +10372,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -9824,6 +10592,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -10026,6 +10810,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -10230,6 +11030,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -10432,6 +11248,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": 0.27,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place; per 100k, population 2025"
+   },
+   "ai_chairs": {
+    "value": 1,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
    },
    "business_opening_rate": {
     "value": null,
@@ -10636,6 +11468,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -10838,6 +11686,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -11042,6 +11906,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -11244,6 +12124,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -11448,6 +12344,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -11650,6 +12562,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -11854,6 +12782,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -12056,6 +13000,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -12260,6 +13220,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -12462,6 +13438,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -12666,6 +13658,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": 2.42,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place; per 100k, population 2025"
+   },
+   "ai_chairs": {
+    "value": 42,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -12868,6 +13876,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -13072,6 +14096,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -13274,6 +14314,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -13478,6 +14534,22 @@
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
    },
+   "ai_chairs_per_100k": {
+    "value": 0.68,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place; per 100k, population 2025"
+   },
+   "ai_chairs": {
+    "value": 24,
+    "status": "ok",
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -13680,6 +14752,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -13884,6 +14972,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -14086,6 +15190,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "Canada Research Chairs and Canada Excellence Research Chairs paid in fiscal 2024-25, by host institution"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -14290,6 +15410,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -14484,6 +15620,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -14688,6 +15840,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -14890,6 +16058,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
@@ -15094,6 +16278,22 @@
     "is_estimated": false,
     "note": "no research chair at an institution here"
    },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
    "business_opening_rate": {
     "value": null,
     "status": "na",
@@ -15296,6 +16496,22 @@
     "source": "NSERC / SSHRC / CIHR award files",
     "is_estimated": false,
     "note": "no research chair at an institution here"
+   },
+   "ai_chairs_per_100k": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
+   },
+   "ai_chairs": {
+    "value": null,
+    "status": "na",
+    "year": null,
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "is_estimated": false,
+    "note": "no Canada CIFAR AI Chair at a university or institute here"
    },
    "business_opening_rate": {
     "value": null,
