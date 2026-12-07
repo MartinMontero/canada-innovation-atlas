@@ -86,6 +86,48 @@
       "notes": "Provinces and territories (cartographic), 2021; 13 features; outSR 4326, geometryPrecision 5, maxAllowableOffset 0.001 deg (server-side generalization)"
     },
     {
+      "local_path": "data/raw/cifar/chairs.extract.json",
+      "source": "CIFAR (extracted)",
+      "source_url": "https://cifar.ca/ai/canada-cifar-ai-chairs/",
+      "table_id": "Canada CIFAR AI Chairs",
+      "data_year": null,
+      "fetched_at": "2026-12-07T01:11:33+00:00",
+      "http_status": 200,
+      "sha256": "7f90c55f0b95c1328d822acf089bb73f7c5c59ff88d8fbe39eba93bff2682712",
+      "bytes": 42598,
+      "is_estimated": false,
+      "worker": "E",
+      "notes": "chairs parsed from the two saved roster pages; re-parse to audit"
+    },
+    {
+      "local_path": "data/raw/cifar/chairs_p1.html",
+      "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+      "source_url": "https://cifar.ca/ai/canada-cifar-ai-chairs/",
+      "table_id": "Canada CIFAR AI Chairs",
+      "data_year": null,
+      "fetched_at": "2026-12-07T01:11:33+00:00",
+      "http_status": null,
+      "sha256": "0841e77c9427fcbaf114ceb234af87e5699c4d444be85c846602cb74febe8bb5",
+      "bytes": 108725,
+      "is_estimated": false,
+      "worker": "E",
+      "notes": "page saved from a browser session (cifar.ca refuses automated clients); the 2026-12-06 copies were captured by Claude in the app's browser at the owner's request and hold the page's <title>, the FacetWP settings script (total_rows) and every chair card, indentation whitespace trimmed"
+    },
+    {
+      "local_path": "data/raw/cifar/chairs_p2.html",
+      "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+      "source_url": "https://cifar.ca/ai/canada-cifar-ai-chairs/?fwp_paged=2",
+      "table_id": "Canada CIFAR AI Chairs",
+      "data_year": null,
+      "fetched_at": "2026-12-07T01:11:33+00:00",
+      "http_status": null,
+      "sha256": "d35b9d43bdbdd49feb549dbd30fe66214c7cfd048ec04153635e2aadfddc8cf3",
+      "bytes": 53974,
+      "is_estimated": false,
+      "worker": "E",
+      "notes": "page saved from a browser session (cifar.ca refuses automated clients); the 2026-12-06 copies were captured by Claude in the app's browser at the owner's request and hold the page's <title>, the FacetWP settings script (total_rows) and every chair card, indentation whitespace trimmed"
+    },
+    {
       "local_path": "data/raw/cipo/PT_Data_Dictionary.zip",
       "source": "CIPO patent data (open.canada.ca fe1dfbb9)",
       "source_url": "https://opic-cipo.ca/cipo/client_downloads/IP_Horizon_Resources/PT_Data_Dictionary.zip",

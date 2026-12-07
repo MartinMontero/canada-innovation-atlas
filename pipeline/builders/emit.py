@@ -99,8 +99,8 @@ LAYERS = {
                                "BC AI Ecosystem Compass (bc-aicompass.ca, CC BY 4.0); other provinces have no "
                                "comparable verified list, so absence elsewhere means 'not covered', not 'none'"]},
     "ai_talent": {"display": False, "conditions": ["CIFAR-pages"],
-                  "reason": "cifar.ca refuses automated clients; the Canada CIFAR AI Chairs roster pages must be "
-                            "saved from a browser into data/raw/cifar/ before this layer can be built"},
+                  "reason": "the Canada CIFAR AI Chairs roster (148 chairs, saved 2026-12-06) lists institutions, "
+                            "not places; placing chairs on the map is not built yet"},
 }
 
 
