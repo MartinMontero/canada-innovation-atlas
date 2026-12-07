@@ -169,7 +169,21 @@ On Workers Free the real backstop is Workers AI itself: once the free allocation
 
 ## Release gate
 
-The panel stays off the public site until every check below passes.
+**Released 2026-12-07 (UTC) on the owner's decision, before every check passed.** The owner told Claude to deploy all
+finished work and to switch Ask on once PR #2 (checker fixes) was merged. Main at `c2ad349` was deployed with
+`VITE_ASK=1` and `ASK_ENABLED:true` (Worker version `6bf1217b-bfcc-4b78-9ad0-981836e4d33f`). The corpus and gazetteer
+match the index loaded that day (912 new patent cards; 10,273 entries).
+
+Checks still open at release:
+
+- the independent audit;
+- the account plan;
+- the budget counter. The free 10,000 Neurons are per account, and on release day Workers AI refused calls while the
+  Worker's own counter read 6,447. Users then get sources only, with "Answers resume at 00:00 UTC".
+
+The live evaluation also has questions 23-40 of the third run still to do.
+
+Before the release, the panel was to stay off the public site until every check below passed.
 
 | Check | State |
 | --- | --- |
