@@ -210,3 +210,6 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-07T04:33:57+00:00 · D · OECD REGPAT archives**: the owner submitted the OECD form; its file list links 50 files under `https://webfs-sti.oecd.org/files/STI-PIE/IP_DATA/2026_2/`. With the project's User-Agent, all 40 `.7z` archives and `REGPAT_REGIONS_US.TXT` answer HTTP 403; the other 9 files (documentation PDFs and `REGPAT_REGIONS.txt`) answer 200 and are saved to `data/raw/oecd/` and registered. No retry with a disguised client. Owner to download the REGPAT archives in a browser, or ask sti.microdatalab@oecd.org.  
   URL: `https://webfs-sti.oecd.org/files/STI-PIE/IP_DATA/2026_2/OECD_REGPAT_202608/202608_EPO_Inv_reg.7z`
+
+- **2026-12-07T05:01:20+00:00 · D · OECD archives, batch 1 registered**: the owner downloaded 26 archives in a browser (OECD Triadic Patent Families: 10; OECD Citations: 16; 8.85 GB). Each passed the 7z signature and start/end header CRC checks and is registered under `data/raw/oecd/` with OECD's citation (`pipeline.sources.oecd_files`). REGPAT, HAN and Patent Quality archives are still to come.  
+  URL: `https://webfs-sti.oecd.org/files/STI-PIE/IP_DATA/2026_2/`

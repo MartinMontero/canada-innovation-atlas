@@ -22,6 +22,7 @@ import io
 import json
 import os
 import platform
+import struct
 import subprocess
 import sys
 import zipfile
@@ -46,6 +47,34 @@ def sha256(path: str) -> str:
     return h.hexdigest()
 
 
+# ------------------------------------------------------------------ 7z structure
+
+SEVENZIP_SIGNATURE = b"7z\xbc\xaf\x27\x1c"
+
+
+def check_7z(path: str) -> str:
+    """Check a 7z archive's start header and end header against their CRC-32s, without unpacking it.
+
+    The 32-byte signature header names the offset, size and CRC of the end header; a truncated or damaged
+    download fails one of the three checks. Returns a short note; raises ValueError if the archive is not sound."""
+    import zlib
+    size = os.path.getsize(path)
+    with open(path, "rb") as f:
+        head = f.read(32)
+        if len(head) < 32 or head[:6] != SEVENZIP_SIGNATURE:
+            raise ValueError("no 7z signature")
+        start_crc, = struct.unpack("<I", head[8:12])
+        if zlib.crc32(head[12:32]) != start_crc:
+            raise ValueError("start header CRC mismatch")
+        offset, length, next_crc = struct.unpack("<QQI", head[12:32])
+        if 32 + offset + length != size:
+            raise ValueError(f"end header at {32 + offset}+{length} does not reach the file end {size} (truncated?)")
+        f.seek(32 + offset)
+        if zlib.crc32(f.read(length)) != next_crc:
+            raise ValueError("end header CRC mismatch")
+    return f"7z version {head[6]}.{head[7]}, start and end header CRCs match"
+
+
 # ------------------------------------------------------------------ format identification
 
 def identify(path: str) -> dict:
@@ -59,6 +88,8 @@ def identify(path: str) -> dict:
         return {"mime": "application/zip", "basis": "signature"}
     if head.startswith(b"%PDF-"):
         return {"mime": "application/pdf", "basis": "signature", "version": head[5:8].decode("ascii", "replace")}
+    if head.startswith(SEVENZIP_SIGNATURE):
+        return {"mime": "application/x-7z-compressed", "basis": "signature"}
     if head[:4] in (b"II*\x00", b"MM\x00*"):
         return {"mime": "image/tiff", "basis": "signature"}
     text = head.lstrip(b"\xef\xbb\xbf").lstrip()
@@ -140,6 +171,8 @@ def validate(path: str, mime: str) -> tuple[bool, str]:
             return (b"%%EOF" in tail, "%%EOF trailer found" if b"%%EOF" in tail else "no %%EOF trailer")
         if mime == "image/tiff":
             return True, "TIFF header"
+        if mime == "application/x-7z-compressed":
+            return True, check_7z(path)
         if mime == "text/html":
             with open(path, "rb") as f:
                 data = f.read()
