@@ -69,6 +69,8 @@ def identify(path: str) -> dict:
         return {"mime": "text/html", "basis": "signature"}
     if ext == ".csv":
         return {"mime": "text/csv", "basis": "extension", "charset": charset(path)}
+    if ext == ".txt":   # delimited text without a .csv name (OECD REGPAT_REGIONS.txt is pipe-separated)
+        return {"mime": "text/plain", "basis": "extension", "charset": charset(path)}
     return {"mime": "application/octet-stream", "basis": "unknown"}
 
 
@@ -122,6 +124,15 @@ def validate(path: str, mime: str) -> tuple[bool, str]:
                 return False, "fewer than 2 rows"
             note = f"{enc}, header with {len(rows[0])} columns"
             return True, note if enc == "UTF-8" else note + " (decode as cp1252, not UTF-8)"
+        if mime == "text/plain":
+            enc = charset(path)
+            if enc is None:
+                return False, "neither UTF-8 nor Windows-1252 text"
+            with open(path, encoding="utf-8-sig" if enc == "UTF-8" else "cp1252", errors="strict") as f:
+                lines = f.read(1 << 20).splitlines()
+            if len(lines) < 2:
+                return False, "fewer than 2 lines"
+            return True, f"{enc} text, {len(lines)} lines in the first MB"
         if mime == "application/pdf":
             with open(path, "rb") as f:
                 f.seek(max(0, os.path.getsize(path) - 2048))

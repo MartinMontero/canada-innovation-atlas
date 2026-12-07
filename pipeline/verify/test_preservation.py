@@ -67,3 +67,15 @@ def test_check_detects_a_changed_access_file(tmp_path, monkeypatch):
     with open(tmp_path / "layers.json", "a", encoding="utf-8") as f:
         f.write(" ")
     assert preservation.check() == 1
+
+
+def test_delimited_txt_is_identified_and_validated(tmp_path):
+    from pipeline.builders import preservation as pres
+    good = tmp_path / "REGIONS.txt"
+    good.write_text('"ctry_code"|"reg_code"\n"CA"|"CA1001"\n', encoding="utf-8")
+    fmt = pres.identify(str(good))
+    assert fmt["mime"] == "text/plain" and fmt["charset"] == "UTF-8"
+    assert pres.validate(str(good), "text/plain")[0]
+    bad = tmp_path / "one.txt"
+    bad.write_text("only one line", encoding="utf-8")
+    assert not pres.validate(str(bad), "text/plain")[0]

@@ -207,3 +207,6 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-07T02:49:52+00:00 · B · 33-10-1176-01 metadata — resolved**: retried `getCubeMetadata` for productId 33101176: HTTP 200, status SUCCESS, releaseTime 2026-08-14T08:30, cubeEndDate 2026-01-01, current. The 2026-11-30 502 was transient; `data/raw/statcan/_cube_metadata.json` (fetched 2026-12-01T05:59:15Z) already holds this metadata and matches the live answer. Nothing re-downloaded.  
   URL: `https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata`
+
+- **2026-12-07T04:33:57+00:00 · D · OECD REGPAT archives**: the owner submitted the OECD form; its file list links 50 files under `https://webfs-sti.oecd.org/files/STI-PIE/IP_DATA/2026_2/`. With the project's User-Agent, all 40 `.7z` archives and `REGPAT_REGIONS_US.TXT` answer HTTP 403; the other 9 files (documentation PDFs and `REGPAT_REGIONS.txt`) answer 200 and are saved to `data/raw/oecd/` and registered. No retry with a disguised client. Owner to download the REGPAT archives in a browser, or ask sti.microdatalab@oecd.org.  
+  URL: `https://webfs-sti.oecd.org/files/STI-PIE/IP_DATA/2026_2/OECD_REGPAT_202608/202608_EPO_Inv_reg.7z`
