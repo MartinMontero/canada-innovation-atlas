@@ -1,0 +1,946 @@
+{
+ "A3A": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "clarenville",
+  "cma": {},
+  "er": {
+   "1040": 1.0
+  },
+  "outside_cma": 1.0
+ },
+ "B2K": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "halifax",
+  "cma": {
+   "205": 1.0
+  },
+  "er": {
+   "1250": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "B3X": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "halifax",
+  "cma": {
+   "205": 1.0
+  },
+  "er": {
+   "1250": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "B4K": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "halifax",
+  "cma": {
+   "205": 1.0
+  },
+  "er": {
+   "1250": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "B5K": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "yarmouth",
+  "cma": {},
+  "er": {
+   "1240": 1.0
+  },
+  "outside_cma": 1.0
+ },
+ "C2A": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "charlottetown",
+  "cma": {
+   "105": 1.0
+  },
+  "er": {
+   "1110": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "E0K": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "dalhousie",
+  "cma": {},
+  "er": {
+   "1310": 1.0
+  },
+  "outside_cma": 1.0
+ },
+ "E2R": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "saint john",
+  "cma": {
+   "310": 1.0
+  },
+  "er": {
+   "1330": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "E3K": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "harvey",
+  "cma": {
+   "320": 1.0
+  },
+  "er": {
+   "1340": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "G8X": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "trois rivieres",
+  "cma": {
+   "442": 1.0
+  },
+  "er": {
+   "2470": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "H0A": {
+  "agree": 0.889,
+  "basis": "city",
+  "city": "laval",
+  "cma": {
+   "462": 1.0
+  },
+  "er": {
+   "2445": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "H4T": {
+  "basis": "area",
+  "cma": {
+   "462": 1.0
+  },
+  "er": {
+   "2440": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "H4Y": {
+  "agree": 0.825,
+  "basis": "city",
+  "city": "dorval",
+  "cma": {
+   "462": 1.0
+  },
+  "er": {
+   "2440": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "H4Z": {
+  "agree": 0.985,
+  "basis": "city",
+  "city": "montreal",
+  "cma": {
+   "462": 1.0
+  },
+  "er": {
+   "2440": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "H5A": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "montreal",
+  "cma": {
+   "462": 1.0
+  },
+  "er": {
+   "2440": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "H5B": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "montreal",
+  "cma": {
+   "462": 1.0
+  },
+  "er": {
+   "2440": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "H5E": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "montreal",
+  "cma": {
+   "462": 1.0
+  },
+  "er": {
+   "2440": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "H9M": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "kirkland",
+  "cma": {
+   "462": 1.0
+  },
+  "er": {
+   "2440": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "J1P": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "sherbrooke",
+  "cma": {
+   "433": 1.0
+  },
+  "er": {
+   "2430": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "J3W": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "varennes",
+  "cma": {
+   "462": 1.0
+  },
+  "er": {
+   "2435": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "J5N": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "sainte anne des plaines",
+  "cma": {
+   "462": 1.0
+  },
+  "er": {
+   "2455": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "J7S": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "mirabel",
+  "cma": {
+   "462": 1.0
+  },
+  "er": {
+   "2455": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "K2Z": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "ottawa",
+  "cma": {
+   "505": 1.0
+  },
+  "er": {
+   "3510": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "K3A": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "ottawa",
+  "cma": {
+   "505": 1.0
+  },
+  "er": {
+   "3510": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "K3E": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "ottawa",
+  "cma": {
+   "505": 1.0
+  },
+  "er": {
+   "3510": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "K3Y": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "ottawa",
+  "cma": {
+   "505": 1.0
+  },
+  "er": {
+   "3510": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "K7Y": {
+  "agree": 0.857,
+  "basis": "city",
+  "city": "ottawa",
+  "cma": {
+   "505": 1.0
+  },
+  "er": {
+   "3510": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "L3G": {
+  "agree": 0.8,
+  "basis": "city",
+  "city": "aurora",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "L3H": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "grimsby",
+  "cma": {
+   "537": 1.0
+  },
+  "er": {
+   "3550": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "L4V": {
+  "basis": "area",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "L5P": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "mississauga",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "L5X": {
+  "agree": 0.875,
+  "basis": "city",
+  "city": "mississauga",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "L6N": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "oakville",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "L7W": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "pickering",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M2G": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M3G": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M3V": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M3W": {
+  "agree": 0.947,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M5K": {
+  "agree": 0.999,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M5L": {
+  "agree": 0.987,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M5W": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M5X": {
+  "agree": 0.997,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M5Z": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M6T": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M6V": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M6X": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M7A": {
+  "agree": 0.975,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M9E": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M9K": {
+  "agree": 0.875,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "M9S": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "toronto",
+  "cma": {
+   "535": 1.0
+  },
+  "er": {
+   "3530": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "N2X": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "kitchener",
+  "cma": {
+   "541": 1.0
+  },
+  "er": {
+   "3540": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "N2Y": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "waterloo",
+  "cma": {
+   "541": 1.0
+  },
+  "er": {
+   "3540": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "N5B": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "london",
+  "cma": {
+   "555": 1.0
+  },
+  "er": {
+   "3560": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "N6V": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "london",
+  "cma": {
+   "555": 1.0
+  },
+  "er": {
+   "3560": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "N7Z": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "sarnia",
+  "cma": {
+   "562": 1.0
+  },
+  "er": {
+   "3570": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "N8B": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "windsor",
+  "cma": {
+   "559": 1.0
+  },
+  "er": {
+   "3570": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "N9T": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "kingsville",
+  "cma": {
+   "559": 1.0
+  },
+  "er": {
+   "3570": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "P6K": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "sault ste marie",
+  "cma": {
+   "590": 1.0
+  },
+  "er": {
+   "3590": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "P7V": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "thunder bay",
+  "cma": {
+   "595": 1.0
+  },
+  "er": {
+   "3595": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "P7Z": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "thunder bay",
+  "cma": {
+   "595": 1.0
+  },
+  "er": {
+   "3595": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "P8A": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "dryden",
+  "cma": {},
+  "er": {
+   "3595": 1.0
+  },
+  "outside_cma": 1.0
+ },
+ "R0X": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "rosser",
+  "cma": {
+   "602": 1.0
+  },
+  "er": {
+   "4660": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "R2B": {
+  "agree": 0.909,
+  "basis": "city",
+  "city": "winnipeg",
+  "cma": {
+   "602": 1.0
+  },
+  "er": {
+   "4650": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "R2T": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "winnipeg",
+  "cma": {
+   "602": 1.0
+  },
+  "er": {
+   "4650": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "R4T": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "winnipeg",
+  "cma": {
+   "602": 1.0
+  },
+  "er": {
+   "4650": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "R6P": {
+  "agree": 0.846,
+  "basis": "city",
+  "city": "stanley",
+  "cma": {
+   "603": 1.0
+  },
+  "er": {
+   "4620": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "R6T": {
+  "agree": 0.889,
+  "basis": "city",
+  "city": "stanley",
+  "cma": {
+   "603": 1.0
+  },
+  "er": {
+   "4620": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "S0Z": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "norquay",
+  "cma": {},
+  "er": {
+   "4740": 1.0
+  },
+  "outside_cma": 1.0
+ },
+ "S7G": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "saskatoon",
+  "cma": {
+   "725": 1.0
+  },
+  "er": {
+   "4730": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "T1T": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "calgary",
+  "cma": {
+   "825": 1.0
+  },
+  "er": {
+   "4830": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "T3X": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "calgary",
+  "cma": {
+   "825": 1.0
+  },
+  "er": {
+   "4830": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "T3Y": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "calgary",
+  "cma": {
+   "825": 1.0
+  },
+  "er": {
+   "4830": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "T4K": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "beaumont",
+  "cma": {
+   "835": 1.0
+  },
+  "er": {
+   "4860": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "T7J": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "edmonton",
+  "cma": {
+   "835": 1.0
+  },
+  "er": {
+   "4860": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "T8M": {
+  "agree": 0.857,
+  "basis": "city",
+  "city": "st albert",
+  "cma": {
+   "835": 1.0
+  },
+  "er": {
+   "4860": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "V3P": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "coquitlam",
+  "cma": {
+   "933": 1.0
+  },
+  "er": {
+   "5920": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "V7X": {
+  "agree": 0.994,
+  "basis": "city",
+  "city": "vancouver",
+  "cma": {
+   "933": 1.0
+  },
+  "er": {
+   "5920": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "V7Y": {
+  "agree": 0.991,
+  "basis": "city",
+  "city": "vancouver",
+  "cma": {
+   "933": 1.0
+  },
+  "er": {
+   "5920": 1.0
+  },
+  "outside_cma": 0.0
+ },
+ "X0Z": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "iqaluit",
+  "cma": {},
+  "er": {
+   "6210": 1.0
+  },
+  "outside_cma": 1.0
+ },
+ "Y1H": {
+  "agree": 1.0,
+  "basis": "city",
+  "city": "whitehorse",
+  "cma": {
+   "990": 1.0
+  },
+  "er": {
+   "6010": 1.0
+  },
+  "outside_cma": 0.0
+ }
+}

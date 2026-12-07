@@ -47,10 +47,15 @@ PROVINCE = {"A": {"10"}, "B": {"12"}, "C": {"11"}, "E": {"13"}, "G": {"24"}, "H"
             "V": {"59"}, "X": {"61", "62"}, "Y": {"60"}}
 
 
-def norm(city: str) -> str:
+# Canada Post never uses D, F, I, O, Q or U in a postal code, nor W or Z as its first letter (re-audit R5).
+VALID_FSA = re.compile(r"^[ABCEGHJKLMNPRSTVXY]\d[ABCEGHJKLMNPRSTVWXYZ]$")
+
+
+def norm(city: str, cut_comma: bool = True) -> str:
     """'MONTRÉAL, QC' and 'Montreal' -> 'montreal'. Accents, case and punctuation are ignored. Proactive Disclosure
-    often repeats the English and French city in one field ('TorontoToronto', 'Montréal Montréal'): one copy is kept."""
-    city = (city or "").split(",")[0]
+    often repeats the English and French city in one field ('TorontoToronto', 'Montréal Montréal'): one copy is kept.
+    Census names keep their whole text (cut_comma=False): 'Sudbury, Unorganized, North Part' is not 'Sudbury'."""
+    city = (city or "").split(",")[0] if cut_comma else (city or "")
     city = unicodedata.normalize("NFKD", city).encode("ascii", "ignore").decode()
     words = re.sub(r"[^a-z0-9]+", " ", city.casefold()).split()
     half = len(words) // 2
@@ -103,14 +108,20 @@ def record_cities():
     return cities
 
 
-def csd_places():
-    """(province code, normalised CSD name) -> {(CMAUID or None, ERUID)} from the Geographic Attribute File."""
-    out = defaultdict(set)
+def csd_places(centres: bool = False):
+    """(province code, normalised CSD name) -> {(CMAUID or None, ERUID)} from the Geographic Attribute File. With
+    centres, population-centre names (Alliston) are added where no CSD has the name."""
+    out, pc = defaultdict(set), defaultdict(set)
     with zipfile.ZipFile(fsa_weights.GAF_ZIP) as z, z.open("2021_92-151_X.csv") as raw:
         for r in csv.DictReader(io.TextIOWrapper(raw, encoding="latin-1")):
             cma = r["CMAUID_RMRIDU"].strip()
-            out[(r["PRUID_PRIDU"].strip(), norm(r["CSDNAME_SDRNOM"]))].add(
-                (None if cma in OUTSIDE_CMA else cma, r["ERUID_REIDU"].strip()))
+            place = (None if cma in OUTSIDE_CMA else cma, r["ERUID_REIDU"].strip())
+            pr = r["PRUID_PRIDU"].strip()
+            out[(pr, norm(r["CSDNAME_SDRNOM"], cut_comma=False))].add(place)
+            if centres and r["POPCTRRANAME_CTRPOPRRNOM"].strip():
+                pc[(pr, norm(r["POPCTRRANAME_CTRPOPRRNOM"], cut_comma=False))].add(place)
+    for k, v in pc.items():
+        out.setdefault(k, v)
     return out
 
 
@@ -154,24 +165,36 @@ def build(weights=None, cities=None, places=None):
                         "outside_cma": round(max(0.0, 1 - sum(s["cma"].values())), 6), "basis": "area"}
             audit["area"].append({"fsa": fsa, "records": n})
             continue
-        city, top = votes.most_common(1)[0] if votes else ("", 0)
-        match = set().union(*(places.get((pr, city), set()) for pr in PROVINCE.get(fsa[0], ())))
+        d = district.get(fsa[:2]) or district.get(fsa[:1])
+        lives = lambda p: bool(d) and d["cma"].get(p[0], 0) >= MIN_DISTRICT_SHARE and d["er"].get(p[1], 0) >= MIN_DISTRICT_SHARE
+        # Each record votes for the place its city resolves to, so Dorval and Montréal agree on one CMA and ER (R6).
+        # A name shared by several subdivisions keeps only those where the district's residents live (R5).
+        placed, cities_by_place = Counter(), defaultdict(Counter)
+        for city, k in votes.items():
+            match = set().union(*(places.get((pr, city), set()) for pr in PROVINCE.get(fsa[0], ())))
+            if len(match) > 1:
+                match = {p for p in match if lives(p)}
+            if len(match) == 1:
+                p = next(iter(match))
+                placed[p] += k
+                cities_by_place[p][city] += k
+        (place, top) = placed.most_common(1)[0] if placed else (None, 0)
         reason = None
-        if n < MIN_RECORDS:
+        if not VALID_FSA.match(fsa):
+            reason = "not a valid postal code (letters Canada Post does not use)"
+        elif n < MIN_RECORDS:
             reason = f"fewer than {MIN_RECORDS} records"
+        elif place is None:
+            reason = "no city on the records matches one census subdivision"
         elif top / n < MIN_AGREE:
-            reason = f"no city named by {int(MIN_AGREE * 100)}% of records"
-        elif len(match) != 1:
-            reason = "city matches no census subdivision" if not match else "city matches subdivisions in several places"
-        else:
-            cma, er = next(iter(match))
-            d = district.get(fsa[:2]) or district.get(fsa[:1])
-            if not d or d["cma"].get(cma, 0) < MIN_DISTRICT_SHARE or d["er"].get(er, 0) < MIN_DISTRICT_SHARE:
-                reason = "city is not where the postal district's residents live (likely a mistyped code)"
+            reason = f"no single place named by {int(MIN_AGREE * 100)}% of records"
+        elif not lives(place):
+            reason = "city is not where the postal district's residents live (likely a mistyped code)"
         if reason:
             audit["unplaced"].append({"fsa": fsa, "records": n, "reason": reason})
             continue
-        cma, er = next(iter(match))
+        cma, er = place
+        city = cities_by_place[place].most_common(1)[0][0]
         out[fsa] = {"cma": {cma: 1.0} if cma else {}, "er": {er: 1.0}, "outside_cma": 0.0 if cma else 1.0,
                     "basis": "city", "city": city, "agree": round(top / n, 3)}
         audit["city"].append({"fsa": fsa, "records": n, "city": city, "agree": round(top / n, 3)})

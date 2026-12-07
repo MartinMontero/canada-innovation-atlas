@@ -10,6 +10,12 @@ describe("chunkWords", () => {
     const out = chunkWords([words(150), words(150), words(150)]);
     expect(out.map((c) => c.split(" ").length)).toEqual([225, 225]);
   });
+  it("keeps every word and decimal when splitting a long paragraph (re-audit R4: 1.9% was cut to 9%)", () => {
+    const long = Array.from({ length: 80 }, (_, i) => `Share ${i} is 1.9% of the total, see p. 4 for more.`).join(" ");
+    const out = chunkWords([long]);
+    expect(out.join(" ").split(/\s+/)).toEqual(long.split(/\s+/));
+    expect(out.join(" ")).toContain("Share 79 is 1.9% of the total");
+  });
   it("splits a paragraph longer than the maximum on sentence ends", () => {
     const long = Array.from({ length: 60 }, () => "One two three four five six seven eight nine ten.").join(" ");
     for (const c of chunkWords([long])) expect(c.split(" ").length).toBeLessThanOrEqual(400);

@@ -59,6 +59,31 @@ INTERMEDIARY = re.compile(r"Canadian Institute for Advanced Research|\bCIFAR\b|\
                           r"Alliance de recherche num|Canadian Microelectronics Corporation|CMC Microsystems|"
                           r"Supercluster|Supergrappe", re.I)
 DOMINANT = 0.5  # one agreement above half of a place's total is stated beside the value
+SITES = os.path.join(os.path.dirname(__file__), "agreement_sites.json")
+
+
+def collapse(s: str) -> str:
+    return " ".join((s or "").split())
+
+
+def named_sites(agreements, places=None):
+    """Re-audit R1: reviewed large agreements whose own description names the site. Returns
+    {(owner_org, ref_number): weights} placing each at the named place. Fails loudly if a quote is not in the
+    agreement's text or a place does not resolve to exactly one CMA/ER, so the list cannot drift silently."""
+    places = places if places is not None else fsa_fallback.csd_places(centres=True)
+    out = {}
+    for s in json.load(open(SITES, encoding="utf-8"))["agreements"]:
+        key = (s["owner_org"], s["ref_number"])
+        if key not in agreements:
+            raise ValueError(f"agreement_sites: {key} is not in Proactive Disclosure")
+        if collapse(s["quote"]) not in collapse(agreements[key][6]):
+            raise ValueError(f"agreement_sites: quote for {key} is not in the agreement's text")
+        match = places.get((s["province"], fsa_fallback.norm(s["place"], cut_comma=False)), set())
+        if len(match) != 1:
+            raise ValueError(f"agreement_sites: {s['place']} resolves to {len(match)} places, not one")
+        cma, er = next(iter(match))
+        out[key] = {"cma": {cma: 1.0} if cma else {}, "er": {er: 1.0}, "outside_cma": 0.0 if cma else 1.0}
+    return out
 
 
 def latest_agreements():
@@ -86,7 +111,9 @@ def build():
     extra = ("reach_agreements", "tech_agreements", "reach_top", "tech_top", "reach_intermediary", "tech_intermediary")
     acc = {lvl: defaultdict(lambda: {k: 0.0 for k in keys} | {k: 0.0 for k in extra}) for lvl in ("cma", "er")}
     audit = defaultdict(float)
-    for _amend, start, country, postal, value, prog, text, recipient in latest_agreements().values():
+    agreements = latest_agreements()
+    sites = named_sites(agreements)
+    for key, (_amend, start, country, postal, value, prog, text, recipient) in agreements.items():
         if not (START <= (start or "")[:10] <= END):
             continue
         try:
@@ -105,11 +132,14 @@ def build():
             audit[f"dollars_{k}"] += dollars
         m = POSTAL.match((postal or "").strip().upper())
         w = weights.get(m.group(1)) if m and (country or "CA") == "CA" else None
+        if key in sites:  # the agreement's own text names the site (re-audit R1)
+            w = sites[key]
+            audit["dollars_placed_at_named_site"] += dollars
         if w is None:
             audit["dollars_not_placed"] += dollars
             continue
         audit["dollars_placed"] += dollars
-        if m.group(1) in fallback:
+        if key not in sites and m.group(1) in fallback:
             audit["dollars_placed_by_fallback"] += dollars
         passthrough = "gic" in reach or bool(INTERMEDIARY.search(recipient))
         audit["dollars_to_intermediaries"] += dollars * passthrough

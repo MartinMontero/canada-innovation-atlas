@@ -151,6 +151,16 @@ export function layerReason(id: string, reason: string | undefined, lang: Lang):
   return (reason && REASON_FR[reason]) ?? LAYER_REASON_FR[id] ?? reason ?? "";
 }
 
+/** Re-audit R2: the part of a shown value's note a reader must see beside it (one dominant agreement, or a real 0). */
+export function valueNote(note: string | null | undefined, lang: Lang): string | null {
+  const one = /^one agreement is (\d+)% of this total/.exec(note ?? "");
+  if (one) return lang === "fr" ? `une seule entente représente ${one[1]} % de ce total` : `one agreement is ${one[1]}% of this total`;
+  if ((note ?? "").startsWith("0: no disclosed agreement"))
+    return lang === "fr" ? "0 : aucune entente divulguée de ce type n'est située ici (ententes de plus de 25 000 $)"
+      : "0: no disclosed agreement of this kind placed here (agreements over $25k)";
+  return null;
+}
+
 export const METRIC_LABELS: Dict = {
   population: { en: "Population", fr: "Population" },
   gdp_musd: { en: "GDP ($ millions)", fr: "PIB (millions $)" },
@@ -166,8 +176,8 @@ export const METRIC_LABELS: Dict = {
   // Audit M4: an annual mean of applications, not a count of granted patents. The period (2017-2021) is shown with
   // each value, so the label carries no years (a year in a measure name would read as a figure to the Ask checker).
   patents_per_100k: { en: "Patent applications per 100k per year (annual mean)", fr: "Demandes de brevet pour 100 000 hab. par an (moyenne annuelle)" },
-  pct_patents_per_100k: { en: "PCT applications per 100k", fr: "Demandes PCT pour 100 000 hab." },
-  epo_patents_per_100k: { en: "EPO applications per 100k", fr: "Demandes à l'OEB pour 100 000 hab." },
+  pct_patents_per_100k: { en: "PCT applications per 100k per year (annual mean)", fr: "Demandes PCT pour 100 000 hab. par an (moyenne annuelle)" },
+  epo_patents_per_100k: { en: "EPO applications per 100k per year (annual mean)", fr: "Demandes à l'OEB pour 100 000 hab. par an (moyenne annuelle)" },
   ip_retention_pct: { en: "Canadian-owned share of CIPO applications (%)", fr: "Part des demandes à l'OPIC détenue par des Canadiens (%)" },
   ip_transferred_abroad_pct: { en: "Transferred abroad after filing (%)", fr: "Cédées à l'étranger après le dépôt (%)" },
   federal_reach_top_agreement_pct: { en: "Largest single agreement's share of federal reach (%)", fr: "Part de la plus grande entente dans la portée fédérale (%)" },

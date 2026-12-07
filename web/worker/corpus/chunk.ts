@@ -1,7 +1,8 @@
 const count = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0);
 
 function splitLong(p: string, max: number): string[] {
-  const sentences = p.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) ?? [p];
+  // Split only where a sentence end is followed by whitespace, keeping every character: "1.9%" stays whole (re-audit R4).
+  const sentences = p.split(/(?<=[.!?])\s+/).filter(Boolean).map((s) => `${s} `);
   const out: string[] = [];
   let cur = "";
   for (const s of sentences) {

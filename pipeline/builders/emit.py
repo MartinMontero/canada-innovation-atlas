@@ -90,8 +90,8 @@ LAYERS = {
                                NEW_LAYER]},
     "intl_patents": {"display": False, "conditions": ["F10", "REGPAT"],
                      "reason": "needs the OECD REGPAT archives and population-weighted census divisions (F10)",
-                     "caveats": ["OECD REGPAT, August 2026: PCT international applications by priority year "
-                                 "2019-2023 (EPO 2018-2022 in the inspector), by inventor address (home or workplace)",
+                     "caveats": ["OECD REGPAT, August 2026: PCT international applications per 100k per year (annual "
+                                 "mean of priority years 2019-2023; EPO 2018-2022 in the inspector), by inventor address",
                                  "fractional counts; inventors are placed by census division and spread over "
                                  "cities and regions by where the division's 2021 population lives, so places in the same "
                                  "division show about the same rate (a small town beside a big city shares its rate)",

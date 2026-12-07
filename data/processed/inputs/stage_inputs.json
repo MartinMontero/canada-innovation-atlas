@@ -1524,250 +1524,250 @@
  "large_employers": {
   "cma": {
    "001": {
-    "num": 210.0,
+    "num": 141.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "205": {
-    "num": 384.0,
+    "num": 276.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "305": {
-    "num": 137.0,
+    "num": 112.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "310": {
-    "num": 100.0,
+    "num": 70.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "320": {
-    "num": 91.0,
+    "num": 46.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "408": {
-    "num": 115.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "421": {
-    "num": 781.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "433": {
-    "num": 150.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "442": {
-    "num": 122.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "447": {
-    "num": 72.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "462": {
-    "num": 3287.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "505": {
-    "num": 1061.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "521": {
-    "num": 98.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "522": {
-    "num": 65.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "529": {
-    "num": 72.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "532": {
-    "num": 167.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "535": {
-    "num": 5339.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "537": {
-    "num": 496.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "539": {
-    "num": 258.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "541": {
-    "num": 449.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "543": {
-    "num": 95.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "550": {
-    "num": 139.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "555": {
-    "num": 385.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "559": {
-    "num": 288.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "568": {
-    "num": 107.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "580": {
-    "num": 134.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "595": {
-    "num": 105.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "602": {
-    "num": 678.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "705": {
-    "num": 229.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "725": {
-    "num": 264.0,
-    "year": "2026-06",
-    "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
-   },
-   "810": {
     "num": 85.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "421": {
+    "num": 561.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "433": {
+    "num": 110.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "442": {
+    "num": 91.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "447": {
+    "num": 60.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "462": {
+    "num": 2616.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "505": {
+    "num": 767.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "521": {
+    "num": 65.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "522": {
+    "num": 46.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "529": {
+    "num": 44.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "532": {
+    "num": 128.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "535": {
+    "num": 4672.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "537": {
+    "num": 393.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "539": {
+    "num": 198.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "541": {
+    "num": 381.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "543": {
+    "num": 70.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "550": {
+    "num": 116.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "555": {
+    "num": 313.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "559": {
+    "num": 223.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "568": {
+    "num": 80.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "580": {
+    "num": 96.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "595": {
+    "num": 68.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "602": {
+    "num": 474.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "705": {
+    "num": 139.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "725": {
+    "num": 194.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
+   },
+   "810": {
+    "num": 56.0,
+    "year": "2026-06",
+    "source": "33-10-1176-01",
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "825": {
-    "num": 1348.0,
+    "num": 1119.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "830": {
-    "num": 62.0,
+    "num": 46.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "835": {
-    "num": 1220.0,
+    "num": 940.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "915": {
-    "num": 142.0,
+    "num": 116.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "925": {
-    "num": 66.0,
+    "num": 50.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "930": {
-    "num": 66.0,
+    "num": 44.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "932": {
-    "num": 119.0,
+    "num": 85.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "933": {
-    "num": 2194.0,
+    "num": 1774.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "935": {
-    "num": 283.0,
+    "num": 167.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    },
    "938": {
-    "num": 59.0,
+    "num": 39.0,
     "year": "2026-06",
     "source": "33-10-1176-01",
-    "note": "employer business LOCATIONS with 100 or more employees (a size measure, not growth)"
+    "note": "employer business LOCATIONS with 100 or more employees, excluding education (NAICS 61), health care and social assistance (62) and public administration (91): a size measure, not growth"
    }
   },
   "er": {}

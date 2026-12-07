@@ -1,0 +1,2699 @@
+{
+ "area": [
+  {
+   "fsa": "H4T",
+   "records": 1753
+  },
+  {
+   "fsa": "L4V",
+   "records": 1417
+  }
+ ],
+ "city": [
+  {
+   "fsa": "A3A",
+   "records": 4,
+   "city": "clarenville",
+   "agree": 1.0
+  },
+  {
+   "fsa": "B2K",
+   "records": 6,
+   "city": "halifax",
+   "agree": 1.0
+  },
+  {
+   "fsa": "B3X",
+   "records": 3,
+   "city": "halifax",
+   "agree": 1.0
+  },
+  {
+   "fsa": "B4K",
+   "records": 5,
+   "city": "halifax",
+   "agree": 1.0
+  },
+  {
+   "fsa": "B5K",
+   "records": 4,
+   "city": "yarmouth",
+   "agree": 1.0
+  },
+  {
+   "fsa": "C2A",
+   "records": 3,
+   "city": "charlottetown",
+   "agree": 1.0
+  },
+  {
+   "fsa": "E0K",
+   "records": 9,
+   "city": "dalhousie",
+   "agree": 1.0
+  },
+  {
+   "fsa": "E2R",
+   "records": 34,
+   "city": "saint john",
+   "agree": 1.0
+  },
+  {
+   "fsa": "E3K",
+   "records": 3,
+   "city": "harvey",
+   "agree": 1.0
+  },
+  {
+   "fsa": "G8X",
+   "records": 4,
+   "city": "trois rivieres",
+   "agree": 1.0
+  },
+  {
+   "fsa": "H0A",
+   "records": 18,
+   "city": "laval",
+   "agree": 0.889
+  },
+  {
+   "fsa": "H4Y",
+   "records": 40,
+   "city": "dorval",
+   "agree": 0.825
+  },
+  {
+   "fsa": "H4Z",
+   "records": 65,
+   "city": "montreal",
+   "agree": 0.985
+  },
+  {
+   "fsa": "H5A",
+   "records": 65,
+   "city": "montreal",
+   "agree": 1.0
+  },
+  {
+   "fsa": "H5B",
+   "records": 67,
+   "city": "montreal",
+   "agree": 1.0
+  },
+  {
+   "fsa": "H5E",
+   "records": 7,
+   "city": "montreal",
+   "agree": 1.0
+  },
+  {
+   "fsa": "H9M",
+   "records": 3,
+   "city": "kirkland",
+   "agree": 1.0
+  },
+  {
+   "fsa": "J1P",
+   "records": 3,
+   "city": "sherbrooke",
+   "agree": 1.0
+  },
+  {
+   "fsa": "J3W",
+   "records": 3,
+   "city": "varennes",
+   "agree": 1.0
+  },
+  {
+   "fsa": "J5N",
+   "records": 39,
+   "city": "sainte anne des plaines",
+   "agree": 1.0
+  },
+  {
+   "fsa": "J7S",
+   "records": 3,
+   "city": "mirabel",
+   "agree": 1.0
+  },
+  {
+   "fsa": "K2Z",
+   "records": 5,
+   "city": "ottawa",
+   "agree": 1.0
+  },
+  {
+   "fsa": "K3A",
+   "records": 5,
+   "city": "ottawa",
+   "agree": 1.0
+  },
+  {
+   "fsa": "K3E",
+   "records": 5,
+   "city": "ottawa",
+   "agree": 1.0
+  },
+  {
+   "fsa": "K3Y",
+   "records": 3,
+   "city": "ottawa",
+   "agree": 1.0
+  },
+  {
+   "fsa": "K7Y",
+   "records": 7,
+   "city": "ottawa",
+   "agree": 0.857
+  },
+  {
+   "fsa": "L3G",
+   "records": 10,
+   "city": "aurora",
+   "agree": 0.8
+  },
+  {
+   "fsa": "L3H",
+   "records": 4,
+   "city": "grimsby",
+   "agree": 1.0
+  },
+  {
+   "fsa": "L5P",
+   "records": 21,
+   "city": "mississauga",
+   "agree": 1.0
+  },
+  {
+   "fsa": "L5X",
+   "records": 8,
+   "city": "mississauga",
+   "agree": 0.875
+  },
+  {
+   "fsa": "L6N",
+   "records": 17,
+   "city": "oakville",
+   "agree": 1.0
+  },
+  {
+   "fsa": "L7W",
+   "records": 6,
+   "city": "pickering",
+   "agree": 1.0
+  },
+  {
+   "fsa": "M2G",
+   "records": 5,
+   "city": "toronto",
+   "agree": 1.0
+  },
+  {
+   "fsa": "M3G",
+   "records": 3,
+   "city": "toronto",
+   "agree": 1.0
+  },
+  {
+   "fsa": "M3V",
+   "records": 3,
+   "city": "toronto",
+   "agree": 1.0
+  },
+  {
+   "fsa": "M3W",
+   "records": 19,
+   "city": "toronto",
+   "agree": 0.947
+  },
+  {
+   "fsa": "M5K",
+   "records": 4699,
+   "city": "toronto",
+   "agree": 0.999
+  },
+  {
+   "fsa": "M5L",
+   "records": 459,
+   "city": "toronto",
+   "agree": 0.987
+  },
+  {
+   "fsa": "M5W",
+   "records": 200,
+   "city": "toronto",
+   "agree": 1.0
+  },
+  {
+   "fsa": "M5X",
+   "records": 1049,
+   "city": "toronto",
+   "agree": 0.997
+  },
+  {
+   "fsa": "M5Z",
+   "records": 3,
+   "city": "toronto",
+   "agree": 1.0
+  },
+  {
+   "fsa": "M6T",
+   "records": 11,
+   "city": "toronto",
+   "agree": 1.0
+  },
+  {
+   "fsa": "M6V",
+   "records": 3,
+   "city": "toronto",
+   "agree": 1.0
+  },
+  {
+   "fsa": "M6X",
+   "records": 5,
+   "city": "toronto",
+   "agree": 1.0
+  },
+  {
+   "fsa": "M7A",
+   "records": 276,
+   "city": "toronto",
+   "agree": 0.975
+  },
+  {
+   "fsa": "M9E",
+   "records": 3,
+   "city": "toronto",
+   "agree": 1.0
+  },
+  {
+   "fsa": "M9K",
+   "records": 8,
+   "city": "toronto",
+   "agree": 0.875
+  },
+  {
+   "fsa": "M9S",
+   "records": 6,
+   "city": "toronto",
+   "agree": 1.0
+  },
+  {
+   "fsa": "N2X",
+   "records": 5,
+   "city": "kitchener",
+   "agree": 1.0
+  },
+  {
+   "fsa": "N2Y",
+   "records": 14,
+   "city": "waterloo",
+   "agree": 1.0
+  },
+  {
+   "fsa": "N5B",
+   "records": 4,
+   "city": "london",
+   "agree": 1.0
+  },
+  {
+   "fsa": "N6V",
+   "records": 4,
+   "city": "london",
+   "agree": 1.0
+  },
+  {
+   "fsa": "N7Z",
+   "records": 5,
+   "city": "sarnia",
+   "agree": 1.0
+  },
+  {
+   "fsa": "N8B",
+   "records": 6,
+   "city": "windsor",
+   "agree": 1.0
+  },
+  {
+   "fsa": "N9T",
+   "records": 3,
+   "city": "kingsville",
+   "agree": 1.0
+  },
+  {
+   "fsa": "P6K",
+   "records": 3,
+   "city": "sault ste marie",
+   "agree": 1.0
+  },
+  {
+   "fsa": "P7V",
+   "records": 5,
+   "city": "thunder bay",
+   "agree": 1.0
+  },
+  {
+   "fsa": "P7Z",
+   "records": 3,
+   "city": "thunder bay",
+   "agree": 1.0
+  },
+  {
+   "fsa": "P8A",
+   "records": 3,
+   "city": "dryden",
+   "agree": 1.0
+  },
+  {
+   "fsa": "R0X",
+   "records": 3,
+   "city": "rosser",
+   "agree": 1.0
+  },
+  {
+   "fsa": "R2B",
+   "records": 11,
+   "city": "winnipeg",
+   "agree": 0.909
+  },
+  {
+   "fsa": "R2T",
+   "records": 5,
+   "city": "winnipeg",
+   "agree": 1.0
+  },
+  {
+   "fsa": "R4T",
+   "records": 8,
+   "city": "winnipeg",
+   "agree": 1.0
+  },
+  {
+   "fsa": "R6P",
+   "records": 13,
+   "city": "stanley",
+   "agree": 0.846
+  },
+  {
+   "fsa": "R6T",
+   "records": 9,
+   "city": "stanley",
+   "agree": 0.889
+  },
+  {
+   "fsa": "S0Z",
+   "records": 4,
+   "city": "norquay",
+   "agree": 1.0
+  },
+  {
+   "fsa": "S7G",
+   "records": 14,
+   "city": "saskatoon",
+   "agree": 1.0
+  },
+  {
+   "fsa": "T1T",
+   "records": 8,
+   "city": "calgary",
+   "agree": 1.0
+  },
+  {
+   "fsa": "T3X",
+   "records": 4,
+   "city": "calgary",
+   "agree": 1.0
+  },
+  {
+   "fsa": "T3Y",
+   "records": 3,
+   "city": "calgary",
+   "agree": 1.0
+  },
+  {
+   "fsa": "T4K",
+   "records": 8,
+   "city": "beaumont",
+   "agree": 1.0
+  },
+  {
+   "fsa": "T7J",
+   "records": 3,
+   "city": "edmonton",
+   "agree": 1.0
+  },
+  {
+   "fsa": "T8M",
+   "records": 7,
+   "city": "st albert",
+   "agree": 0.857
+  },
+  {
+   "fsa": "V3P",
+   "records": 5,
+   "city": "coquitlam",
+   "agree": 1.0
+  },
+  {
+   "fsa": "V7X",
+   "records": 529,
+   "city": "vancouver",
+   "agree": 0.994
+  },
+  {
+   "fsa": "V7Y",
+   "records": 235,
+   "city": "vancouver",
+   "agree": 0.991
+  },
+  {
+   "fsa": "X0Z",
+   "records": 4,
+   "city": "iqaluit",
+   "agree": 1.0
+  },
+  {
+   "fsa": "Y1H",
+   "records": 4,
+   "city": "whitehorse",
+   "agree": 1.0
+  }
+ ],
+ "unplaced": [
+  {
+   "fsa": "A0S",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "A1Z",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "A2C",
+   "records": 3,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "A5N",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "A7C",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "A7L",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "B0A",
+   "records": 13,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B0B",
+   "records": 7,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B0X",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B0Y",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "B2B",
+   "records": 8,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B2P",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "B3C",
+   "records": 13,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "B3W",
+   "records": 5,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "B3Y",
+   "records": 7,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B4J",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "B4Y",
+   "records": 31,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "B5G",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "B5J",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B5X",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "B6B",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "B6E",
+   "records": 7,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B6H",
+   "records": 7,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B6J",
+   "records": 5,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B6K",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "B6T",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B6Z",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "B7C",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "B7E",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B7M",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "B8L",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "B8T",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "B8W",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "C0M",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "C0X",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "C0Z",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "C2K",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "C3B",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "C4C",
+   "records": 5,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "C5G",
+   "records": 5,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "C6E",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "C6K",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "C6T",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "C7M",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "C7X",
+   "records": 6,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "D0J",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "D2P",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "D3J",
+   "records": 6,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "E0A",
+   "records": 73,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "E0B",
+   "records": 23,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "E0C",
+   "records": 16,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "E0E",
+   "records": 21,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "E0G",
+   "records": 50,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "E0H",
+   "records": 22,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "E0J",
+   "records": 34,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "E0L",
+   "records": 24,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "E1O",
+   "records": 4,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "E1S",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "E1Z",
+   "records": 13,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "E2B",
+   "records": 4,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "E2C",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "E3H",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "E3I",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "E3J",
+   "records": 4,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "E4F",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "E5Q",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "E7S",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "E9V",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "F1B",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "G0B",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G0F",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "G0Q",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "G1A",
+   "records": 14,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "G1Z",
+   "records": 8,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "G2H",
+   "records": 5,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "G2I",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "G2P",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G2S",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "G2W",
+   "records": 3,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "G2X",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G2Y",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G2Z",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G3I",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "G3X",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G4C",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G4G",
+   "records": 5,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "G4M",
+   "records": 3,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "G4N",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G4P",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G5G",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G5W",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G7I",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "G7R",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "G7V",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "G7W",
+   "records": 5,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "H0B",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "H0G",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "H0H",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "H0K",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "H0M",
+   "records": 382,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "H0P",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "H0R",
+   "records": 4,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "H2F",
+   "records": 6,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "H2I",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "H2O",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "H4F",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "H4Q",
+   "records": 19,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "H5Y",
+   "records": 6,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "H6A",
+   "records": 12,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "H6G",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "H6H",
+   "records": 35,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "H6W",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "H6Z",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "H7F",
+   "records": 4,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "H7I",
+   "records": 21,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "H8B",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "H8H",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "H8J",
+   "records": 7,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "H8K",
+   "records": 8,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "H8W",
+   "records": 7,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "H8X",
+   "records": 5,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "H9D",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "H9F",
+   "records": 5,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "H9N",
+   "records": 23,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "H9T",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "H9V",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "H9Y",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "H9Z",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "I0P",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I2H",
+   "records": 9,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I3P",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I4H",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I4J",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I4N",
+   "records": 6,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I5H",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I5J",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I5M",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I5T",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I5V",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I6A",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I6L",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I6R",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I6X",
+   "records": 7,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I7E",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I7T",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I8P",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I9C",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "I9P",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "J1B",
+   "records": 10,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "J1V",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "J1W",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "J1Y",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "J2V",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "J2Z",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "J3C",
+   "records": 5,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "J3I",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "J3J",
+   "records": 14,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "J3K",
+   "records": 6,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "J3S",
+   "records": 3,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "J4A",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "J4C",
+   "records": 5,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "J4D",
+   "records": 5,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "J4F",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "J4O",
+   "records": 4,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "J5G",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "J5P",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "J6L",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "J7D",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "J8I",
+   "records": 9,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "J8J",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "J8K",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "J8W",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "J9M",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "J9W",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K0I",
+   "records": 7,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "K0N",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "K0S",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K0T",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K0U",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "K0W",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K0Y",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K0Z",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K1F",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "K1O",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "K2D",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "K2F",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "K2N",
+   "records": 5,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "K2O",
+   "records": 6,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "K2X",
+   "records": 61,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "K3J",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K3K",
+   "records": 15,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "K3P",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K3R",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "K3V",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "K3X",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K3Z",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "K4E",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K4G",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K4H",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K4J",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K4L",
+   "records": 3,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "K4N",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K4O",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "K4V",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K4W",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K5K",
+   "records": 5,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "K5N",
+   "records": 4,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "K5R",
+   "records": 13,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "K6G",
+   "records": 5,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "K6N",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K7B",
+   "records": 11,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "K7E",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "K7I",
+   "records": 11,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "K7J",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K7O",
+   "records": 4,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "K7W",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K7X",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K8G",
+   "records": 3,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "K8J",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K8S",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "K9E",
+   "records": 6,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "K9M",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K9R",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "K9S",
+   "records": 7,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "K9W",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "L0F",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "L0I",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "L0T",
+   "records": 6,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "L0V",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "L1F",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "L2B",
+   "records": 4,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "L2K",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "L2L",
+   "records": 21,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "L2X",
+   "records": 5,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "L2Z",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "L3A",
+   "records": 13,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "L3E",
+   "records": 3,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "L3J",
+   "records": 119,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "L3O",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "L3W",
+   "records": 15,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "L5I",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "L5Y",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "L5Z",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "L6I",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "L7H",
+   "records": 25,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "L8X",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M0B",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "M0H",
+   "records": 7,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "M0L",
+   "records": 5,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "M0M",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "M0P",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "M1A",
+   "records": 21,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M1D",
+   "records": 4,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "M1Z",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "M2B",
+   "records": 12,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M2C",
+   "records": 9,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M2I",
+   "records": 4,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "M2S",
+   "records": 3,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M2T",
+   "records": 36,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "M2W",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "M2X",
+   "records": 6,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "M2Z",
+   "records": 8,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M3E",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M3O",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "M3P",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "M3R",
+   "records": 8,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M3S",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "M3T",
+   "records": 15,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "M3X",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "M3Z",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "M4I",
+   "records": 5,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "M4U",
+   "records": 10,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "M4Z",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "M5I",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "M5Y",
+   "records": 4,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M6O",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "M6W",
+   "records": 19,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M7M",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "M7S",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "M7W",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "M8C",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M8N",
+   "records": 8,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M9G",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "M9H",
+   "records": 4,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "M9J",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "M9T",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "M9X",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "M9Y",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N0O",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "N0W",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N1B",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "N1J",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N1N",
+   "records": 11,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "N2I",
+   "records": 21,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "N2S",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N3G",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "N3J",
+   "records": 6,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "N3K",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N3N",
+   "records": 3,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "N3Z",
+   "records": 4,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "N4C",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N4F",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "N4H",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "N4O",
+   "records": 6,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "N5E",
+   "records": 4,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "N5G",
+   "records": 4,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "N5J",
+   "records": 10,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "N5K",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N5N",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N5S",
+   "records": 5,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "N5T",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N6R",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N6W",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "N6X",
+   "records": 4,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "N7E",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N7F",
+   "records": 6,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "N8E",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N8K",
+   "records": 7,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "N8L",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "N8O",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "N8V",
+   "records": 44,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "N9M",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "N9P",
+   "records": 7,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "N9W",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "O0O",
+   "records": 14,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "O0R",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "O1B",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "P1O",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "P1R",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "P2C",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "P2Y",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "P3K",
+   "records": 6,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "P3T",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "P5G",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "P6E",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "P6P",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "P9E",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "P9L",
+   "records": 12,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "P9M",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Q0A",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "Q1Q",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "R0I",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "R0T",
+   "records": 6,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "R0V",
+   "records": 3,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "R1J",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "R1L",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "R2A",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "R2S",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "R3F",
+   "records": 7,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "R3I",
+   "records": 9,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "R3O",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "R4B",
+   "records": 9,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "R4Z",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "R6E",
+   "records": 14,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "R8J",
+   "records": 3,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "R8M",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "R9G",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "R9K",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "S0B",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "S0I",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "S0V",
+   "records": 4,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "S0X",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "S1S",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "S2H",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "S3S",
+   "records": 8,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "S3T",
+   "records": 3,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "S4I",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "S4J",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "S4M",
+   "records": 8,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "S7O",
+   "records": 4,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "S9K",
+   "records": 3,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "T0F",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "T0I",
+   "records": 10,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "T0N",
+   "records": 7,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "T0S",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "T0V",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "T0X",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "T1N",
+   "records": 5,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "T1O",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "T2I",
+   "records": 25,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "T2Q",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "T3I",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "T3T",
+   "records": 454,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "T3V",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "T3W",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "T4Y",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "T6F",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "T6I",
+   "records": 6,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "T6O",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "T7B",
+   "records": 6,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "T7G",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "T7K",
+   "records": 8,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "T7T",
+   "records": 4,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "T8K",
+   "records": 3,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "T8Q",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "T9L",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "U2U",
+   "records": 5,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "U3W",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V0Y",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "V0Z",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "V2D",
+   "records": 5,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V2I",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V3F",
+   "records": 5,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V3I",
+   "records": 14,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V3Q",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V4U",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V4Y",
+   "records": 21,
+   "reason": "city is not where the postal district's residents live (likely a mistyped code)"
+  },
+  {
+   "fsa": "V5F",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V5I",
+   "records": 15,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V5O",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V5U",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V7D",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V7O",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "V8H",
+   "records": 42,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "V9F",
+   "records": 3,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "W1G",
+   "records": 1,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "X0W",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "X0X",
+   "records": 59520,
+   "reason": "no single place named by 80% of records"
+  },
+  {
+   "fsa": "X1E",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "X1X",
+   "records": 8,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "X1Z",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "X9X",
+   "records": 52,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "Y0J",
+   "records": 6,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "Y0L",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "Y1R",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y2N",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y2X",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "Y3Z",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y4C",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y4M",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y4V",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y5J",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y6B",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y6J",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y6K",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y6S",
+   "records": 2,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y7A",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Y8H",
+   "records": 3,
+   "reason": "no city on the records matches one census subdivision"
+  },
+  {
+   "fsa": "Y8V",
+   "records": 1,
+   "reason": "fewer than 3 records"
+  },
+  {
+   "fsa": "Z0Z",
+   "records": 102,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "Z1Z",
+   "records": 2,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "Z6G",
+   "records": 8,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  },
+  {
+   "fsa": "Z9Z",
+   "records": 59,
+   "reason": "not a valid postal code (letters Canada Post does not use)"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-import { layerReason, METRIC_LABELS, OUTCOMES, STAGES, colon, formatMetric, num, period, provinceName, regionName, t } from "../i18n";
+import { layerReason, valueNote, METRIC_LABELS, OUTCOMES, STAGES, colon, formatMetric, num, period, provinceName, regionName, t } from "../i18n";
 import { CMA_SECTIONS, ER_SECTIONS, PR_SECTIONS } from "../shown";
 import type { Bundle, ComputeSite, Lang, MetricRecord, ScienceRegionContext, ScoredRegion, Selection, Wonder } from "../types";
 
@@ -21,6 +21,7 @@ function MetricRow({ k, m, lang }: { k: string; m: MetricRecord | undefined; lan
         {m?.status === "estimated" && <span className="badge badge-est">{t("estimated", lang)}</span>}
       </span>
       {(m?.status === "blocked" || m?.status === "na") && m.note && <span className="metric-note">{m.note}</span>}
+      {m && m.status !== "blocked" && m.status !== "na" && valueNote(m.note, lang) && <span className="metric-note">{valueNote(m.note, lang)}</span>}
     </div>
   );
 }

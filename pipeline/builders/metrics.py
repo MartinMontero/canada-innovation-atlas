@@ -291,7 +291,8 @@ def stage_metrics(level, uid, cmatype, pop21, pmean, pop25, si, pat, fed):
                                                  note="share committed to national pass-through organisations (cluster "
                                                       "organisations, CIFAR, Mitacs, the Digital Research Alliance, CMC), "
                                                       "placed at their office")
-            return (f"one agreement is {round(100 * top)}% of this total; " if top > DOMINANT else "")
+            share = round(100 * top)  # compare the share as shown, so "over half" is never stated beside "50%"
+            return (f"one agreement is {share}% of this total; " if share > 100 * DOMINANT else "")
 
         out["federal_reach"] = m(round(reach / pop25, 2), year=year, source=source,
                                  note=("" if reach else none) + concentration("reach", reach) + "NRC-IRAP + Strategic "

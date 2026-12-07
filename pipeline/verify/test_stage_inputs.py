@@ -100,6 +100,20 @@ def test_sif_dollars_are_counted():
     assert a.get("dollars_sif", 0) > 1e9, "SIF commitments missing from federal reach (audit C1)"
 
 
+def test_megaprojects_are_placed_at_their_named_site():
+    """Re-audit R1: an agreement whose own text names its site is placed there, not at the recipient's office."""
+    if not os.path.exists(federal_funding.PD):
+        pytest.skip("Proactive Disclosure not downloaded")
+    sites = federal_funding.named_sites(federal_funding.latest_agreements())  # raises if a quote or place drifts
+    assert len(sites) == len(load(federal_funding.SITES)["agreements"])
+    assert sites[("ic", "033-2022-2023-Q2-819553")]["cma"] == {"559": 1.0}  # NextStar: Windsor, not Toronto
+    assert sites[("ic", "033-2022-2023-Q2-816204")]["cma"] == {"835": 1.0}  # Air Products: Edmonton
+    assert "535" not in sites[("ic", "033-2024-2025-Q4-820215")]["cma"]  # IBM: Bromont, not Markham
+    assert sites[("ic", "033-2024-2025-Q4-820215")]["er"] == {"2435": 1.0}
+    a = load(os.path.join(INPUTS, "federal_funding_audit.json"))
+    assert a.get("dollars_placed_at_named_site", 0) > 1e9
+
+
 def test_zero_funding_is_one_rule():
     """Audit M6: a place with no disclosed agreement of a kind shows 0 with a note, never N/A beside a 0."""
     from pipeline.builders import metrics
@@ -127,6 +141,22 @@ def test_f10_layers_follow_the_f10_gate():
     regions = load(os.path.join(ROOT, "web", "public", "data", "regions.json"))
     statuses = {r["metrics"]["patents_per_100k"]["status"] for r in regions["cma"]}
     assert statuses == {"blocked"} if not closed else "blocked" not in statuses
+
+
+def test_audit_keys_name_a_real_verdict():
+    """Re-audit R8: a layer's "audit" key must point at a report section that says the layer may display."""
+    import re
+    layers = load(os.path.join(ROOT, "web", "public", "data", "layers.json"))
+    report = open(os.path.join(ROOT, "qa", "VERIFICATION_REPORT.md"), encoding="utf-8").read()
+    sections = re.split(r"\n(?=## )", report)
+    for lid, layer in layers.items():
+        ref = layer.get("audit")
+        if not ref or not layer["conditions"]:
+            continue
+        num = re.search(r"§(\d+)", ref).group(1)
+        body = next((s for s in sections if re.match(rf"## {num}[ .]", s)), None)
+        assert body, f"{lid}: {ref} has no section in the report"
+        assert f"VERDICT: {lid} may display" in body, f"{lid}: {ref} does not clear it"
 
 
 def test_fsa_weights_when_built():

@@ -154,8 +154,8 @@ export const REACH = {
     fr: "Portée : engagements fédéraux d'innovation par habitant (grappes d'innovation mondiales, PARI, Fonds stratégique pour l'innovation), en score de 0 à 100. BDC et le Fonds de croissance du Canada ne figurent pas dans les données de divulgation publique : ils ne sont pas comptés.",
   } as T,
   status: {
-    en: "Not computable yet: the federal reach layer is not built ({reason}).",
-    fr: "Pas encore calculable : la couche de portée fédérale n'est pas construite ({reason}).",
+    en: "Not shown yet ({reason}).",
+    fr: "Pas encore affiché ({reason}).",
   } as T,
   categories: [
     { id: "Strong base, strong reach", rule: { en: "Base and reach both above 60.", fr: "Base et portée au-dessus de 60." }, ground: { en: "Local strength and federal support line up.", fr: "La force locale et le soutien fédéral s'alignent." }, ask: { en: "Is the support reaching the next generation of firms, not only established ones?", fr: "Le soutien atteint-il la prochaine génération d'entreprises, et pas seulement les établies?" } },
