@@ -31,6 +31,11 @@ PAGES = [
      "https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/strategic-response-fund"),
     ("sif", "ISDE", "Fonds stratégique pour l'innovation (page : Fonds de réponse stratégique)", "fr",
      "https://ised-isde.canada.ca/site/isde/fr/programmes-initiatives/fonds-reponse-strategique"),
+    # The SRF FAQ states that the SRF replaces SIF (owner approved adding it, 2026-12-06).
+    ("sif", "ISED", "Strategic Response Fund FAQ (SRF replaces the Strategic Innovation Fund)", "en",
+     "https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/strategic-response-fund/frequently-asked-questions"),
+    ("sif", "ISDE", "Foire aux questions du Fonds de réponse stratégique (succède au Fonds stratégique pour l'innovation)", "fr",
+     "https://ised-isde.canada.ca/site/isde/fr/programmes-initiatives/fonds-reponse-strategique/foire-aux-questions"),
     ("gic", "ISED", "Global Innovation Clusters", "en", "https://ised-isde.canada.ca/site/global-innovation-clusters/en"),
     ("gic", "ISDE", "Grappes d'innovation mondiales", "fr", "https://ised-isde.canada.ca/site/grappes-dinnovation-mondiales/fr"),
     ("crc", "TIPS", "Canada Research Chairs", "en", "https://www.chairs-chaires.gc.ca/program-programme/index-eng.aspx"),

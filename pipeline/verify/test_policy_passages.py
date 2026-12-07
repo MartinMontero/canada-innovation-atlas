@@ -63,6 +63,8 @@ CHROME = """<html><body><nav>Menu</nav><main><h1 id="a">Fund</h1><p>From: Innova
 <h2>Avez-vous trouvé ce que vous cherchiez?</h2><p>OuiNon</p>
 <h2>Sur cette page :</h2><p>Priorités</p><h2>Liens connexes</h2><p>Lien</p>
 <aside><p>Aside noise</p></aside><div role="complementary"><p>Complementary noise</p></div>
+<h2 id="q">Questions</h2><div><button type="submit">Expand all</button><button>Réduire tout</button></div>
+<details><summary>1. What is it?</summary><p>An answer.</p></details>
 </main></body></html>"""
 
 
@@ -72,9 +74,11 @@ def test_page_chrome_is_removed_in_english_and_french():
     heads = [s[0] for s in secs]
     assert "Key priorities" in heads and "Fund" in heads
     for noise in ("From:", "Watch all videos", "Date modified", "YesNo", "OuiNon", "Link text", "News item",
-                  "Page details noise", "Aside noise", "Complementary noise", "Priorités", "Lien"):
+                  "Page details noise", "Aside noise", "Complementary noise", "Priorités", "Lien", "Expand all",
+                  "Réduire tout"):
         assert noise not in text, noise
     assert "Real content about the fund." in text and "Priority text." in text
+    assert "1. What is it?" in text and "An answer." in text
     assert not any(h in heads for h in ("On this page", "Related links", "Latest news", "Sur cette page :"))
 
 

@@ -1556,6 +1556,20 @@
       "notes": "licence=Open Government Licence - Canada"
     },
     {
+      "local_path": "data/raw/policy/sif/en-frequently-asked-questions.html",
+      "source": "ISED: Strategic Response Fund FAQ (SRF replaces the Strategic Innovation Fund)",
+      "source_url": "https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/strategic-response-fund/frequently-asked-questions",
+      "table_id": "sif",
+      "data_year": null,
+      "fetched_at": "2026-12-07T02:38:53+00:00",
+      "http_status": 200,
+      "sha256": "dfd877a196be651ddd03bab3d15025bf7e65bdaa3436c682cad82f2fc5430ec8",
+      "bytes": 30203,
+      "is_estimated": false,
+      "worker": "policy_docs",
+      "notes": "lang=en; licence=Government of Canada terms and conditions (non-commercial reproduction with attribution)"
+    },
+    {
       "local_path": "data/raw/policy/sif/en-strategic-response-fund.html",
       "source": "ISED: Strategic Innovation Fund (page now titled Strategic Response Fund)",
       "source_url": "https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/strategic-response-fund",
@@ -1568,6 +1582,20 @@
       "is_estimated": false,
       "worker": "policy_docs",
       "notes": "lang=en; licence=Government of Canada terms and conditions (non-commercial reproduction with attribution)"
+    },
+    {
+      "local_path": "data/raw/policy/sif/fr-foire-aux-questions.html",
+      "source": "ISDE: Foire aux questions du Fonds de réponse stratégique (succède au Fonds stratégique pour l'innovation)",
+      "source_url": "https://ised-isde.canada.ca/site/isde/fr/programmes-initiatives/fonds-reponse-strategique/foire-aux-questions",
+      "table_id": "sif",
+      "data_year": null,
+      "fetched_at": "2026-12-07T02:38:54+00:00",
+      "http_status": 200,
+      "sha256": "79e8b236fe669e84df58a403064ffa2c15b8404e594a287601f9ba8b4ba752de",
+      "bytes": 32660,
+      "is_estimated": false,
+      "worker": "policy_docs",
+      "notes": "lang=fr; licence=Government of Canada terms and conditions (non-commercial reproduction with attribution)"
     },
     {
       "local_path": "data/raw/policy/sif/fr-fonds-reponse-strategique.html",

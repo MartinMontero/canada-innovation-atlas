@@ -33,7 +33,8 @@ CHROME_PARA = re.compile(
 CHROME_ATTR = ("gc-pagedetails", "pagedetails", "feedback")
 LICENCE = {"ckan": "Open Government Licence - Canada", "statcan": "Statistics Canada Open Licence",
            "web": "Government of Canada terms and conditions (non-commercial reproduction with attribution)"}
-SKIP = {"nav", "header", "footer", "script", "style", "aside"}   # not "form": ASP.NET pages wrap all content in one
+# not "form": ASP.NET pages wrap all content in one. "button": controls such as "Expand all / Collapse all".
+SKIP = {"nav", "header", "footer", "script", "style", "aside", "button"}
 
 
 class _Main(HTMLParser):
