@@ -1,0 +1,35 @@
+M2 'inventor home' / 'where inventors live' / 'domicile de l'inventeur': web/src hits []; layers.json caveat hits []
+M3 'retention' as the measure name: web/src hits []; layers.json caveat hits []
+M3 'still owned in Canada': web/src hits []; layers.json caveat hits []
+M3 'once patent data is live, an alarm': web/src hits []; layers.json caveat hits []
+M4 bare 'Patents per 100k': web/src hits []; layers.json caveat hits []
+M8 'Venture capital and fast-growing firms': web/src hits []; layers.json caveat hits []
+M8 'growth capital all run above': web/src hits []; layers.json caveat hits []
+M8 'BDC / Canada Growth Fund' inside the Reach definition: web/src hits []; layers.json caveat hits []
+intl label without 'per year': web/src hits [('web\\src\\i18n.ts', 169)]; layers.json caveat hits []
+
+M4 label: patents_per_100k: { en: "Patent applications per 100k per year (annual mean)", fr: "Demandes de brevet pour 100 000 hab. par an (moyenne annuelle)" }
+intl labels: ['pct_patents_per_100k: { en: "PCT applications per 100k", fr: "Demandes PCT pour 100 000 hab." }', 'epo_patents_per_100k: { en: "EPO applications per 100k", fr: "Demandes à l\'OEB pour 100 000 hab." }']
+intl lens text (EN): intl_patents: { en: "International (PCT) patent applications per 100,000 people, by inventor address (priority years 2019–2023); the inspector also shows applications to the European Patent Office (2018–2022). Inventors are located by census division, so towns in one division share its rate."
+
+## Inspector: are notes of status 'ok' rendered?
+   ['{(m?.status === "blocked" || m?.status === "na") && m.note && <span className="metric-note">{m.note}</span>}']
+  caveat claim: ["each agreement is placed at the recipient's postal code, often a head office or a national organisation that passes funds on (cluster organisations, CIFAR, Mitacs): the inspector shows the largest agreement's share and the pass-through share, and the value notes when one agreement is over half the total"]
+
+## m10: caveats rendered as lang="en" in French mode
+   ['{(layer?.caveats ?? []).map((c) => <p key={c} className="note" lang="en">{c}</p>)}']
+
+## REACH.status text vs the hidden reason
+   status: {     en: "Not computable yet: the federal reach layer is not built ({reason})."
+
+## M9 gate (emit.py) and display state
+   ied" (audit M9, qa/VERIFICATION_REPORT.md §17): closed data conditions are not | # enough; the layer also needs an "audit" key naming an independent verdict that it may display. | if layer.get("audit"): | layer["display"] = True | layer.pop("reason", None) | if NEW_LAYER in layer.get("caveats", []): | layer["caveats"].remove(NEW_LAYER) | else: | layer["display"] = False | layer["reason"] = "data conditions are met; waiting for an independent audit verdict (SPEC §5.8)" | dump("layers.json", LAYER
+  patents_ip: display False; audit key None; reason 'data conditions are met; waiting for an independent audit verdict (SPEC §5.8)'
+  federal_reach: display False; audit key None; reason 'data conditions are met; waiting for an independent audit verdict (SPEC §5.8)'
+  tech_funding: display False; audit key None; reason 'data conditions are met; waiting for an independent audit verdict (SPEC §5.8)'
+  innovation_chain: display False; audit key None; reason 'data conditions are met; waiting for an independent audit verdict (SPEC §5.8)'
+  intl_patents: display False; audit key None; reason 'data conditions are met; waiting for an independent audit verdict (SPEC §5.8)'
+
+## Ask corpus splitter (web/worker/corpus/chunk.ts:4) on the STAGES.md text
+  kept: The Canadian-owned share is the share whose current owners include a Canadian party. 9% of applications with a Canadian applicant passed to foreign owners after filing. That share is shown.
+  corpus contains 'Canadian party. 9% of applications': True ; contains '1.9% of applications': False

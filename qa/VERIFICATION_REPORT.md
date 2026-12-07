@@ -1124,3 +1124,189 @@ VERDICT: tech_funding must not display until M1, M5 and M6 are fixed (CAE-type H
 VERDICT: innovation_chain must not display until M7 and M8 are fixed, and until the patents stage meets M1 and M2 and the leakage diagnosis is handled as M3 requires (public sector out of Scale-up or the 7 dependent labels disclosed; Field Guide rewritten in EN and FR)
 
 **M9 applies to all four layers.** Add an audit condition to each layer so that the next build cannot switch them on before these items are closed.
+
+## 18. Re-audit of the F10-gated layers and International patents (2026-12-07)
+
+Date: 2026-12-07. Scope: branch `fix-f10-layers` at 1b5a6d7 plus the rebuilt (uncommitted) outputs in `data/processed/` and `web/public/data/`. Commits since origin/main: a6abb13 (§17), bee3925 (SIF, one zero rule), a97ce8d (zero-population FSA fallback), 1b5a6d7 (patents, funding, chain fixes). Same constraints as §17: no network, `.env` and `web/.env.local` not read, no commit, no rebuild, writes only under `qa/audit/` and this section. No builder under test is imported; scripts read `data/raw/` directly (CIPO zips split on `|`, `grants.csv` via `csv`, GAF and StatCan zips via `csv`, OECD `.7z` streamed with `C:\Windows\System32\tar.exe -xOf`) and run with `python -I`. Placement inputs `fsa_weights.json` (reproduced in §17, d03) and `fsa_fallback.json` (checked here, e02) are read as data. No inventor or recipient person names, and no street addresses, are printed.
+
+### 18.1 Method
+
+| Script | What it checks |
+|---|---|
+| `e01_pytest.out.txt` | `pytest pipeline/verify -q` (command output) |
+| `e02_fsa_fallback` | All 96 fallback FSAs: city votes recomputed from CIPO party rows and Proactive Disclosure (city field only); every GAF census subdivision whose name contains the voted city, with 2021 population, CMA/CA and ER; Canada Post lettering (no D F I O Q U; no W Z first) against all 1,641 F10 FSAs; equal-area (EPSG:3347) shares for the two polygon-based FSAs; the 15 largest unplaced FSAs |
+| `e03_patents` | Full recompute with F10 + fallback: located share, transferred share, every unit vs `patents.json`; per 100k, Canadian-owned share and transferred share for 12 CMA/CAs and 6 ERs vs `regions.json`; Toronto with M5K and its rank; fractions in invalid or misplaced fallback FSAs; smallest bases |
+| `e04_federal_funding` | Latest amendment per (owner_org, ref_number); own SIF pattern vs the builder's, and a loose pattern for near misses; window; every unit vs `federal_funding.json`; reach and tech per capita for 12 CMAs and 5 ERs (population 2025 read from 17-10-0148/0150-01); top-agreement and pass-through shares for 8 CMAs and 2 ERs; the >50% note on every unit; 0 vs N/A on every unit; 25 largest recipients; 15 largest agreements' recipient city vs the site their own description names |
+| `e05_chain` | Large-employer locations without NAICS 61/62/91 from 33-10-1176-01 for all 41 CMAs; own percentiles, stage means and Track 1 rules (leakage not assessable) vs `scores.json` for 41 CMAs and 76 ERs; every Track 1 label changed vs `git show origin/main:web/public/data/scores.json` |
+| `e06_regpat` | Both REGPAT inventor archives parsed in full for `ctry_code = CA` (no `"CA"` prefilter), IPC priority years, windows, `inv_share × reg_share`; CD weights rebuilt from the GAF's own CMAUID/ERUID codes vs `cd_weights.json`; REGPAT TL3 codes vs 2021 CDs; PCT and EPO per 100k for 8 CMAs and 4 ERs vs `regions.json` |
+| `e07_text_and_gate` | `web/src`, `layers.json` caveats and the Ask corpus for the wording M2/M3/M4/M8 asked to change; Inspector note rendering; the emit.py gate and the five layers' display state; the Ask corpus sentence splitter |
+
+### 18.2 What is confirmed correct
+
+**Tests.** `pytest pipeline/verify -q`: **151 passed**. New tests cover SIF names and dollars (`test_stage_inputs.py:88-99`), the leakage switch (`test_phase3_builders.py:257`) and the audit gate (`:297`).
+
+**C1 — Fixed.** The builder's SIF pattern matches exactly the seven stream names in the window ("SIF Stream 1/2/3/5 …", both spellings), **$6,968.6M**, the same as my own `^(SIF|FIS|FSI)\b|Strategic Innovation Fund|Fonds stratégique…` pattern. A loose pattern finds only unrelated programmes ("Western Diversification", "IAFSI"), none matched by the builder. Every unit reproduces (max difference $0.01/yr). Hand checks, reach / tech, $ per person per year, mine = bundle:
+- Toronto 84.03 / 39.34; Montréal 63.66 / 24.00; Ottawa–Gatineau 44.20 / 29.39; Vancouver 65.50 / 13.81; Regina 33.71 / 28.01; Halifax 31.55 / 9.15; Charlottetown 284.09 / 77.28; Kingston 541.47 / 6.02; London 283.69 / 3.92; Guelph 240.42 / 234.87; St. John's 46.98 / 14.34; Windsor 6.97 / 3.15.
+- ERs: Toronto 80.02 / 37.40; Montréal 100.30 / 47.70; Cape Breton 6.04 / 0.83; Lower Mainland–Southwest 57.47 / 12.05; Ottawa 47.05 / 30.76.
+- SIF is now 86% of Toronto's reach, 97% of Kingston's and London's.
+
+**M1 — Fixed (minor defects, R5/R6).** 96 FSAs are placed: 2 by area, 94 by city vote. None also has an F10 weight.
+- The named FSAs are right: M5K, M5X, M5L, M5W, M7A → Toronto; H4Z, H5A, H5B → Montréal; V7X, V7Y → Vancouver. H4T and L4V by area: my equal-area shares give 100% Montréal / Montréal ER and 100% Toronto / Toronto ER, as the builder.
+- All 94 city placements were checked against the GAF (e02 lists each). 92 are in the CMA/ER of the voted city's main subdivision; the two that are not are R5.
+- Mistyped codes: the district test rejects H0M (Akwesasne votes), L2L, M3T and others (427 unplaced in all). It does not reject lettering Canada Post never uses (R5).
+- **Toronto with M5K:** 12.86 applications per 100k per year (F10 only 11.43), rank **8 of 41** (Vancouver 12.90 is 7th, Ottawa–Gatineau 12.83 is 9th). Bundle 12.86.
+- Placed by fallback: 543.0 patent fractions (M5K 410.3, H4T 61.9, M5X 38.2) and $691.1M (of which NextStar's $500M at M5L, see R1).
+
+**M2 — Fixed.** Located share 93.62% (19,838.9 of 21,190.5), stated in the `patents_ip` caveat. "home"/"domicile" wording is gone from `web/src` and the caveats in EN and FR, `intl_patents` included ("by inventor address (home or workplace)").
+
+**M3 — Fixed.** The measure is "Canadian-owned share of CIPO applications" / "Part des demandes à l'OPIC détenue par des Canadiens" everywhere it is shown; the lens is "Patents & IP ownership". `ip_transferred_abroad_pct` reproduces: 381 of 20,292 applications with a Canadian applicant (1.88%) nationally; Toronto 2.1, Montréal 1.3, Ottawa–Gatineau 2.7, Vancouver 2.8, Calgary 2.2, Edmonton 0.9, Kitchener–Cambridge–Waterloo 1.8, Guelph 2.3 (mine = bundle; Québec 1.0 vs 0.9, rounding). N/A below 20 applications. `IP_LEAKAGE_ASSESSABLE = False`, `rules.ip_leakage_assessable: false` ships, no unit raises the warning, and the Field Guide shows "Cannot be assessed…" in EN and FR.
+
+**M4 — Fixed.** "Patent applications per 100k per year (annual mean)" / "Demandes de brevet pour 100 000 hab. par an (moyenne annuelle)"; the lens text says "per year (2017–2021 average)".
+
+**M5 — Partly fixed (R1, R2).** The shares reproduce exactly. Top agreement / pass-through, % of the place's total, mine = bundle:
+- Charlottetown reach 42.4 / 25.5 (BioVectra); tech 93.8 / 93.8 (Ocean Supercluster).
+- Regina reach 71.3 / 71.3; tech 85.8 / 85.8 (Protein Industries Canada).
+- Toronto reach 20.9 / 0.0 (NextStar); tech 21.5 / 16.7 (Cohere).
+- Montréal reach 14.8 / 19.3; tech 39.2 / 24.0 (CAE).
+- Ottawa–Gatineau reach 16.3 / 0.0; tech 20.0 / 19.5.
+- Kingston reach 97.4 (Umicore); London reach 97.5 (PowerCo).
+- CIFAR, CMC, SCALE AI and every cluster agreement are flagged as pass-through. Head-office placement is in the caveats.
+- The ">50%" note is in the data for every unit that needs it (3 units show it at a rounded 50.0%), but it is never rendered (R2).
+
+**M6 — Fixed.** One rule: every CMA/CA and ER has status ok; a place with no disclosed agreement of a kind shows 0 with the note "no disclosed agreement … (over $25k)". 14 CMA/CAs show 0 reach; 70 CMA/CAs and 10 ERs show 0 tech; no N/A remains in either lens.
+
+**M7 — Fixed.** Large-employer locations without NAICS 61/62/91 reproduce for all 41 CMAs (max difference 0.005 per 10k). My stages and labels match `scores.json` for 41 CMAs and 76 ERs (0 mismatches). Exactly the **7 Track 1 labels** named in §17 changed against origin/main, and no other:
+- Regina, Thunder Bay, Winnipeg: Growth ahead of research → Low across stages / No clear break.
+- Victoria, Ottawa–Gatineau: Low across stages → Startups ahead of scaleups.
+- Trois-Rivières, Windsor: Low across stages → Growth ahead of research.
+
+The M5K change to Toronto's patents score changes no label.
+
+**M8 — Fixed.**
+- `CHAIN.status` is replaced by `statusLive` when no stage is pending.
+- Startups, Scale-up and "Chain works" now describe the measured indicators.
+- Reach no longer lists BDC / Canada Growth Fund, and says why.
+- The About text says the alarm cannot be tested.
+- All of the above in EN and FR.
+
+**M9 — Fixed (R8 minor).** A layer whose conditions close but which has no `"audit"` key gets `display: false` and the reason "data conditions are met; waiting for an independent audit verdict (SPEC §5.8)". All five layers are `display: false` with that reason (FR reason supplied in `i18n.ts`).
+
+**intl_patents (first audit) — numbers correct.** Both inventor archives were parsed in full: 235,143 PCT and 195,527 EPO Canadian inventor rows, 0 malformed. No CA row lacks the quoted `"CA"` token, so the builder's prefilter loses nothing.
+- **Priority years.** 0 conflicts. The window choice is justified: PCT 3,147.7–3,416.3 a year for 2019–2023, then 1,794.2 in 2024; EPO 2,281.7–2,453.1 for 2018–2022, then 1,283.4 in 2023.
+- **Fractional counting.** `inv_share × reg_share`: no PCT key, and 2 EPO keys, have Canadian fractions summing above 1.
+- **Unplaced.** CAZZZ is 428.0 PCT (2.6%) and 140.4 EPO (1.2%) fractions, matching the caveat.
+- **Codes.** REGPAT's 293 Canadian TL3 codes are exactly the 293 2021 CDs.
+- **CD weights.** `cd_weights.json` agrees with weights built from the GAF's own codes to within 0.0028 (CD 3511 / Kingston).
+- **Reproduction.** Every unit reproduces (max difference 0.000). Per 100k, PCT / EPO, mine = bundle:
+  - Toronto 10.39 / 6.98; Montréal 13.67 / 13.00; Ottawa–Gatineau 23.59 / 18.35; Vancouver 13.96 / 8.92; Calgary 13.39 / 7.69; Kitchener–Cambridge–Waterloo 24.97 / 26.26; Québec 9.35 / 7.15; Guelph 6.88 / 4.71.
+  - ERs: Toronto 10.11 / 6.78; Montréal 23.15 / 15.83; Calgary 13.39 / 7.69; Lower Mainland–Southwest 12.61 / 8.06.
+  - Using the GAF-code weights gives the same values to 2 decimals.
+
+### 18.3 Findings
+
+**R1 — MAJOR (federal_reach, tech_funding): SIF megaprojects are placed at a head office although the agreement's own description names the plant elsewhere; this decides ranks.** (`pipeline/builders/federal_funding.py:106-107`; `fsa_fallback` M5L; `e04`)
+- **NextStar Energy, $500M.** Its description says "battery manufacturing plant in Windsor, ON". It is placed at M5L, Toronto, by the new fallback.
+- **Air Products, $300M.** "clean hydrogen facility in Edmonton, Alberta"; placed in Mississauga (Toronto CMA).
+- **IBM, $210M.** "upgrades to Bromont, QC facilities"; placed in Markham (Toronto CMA). It is 18.8% of Toronto's technology funding, and Toronto ranks 3rd.
+- **Cedar LNG, $200M.** Placed in Calgary. The Haisla-Pembina project is described, but no town is named in the first 230 characters.
+- **Rank effect.** Moving only the three agreements whose text names the site:
+  - Windsor federal reach 6.97 → about 262.7 per person per year, rank **30 → 3** of 41;
+  - Toronto 84.03 → about 48.5, rank 7 → 11;
+  - Edmonton 23.59 → about 67.9, rank 18 → 8.
+- **Why the caveat is not enough.** The caveat says placement is "often a head office", but the map colours, ranks and Track 2 scores use the misplaced values.
+- **Fix:** for agreements above a threshold (for example $50M: 24 of the 66 SIF agreements in the window, $5,691.0M), keep a reviewed crosswalk from agreement number to the census subdivision named in the agreement's own title or description, with the quoted phrase as provenance, and place them there. Add a test that NextStar is placed in Windsor and IBM's Phase 1.5 in Bromont's CSD. Alternatively, show SIF Stream 3 "Attraction" ($3,749.6M) separately from innovation reach.
+
+**R2 — MAJOR (federal_reach, tech_funding): the single-agreement note is never shown, and the caveat says it is.** (`web/src/components/Inspector.tsx:23`; `pipeline/builders/emit.py:35-38`; `metrics.py:294`)
+- **The UI drops it.** `MetricRow` renders `m.note` only for status `blocked` or `na`. The note "one agreement is N% of this total" (and "0: no disclosed agreement…") rides on status-ok values, so a reader never sees it.
+- **The caveat is false.** The displayed caveat says "the value notes when one agreement is over half the total".
+- **How many places it affects.** One agreement is over half the total in:
+  - reach: 48 of 152 CMA/CAs and 15 of 76 ERs;
+  - tech: 52 CMA/CAs and 36 ERs.
+- The largest-agreement share row is shown, so the information is reachable, but nothing marks it on the map.
+- Minor: 3 units (CMA 546, 610, 995) carry the note at a rounded "50%".
+- **Fix:**
+  - Render `note` for ok metrics (or a "one agreement > 50%" badge in the inspector and the map tooltip), in EN and FR.
+  - Compare the rounded share with the threshold.
+  - Make the caveat match what is shown.
+
+**R3 — MAJOR (intl_patents): the value is an annual mean but the label and lens text do not say so.** (`web/src/i18n.ts:169-170`; `web/src/components/Shell.tsx:107`)
+- Labels read "PCT applications per 100k" / "EPO applications per 100k" (FR likewise). The lens says "per 100,000 people … (priority years 2019–2023)".
+- The value is `pct_total / 5 / pop2021`. The "annual mean" is only in the metric note, which is not rendered for ok values (R2).
+- This is the M4 defect again.
+- **Fix:** "PCT applications per 100k per year (annual mean)" and "EPO …", EN and FR, and "per year" in the lens text.
+
+**R4 — MAJOR (Ask the atlas corpus; not a display blocker for the five layers): the sentence splitter silently drops text and turns 1.9% into 9%.** (`web/worker/corpus/chunk.ts:4`; `e07`)
+- **The bug.** `splitLong` keeps only regex matches of `[^.!?]+[.!?]+(\s|$)`. Any sentence with a "." not followed by a space (a decimal, a file name) is dropped up to that point.
+- **Wrong figure.** In `data/processed/chat/corpus.jsonl`, `method:docs/STAGES.md:choices-and-substitutions:0:en` now reads "…include a Canadian party. 9% of applications with a Canadian applicant passed to foreign owners after filing". The source says "It mostly reflects who filed: 1.9% of applications…".
+- **Lost text.** "Education (NAICS 61) … are left out (audit M7, `qa/VERIFICATION_REPORT." and "`fsa_fallback." are lost in the same passage.
+- The Ask number check would accept "9%" because it is in a retrieved source.
+- **Fix:**
+  - Split on `(?<=[.!?])\s+` and keep every character.
+  - Add a test that the joined pieces equal the input's words.
+  - Rebuild and re-index the corpus.
+
+**R5 — MINOR (fallback): impossible codes are placed, and two placements use a small namesake.** (`pipeline/builders/fsa_fallback.py:106-114, 145-170`; `e02`, `e03`)
+- **Impossible codes.** 27 fallback FSAs use letters Canada Post never uses. None of the 1,641 real FSAs does. Examples: H2F, H2I, H4Q, K7O, T2I, V5I, M4U. They come only from CIPO rows: 6.1 patent fractions and $0.
+- **P2C "sudbury".** It matches "Sudbury, Unorganized, North Part" (2,902 people, outside the CMA) instead of Greater Sudbury (166,004), because the comma-split CSD name equals "sudbury" (0.00 fractions in the window).
+- **B7E "richmond".** Placed in Cape Breton via "Richmond, Subd. A/B/C". It is most likely a mistyped V7E, Richmond BC (0.33 fractions).
+- **Fix:**
+  - Reject FSAs with D/F/I/O/Q/U (or W/Z first).
+  - Match the CSD's full name, not the part before the comma.
+  - When several CSDs match, prefer one whose CMA holds the postal district's residents.
+
+**R6 — MINOR (fallback): FSAs whose votes name different cities in one CMA stay unplaced.** (`fsa_fallback.py:162`)
+- H4Y (Dorval / Montréal), K2X (Ottawa / Stittsville), L3J (Lincoln / Beamsville) and N8V (Windsor) fail the 80% one-city test.
+- Their candidate cities all lie in one CMA and ER.
+- **Fix:** test agreement on the placed CMA/ER rather than on the city string.
+
+**R7 — MINOR (federal_reach, Field Guide): "the federal reach layer is not built".** (`web/src/guide.ts:156-158`, EN and FR)
+- The layer is built and waits for an audit, and the sentence embeds that reason.
+- **Fix:** "Not shown yet ({reason})".
+
+**R8 — MINOR (gate): any non-empty `"audit"` string switches a layer on.** (`pipeline/builders/emit.py:424`)
+- **Fix:** add a test that the referenced report section contains the line `VERDICT: <layer_id> may display`.
+
+**R9 — MINOR (intl_patents): rates on tiny bases are shown and ranked.**
+- Sept-Îles 0.01 PCT applications per 100k per year from 0.01 fractions; Matane 0.04; North Battleford 0.02 (EPO).
+- These come only from spreading a census division by population.
+- **Fix:** show N/A or a "fewer than 1 application" flag below a minimum total, as m4 asks for CIPO.
+
+**Minor items from §17:**
+- **Still open:** m1, m2, m3, m4 (Campbellton 0.09, Nord-du-Québec 0.18, Nunavut 0.21 still ranked), m5, m6, m8, m9, m10, m11 and m12.
+  - m9: `track2` is still called without `active_projects`.
+  - m10: caveats still render `lang="en"` in French mode (`Shell.tsx:286`).
+  - m11: CAs still show as "Not computable" on the chain lens.
+- **Partly fixed:** m7. "Agreements over $25k" is now in the caveats and notes, but the inspector label "Federal innovation funding per person ($/yr)" still omits "committed".
+
+### 18.4 Verdict
+
+| Item | Status |
+|---|---|
+| C1 | Fixed |
+| M1 | Fixed (R5, R6 minor) |
+| M2 | Fixed |
+| M3 | Fixed |
+| M4 | Fixed (same defect found in intl_patents, R3) |
+| M5 | Partly fixed (R1, R2) |
+| M6 | Fixed |
+| M7 | Fixed |
+| M8 | Fixed (R7 minor) |
+| M9 | Fixed (R8 minor) |
+
+| Severity | Count | Items |
+|---|---|---|
+| CRITICAL | 0 | |
+| MAJOR | 4 | R1 (head-office placement of megaprojects), R2 (single-agreement note not shown), R3 (intl_patents label), R4 (Ask corpus splitter) |
+| MINOR | 5 | R5–R9 (plus open §17 minors) |
+
+VERDICT: patents_ip may display
+
+VERDICT: federal_reach must not display until R1 and R2 are fixed (megaproject agreements placed at the site their own description names, or SIF attraction agreements shown apart; the one-agreement note or a badge actually rendered, and the caveat made true)
+
+VERDICT: tech_funding must not display until R1 and R2 are fixed (IBM's Bromont agreement and similar head-office placements corrected or marked per place; the one-agreement note rendered for the 52 CMA/CAs and 36 ERs where one agreement is over half)
+
+VERDICT: innovation_chain may display
+
+VERDICT: intl_patents must not display until R3 is fixed (label and lens text say "per year (annual mean)", EN and FR)
+
+R4 does not block these layers, but the Ask corpus currently states a wrong figure (9% for 1.9%) and should be fixed and re-indexed before the next deployment of the Ask worker. To switch on `patents_ip` and `innovation_chain`, add `"audit": "qa/VERIFICATION_REPORT.md §18"` to each in `emit.py` and rebuild.

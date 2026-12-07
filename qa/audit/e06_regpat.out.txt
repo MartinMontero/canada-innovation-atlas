@@ -1,0 +1,56 @@
+CDs: GAF 293 (populated 293), cd_weights.json 293; missing from cd_weights: []
+max |share diff| GAF codes vs cd_weights.json: 0.0028 at ('3511', 'cma', '521', 0.3971, 0.39429)
+  3520 Toronto: mine cma {'535': 1.0} / {'535': 1.0}; er {'3530': 1.0} / {'3530': 1.0}
+  2466 Montréal: mine cma {'462': 1.0} / {'462': 1.0}; er {'2440': 1.0} / {'2440': 1.0}
+  5915 Greater Vancouver: mine cma {'933': 1.0} / {'933': 1.0}; er {'5920': 1.0} / {'5920': 1.0}
+  4806 Division No.  6: mine cma {'825': 0.9316, '820': 0.0191, '821': 0.009} / {'820': 0.01912, '821': 0.00901, '825': 0.93158}; er {'4830': 1.0} / {'4830': 1.0}
+  3506 Ottawa: mine cma {'505': 1.0} / {'505': 1.0}; er {'3510': 1.0} / {'3510': 1.0}
+  2423 Québec: mine cma {'421': 1.0} / {'421': 1.0}; er {'2420': 1.0} / {'2420': 1.0}
+REGPAT Canadian TL3 codes: 293; not 2021 CDs: []; 2021 CDs not in REGPAT: []
+  sample labels vs 2021 names: [('1001', 'Division 1, NL', 'Division No.  1'), ('2466', 'Montréal, QC', 'Montréal'), ('3520', 'Toronto, ON', 'Toronto'), ('4806', 'Division 6, AB', 'Division No.  6'), ('5915', 'Greater Vancouver, BC', 'Greater Vancouver'), ('6106', 'Region 6, NT', 'Region 6'), ('6204', 'Qikiqtaaluk, NU', 'Qikiqtaaluk')]
+
+## pct
+  202608_PCT_Inv_reg.7z: reader exit 0
+  Canadian inventor rows 235,143; lines with 'CA' and a wrong column count 0; CA rows without a quoted "CA" token (would escape a '"CA"' prefilter) 0
+  keys 98,532; keys whose Canadian fractions sum above 1.0001: 0
+  202608_PCT_IPC.7z: reader exit 0
+  priority-year conflicts 0; fractions by priority year 2017+: {2017: 3018.1, 2018: 3204.2, 2019: 3147.7, 2020: 3293.7, 2021: 3382.5, 2022: 3181.1, 2023: 3416.3, 2024: 1794.2, 2025: 6.5}
+  window 2019-2023: {'in_window': 16421.2, 'not_regionalised:CAZZZ': 428.0}; placed CDs 263; placed 15,993.2 (97.39%)
+  regpat_audit.json: in_window 16421.2, placed 15993.2, not regionalised 428.0
+  every unit vs regpat.json pct_total (builder weights): max |diff| 0.000
+  cma 535 Toronto: mine 10.39 (GAF-code weights 10.39) / bundle 10.39 [ok, 2019-2023]
+  cma 462 Montréal: mine 13.67 (GAF-code weights 13.67) / bundle 13.67 [ok, 2019-2023]
+  cma 505 Ottawa - Gatineau: mine 23.59 (GAF-code weights 23.59) / bundle 23.59 [ok, 2019-2023]
+  cma 933 Vancouver: mine 13.96 (GAF-code weights 13.96) / bundle 13.96 [ok, 2019-2023]
+  cma 825 Calgary: mine 13.39 (GAF-code weights 13.39) / bundle 13.39 [ok, 2019-2023]
+  cma 541 Kitchener - Cambridge - Wa: mine 24.97 (GAF-code weights 24.97) / bundle 24.97 [ok, 2019-2023]
+  cma 421 Québec: mine 9.35 (GAF-code weights 9.35) / bundle 9.35 [ok, 2019-2023]
+  cma 550 Guelph: mine 6.88 (GAF-code weights 6.88) / bundle 6.88 [ok, 2019-2023]
+  er 3530 Toronto: mine 10.11 (GAF-code weights 10.11) / bundle 10.11 [ok, 2019-2023]
+  er 2440 Montréal: mine 23.15 (GAF-code weights 23.15) / bundle 23.15 [ok, 2019-2023]
+  er 4830 Calgary: mine 13.39 (GAF-code weights 13.39) / bundle 13.39 [ok, 2019-2023]
+  er 5920 Lower Mainland-Southwest: mine 12.61 (GAF-code weights 12.61) / bundle 12.61 [ok, 2019-2023]
+  smallest CMA/CA bases (window total, name, per100k): [(0.01, 'Sept-Îles', 0.01), (0.03, 'Matane', 0.04), (0.08, 'Baie-Comeau', 0.06), (0.08, 'Dolbeau-Mistassini', 0.1)]
+
+## epo
+  202608_EPO_Inv_reg.7z: reader exit 0
+  Canadian inventor rows 195,527; lines with 'CA' and a wrong column count 0; CA rows without a quoted "CA" token (would escape a '"CA"' prefilter) 0
+  keys 81,143; keys whose Canadian fractions sum above 1.0001: 2
+  202608_EPO_IPC.7z: reader exit 0
+  priority-year conflicts 0; fractions by priority year 2017+: {2017: 2115.3, 2018: 2383.9, 2019: 2391.0, 2020: 2420.0, 2021: 2453.1, 2022: 2281.7, 2023: 1283.4, 2024: 421.6}
+  window 2018-2022: {'in_window': 11929.7, 'not_regionalised:CAZZZ': 140.4}; placed CDs 242; placed 11,789.4 (98.82%)
+  regpat_audit.json: in_window 11929.7, placed 11789.4, not regionalised 140.4
+  every unit vs regpat.json epo_total (builder weights): max |diff| 0.000
+  cma 535 Toronto: mine 6.98 (GAF-code weights 6.98) / bundle 6.98 [ok, 2018-2022]
+  cma 462 Montréal: mine 13.0 (GAF-code weights 13.0) / bundle 13.0 [ok, 2018-2022]
+  cma 505 Ottawa - Gatineau: mine 18.35 (GAF-code weights 18.35) / bundle 18.35 [ok, 2018-2022]
+  cma 933 Vancouver: mine 8.92 (GAF-code weights 8.92) / bundle 8.92 [ok, 2018-2022]
+  cma 825 Calgary: mine 7.69 (GAF-code weights 7.69) / bundle 7.69 [ok, 2018-2022]
+  cma 541 Kitchener - Cambridge - Wa: mine 26.26 (GAF-code weights 26.26) / bundle 26.26 [ok, 2018-2022]
+  cma 421 Québec: mine 7.15 (GAF-code weights 7.15) / bundle 7.15 [ok, 2018-2022]
+  cma 550 Guelph: mine 4.71 (GAF-code weights 4.71) / bundle 4.71 [ok, 2018-2022]
+  er 3530 Toronto: mine 6.78 (GAF-code weights 6.78) / bundle 6.78 [ok, 2018-2022]
+  er 2440 Montréal: mine 15.83 (GAF-code weights 15.83) / bundle 15.83 [ok, 2018-2022]
+  er 4830 Calgary: mine 7.69 (GAF-code weights 7.69) / bundle 7.69 [ok, 2018-2022]
+  er 5920 Lower Mainland-Southwest: mine 8.06 (GAF-code weights 8.06) / bundle 8.06 [ok, 2018-2022]
+  smallest CMA/CA bases (window total, name, per100k): [(0.02, 'North Battleford', 0.02), (0.02, 'Strathmore', 0.03), (0.03, 'Sept-Îles', 0.02), (0.03, 'Matane', 0.04)]
