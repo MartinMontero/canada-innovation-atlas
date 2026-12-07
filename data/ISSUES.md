@@ -201,3 +201,6 @@ Log every HTTP 403/404, key requirement, or unresolved source failure here (see 
 
 - **2026-12-07T02:32:16+00:00 · owner · Planning Google Doc — resolved**: read through the Google Drive connector. The doc holds the text of the atlasofinnovation.eu launch post; last modified 2026-11-30T02:38:13Z. CUSTOM_SPEC.md matches it; one wording error fixed in its item 3 (EIC Accelerator programme companies, not accelerator companies).  
   URL: `https://docs.google.com/document/d/1MyR0fYidaXRnD_JoqjvJcKesxj7R5hvO_tCGXzAFHQI`
+
+- **2026-12-07T02:34:59+00:00 · policy_docs · Strategic Innovation Fund pages, retried**: FR `https://ised-isde.canada.ca/site/fonds-strategique-innovation/fr` still HTTP 503 (maintenance page, also in the app's browser); `.../strategic-innovation-fund/fr` still 404; EN still 301 to the Strategic Response Fund page. Resolved the open question: ISED's SRF FAQ (date modified 2025-10-14) says "The SRF replaces the Strategic Innovation Fund (SIF)". No substitute content; the corpus keeps the SRF landing pages.  
+  URL: `https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/strategic-response-fund/frequently-asked-questions`
