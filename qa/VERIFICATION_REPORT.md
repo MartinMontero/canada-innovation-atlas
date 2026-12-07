@@ -925,3 +925,202 @@ A reviewer with fresh context should cover:
 ### 16.2 Verdict
 
 No verdict. The public release waits for the owner's setup, the live evaluation (zero wrong figures) and a recorded audit.
+
+
+## 17. Independent audit of the F10-gated layers (2026-12-03)
+
+Date: 2026-12-03. Scope: commit e5b6a4e, which switched on `patents_ip`, `federal_reach`, `tech_funding` and `innovation_chain` once F10 placed ≥ 99% of the population. Same constraints as §13–§15: no network calls, `.env` not read, edits only under `qa/`, no commits, no rebuild. Every figure below was recomputed by the scripts in `qa/audit/d01_*` to `d10_*` without importing the builder under test (outputs in the matching `.out.txt`).
+
+### 17.1 Method
+
+| Script | What it checks |
+|---|---|
+| `d01_integrity` | Manifest sha256, bytes and provenance fields for the GAF, block file, guide PDF, 98-10-0015/0019-01, boundaries, CIPO zips, Proactive Disclosure `grants.csv`, 17-10-0148/0150-01, 33-10-1176-01 |
+| `d02_pytest` | `pytest pipeline/verify -q` |
+| `d03_f10_reproduce` | Own dBase reader for `ldb_000b21a_e.dbf`; GAF CSV via `csv`; block totals vs 98-10-0015-01 per DA; blank populations; CRS (pyproj EPSG:3347→4326, `always_xy`) against the GAF's own DARPLAT/DARPLONG; full recomputation of every FSA's CMA/ER shares by brute force (per-polygon bbox mask + `shapely.intersects_xy`, no STRtree); pure-python ray casting on 2,000 random blocks and on every block of 8 edge FSAs (X1A, K0A, J9J, L0R, T4B, N0B, S7T, V0N); polygon placement vs each block's CMAUID/ERUID in the GAF; differences vs 98-10-0019-01 |
+| `d04_patents` | CIPO files split on `|` (no csv quoting); filings by year; party structure; builder-equivalent recompute of every CMA/CA and ER; per-100k and retention for 10 CMA/CAs and 6 ERs against `regions.json` using populations read from 17-10-0148/0150-01; unlocated inventors by reason, FSA and province; retention at filing vs now |
+| `d05_federal_funding` | Latest amendment per (owner_org, ref_number); ties; window; programme matches; full recompute vs `federal_funding.json`; per capita for 8 CMAs and 4 ERs vs `regions.json`; 15 largest agreements; 40 tagged and 40 untagged ("near-miss" words) agreements; status and zero scan |
+| `d06_chain` | Own mid-rank percentiles, stage means and Track 1 rules from `regions.json`; every CMA and ER vs `scores.json`; 7 CMAs by hand; N/A handling; leakage-alarm reachability |
+| `d07_scaleup_public_sector` | Share of 100+-employee locations in NAICS 61/62/91 per CMA (33-10-1176-01 read directly) and the Track 1 labels without them |
+| `d08_inventor_addresses` | Full postal codes shared by many distinct Canadian inventors (no names printed) |
+| `d09_funding_followup` | Strategic Innovation Fund coverage and rank effect; what drives the top federal-reach CMAs; context of 30 acronym-only "AI"/"IA" matches |
+| `d10_ref_number_reuse` | Keys (owner_org, ref_number) that carry more than one agreement_number |
+
+### 17.2 What is confirmed correct
+
+**Integrity (`d01`, `d02`).** Manifest sha256 and bytes match the files on disk for all 17 raw files checked, and each carries source_url, table_id, data_year, fetched_at and is_estimated. `pytest pipeline/verify -q`: **114 passed**.
+
+**F10 (`d03`). The output is exactly reproducible and the inputs are read correctly.**
+- The .dbf has 498,547 records, none deleted; fields DBRPLAMX/DBRPLAMY are N(17,8); the .prj is NAD83 Statistics Canada Lambert.
+- The GAF has 498,786 blocks. Block populations sum to **36,991,981**, the 98-10-0015-01 total, and match **all 57,758 published DAs exactly** (0 mismatches).
+- **Suppressed blocks are excluded, not zeroed.** 847 blocks are blank. They sit in 178 DAs, and all 178 are blank in 98-10-0015-01 too. The builder skips them before the `pop <= 0` test (`fsa_weights.py:94-97`).
+- 239 GAF blocks have no .dbf point. They hold 10 people; the 2 populated ones use the DA representative point, as documented.
+- **CRS.** pyproj with `always_xy=True` reproduces the GAF's published DA latitude and longitude to within 5.1e-7° (the GAF prints 6 decimals). Swapping the axes gives points near 128° E, 46° N, so the axis order in use is the right one.
+- **Full recomputation.** All 1,641 FSAs reproduce: max share difference 0.000000, max population difference 0, placed total 36,946,263 (99.876%). Pure-python ray casting agrees with shapely on all 2,000 random blocks and on every block of the 8 edge FSAs.
+- **Placement vs the GAF's own codes.** The GAF codes each block's CMA/CA (996–999 and 000 mean outside). Leaving those codes aside, polygon placement puts about **10,200 people (0.03%)** in a different CMA/CA than the GAF does, and 15,042 (0.04%) in a different ER (14,997 of them fall in no ER polygon). The 0.001° generalisation of the boundaries is immaterial.
+- **Edge FSAs.**
+  - X1A: 20,805 people, 97.765% in Yellowknife (995). The GAF codes give the same split.
+  - K0A: 83.07% Ottawa–Gatineau. L0R: 51.9% Hamilton, 30.5% St. Catharines–Niagara. N0B: split across 6 CMAs and 34.3% outside.
+  - Every one matches the GAF codes exactly.
+- **vs 98-10-0019-01.** 1.10% of people fall in a different FSA than the official FSA counts. Of the 12 largest differences, 9 are FSAs that lie wholly inside one CMA (N5X/N6G London, M8Y/M5B/M5S Toronto, T3N/T3J Calgary). For those, the CMA attribution is unaffected. The other 3 (N0B, K0K, T0A) are rural edge FSAs, off by 3–4%. The 5 official FSAs with no weight hold 189 people. **This difference does not matter for CMA/ER attribution.**
+
+**Patents (`d04`).**
+- **Window.** Filings by year are flat at 36–38k from 2012 to 2021, then 32,707 in 2022, 5,077 in 2023 and 61 in 2024. Ending the window at 2021 is justified (the 30-month PCT national-phase lag). 78.6% of the 184,999 filings in the window are PCT.
+- **No column-shift risk.** All rows of all four files have the header's column count.
+- **Exact reproduction.** Every CMA/CA and ER in `patents.json` matches: max difference 0.0000 in `patents_total` and 0.00000 in `retained_share`.
+- **Fractional counting** is as documented: 1 per application, split over all inventors, Canadian or not. Fractions without a usable postal code are counted in the audit, not placed.
+- **Per 100k: all 16 hand checks match `regions.json`.** The formula is the annual mean of fractional applications per 100k, population 2021.
+  - Toronto 11.43; Montréal 13.72; Ottawa–Gatineau 12.83; Vancouver 12.87; Calgary 22.75; Edmonton 11.88; Winnipeg 7.95; Kitchener–Cambridge–Waterloo 20.72; Québec 10.05; Yellowknife 0.89.
+  - ERs: Toronto 11.12; Montréal 16.71; Lower Mainland–Southwest 12.19; Calgary 21.89; NWT 2.24; Hamilton–Niagara 7.36.
+  - Retention matches to 0.1 (Ottawa–Gatineau is 88.5 vs 88.4, a rounding difference).
+- **`no_owner_listed: 0` is correct, not a bug.** All 184,999 in-window applications have at least one OWNR row. 20,051 OWNR rows carry an end date, but no application has all of its OWNR rows ended. The applicant fallback is therefore never used.
+- **Small bases.** Retention is N/A below 20 fractional applications (Yellowknife, NWT). No unit shows 0; a unit with no placed inventor shows N/A.
+
+**Federal funding (`d05`).**
+- **De-duplication.** 1,383,379 rows reduce to 1,245,223 agreements. All amendment numbers are integers, and no key has two rows with the same highest amendment number, so there is no double counting from ties.
+- **Exact reproduction.** Every unit in `federal_funding.json` reproduces exactly (max difference 0.000). The audit totals reproduce too: 14,650 agreements; $4,436.8M tagged; $257.8M (5.81%) not placed.
+- **Annual means divide by 4** for fiscal 2021-22 to 2024-25.
+- **Per capita: all 12 hand checks match `regions.json`.** Examples, reach / tech in $ per person per year:
+  - Toronto 11.26 / 39.27; Montréal 19.38 / 14.59; Ottawa–Gatineau 21.77 / 29.39; Vancouver 26.03 / 13.63; Regina 33.71 / 28.01; Halifax 31.55 / 9.15.
+  - Montréal ER 32.70 / 27.78; Cape Breton 6.04 / 0.83.
+- **Commitments are labelled as such** in the layer caveats, the lens text and the metric notes.
+
+**Innovation chain (`d06`).**
+- Own percentiles, stage means and rules reproduce every stage score and every Track 1 label for all 41 CMAs and 76 ERs: **0 mismatches**.
+- **Missing indicators are excluded, never zeroed.** VC is blocked for all units; openings are N/A for 6 CMAs; chairs for 8. No stage is scored with zero indicators.
+- **ERs.** All 76 are "not computable" because Startups and Scale-up are not published by ER. The ER inspector says "Not computable: missing Startups, Scale-up & capital", and the chain lens colours CMAs only. That is honest.
+
+**Findings cards.** `findings.json` uses none of the four layers: its 4 cards use GDP, business density, VC and GERD.
+
+### 17.3 Findings
+
+**C1 — CRITICAL: `federal_reach` leaves out the Strategic Innovation Fund, which its label, note, caveat and lens text all say it includes.** (`pipeline/builders/federal_funding.py:45`; `d05`, `d09`)
+- **Why it misses.** The regex `Strategic Innovation Fund` matches no programme name. Proactive Disclosure names SIF agreements "SIF Stream 1- R&D", "SIF Stream2- Growth", "SIF Stream 3 - Attraction" and so on, and in French "FIS Volet…". The only programmes matched are IRAP ($1,976.6M across its variants) and Global Innovation Clusters ($265.4M).
+- **What is missing.** 66 SIF agreements, **$6,968.6M**, start in the window. That is about 3× everything the layer now counts.
+- **The labels are wrong about it.** The displayed metric note reads "NRC-IRAP + Strategic Innovation Fund + Global Innovation Clusters", and the Shell lens text (`Shell.tsx:104`) names SIF. Every displayed federal-reach value is therefore wrong against its own stated definition.
+- **Rank effect.** Adding SIF moves **13 of 41 CMAs by 5 or more ranks**: Kingston #16 → #1; London #28 → #2; Guelph #23 → #3; St. John's #1 → #11.
+- **Fix:** match `^SIF\b|Strategic Innovation Fund|\bFIS\b`, and add a test that SIF dollars are non-zero. Then deal with megaproject dominance (see M5) before display. Alternatively, drop SIF from the definition and from every label.
+
+**M1 — MAJOR: postal areas with no residents have no F10 weight, so inventors and recipients there are dropped although they lie inside one CMA.** (`fsa_weights.py:181-186`; consumers `patents.py:100-103`, `federal_funding.py:89-92`; `d04`, `d05`)
+- **Patents.** 591.2 fractional applications fall in FSAs absent from the weights. M5K (Toronto-Dominion Centre) alone holds 410.3; H4T (Saint-Laurent) 61.9; M5X 38.2.
+  - Adding M5K to Toronto lifts it from 11.43 to about 12.70 per 100k, **rank 13 → about 9** of 41 (Guelph is at 12.69).
+- **Funding.** $194.0M is unplaced for the same reason. H4T alone is $174.8M, almost all of it one $173M SIF R&D agreement tagged AI.
+  - Placing it would raise Montréal's technology funding by about $9.4 per person per year, from 14.59 to about 24.
+- **Fix:** add a documented fallback for zero-population FSAs: the FSA polygon's CMA/ER by area, or a recorded crosswalk for FSAs without a polygon (M5K, M5X, M5L, H4Z, V7X, V7Y). Report the dollars and applications placed this way.
+
+**M2 — MAJOR (patents_ip): 9% of Canadian-inventor counts are not located. The gap is uneven by province and is not disclosed. "By inventor home" is not what the addresses are.** (`patents.py:100-103`; `emit.py:77`; `Shell.tsx:89,103`; `d04`, `d08`)
+- **The size of the gap.** 1,894.5 of 21,190.5 fractions (8.94%) are not located: 1,302.7 have a NULL postal code and 591.2 are in non-residential FSAs (M1).
+- **Uneven by province.** The unlocated share is 6.2% for Ontario inventors against 1.6% for Québec, and 93% for the 1,400 fractions with no province.
+- **Not disclosed.** The UI, the caveats and How to read do not mention it.
+- **Addresses are often workplaces.** 14.1% of located fractions sit at full postal codes shared by 10 or more distinct inventors. These are employer, university or agent addresses: J4G 1A1 in Longueuil (266 inventors), M5K 1A2 (642), T2P 3E3 (186), UBC's V6T 1Z3, Waterloo's N2L 3G1, NRC's K1A 0R6.
+- **Fix:**
+  - Add a caveat with the located share (91%) and the reasons.
+  - Reword "by inventor home" to "by inventor address (home or workplace)" in EN and FR.
+  - Optionally show the located share per region.
+
+**M3 — MAJOR (patents_ip, innovation_chain): "domestic IP retention" mostly measures who filed, and the leakage alarm cannot fire.** (`patents.py:9-11,93-94`; `metrics.py:243-245`; `score_pipeline.py:14,102-103`; `guide.ts:23,113`; `Shell.tsx:103`; `d04`, `d06`)
+- **What the 88.5% actually is.**
+  - 19,911 applications had a Canadian applicant and still have a Canadian owner.
+  - 2,224 had a foreign applicant from the start.
+  - Only **381 (1.9% of the 20,292 filed by a Canadian applicant) passed to foreign owners after filing**.
+  - So the measure is "Canadian applicant at filing", not retention. On top of that, CIPO-only data under-samples Canadian inventions owned by foreign firms, which are mostly filed abroad.
+- **The alarm is unreachable.** Retention ranges from 79.9 to 100 among the 41 CMAs and from 80.1 to 100 among ERs. The "Patents leaking abroad" diagnosis (retention < 40) cannot occur with these data.
+- **The UI implies the opposite.** It says the inspector shows "how many are still owned in Canada", that inventions are "sold or assigned to foreign firms", and that "once patent data is live, an alarm will flag places whose inventions stall or are sold abroad". That implies the alarm is now testing something and finding nothing.
+- **Fix:**
+  - Rename the measure "Canadian-owned share of CIPO applications".
+  - Show "transferred abroad after filing" separately: 1.9% nationally.
+  - State the CIPO-only selection.
+  - Either recalibrate the alarm against these data or show it as "cannot be assessed with CIPO data".
+  - Fix the guide text in EN and FR.
+
+**M4 — MAJOR (patents_ip): the displayed number is an annual mean of fractional applications, but the label reads "Patents per 100k".** (`i18n.ts:151`; `Shell.tsx:103`)
+- The legend and inspector say "Patents per 100k" / "Brevets pour 100 000 hab.".
+- The lens text says "applications … per 100,000 people … (2017–2021)" but not "per year". A reader will take 11.4 as a five-year count, or as granted patents.
+- **Fix:** label it "Patent applications per 100k per year (2017–21 mean)" in EN and FR.
+
+**M5 — MAJOR (federal_reach, tech_funding): national intermediaries and head-office postal codes decide the leaders.** (`federal_funding.py:88-105`; `d05`, `d09`)
+- **Charlottetown ranks #1 on reach** at $98.96 per person per year. 73% of that is one $28.0M Ocean Supercluster agreement. Charlottetown's AI funding of $77.28 implies the same agreement is also tagged AI.
+- **Regina:** 71% is one $28.0M Protein Industries Canada agreement.
+- **Technology funding:**
+  - CIFAR's $160.2M goes to Toronto. CIFAR funds the national AI institutes in Edmonton, Montréal and Toronto.
+  - SCALE AI's $105.9M goes to Montréal.
+  - The Digital Research Alliance's $39.0M goes to Ottawa.
+  - Mitacs' $37.3M goes to Vancouver.
+  - IBM Canada's $210M semiconductor agreement is placed at its Markham head office (L6G). That is **83% of Toronto's semiconductor figure** ($8.93 per person per year). IBM's Canadian semiconductor plant is in Bromont, and Estrie shows $0.32.
+- Once SIF is added (C1), single megaprojects will dominate further.
+- **Fix:**
+  - Flag or exclude pass-through intermediaries (cluster organisations, CIFAR, Mitacs, the Alliance).
+  - Mark any region where one agreement is more than 50% of its total.
+  - Disclose head-office placement in the caveats, EN and FR.
+
+**M6 — MAJOR (federal_reach, tech_funding): the same fact shows as 0 in some places and N/A in others.** (`federal_funding.py:71`; `metrics.py:258-270`; `d05`)
+- `acc` initialises every key to 0.0. So a region with an IRAP agreement but no AI, quantum or semiconductor agreement gets `tech_funding_per_capita = 0` with status ok, and vice versa.
+- A region with no agreement of either kind gets N/A ("no … agreement placed here").
+- 57 CMA/CAs and 10 ERs show a 0 that another region with the same situation shows as N/A. On the map, 0 takes the lowest colour class and N/A is grey.
+- Zero federal-reach values are also ranked in `federal_reach` percentiles.
+- **Fix:** pick one rule and apply it to both lenses. Since Proactive Disclosure is a complete register above $25k, "0 disclosed agreements" is defensible if stated. Either way, the two cases must match.
+
+**M7 — MAJOR (innovation_chain): the Scale-up stage counts schools, hospitals and government offices, and this changes 7 of 41 diagnoses.** (`stage_inputs.py:160-169`; `d07`)
+- The stage is "locations with 100+ employees per 10k" over NAICS "Total, all industries". Education (61), health (62) and public administration (91) make up 49.5% of these locations in Fredericton, 41.0% in Victoria, 39.3% in Regina and 35.2% in Thunder Bay.
+- **Leaving out 61/62/91 changes 7 Track 1 labels:**
+  - Regina, Thunder Bay and Winnipeg lose "Growth ahead of research". That is 3 of the 8 in that class.
+  - Victoria and Ottawa–Gatineau become "Startups ahead of scaleups".
+  - Trois-Rivières and Windsor become "Growth ahead of research".
+- The legend already calls the indicator "a size measure", but the diagnosis text reads it as firm growth.
+- **Fix:** exclude NAICS 61, 62 and 91 (or use business-sector NAICS only) and add a test. At minimum, disclose that the public sector is included and that these 7 labels depend on it.
+
+**M8 — MAJOR (innovation_chain, federal_reach): the Field Guide text now contradicts the live data, in EN and FR.** (`web/src/guide.ts`)
+- **`:87`** says "{live} are scored now; {pending} wait on blocked data, so no region has a diagnosis yet". All four stages are live and 41 CMAs carry a diagnosis, so the sentence now renders with an empty "{pending}" and a false conclusion.
+- **`:95`** describes Scale-up as "Venture capital and fast-growing firms". VC is blocked; the measure is locations with 100+ employees.
+- **`:94`** describes Startups as "employer business locations … overall and knowledge-intensive". The stage uses knowledge-intensive locations and the business-opening rate.
+- **`:101`** says "growth capital" is above the middle for "Chain works", but growth capital is not measured.
+- **`:144`** defines Reach as including "BDC / Canada Growth Fund", which the layer caveat correctly says are not in the data.
+- **`:23`** — see M3.
+- **Fix:** rewrite these strings from `docs/STAGES.md`, and make the `CHAIN.status` sentence conditional on whether any stage is pending.
+
+**M9 — MAJOR: the display gate switches all four layers on from one coverage number, with no audit condition.** (`emit.py:37-43,346-350`)
+- `f10_closed()` checks only `placed ≥ 0.99 × population`, and every layer whose only condition is F10 then displays.
+- SPEC §5.8 says a layer displays when its conditions are "closed AND verified". Any rebuild re-enables these layers whatever this audit says. The "independent re-audit pending" caveat is the only brake.
+- **Fix:** give each layer an audit condition, like `science`'s `"audit"` key, that must point to a passing verdict before `display` can become true.
+
+**Minor items (not blocking on their own):**
+- **m1:** SPEC §5.7 (line 176) still defines F10 as area-weighted overlap; §5.8 and the code use population. Align the text.
+- **m2:** 22 FSAs have ER shares summing to less than 1. 14,997 people fall in coastal gaps of the generalised ER layer, so their patents and dollars reach the CMA but not any ER. In 156 blocks, overlapping FSA polygons are resolved by taking the lowest code. Each block's ERUID and CMAUID could be taken straight from the GAF, so only the FSA lookup would need polygons.
+- **m3:** Two gaps are in `fsa_audit.json` but not on How to read: the 45,718 people (0.12%) whose block point falls outside every FSA polygon, and the 5 official FSAs with no weight (189 people).
+- **m4:** The per-100k rate has no minimum base.
+  - Campbellton (CA) shows 0.09 from 0.07 applications in five years.
+  - Nunavut (0.42 applications) and Nord-du-Québec are ranked among the ERs.
+  - Suggest N/A, or a "fewer than 5 applications" flag, below a small threshold.
+- **m5:** 27 applications list the same inventor name twice, which inflates their inventor count slightly. `PT_Data_Dictionary.xlsx` (extracted) has no manifest entry.
+- **m6:** Technology tags.
+  - About 10% of acronym-only "AI"/"IA" matches are false positives, mostly the CIHR Institute of Aging ("CIHR IA Strategic Plan", "IA Early Career"). That is 3 of 30 in the context sample and 3–4 of 40 tagged agreements.
+  - False negatives exist for "reinforcement learning", "generative models" and "neural network": 2 of 40 near-miss agreements.
+  - Dollar effect is small.
+- **m7:** Proactive Disclosure covers agreements over $25k, so many small IRAP contributions are absent; this is not stated. The inspector label "Federal innovation funding per person ($/yr)" omits "committed".
+- **m8:** In 108 keys the highest amendment number is not the latest `amendment_date`. 1,077 keys carry more than one agreement_number. Only 2 in-scope, in-window agreements ($0.8M) are lost by de-duplicating on (owner_org, ref_number) (`d10`). Both effects are negligible.
+- **m9:** Track 2 "Reach ahead of base" is unreachable, because `score_pipeline.py:157` never passes `active_projects`. St. John's (reach 98.8, base 47.9) is labelled "In line". Track 2 is not displayed, but it ships in `scores.json`.
+- **m10:** `layers.json` caveats render in English in French mode (`Shell.tsx:279`, `lang="en"`). They also still say "independent re-audit pending".
+- **m11:** On the chain map, CAs are coloured "Not computable", though they are outside the peer set rather than missing a stage. "Science ahead of startups" is the label for a Science→Patents break (St. John's, Halifax), which reads oddly.
+- **m12:** Organisations in edge FSAs are split by residents. For example, a K0A recipient goes 83% to Ottawa–Gatineau and 17% outside. This is acceptable as an approximation but is not disclosed.
+
+### 17.4 Verdict
+
+| Severity | Count | Items |
+|---|---|---|
+| CRITICAL | 1 | C1 (SIF missing from federal reach) |
+| MAJOR | 9 | M1 (zero-population FSAs dropped), M2 (9% unlocated, undisclosed; "home"), M3 (retention measures the filer; alarm unreachable), M4 ("Patents per 100k" label), M5 (intermediaries and head offices), M6 (0 vs N/A), M7 (public sector in Scale-up), M8 (Field Guide text), M9 (gate without audit condition) |
+| MINOR | 12 | m1–m12 |
+
+**F10 is correct.** The block populations, suppression handling, CRS, point-in-polygon and shares reproduce exactly. The layers built on it are not ready.
+
+VERDICT: F10 may display (may be used by the layers below, with the M1 fallback for zero-population FSAs added before any of them displays)
+
+VERDICT: patents_ip must not display until M1, M2, M3 and M4 are fixed (fallback for M5K/H4T-type FSAs; located-share disclosure and "address" wording; retention renamed and split into "Canadian applicant" vs "transferred abroad", with the CIPO-only limit stated; label "applications per 100k per year")
+
+VERDICT: federal_reach must not display until C1, M1, M5 and M6 are fixed (SIF included or removed from every label; zero-population FSA fallback; intermediaries and single-agreement dominance flagged or excluded; one 0-vs-N/A rule)
+
+VERDICT: tech_funding must not display until M1, M5 and M6 are fixed (CAE-type H4T dollars placed; CIFAR / SCALE AI / Alliance / Mitacs pass-throughs and IBM's head-office placement flagged or corrected; one 0-vs-N/A rule)
+
+VERDICT: innovation_chain must not display until M7 and M8 are fixed, and until the patents stage meets M1 and M2 and the leakage diagnosis is handled as M3 requires (public sector out of Scale-up or the 7 dependent labels disclosed; Field Guide rewritten in EN and FR)
+
+**M9 applies to all four layers.** Add an audit condition to each layer so that the next build cannot switch them on before these items are closed.

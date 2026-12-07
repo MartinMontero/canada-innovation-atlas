@@ -1,0 +1,43 @@
+## Filings with CIPO by filing year (main files)
+  2012: 36,939, 2013: 37,462, 2014: 39,319, 2015: 36,746, 2016: 36,564, 2017: 36,948, 2018: 36,177, 2019: 36,823, 2020: 37,768, 2021: 37,283, 2022: 32,707, 2023: 5,077, 2024: 61
+  in window 2017-2021: 184,999; PCT share 0.786
+
+## Parties
+in-window applications with any INVT row 184,976; with any OWNR row 184,999; with any APPL row 184,999
+OWNR rows with an end date: 20,051; applications whose OWNR rows ALL have end dates: 0
+applications with a duplicated inventor name: 27
+current-owner country codes (top): [('US', 86125), ('CA', 21941), ('DE', 10189), ('CN', 8284), ('JP', 7707), ('FR', 7465), ('GB', 7092), ('CH', 6607)]
+
+## Recompute (builder's stated definition)
+applications with a Canadian inventor 22,630; current owner incl. CA 20,025 (88.5%); fell back to applicants 0; no owner and no applicant 0
+Canadian-inventor fractions 21,190.5; located 19,295.9 (91.06%)
+unlocated by reason (inventor rows / fractional): {'FSA not in weights': (2509, 591.2), 'postal NULL/-1/blank': (4158, 1302.7), 'postal malformed': (2, 0.7)}
+top unknown FSAs (fractional): [('M5K', 410.3), ('H4T', 61.9), ('M5X', 38.2), ('M5L', 6.3), ('L4V', 5.8), ('V7X', 3.6), ('S7G', 3.4), ('L3A', 3.0), ('B6E', 3.0), ('U2U', 2.0), ('S7O', 2.0), ('B6H', 1.9)]
+unlocated share by inventor province code: {'O1': '6.2% of 7,863', 'Q1': '1.6% of 4,542', 'A1': '0.2% of 3,137', 'B1': '0.5% of 2,696', '-1': '93.1% of 1,400', 'S1': '1.1% of 586', 'M1': '0.9% of 502', 'N2': '0.0% of 252', 'N3': '0.6% of 159', 'P1': '0.0% of 41', 'Y1': '0.0% of 6', 'N4': '0.0% of 6', 'N1': '0.0% of 1'}
+retention at filing vs now (applications): {('applicant CA', 'current CA'): 19911, ('applicant not CA', 'current not CA'): 2224, ('applicant not CA', 'current CA'): 114, ('applicant CA', 'current not CA'): 381}
+  never Canadian-owned (foreign applicant, foreign current owner): 2,224; Canadian applicant now foreign-owned (true post-filing leak): 381 (1.9% of Canadian-applicant filings)
+all units vs patents.json: max |patents_total diff| 0.0000, max |retained_share diff| 0.00000
+
+## Hand check per 100k (fractional applications per year / pop 2021) vs web/public/data/regions.json
+  cma 535 Toronto: total 3,698.9; mine 11.43 / bundle 11.43 [ok]; retention mine 91.4 / bundle 91.4 [ok] year 2017-2021
+  cma 462 Montréal: total 2,969.9; mine 13.72 / bundle 13.72 [ok]; retention mine 92.9 / bundle 92.9 [ok] year 2017-2021
+  cma 505 Ottawa - Gatineau: total 988.1; mine 12.83 / bundle 12.83 [ok]; retention mine 88.5 / bundle 88.4 [ok] year 2017-2021
+  cma 933 Vancouver: total 1,782.9; mine 12.87 / bundle 12.87 [ok]; retention mine 92.8 / bundle 92.8 [ok] year 2017-2021
+  cma 825 Calgary: total 1,751.8; mine 22.75 / bundle 22.75 [ok]; retention mine 94.6 / bundle 94.6 [ok] year 2017-2021
+  cma 835 Edmonton: total 874.3; mine 11.88 / bundle 11.88 [ok]; retention mine 93.4 / bundle 93.4 [ok] year 2017-2021
+  cma 602 Winnipeg: total 341.9; mine 7.95 / bundle 7.95 [ok]; retention mine 95.8 / bundle 95.8 [ok] year 2017-2021
+  cma 541 Kitchener - Cambridge - Waterloo: total 624.1; mine 20.72 / bundle 20.72 [ok]; retention mine 95.4 / bundle 95.4 [ok] year 2017-2021
+  cma 421 Québec: total 424.4; mine 10.05 / bundle 10.05 [ok]; retention mine 92.6 / bundle 92.6 [ok] year 2017-2021
+  cma 995 Yellowknife: total 1.0; mine 0.89 / bundle 0.89 [ok]; retention mine na(<20) / bundle None [na] year 2017-2021
+  er 3530 Toronto: total 3,783.9; mine 11.12 / bundle 11.12 [ok]; retention mine 91.5 / bundle 91.5 [ok] year 2017-2021
+  er 2440 Montréal: total 1,684.3; mine 16.71 / bundle 16.71 [ok]; retention mine 91.5 / bundle 91.5 [ok] year 2017-2021
+  er 5920 Lower Mainland-Southwest: total 1,947.5; mine 12.19 / bundle 12.19 [ok]; retention mine 93.1 / bundle 93.1 [ok] year 2017-2021
+  er 4830 Calgary: total 1,809.5; mine 21.89 / bundle 21.89 [ok]; retention mine 94.7 / bundle 94.7 [ok] year 2017-2021
+  er 6110 Northwest Territories: total 5.0; mine 2.24 / bundle 2.24 [ok]; retention mine na(<20) / bundle None [na] year 2017-2021
+  er 3550 Hamilton-Niagara Peninsula: total 576.5; mine 7.36 / bundle 7.36 [ok]; retention mine 90.2 / bundle 90.2 [ok] year 2017-2021
+
+## Status scan (bundle)
+  cma: statuses {('ok',): 148, ('na',): 4}; zero values []; smallest bases (total, id, name, per100k) [(0.06850666666666666, '330', 'Campbellton', 0.09), (0.12890666666666667, '481', 'Amos', 0.14), (0.7346575, '335', 'Edmundston', 0.65), (0.95386, '468', 'Lachute', 1.34), (0.97765, '995', 'Yellowknife', 0.89), (1.21044, '328', 'Bathurst', 0.76)]
+  cma: retention range [(68.2, 'Medicine Hat'), (79.9, 'London'), (80.6, 'Sarnia')] ... [(100.0, 'Grande Prairie'), (100.0, 'Saguenay'), (100.0, 'Thunder Bay')]; n=52
+  er: statuses {('ok',): 76}; zero values []; smallest bases (total, id, name, per100k) [(0.41666666666666663, '6210', 'Nunavut', 0.21), (0.41914966666666664, '2490', 'Nord-du-Québec', 0.18), (1.27375, '1020', 'South Coast-Burin Peninsula', 0.75), (3.0312483333333335, '4760', 'Northern', 1.62), (4.92063492063492, '2480', 'Côte-Nord', 1.09), (5.0, '6110', 'Northwest Territories', 2.24)]
+  er: retention range [(80.1, 'London'), (82.3, 'Lethbridge-Medicine Hat'), (82.8, 'Stratford-Bruce Peninsula')] ... [(100.0, 'Fredericton-Oromocto'), (100.0, 'Saguenay-Lac-Saint-Jean'), (100.0, 'Swift Current-Moose Jaw')]; n=51

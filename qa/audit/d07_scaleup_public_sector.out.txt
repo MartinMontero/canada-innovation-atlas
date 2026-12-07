@@ -1,0 +1,51 @@
+Fredericton                  public share of 100+ locations  49.5%  scale-up pct as built  81.7 (stored 81.71) -> without 61/62/91  15.9  label Science ahead of startups -> Science ahead of startups
+Victoria                     public share of 100+ locations  41.0%  scale-up pct as built  47.6 (stored 47.56) -> without 61/62/91  20.7  label Low across stages / No clear break -> Startups ahead of scaleups
+Regina                       public share of 100+ locations  39.3%  scale-up pct as built  93.9 (stored 93.9) -> without 61/62/91  50.0  label Growth ahead of research -> Low across stages / No clear break
+Peterborough                 public share of 100+ locations  38.9%  scale-up pct as built   8.5 (stored 8.54) -> without 61/62/91   3.7  label Low across stages / No clear break -> Low across stages / No clear break
+Thunder Bay                  public share of 100+ locations  35.2%  scale-up pct as built  91.5 (stored 91.46) -> without 61/62/91  67.1  label Growth ahead of research -> Low across stages / No clear break
+Lethbridge                   public share of 100+ locations  34.1%  scale-up pct as built  37.8 (stored 37.8) -> without 61/62/91  25.6  label Low across stages / No clear break -> Low across stages / No clear break
+Nanaimo                      public share of 100+ locations  33.9%  scale-up pct as built   6.1 (stored 6.1) -> without 61/62/91   6.1  label Startups ahead of scaleups -> Startups ahead of scaleups
+Kingston                     public share of 100+ locations  33.7%  scale-up pct as built  11.0 (stored 12.2) -> without 61/62/91  11.0  label Science ahead of startups -> Science ahead of startups
+Chilliwack                   public share of 100+ locations  33.3%  scale-up pct as built  13.4 (stored 12.2) -> without 61/62/91  13.4  label Low across stages / No clear break -> Low across stages / No clear break
+St. John's                   public share of 100+ locations  32.9%  scale-up pct as built  96.3 (stored 96.34) -> without 61/62/91  89.0  label Science ahead of startups -> Science ahead of startups
+Winnipeg                     public share of 100+ locations  30.1%  scale-up pct as built  74.4 (stored 74.39) -> without 61/62/91  59.8  label Growth ahead of research -> Low across stages / No clear break
+Saint John                   public share of 100+ locations  30.0%  scale-up pct as built  59.8 (stored 59.76) -> without 61/62/91  52.4  label Growth ahead of research -> Growth ahead of research
+Belleville - Quinte West     public share of 100+ locations  29.2%  scale-up pct as built  20.7 (stored 20.73) -> without 61/62/91  18.3  label Low across stages / No clear break -> Low across stages / No clear break
+Abbotsford - Mission         public share of 100+ locations  28.6%  scale-up pct as built  23.2 (stored 23.17) -> without 61/62/91  23.2  label Startups ahead of scaleups -> Startups ahead of scaleups
+Greater Sudbury              public share of 100+ locations  28.4%  scale-up pct as built  57.3 (stored 57.32) -> without 61/62/91  54.9  label Growth ahead of research -> Growth ahead of research
+Québec                       public share of 100+ locations  28.2%  scale-up pct as built  98.8 (stored 98.78) -> without 61/62/91  93.9  label Science ahead of startups -> Science ahead of startups
+Halifax                      public share of 100+ locations  28.1%  scale-up pct as built  69.5 (stored 69.51) -> without 61/62/91  64.6  label Science ahead of startups -> Science ahead of startups
+Ottawa - Gatineau            public share of 100+ locations  27.7%  scale-up pct as built  45.1 (stored 45.12) -> without 61/62/91  42.7  label Low across stages / No clear break -> Startups ahead of scaleups
+Sherbrooke                   public share of 100+ locations  26.7%  scale-up pct as built  42.7 (stored 42.68) -> without 61/62/91  37.8  label Science ahead of startups -> Science ahead of startups
+Saskatoon                    public share of 100+ locations  26.5%  scale-up pct as built  62.2 (stored 63.41) -> without 61/62/91  69.5  label Science ahead of startups -> Science ahead of startups
+Brantford                    public share of 100+ locations  26.3%  scale-up pct as built  28.0 (stored 28.05) -> without 61/62/91  32.9  label Science ahead of startups -> Science ahead of startups
+Saguenay                     public share of 100+ locations  26.1%  scale-up pct as built  54.9 (stored 54.88) -> without 61/62/91  62.2  label Growth ahead of research -> Growth ahead of research
+Red Deer                     public share of 100+ locations  25.8%  scale-up pct as built  25.6 (stored 25.61) -> without 61/62/91  35.4  label Startups ahead of scaleups -> Startups ahead of scaleups
+Trois-Rivières               public share of 100+ locations  25.4%  scale-up pct as built  67.1 (stored 67.07) -> without 61/62/91  72.0  label Low across stages / No clear break -> Growth ahead of research
+Barrie                       public share of 100+ locations  25.2%  scale-up pct as built   3.7 (stored 3.66) -> without 61/62/91   8.5  label Startups ahead of scaleups -> Startups ahead of scaleups
+Kamloops                     public share of 100+ locations  24.2%  scale-up pct as built  18.3 (stored 18.29) -> without 61/62/91  28.0  label Startups ahead of scaleups -> Startups ahead of scaleups
+Oshawa                       public share of 100+ locations  23.4%  scale-up pct as built   1.2 (stored 1.22) -> without 61/62/91   1.2  label Startups ahead of scaleups -> Startups ahead of scaleups
+St. Catharines - Niagara     public share of 100+ locations  23.3%  scale-up pct as built  15.9 (stored 15.85) -> without 61/62/91  30.5  label Low across stages / No clear break -> Low across stages / No clear break
+Edmonton                     public share of 100+ locations  23.0%  scale-up pct as built  79.3 (stored 79.27) -> without 61/62/91  79.3  label Chain works -> Chain works
+Windsor                      public share of 100+ locations  22.6%  scale-up pct as built  35.4 (stored 35.37) -> without 61/62/91  47.6  label Low across stages / No clear break -> Growth ahead of research
+Hamilton                     public share of 100+ locations  20.8%  scale-up pct as built  32.9 (stored 32.93) -> without 61/62/91  40.2  label Startups ahead of scaleups -> Startups ahead of scaleups
+Montréal                     public share of 100+ locations  20.4%  scale-up pct as built  76.8 (stored 76.83) -> without 61/62/91  81.7  label Science ahead of startups -> Science ahead of startups
+Vancouver                    public share of 100+ locations  19.1%  scale-up pct as built  72.0 (stored 71.95) -> without 61/62/91  86.6  label Chain works -> Chain works
+London                       public share of 100+ locations  18.7%  scale-up pct as built  40.2 (stored 40.24) -> without 61/62/91  57.3  label Science ahead of startups -> Science ahead of startups
+Kelowna                      public share of 100+ locations  18.3%  scale-up pct as built  30.5 (stored 30.49) -> without 61/62/91  45.1  label Startups ahead of scaleups -> Startups ahead of scaleups
+Moncton                      public share of 100+ locations  18.2%  scale-up pct as built  64.6 (stored 63.41) -> without 61/62/91  84.1  label Growth ahead of research -> Growth ahead of research
+Calgary                      public share of 100+ locations  17.0%  scale-up pct as built  84.1 (stored 84.15) -> without 61/62/91  91.5  label Low across stages / No clear break -> Low across stages / No clear break
+Drummondville                public share of 100+ locations  16.7%  scale-up pct as built  52.4 (stored 52.44) -> without 61/62/91  76.8  label Science ahead of startups -> Science ahead of startups
+Guelph                       public share of 100+ locations  16.5%  scale-up pct as built  89.0 (stored 89.02) -> without 61/62/91  96.3  label Chain works -> Chain works
+Kitchener - Cambridge - Wate public share of 100+ locations  15.1%  scale-up pct as built  50.0 (stored 50.0) -> without 61/62/91  74.4  label Science ahead of startups -> Science ahead of startups
+Toronto                      public share of 100+ locations  12.5%  scale-up pct as built  86.6 (stored 86.59) -> without 61/62/91  98.8  label Growth ahead of research -> Growth ahead of research
+
+labels that change when education, health and public administration are left out: 7
+   ('Victoria', 'Low across stages / No clear break', 'Startups ahead of scaleups')
+   ('Regina', 'Growth ahead of research', 'Low across stages / No clear break')
+   ('Thunder Bay', 'Growth ahead of research', 'Low across stages / No clear break')
+   ('Winnipeg', 'Growth ahead of research', 'Low across stages / No clear break')
+   ('Ottawa - Gatineau', 'Low across stages / No clear break', 'Startups ahead of scaleups')
+   ('Trois-Rivières', 'Low across stages / No clear break', 'Growth ahead of research')
+   ('Windsor', 'Low across stages / No clear break', 'Growth ahead of research')
+label counts as built: {'Science ahead of startups': 12, 'Growth ahead of research': 8, 'Low across stages / No clear break': 10, 'Startups ahead of scaleups': 8, 'Chain works': 3}
