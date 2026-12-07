@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "build": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p worker/tsconfig.json && tsc --noEmit -p worker/tsconfig.node.json && vitest run && vite build",
+    "test": "vitest run",
+    "chat:corpus": "tsx worker/corpus/build.ts",
+    "chat:index": "tsx worker/scripts/load_index.ts",
     "preview": "vite preview --port 4173 --strictPort",
     "build:workers": "npm run build && node scripts/pack-godot-for-workers.mjs",
     "deploy:workers": "npm run build:workers && cf deploy ./dist",
@@ -21,10 +24,15 @@
     "react-dom": "19.1.10"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261201.1",
+    "@types/node": "26.6.11",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
+    "tsx": "4.23.15",
     "typescript": "7.0.2",
-    "vite": "8.3.8"
+    "vite": "8.3.8",
+    "vitest": "5.1.2",
+    "wrangler": "4.170.0"
   }
 }

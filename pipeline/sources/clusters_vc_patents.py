@@ -184,10 +184,13 @@ def probe_patents():
             with request(url, timeout=60) as resp:
                 print(f"  {label}: HTTP {resp.status}")
         except Exception as exc:
-            log_issue(WORKER, label, url, f"{exc}; bulk files moved to USPTO Open Data Portal (data.uspto.gov), "
-                      "which needs an API key")
-    log_issue(WORKER, "OECD REGPAT", "https://www.oecd.org/en/data/datasets/oecd-patent-databases.html",
-              "REGPAT is released on request via an OECD form; needs the owner to request access")
+            log_issue(WORKER, label, url, f"{exc}; bulk files moved to the USPTO Open Data Portal "
+                      "(https://data.uspto.gov/), which needs a signed-in USPTO.gov account with MFA and an "
+                      "API key from https://data.uspto.gov/apikey")
+    log_issue(WORKER, "OECD REGPAT", "https://forms.office.com/r/1tUjVJUdu6",
+              "REGPAT is released on request via an OECD form (linked from "
+              "https://www.oecd.org/en/data/datasets/intellectual-property-statistics.html); the owner submits it "
+              "and downloads the files from OECD's password-protected server")
     print("  patents: PatentsView and REGPAT need a key or access request (logged)")
 
 

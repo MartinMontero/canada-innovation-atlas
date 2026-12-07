@@ -1,0 +1,127 @@
+{
+ "source": "92-151-X block populations at 92-163-X2021001 block points",
+ "da_population": 36991981,
+ "placed": 36946263,
+ "da_without_blocks": 0,
+ "blocks_outside_every_fsa": 45718,
+ "blocks_suppressed": 847,
+ "blocks_at_da_point": 2,
+ "population_at_da_point": 10,
+ "official_population_98_10_0015": 36991981,
+ "fsas": 1641,
+ "fsas_official": 1646,
+ "largest_differences_vs_98_10_0019": [
+  {
+   "fsa": "N5X",
+   "official": 36963.0,
+   "weighted": 27925
+  },
+  {
+   "fsa": "N6G",
+   "official": 50940.0,
+   "weighted": 58978
+  },
+  {
+   "fsa": "V5Y",
+   "official": 19032.0,
+   "weighted": 24129
+  },
+  {
+   "fsa": "M8Y",
+   "official": 21986.0,
+   "weighted": 17564
+  },
+  {
+   "fsa": "L3R",
+   "official": 62060.0,
+   "weighted": 57684
+  },
+  {
+   "fsa": "M5B",
+   "official": 17422.0,
+   "weighted": 13319
+  },
+  {
+   "fsa": "T3N",
+   "official": 33539.0,
+   "weighted": 37243
+  },
+  {
+   "fsa": "T3J",
+   "official": 78834.0,
+   "weighted": 75203
+  },
+  {
+   "fsa": "N0B",
+   "official": 86919.0,
+   "weighted": 90435
+  },
+  {
+   "fsa": "K0K",
+   "official": 115850.0,
+   "weighted": 112371
+  },
+  {
+   "fsa": "M5S",
+   "official": 17074.0,
+   "weighted": 13628
+  },
+  {
+   "fsa": "T0A",
+   "official": 57940.0,
+   "weighted": 61318
+  },
+  {
+   "fsa": "V5H",
+   "official": 41948.0,
+   "weighted": 45269
+  },
+  {
+   "fsa": "M6C",
+   "official": 23997.0,
+   "weighted": 20686
+  },
+  {
+   "fsa": "M4Y",
+   "official": 36319.0,
+   "weighted": 39533
+  },
+  {
+   "fsa": "K2M",
+   "official": 28708.0,
+   "weighted": 31906
+  },
+  {
+   "fsa": "M8V",
+   "official": 44144.0,
+   "weighted": 47332
+  },
+  {
+   "fsa": "L4H",
+   "official": 77353.0,
+   "weighted": 80506
+  },
+  {
+   "fsa": "V5T",
+   "official": 26340.0,
+   "weighted": 23201
+  },
+  {
+   "fsa": "L9T",
+   "official": 110956.0,
+   "weighted": 107819
+  }
+ ],
+ "X1A": {
+  "pop": 20805,
+  "cma": {
+   "995": 0.97765
+  },
+  "er": {
+   "6110": 1.0
+  },
+  "outside_cma": 0.02235
+ },
+ "cds": 293,
+ "blocks_outside_every_cd": 15922
+}

@@ -1273,104 +1273,6 @@
  },
  "business_openings": {
   "cma": {
-   "825": {
-    "num": 33506.0,
-    "den": 47049.3,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "915": {
-    "num": 4245.0,
-    "den": 7432.0,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "433": {
-    "num": 2089.0,
-    "den": 5547.8,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "568": {
-    "num": 3193.0,
-    "den": 5177.4,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "522": {
-    "num": 1125.0,
-    "den": 2290.9,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "932": {
-    "num": 4010.0,
-    "den": 5838.1,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "550": {
-    "num": 2241.0,
-    "den": 4100.7,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "602": {
-    "num": 10681.0,
-    "den": 19328.1,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "532": {
-    "num": 5058.0,
-    "den": 7284.3,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "725": {
-    "num": 4580.0,
-    "den": 8334.9,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "595": {
-    "num": 1351.0,
-    "den": 2837.7,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "543": {
-    "num": 1987.0,
-    "den": 3323.7,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "541": {
-    "num": 8104.0,
-    "den": 13297.1,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "535": {
-    "num": 128163.0,
-    "den": 187893.4,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
    "001": {
     "num": 2972.0,
     "den": 5871.8,
@@ -1378,9 +1280,9 @@
     "source": "33-10-0270-01",
     "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
    },
-   "421": {
-    "num": 7038.0,
-    "den": 20442.8,
+   "205": {
+    "num": 6220.0,
+    "den": 11397.8,
     "year": "2025-09 to 2026-08",
     "source": "33-10-0270-01",
     "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
@@ -1392,9 +1294,65 @@
     "source": "33-10-0270-01",
     "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
    },
+   "310": {
+    "num": 1526.0,
+    "den": 3005.0,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "408": {
+    "num": 1122.0,
+    "den": 3615.2,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "421": {
+    "num": 7038.0,
+    "den": 20442.8,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "433": {
+    "num": 2089.0,
+    "den": 5547.8,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "442": {
+    "num": 1170.0,
+    "den": 3746.6,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "462": {
+    "num": 50078.0,
+    "den": 105544.0,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
    "505": {
     "num": 16084.0,
     "den": 30552.8,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "521": {
+    "num": 2104.0,
+    "den": 3940.2,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "522": {
+    "num": 1125.0,
+    "den": 2290.9,
     "year": "2025-09 to 2026-08",
     "source": "33-10-0270-01",
     "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
@@ -1406,16 +1364,23 @@
     "source": "33-10-0270-01",
     "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
    },
-   "310": {
-    "num": 1526.0,
-    "den": 3005.0,
+   "532": {
+    "num": 5058.0,
+    "den": 7284.3,
     "year": "2025-09 to 2026-08",
     "source": "33-10-0270-01",
     "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
    },
-   "810": {
-    "num": 1883.0,
-    "den": 3517.5,
+   "535": {
+    "num": 128163.0,
+    "den": 187893.4,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "537": {
+    "num": 10859.0,
+    "den": 18318.7,
     "year": "2025-09 to 2026-08",
     "source": "33-10-0270-01",
     "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
@@ -1427,6 +1392,48 @@
     "source": "33-10-0270-01",
     "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
    },
+   "541": {
+    "num": 8104.0,
+    "den": 13297.1,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "543": {
+    "num": 1987.0,
+    "den": 3323.7,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "550": {
+    "num": 2241.0,
+    "den": 4100.7,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "555": {
+    "num": 6625.0,
+    "den": 11838.2,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "559": {
+    "num": 5121.0,
+    "den": 8897.3,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "568": {
+    "num": 3193.0,
+    "den": 5177.4,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
    "580": {
     "num": 1729.0,
     "den": 3482.3,
@@ -1434,9 +1441,65 @@
     "source": "33-10-0270-01",
     "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
    },
-   "408": {
-    "num": 1122.0,
-    "den": 3615.2,
+   "595": {
+    "num": 1351.0,
+    "den": 2837.7,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "602": {
+    "num": 10681.0,
+    "den": 19328.1,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "705": {
+    "num": 3275.0,
+    "den": 6222.5,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "725": {
+    "num": 4580.0,
+    "den": 8334.9,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "810": {
+    "num": 1883.0,
+    "den": 3517.5,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "825": {
+    "num": 33506.0,
+    "den": 47049.3,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "835": {
+    "num": 26936.0,
+    "den": 39933.0,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "915": {
+    "num": 4245.0,
+    "den": 7432.0,
+    "year": "2025-09 to 2026-08",
+    "source": "33-10-0270-01",
+    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
+   },
+   "932": {
+    "num": 4010.0,
+    "den": 5838.1,
     "year": "2025-09 to 2026-08",
     "source": "33-10-0270-01",
     "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
@@ -1451,69 +1514,6 @@
    "935": {
     "num": 5909.0,
     "den": 11329.4,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "462": {
-    "num": 50078.0,
-    "den": 105544.0,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "835": {
-    "num": 26936.0,
-    "den": 39933.0,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "521": {
-    "num": 2104.0,
-    "den": 3940.2,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "705": {
-    "num": 3275.0,
-    "den": 6222.5,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "559": {
-    "num": 5121.0,
-    "den": 8897.3,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "537": {
-    "num": 10859.0,
-    "den": 18318.7,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "555": {
-    "num": 6625.0,
-    "den": 11838.2,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "442": {
-    "num": 1170.0,
-    "den": 3746.6,
-    "year": "2025-09 to 2026-08",
-    "source": "33-10-0270-01",
-    "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
-   },
-   "205": {
-    "num": 6220.0,
-    "den": 11397.8,
     "year": "2025-09 to 2026-08",
     "source": "33-10-0270-01",
     "note": "experimental, seasonally adjusted: openings in 12 months per 100 active businesses; an opening is any month a business has employees after a month without, so seasonal reopenings count (first-time entrants are not published for CMAs)"
@@ -2840,5 +2840,149 @@
    }
   },
   "er": {}
+ },
+ "ai_chairs": {
+  "cma": {
+   "462": {
+    "num": 48,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "835": {
+    "num": 42,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "535": {
+    "num": 40,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "933": {
+    "num": 24,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "421": {
+    "num": 2,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "205": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "541": {
+    "num": 7,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "550": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "521": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "705": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "537": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "505": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   }
+  },
+  "er": {
+   "2440": {
+    "num": 48,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "4860": {
+    "num": 42,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "3530": {
+    "num": 40,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "5920": {
+    "num": 24,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "2420": {
+    "num": 2,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "1250": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "3540": {
+    "num": 8,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "3515": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "4710": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "3550": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   },
+   "3510": {
+    "num": 1,
+    "year": "2026-12",
+    "source": "CIFAR (Canada CIFAR AI Chairs roster)",
+    "note": "Canada CIFAR AI Chairs as listed on cifar.ca (2026-12-07), at each Canadian university or research institute named on the chair's card; a chair is counted once per place"
+   }
+  }
  }
 }

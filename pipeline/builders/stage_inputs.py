@@ -17,6 +17,8 @@ metrics.py turns these into metric records (and N/A where a place has no row).
                         exists (33-10-0143-01 is Canada-wide and ends in 2013).
   stem_workforce        Census 2021 (98-10-0454-01): people in STEM occupations (NOC 2021 category A) as a share
                         of all occupations, CMAs and CAs.
+  ai_chairs             AI talent. Canada CIFAR AI Chairs from the roster saved from cifar.ca, counted once in
+                        each CMA/CA and ER where the chair's card names a Canadian university or institute.
 
 Individual award holders are never stored: only counts and dollars per place.
 
@@ -131,6 +133,77 @@ def research_chairs():
     return rows, audit
 
 
+# ------------------------------------------------------------------ AI talent
+
+CIFAR_EXTRACT = os.path.join(RAW, "cifar", "chairs.extract.json")
+PLACE_KINDS = {"education", "facility", "healthcare"}  # universities, research institutes, research hospitals
+
+
+def ai_chair_places(affiliations, by_id, index, centroid, cma, er):
+    """(CMA uids, ER uids, skipped) for one chair: every Canadian university or institute on its card.
+
+    Owner rule (2026-12-06): place a chair by its university and its institute; a chair counts once per place.
+    Companies, universities outside Canada and institutions located only to a province are not places.
+    """
+    cmas, ers, skipped = set(), set(), []
+    for name in affiliations:
+        iid, _method = grants.match(name, by_id, index)
+        if iid is None:
+            skipped.append({"affiliation": name, "reason": "no institution match"})
+        elif iid in centroid:
+            skipped.append({"affiliation": name, "reason": "no city-level location"})
+        elif by_id[iid].get("type") not in PLACE_KINDS:
+            skipped.append({"affiliation": name, "reason": "not a university or institute"})
+        else:
+            if cma.get(iid):
+                cmas.add(cma[iid])
+            if er.get(iid):
+                ers.add(er[iid])
+    return cmas, ers, skipped
+
+
+def ai_chairs():
+    """Canada CIFAR AI Chairs per CMA/CA and ER, from the roster saved from cifar.ca (pipeline.sources.atlas_of_ai)."""
+    from pipeline.sources.openalex_cma import assign_cmas, assign_ers, unlocated
+    if not os.path.exists(CIFAR_EXTRACT):
+        return {"cma": {}, "er": {}}, {"chairs_total": 0, "chairs_placed": 0, "cma_placements": 0,
+                                       "chairs_by_cma_count": {}, "skipped": []}
+    roster = json.load(open(CIFAR_EXTRACT, encoding="utf-8"))
+    by_id, index = grants.reference()
+    inst = list(by_id.values())
+    cma, _ = assign_cmas(inst)
+    er, _ = assign_ers(inst)
+    centroid = unlocated(by_id)
+    out = {"cma": defaultdict(int), "er": defaultdict(int)}
+    hist = defaultdict(int)
+    skipped = defaultdict(int)
+    placed = 0
+    for chair in roster["chairs"]:
+        cmas, ers, skip = ai_chair_places(chair["affiliations"], by_id, index, centroid, cma, er)
+        for u in cmas:
+            out["cma"][u] += 1
+        for u in ers:
+            out["er"][u] += 1
+        hist[len(cmas)] += 1
+        placed += bool(cmas or ers)
+        for s in skip:
+            skipped[(s["affiliation"], s["reason"])] += 1
+    man = json.load(open(os.path.join(ROOT, "data", "manifest.json"), encoding="utf-8"))["datasets"]
+    saved = next(d["fetched_at"] for d in man if d["local_path"] == "data/raw/cifar/chairs_p1.html")
+    year = saved[:7]
+    note = (f"Canada CIFAR AI Chairs as listed on cifar.ca ({saved[:10]}), at each Canadian university or research "
+            "institute named on the chair's card; a chair is counted once per place")
+    source = "CIFAR (Canada CIFAR AI Chairs roster)"
+    rows = {lvl: {u: {"num": v, "year": year, "source": source, "note": note} for u, v in d.items()}
+            for lvl, d in out.items()}
+    audit = {"chairs_total": len(roster["chairs"]), "chairs_placed": placed,
+             "cma_placements": sum(out["cma"].values()), "roster_saved": saved,
+             "chairs_by_cma_count": {str(k): v for k, v in sorted(hist.items())},
+             "skipped": sorted(({"affiliation": a, "reason": r, "chairs": n} for (a, r), n in skipped.items()),
+                               key=lambda x: (-x["chairs"], x["affiliation"]))}
+    return rows, audit
+
+
 # ------------------------------------------------------------------ startups and scale-up
 
 def business_openings():
@@ -144,7 +217,7 @@ def business_openings():
     months = sorted({m for s in series.values() for m in s})
     last12 = months[-12:]
     out = {}
-    for uid in {u for u, _ in series}:
+    for uid in sorted({u for u, _ in series}):  # sorted: set order varies per run (hash seed)
         op, act = series.get((uid, "Opening businesses"), {}), series.get((uid, "Active businesses"), {})
         if all(m in op and m in act for m in last12):
             opened = sum(op[m] for m in last12)
@@ -192,13 +265,18 @@ def stem_workforce():
 
 def main() -> int:
     chairs, chair_audit = research_chairs()
+    ai, ai_audit = ai_chairs()
     data = {"tricouncil_dollars": tricouncil(), "research_chairs": chairs, "business_openings": business_openings(),
-            "large_employers": large_employers(), "stem_workforce": stem_workforce()}
+            "large_employers": large_employers(), "stem_workforce": stem_workforce(), "ai_chairs": ai}
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "stage_inputs.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, "chairs_audit.json"), "w", encoding="utf-8") as f:
         json.dump(chair_audit, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(OUT, "ai_chairs_audit.json"), "w", encoding="utf-8") as f:
+        json.dump(ai_audit, f, ensure_ascii=False, indent=1)
+    print(f"  AI chairs: {ai_audit['chairs_placed']} of {ai_audit['chairs_total']} placed, "
+          f"{ai_audit['cma_placements']} CMA/CA placements")
     for k, v in data.items():
         print(f"  {k}: {len(v['cma'])} CMA/CA rows, {len(v['er'])} ER rows")
     print(f"  chairs: {chair_audit['chairs_placed']} of {chair_audit['chairs_total']} placed")

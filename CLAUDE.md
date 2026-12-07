@@ -34,6 +34,7 @@ Full specification: [docs/SPEC.md](docs/SPEC.md). Read it before any pipeline or
 - Builders read only `data/raw/` and `data/processed/`. They never read from the network.
 - Frontend (Phase 4+): Vite + React + TypeScript, reading precompiled JSON from `web/public/data/`. No backend, no runtime API keys.
   One owner-approved exception: the Cesium ion token for the 3D globe view (read-only scope, restricted to the site URLs, kept in git-ignored `web/.env.local`, loaded only by the lazy globe chunk; never commit or print it). See [docs/CESIUM.md](docs/CESIUM.md).
+  Second owner-approved exception (2026-12-03): an "Ask the atlas" chat backend as a Cloudflare Worker, retrieval-augmented over the atlas's own published data and docs, modelled on AbandonaBA's production path. Cloudflare bindings only (Workers AI, Vectorize, D1, KV, rate limiter), no third-party API keys. It must not invent figures: every number in an answer has to come from a retrieved source and is checked before display; when retrieval or the check fails it shows sources only. No logging of questions or answers.
 - Bilingual names: keep official French names (Montréal, Capitale-Nationale, Montérégie) unchanged in the data.
 
 ## Commands
@@ -42,10 +43,17 @@ Full specification: [docs/SPEC.md](docs/SPEC.md). Read it before any pipeline or
 python -m venv .venv; .venv\Scripts\python -m pip install -r requirements-dev.txt   # one-time setup
 .venv\Scripts\python -m pipeline.sources.run_phase1   # Phase 1: all four workers in parallel (add --skip-openalex without a key)
 .venv\Scripts\python -m pipeline.sources.openalex_cma   # OpenAlex distinct works per CMA/CA and ER (network + key)
-.venv\Scripts\python -m pipeline.sources.population_points   # F10: 2021 dissemination-block points, StatCan ArcGIS (network)
+.venv\Scripts\python -m pipeline.sources.census_files <zip> <zip>   # F10: register owner-downloaded 92-151-X and 92-163-X2021001 ZIPs (no network)
+.venv\Scripts\python -m pipeline.sources.oecd_files <7z> <7z>   # OECD patent archives the owner downloaded in a browser (server answers 403 to scripts; no network)
+.venv\Scripts\python -m pipeline.sources.population_points   # F10 fallback: 2021 dissemination-block points, StatCan ArcGIS (network)
 .venv\Scripts\python -m pipeline.sources.cipo_patents        # CIPO patent tables, snapshot 2024-10-11 (network)
+.venv\Scripts\python -m pipeline.builders.regpat           # OECD REGPAT inventors by region (no network; needs a 7z reader, first run ~10 min)
 .venv\Scripts\python -m pipeline.builders.run_phase3    # Phase 3: repaired boundaries, hex grids, metrics, scores, web bundle (no network)
 .venv\Scripts\python -m pipeline.builders.preservation --check   # re-verify fixity of data/raw and the published bundle (docs/PRESERVATION.md)
+.venv\Scripts\python -m pipeline.sources.policy_docs          # Ask: fetch approved policy documents (network)
+.venv\Scripts\python -m pipeline.builders.chat_corpus         # Ask: policy passages + corpus (no network; runs in run_phase3)
+cd web; npx wrangler dev -c worker/wrangler.indexer.jsonc --port 8788 --ip 127.0.0.1   # Ask: local indexer (owner's Cloudflare login; routes need header X-Atlas-Indexer: 1; isLocal is a hostname check only)
+cd web; npm run chat:index                                     # Ask: embed changed corpus entries
 .venv\Scripts\python -m pytest pipeline/verify -q     # Phase 0+ gate, part 1
 cd web; npm ci; npm run build           # Phase 4+ gate, part 2 (required once docs/PHASE.txt >= 4)
 cd web; npm run preview                  # serve the built site at http://localhost:4173

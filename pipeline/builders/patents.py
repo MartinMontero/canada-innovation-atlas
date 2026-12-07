@@ -35,11 +35,17 @@ POSTAL = re.compile(r"^([A-Z]\d[A-Z])\s?\d[A-Z]\d$")
 
 
 def rows(name):
+    """CIPO files are pipe-delimited with no quoting: '"' is literal text (THE "N.L." SYNDICATE, King"s Road).
+    Every line has the header's column count (checked on all four files, 2026-12-03); a row that does not
+    stops the build rather than shifting columns."""
     z = zipfile.ZipFile(os.path.join(CIPO, name))
     with z.open(z.infolist()[0]) as f:
-        r = csv.reader(io.TextIOWrapper(f, encoding="utf-8", newline=""), delimiter="|")
-        next(r)
-        yield from r
+        r = csv.reader(io.TextIOWrapper(f, encoding="utf-8", newline=""), delimiter="|", quoting=csv.QUOTE_NONE)
+        width = len(next(r))
+        for row in r:
+            if len(row) != width:
+                raise ValueError(f"{name} line {r.line_num}: {len(row)} columns, header has {width}")
+            yield row
 
 
 def filed():

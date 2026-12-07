@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Explorer } from "./components/Explorer";
 import { Findings } from "./components/Findings";
 import { HexMap, gridBounds, type Bounds, type PresetId } from "./components/HexMap";
@@ -29,6 +29,9 @@ const WELCOME_KEY = "atlas-welcome-v1";
 // The 3D globe (Cesium, ~4 MB) loads only when someone opens it.
 const GlobeView = lazy(() => import("./components/GlobeView"));
 type View = "map" | "globe";
+// Ask the atlas is a separate chunk that exists only in builds made with VITE_ASK=1.
+const ASK_ON = import.meta.env.VITE_ASK === "1";
+const AskPanel = ASK_ON ? lazy(() => import("./components/AskPanel").then((m) => ({ default: m.AskPanel }))) : null;
 const initialView = (): View => (new URLSearchParams(window.location.search).get("view") === "globe" ? "globe" : "map");
 
 function initialLang(): Lang {
@@ -64,6 +67,11 @@ export function App() {
     try { return localStorage.getItem(WELCOME_KEY) !== "1"; } catch { return true; }
   });
   const [explorerOpen, setExplorerOpen] = useState(false);
+  const [askOpen, setAskOpen] = useState(false);
+  const [askMounted, setAskMounted] = useState(false);
+  const askBtn = useRef<HTMLButtonElement>(null);
+  const openAsk = () => { setAskMounted(true); setAskOpen(true); };
+  const closeAsk = useCallback(() => { setAskOpen(false); askBtn.current?.focus(); }, []);
   const [railOpen, setRailOpen] = useState(false);
   // Phones open on the map; the About card waits behind its chip.
   const [aboutOpen, setAboutOpen] = useState(() => window.innerWidth >= 900);
@@ -219,7 +227,8 @@ export function App() {
 
       <TopBar bundle={bundle} lang={lang} lens={lens} onFind={findCity} onStories={() => setWelcome(true)}
               onExplorer={() => setExplorerOpen(true)} onGuide={() => openGuide()} onMenu={() => setRailOpen(!railOpen)}
-              onLang={() => setLang(lang === "en" ? "fr" : "en")} view={view} onView={switchView} />
+              onLang={() => setLang(lang === "en" ? "fr" : "en")} view={view} onView={switchView}
+              onAsk={ASK_ON ? openAsk : undefined} askRef={askBtn} />
       {globeNotice && <p className="globe-fallback" role="status">{SHELL.globeUnavailable[lang]}</p>}
 
       <LensRail bundle={bundle} lang={lang} lens={lens} open={railOpen} onClose={() => setRailOpen(false)}
@@ -250,6 +259,13 @@ export function App() {
                          onExample={() => openGuide("chain", "Patents leaking abroad")} />
             : <button type="button" className="about-chip" onClick={() => setAboutOpen(true)}>{ABOUT.title[lang]}</button>}
       </div>
+
+      {AskPanel && askMounted && (
+        <Suspense fallback={null}>
+          <AskPanel lang={lang} selection={selection} lens={lens} open={askOpen}
+                    onSelect={(s) => { selectAndFit(s); if (vw <= 900) closeAsk(); }} onClose={closeAsk} />
+        </Suspense>
+      )}
 
       <Modal open={explorerOpen} onClose={() => setExplorerOpen(false)} labelledBy="explorer-title" className="explorer-modal">
         <header className="modal-head">

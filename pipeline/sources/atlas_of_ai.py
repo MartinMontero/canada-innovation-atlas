@@ -25,6 +25,9 @@ WORKER = "E"
 COMPASS_URL = "https://bc-aicompass.ca/ecosystem.json"
 CIFAR_URL = "https://cifar.ca/ai/canada-cifar-ai-chairs/"
 CIFAR_PAGES = {"chairs_p1.html": CIFAR_URL, "chairs_p2.html": CIFAR_URL + "?fwp_paged=2"}
+CIFAR_CAPTURE_NOTE = ("page saved from a browser session (cifar.ca refuses automated clients); the 2026-12-06 copies "
+                      "were captured by Claude in the app's browser at the owner's request and hold the page's <title>, "
+                      "the FacetWP settings script (total_rows) and every chair card, indentation whitespace trimmed")
 
 
 def fetch_compass():
@@ -49,7 +52,7 @@ def owner_saved(url, rel):
     record({"local_path": "data/raw/" + rel.replace("\\", "/"), "source": "CIFAR (Canada CIFAR AI Chairs roster)",
             "source_url": url, "table_id": "Canada CIFAR AI Chairs", "data_year": None, "fetched_at": now_iso(),
             "http_status": None, "sha256": None, "bytes": None, "is_estimated": False,
-            "worker": WORKER, "notes": "page saved by the owner from a browser"})
+            "worker": WORKER, "notes": CIFAR_CAPTURE_NOTE})
     return dest
 
 
@@ -57,7 +60,9 @@ def parse_chairs(paths):
     chairs = []
     for p in paths:
         t = open(p, encoding="utf-8", errors="ignore").read()
-        for c in re.findall(r'<div class="bio-card grid-item">(.*?)</div>\s*</div>\s*</div>\s*</div>', t, flags=re.S):
+        # One chunk per card, up to the next card. (Ending a card at four closing </div> tags cut off the
+        # country block, whose own </div> is the first of the run of closing tags.)
+        for c in t.split('<div class="bio-card grid-item">')[1:]:
             name = re.search(r'bio-attr-title">([^<]+)<', c)
             if not name or "{{" in name.group(1):
                 continue  # template card

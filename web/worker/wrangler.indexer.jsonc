@@ -1,0 +1,11 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "atlas-ask-indexer",
+  "main": "src/indexer.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": false },
+  "workers_dev": false,
+  "ai": { "binding": "AI", "remote": true },
+  "vectorize": [{ "binding": "VEC", "index_name": "atlas-ask", "remote": true }],
+  "d1_databases": [{ "binding": "DB", "database_name": "atlas-ask", "database_id": "8f1f818e-5d26-4967-a858-465aa390e958", "remote": true }]
+}

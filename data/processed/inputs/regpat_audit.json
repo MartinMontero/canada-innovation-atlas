@@ -1,0 +1,57 @@
+{
+ "source": "OECD, REGPAT database, August 2026",
+ "cd_weights": "data/processed/fsa/cd_weights.json",
+ "pct": {
+  "fractions_in_window": 16421.2,
+  "fractions_not_regionalised": 428.0,
+  "fractions_outside_cma": 739.9,
+  "fractions_placed": 15993.2,
+  "placed_share": 0.9739,
+  "canada_by_priority_year": {
+   "2010": 2914.4,
+   "2011": 2894.6,
+   "2012": 3067.2,
+   "2013": 3223.4,
+   "2014": 3065.8,
+   "2015": 3029.1,
+   "2016": 3085.7,
+   "2017": 3018.1,
+   "2018": 3204.2,
+   "2019": 3147.7,
+   "2020": 3293.7,
+   "2021": 3382.5,
+   "2022": 3181.1,
+   "2023": 3416.3,
+   "2024": 1794.2,
+   "2025": 6.5
+  },
+  "conflicting_priority_years": 0,
+  "window": "2019-2023"
+ },
+ "epo": {
+  "fractions_in_window": 11929.7,
+  "fractions_not_regionalised": 140.4,
+  "fractions_outside_cma": 479.1,
+  "fractions_placed": 11789.4,
+  "placed_share": 0.9882,
+  "canada_by_priority_year": {
+   "2010": 2505.4,
+   "2011": 2429.0,
+   "2012": 2498.6,
+   "2013": 2571.7,
+   "2014": 2086.5,
+   "2015": 2095.5,
+   "2016": 2230.0,
+   "2017": 2115.3,
+   "2018": 2383.9,
+   "2019": 2391.0,
+   "2020": 2420.0,
+   "2021": 2453.1,
+   "2022": 2281.7,
+   "2023": 1283.4,
+   "2024": 421.6
+  },
+  "conflicting_priority_years": 0,
+  "window": "2018-2022"
+ }
+}

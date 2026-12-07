@@ -120,9 +120,11 @@ export const LENSES: { id: LensId; en: string; fr: string }[] = [
   { id: "innovation_chain", en: "Where the chain breaks", fr: "Où la chaîne se brise" },
   { id: "federal_reach", en: "Deep tech & federal reach", fr: "Technologies de pointe et portée fédérale" },
   { id: "patents_ip", en: "Patents & IP retention", fr: "Brevets et rétention de la PI" },
+  { id: "intl_patents", en: "International patents (PCT)", fr: "Brevets internationaux (PCT)" },
   { id: "stem_workforce", en: "STEM workforce", fr: "Main-d'œuvre STIM" },
   { id: "research_chairs", en: "Research chairs", fr: "Chaires de recherche" },
   { id: "tech_funding", en: "AI, quantum & chips funding", fr: "Financement IA, quantique et puces" },
+  { id: "ai_talent", en: "AI chairs", fr: "Chaires en IA" },
 ];
 
 // French versions of the reasons in layers.json (which are written in English by the builder).
@@ -132,8 +134,9 @@ export const LAYER_REASON_FR: Record<string, string> = {
   federal_reach: "Les bénéficiaires sont situés par secteurs postaux pondérés selon la population (F10), pas encore construits.",
   patents_ip: "Les inventeurs sont situés par secteurs postaux pondérés selon la population (F10), pas encore construits.",
   tech_funding: "Les bénéficiaires sont situés par secteurs postaux pondérés selon la population (F10), pas encore construits.",
+  intl_patents: "Il faut les archives REGPAT de l'OCDE et les divisions de recensement pondérées selon la population (F10).",
   cluster_beacons: "Aucune source primaire n'indique l'emplacement des grappes (les pages d'ISDE n'en nomment aucun).",
-  ai_talent: "cifar.ca refuse les clients automatisés; les pages de la liste des chaires en IA Canada-CIFAR doivent être enregistrées depuis un navigateur avant de construire cette couche.",
+  ai_talent: "La liste des chaires en IA Canada-CIFAR n'a pas encore été enregistrée depuis cifar.ca et analysée.",
 };
 
 export const METRIC_LABELS: Dict = {
@@ -149,6 +152,8 @@ export const METRIC_LABELS: Dict = {
   science_works_per_100k: { en: "Research works per 100k (2021–25)", fr: "Publications pour 100 000 hab. (2021-2025)" },
   science_top10_share_pct: { en: "Share in global top 10% cited (%)", fr: "Part dans le 10 % le plus cité (%)" },
   patents_per_100k: { en: "Patents per 100k", fr: "Brevets pour 100 000 hab." },
+  pct_patents_per_100k: { en: "PCT applications per 100k", fr: "Demandes PCT pour 100 000 hab." },
+  epo_patents_per_100k: { en: "EPO applications per 100k", fr: "Demandes à l'OEB pour 100 000 hab." },
   ip_retention_pct: { en: "Domestic IP retention (%)", fr: "Rétention de la PI au pays (%)" },
   vc_per_capita: { en: "Venture capital per person ($)", fr: "Capital de risque par habitant ($)" },
   vc_musd: { en: "Venture capital ($ millions)", fr: "Capital de risque (millions $)" },
@@ -159,6 +164,8 @@ export const METRIC_LABELS: Dict = {
   tricouncil_grants_per_capita: { en: "Research council grants per person ($/yr)", fr: "Subventions des conseils de recherche par habitant ($/an)" },
   research_chairs: { en: "Research chairs (2024–25)", fr: "Chaires de recherche (2024-2025)" },
   research_chairs_per_100k: { en: "Research chairs per 100k", fr: "Chaires de recherche pour 100 000 hab." },
+  ai_chairs: { en: "Canada CIFAR AI Chairs", fr: "Chaires en IA Canada-CIFAR" },
+  ai_chairs_per_100k: { en: "Canada CIFAR AI Chairs per 100k", fr: "Chaires en IA Canada-CIFAR pour 100 000 hab." },
   business_opening_rate: { en: "Business openings per 100 active (12 months)", fr: "Ouvertures d'entreprises pour 100 actives (12 mois)" },
   large_employer_locations_per_10k: { en: "Locations with 100+ employees per 10k", fr: "Établissements de 100 employés et plus pour 10 000 hab." },
   stem_share_pct: { en: "Workers in STEM occupations (%)", fr: "Travailleurs en professions STIM (%)" },
@@ -213,7 +220,8 @@ export function decimalsFor(metric: string): number {
   if (metric === "gerd_pct_gdp" || metric === "science_top10_share_pct") return 1;
   if (metric === "vc_per_capita") return 2;
   if (["stem_share_pct", "business_opening_rate", "large_employer_locations_per_10k", "research_chairs_per_100k",
-       "patents_per_100k", "ip_retention_pct"].includes(metric)) return 1;
+       "ai_chairs_per_100k", "patents_per_100k", "ip_retention_pct", "pct_patents_per_100k",
+       "epo_patents_per_100k"].includes(metric)) return 1;
   return 0;
 }
 

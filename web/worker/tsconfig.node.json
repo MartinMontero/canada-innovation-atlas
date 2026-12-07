@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022", "DOM"], "types": ["node"] },
+  "include": ["corpus", "scripts", "eval", "../src/shown.ts", "../src/i18n.ts", "../src/guide.ts", "../src/types.ts"]
+}

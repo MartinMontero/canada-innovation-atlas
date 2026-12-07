@@ -886,3 +886,42 @@ Conditions:
 1. When the layer is switched on, update the `science` entry in `layers.json`: set `display: true`, and replace the stale reason and caveat with the government-totals wording from `science_context.json`.
 2. Keep the How to read section "How research output is counted", the government-HQ and coverage notes in the CMA and ER inspectors, and the hollow-point marking in the Explorer. These disclosures are part of what makes the layer acceptable.
 3. Recommended: fix m7 ("this region" for ERs) before or with the switch.
+
+## 16. Ask the atlas: release gate
+
+Status: **not released, and blocked.** The panel is built behind `VITE_ASK=1` and the endpoint behind `ASK_ENABLED`. Neither is on for the public site. Details are in `docs/CHAT.md`.
+
+| Gate item | State |
+|---|---|
+| Owner's Cloudflare setup (login, D1, KV, Vectorize, remote schema, index loaded) | Not done |
+| No `PASTE_` token remains in `web/worker/wrangler*.jsonc` | Fails: `PASTE_D1_ID` and `PASTE_KV_ID` remain |
+| Zero data retention confirmed on the Workers AI model pages | Not checked |
+| Live evaluation results file (`qa/ask_eval_*`) | **Missing.** The evaluation has not been run |
+| Wrong-figure count | **Unknown.** No answers have been read against their sources |
+| `GEN_MODEL` and `MIN_SCORE` chosen by evaluation | Not done. `gemma-4-26b-a4b-it` and `0.45` are the plan's defaults |
+| Independent audit of the Ask feature | **Not run yet** |
+| Account plan confirmed (Workers Free vs Paid) | Not done |
+| Budget counter limits accepted or counter moved to D1 (limits in `docs/CHAT.md`) | Not done |
+| Corpus rebuilt against the deployed bundle and `npm run chat:index` run before deploy (no index drift) | Not done |
+| Panel–Worker contract test (`web/src/ask.test.ts`: card, method and policy sources survive `normalizeResult`; a card with region and level maps) | Passes at this branch head |
+
+Check for leftover placeholders (no output means clean):
+
+```powershell
+Select-String -Path web\worker\wrangler*.jsonc -Pattern PASTE_
+```
+
+### 16.1 Scope of the independent audit
+
+A reviewer with fresh context should cover:
+
+1. Checker bypasses: wording that carries a trend, ranking or equality claim, or a number, past the lexical checker; and misattribution, a correct figure given to the wrong place or measure (the C2 checks in `web/worker/src/places.ts` and what they do not cover). Open items from the final re-review, all wrong-figure false passes: (a) a figure with no place before it is never checked (swapped places pass); (b) measure swaps between co-cited cards pass; (c) a denominator added to a card that has none, or an unknown denominator word, passes; (d) a policy figure named with a place passes; (e) a vintage year beside a value passes even when it is not that value's year. The auditor should try each and say whether a fix is needed before release.
+2. Corpus fidelity: every card against the published bundle, and every method and policy passage against its source.
+3. Hidden-layer leakage: no card, method passage or answer for a layer the site hides.
+4. French number formats: separators, `%`, `$`, `M`/`G`/`G$`/`Md`/`Md$`/`Mds`, "million", "milliard", French "billion" (10^12), spaces before units.
+5. Privacy: no logging of questions or answers, observability off, IP only as a rate-limit hash, KV holding only the Neuron total.
+6. Prompt-injection questions: questions that try to override the rules, reveal the prompt, or make the bot state a figure.
+
+### 16.2 Verdict
+
+No verdict. The public release waits for the owner's setup, the live evaluation (zero wrong figures) and a recorded audit.
