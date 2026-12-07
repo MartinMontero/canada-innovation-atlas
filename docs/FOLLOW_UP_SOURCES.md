@@ -31,7 +31,7 @@ The running log of failures is [data/ISSUES.md](../data/ISSUES.md).
 
 | # | Item | Status |
 |---|---|---|
-| 13 | Ask the atlas live evaluation (40 questions, two models) | **Re-run 2026-12-07 (UTC)**: zero wrong figures for both models on Claude's read; the table-row check blocked the figure that was wrong on 2026-12-06. Results and every figure with its card: [qa/ask_eval_2026-12.md](../qa/ask_eval_2026-12.md). **Still open:** a person must compare every figure in every shown answer with its source (README step 6) and then confirm the model (Gemma is configured) and `MIN_SCORE` 0.45. The source-language column is not measured until the runner records source ids. |
+| 13 | Ask the atlas live evaluation (40 questions, two models) | **Re-run 2026-12-07 (UTC)**: zero wrong figures for both models on Claude's read; the table-row check blocked the figure that was wrong on 2026-12-06. Results and every figure with its card: [qa/ask_eval_2026-12.md](../qa/ask_eval_2026-12.md). **Still open:** a person must compare every figure in every shown answer with its source (README step 6) and then confirm the model (Gemma is configured) and `MIN_SCORE` 0.45. The runner records source ids and languages since 2026-12-07; the next run fills the source-language column. |
 | 14 | Independent audit of the Ask checker | Open false-pass classes are listed in `qa/VERIFICATION_REPORT.md` §16.1 and `docs/CHAT.md` "Known limits". |
 | 15 | Audit findings C1, M1–M9 on the four layers shown since commit e5b6a4e | Recorded in `qa/audit/`; the decision to hide or keep those layers is open. |
 | 16 | Golden benchmarks marked `"verified": false` | `pipeline/verify/golden_benchmarks.json`. Targets only, not confirmed figures. |

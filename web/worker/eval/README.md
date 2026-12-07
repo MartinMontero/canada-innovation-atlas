@@ -1,7 +1,7 @@
 # Ask the atlas: evaluation
 
 `questions.json` holds 40 questions (20 English, 20 French, none containing a figure other than a year or the "per 100,000" unit).
-`run.ts` sends them to a local Worker and records, for each, what came back and the best retrieval score (`debug.best`).
+`run.ts` sends them to a local Worker and records, for each, what came back, the best retrieval score (`debug.best`), and every source id with its language (from `data/processed/chat/corpus.jsonl`) and whether the answer cites it (`source_ids`, `same_lang_sources`; since 2026-12-07).
 `debug.best` is a similarity score, not a statistic. It is returned only when the Worker runs with `EVAL=true`, and the site never shows it.
 
 The offline parts are done and tested: the debug flag, the question set (every question passes `validate`, region ids `001` St. John's and `462` Montréal match `regions.json`) and the runner.

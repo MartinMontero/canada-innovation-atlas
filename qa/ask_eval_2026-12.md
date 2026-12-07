@@ -86,8 +86,9 @@ counter is per day, not per model). Worker estimates from published rates, not C
 
 ### Language of the sources
 
-Not measured: `run.ts` records how many sources came back for each question, not which. This README column needs the
-runner to record source ids.
+Not measured in this run: `run.ts` then recorded how many sources came back for each question, not which. Since this
+run it records every source id, its language and whether it is cited (`source_ids`, `same_lang_sources`); the next run
+fills this column.
 
 ### Model choice (pending the person's read)
 

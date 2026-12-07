@@ -4,15 +4,18 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { langIndex, summarize } from "./sources";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const BASE = process.env.ASK ?? "http://127.0.0.1:8787";
 const MODEL = process.argv[2] ?? "unknown-model";
 type Q = { q: string; lang: "en" | "fr"; region: string | null; expect: "answer" | "sources" | "no_match" };
-type Body = { mode?: string; reason?: string; text?: string; debug?: { best: number; draft?: string; failures?: { rule: number; detail: string }[] }; sources?: unknown[] };
+type Body = { mode?: string; reason?: string; text?: string; debug?: { best: number; draft?: string; failures?: { rule: number; detail: string }[] }; sources?: { id: string }[]; citations?: { id: string }[] };
 
 async function main() {
   const qs = JSON.parse(readFileSync(join(ROOT, "web", "worker", "eval", "questions.json"), "utf-8")) as Q[];
+  // Source languages come from the corpus the index was built from (README step 5, "language of the sources").
+  const langs = langIndex(readFileSync(join(ROOT, "data", "processed", "chat", "corpus.jsonl"), "utf-8"));
   const rows = [];
   const out = join(ROOT, "qa", `ask_eval_${MODEL.replace(/[^a-z0-9.-]+/gi, "_")}.json`);
   mkdirSync(dirname(out), { recursive: true });
@@ -33,8 +36,10 @@ async function main() {
       : status === 429 || (mode !== "answer" && mode !== "sources") ? `http_${status}`
       : mode === "answer" ? "answer" : (body?.reason ?? "unknown");
     const pass = q.expect === "sources" ? mode === "sources" : q.expect === got;
+    const src = summarize(body?.sources, body?.citations, q.lang, langs);
     rows.push({ ...q, got, pass, best: body?.debug?.best ?? null, text: body?.text ?? null,
-      draft: body?.debug?.draft ?? null, failures: body?.debug?.failures ?? null, sources: body?.sources?.length ?? 0, ms: Date.now() - t0 });
+      draft: body?.debug?.draft ?? null, failures: body?.debug?.failures ?? null, sources: src.total,
+      same_lang_sources: src.same_lang, source_ids: src.ids, ms: Date.now() - t0 });
     writeFileSync(out, JSON.stringify(rows, null, 1));   // partial results survive an interrupted run
     await new Promise((res) => setTimeout(res, 11000));   // stay under the 6-per-minute rate limit
   }
